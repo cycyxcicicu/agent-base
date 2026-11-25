@@ -56,3 +56,15 @@ Khi trước đó đã có tài liệu bản cũ rồi người dùng tạo ho�
 Giao thức này bổ trợ cho [agents/protocols/intake.md](intake.md):
 - Quy trình intake đảm bảo giữ nguyên bản gốc trong `docs/source/` và chuyển đổi trung thực sang `docs/converted/`.
 - Khi đối chiếu tài liệu với code theo intake, nếu phát hiện độ lệch giữa tài liệu nghiệp vụ và code đang chạy, tác tử tuân thủ bảng ưu tiên trên để lập báo cáo đối chiếu, không tự ý sửa tài liệu gốc hay sửa code.
+
+---
+
+## 5. Quy chuẩn Đồng bộ Tài liệu từ Cloud về Local (Cloud-to-Local Synchronization Guardrails)
+
+Khi dự án có cơ chế đồng bộ tài liệu tự động từ Google Drive / Docs / Sheets về máy:
+1. **Khớp cấu trúc thư mục hiện hành:** Khi tái cấu trúc tài liệu sang chuẩn Enterprise Global (ví dụ `doc/references/` thay cho `doc/thiet-ke/`, `doc/yeu-cau/`), bắt buộc rà soát và cập nhật lại biến ánh xạ thư mục (`GROUP_DIR`) trong các script đồng bộ, tránh ghi đè vào các thư mục lịch sử gây phân mảnh tài liệu.
+2. **Bảo toàn định dạng tệp sơ đồ (Draw.io Extension):** Tệp sơ đồ tải từ Drive nếu thiếu phần mở rộng `.drawio`, script phải tự động kiểm tra nội dung XML (`is_drawio`) và tạo thêm bản sao có đuôi `.drawio` để IDE và công cụ máy tính nhận diện mở trực tiếp. Đồng thời đồng bộ đa điểm đến các thư mục tham chiếu liên quan.
+3. **Pre-flight Remote Check & Sao lưu an toàn:**
+   - Kiểm tra `modifiedTime` trên Cloud trước khi quyết định tải/ghi đè.
+   - Luôn tự động sao lưu dữ liệu cũ vào thư mục `backup_<timestamp>/` trước khi ghi đè các tệp tài liệu lớn từ Cloud.
+

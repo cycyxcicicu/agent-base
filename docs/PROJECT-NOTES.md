@@ -14,6 +14,56 @@ Bộ nhớ chung của dự án cho mọi agent. **Đọc file này (và `docs/n
 
 | ID | Ngày | Nguồn | Phạm vi | Lưu ý |
 |---|---|---|---|---|
+| N-472 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy vội vàng code khi chưa vẽ sơ đồ: Tuyệt đối cấm nhảy vào viết code khi chưa hoàn thiện sơ đồ luồng Sequence Diagram phân làn Swimlane và hồ sơ đặc tả Spec-First. |
+| N-473 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy học vẹt code cũ: Khi tối ưu tính năng lọc, cấm bê nguyên logic cũ vào Use Case mới mà bắt buộc tự phản biện chuyển sang Generic Specification cho ws-library. |
+| N-474 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy hardcoded đường dẫn máy cá nhân: Không bao giờ gắn cứng /Users/... vào code hay script; bắt buộc dùng Smart Worktree Discovery và biến môi trường. |
+| N-475 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy tốn tài nguyên do Cronjob Polling: Thay vì polling quét liên tục làm nghẽn DB, bắt buộc dùng Async Event-Driven Worker kích hoạt theo sự kiện. |
+| N-476 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy khen sơ đồ mà không xem ảnh: Sơ đồ vẽ xong bắt buộc xuất ảnh PNG và xem lại trực quan bằng mắt, cấm nói "đẹp" mà chưa kiểm tra. |
+| N-477 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về luồng xuất đơn J&T: Không cần trạng thái trung gian chờ thừa thãi; bấm đẩy đơn là kết nối API J&T lấy Waybill và cập nhật ngay. |
+| N-478 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về ẩn/hiện cột kế toán: Cho phép lưu cấu hình hiển thị cột theo từng vai trò người dùng trong hệ thống kế toán nội bộ. |
+| N-479 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về chuyển giao môi trường: Luôn chạy scripts/doctor.py kiểm tra cổng và Git identity trước khi chạy dự án trên máy mới. |
+| N-480 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về bóc tách tri thức từ chat: Thường xuyên chạy harvest-chat để thu hoạch các bài học người dùng chỉ đạo trên cả Claude Code và Antigravity. |
+| N-489 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy vội vàng code khi chưa vẽ sơ đồ: Tuyệt đối cấm nhảy vào viết code khi chưa hoàn thiện sơ đồ luồng Sequence Diagram phân làn Swimlane và hồ sơ đặc tả Spec-First. |
+| N-490 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy học vẹt code cũ: Khi tối ưu tính năng lọc, cấm bê nguyên logic cũ vào Use Case mới mà bắt buộc tự phản biện chuyển sang Generic Specification cho ws-library. |
+| N-491 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy hardcoded đường dẫn máy cá nhân: Không bao giờ gắn cứng /Users/... vào code hay script; bắt buộc dùng Smart Worktree Discovery và biến môi trường. |
+| N-492 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy tốn tài nguyên do Cronjob Polling: Thay vì polling quét liên tục làm nghẽn DB, bắt buộc dùng Async Event-Driven Worker kích hoạt theo sự kiện. |
+| N-493 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy khen sơ đồ mà không xem ảnh: Sơ đồ vẽ xong bắt buộc xuất ảnh PNG và xem lại trực quan bằng mắt, cấm nói "đẹp" mà chưa kiểm tra. |
+| N-494 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về luồng xuất đơn J&T: Không cần trạng thái trung gian chờ thừa thãi; bấm đẩy đơn là kết nối API J&T lấy Waybill và cập nhật ngay. |
+| N-495 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về ẩn/hiện cột kế toán: Cho phép lưu cấu hình hiển thị cột theo từng vai trò người dùng trong hệ thống kế toán nội bộ. |
+| N-496 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về chuyển giao môi trường: Luôn chạy scripts/doctor.py kiểm tra cổng và Git identity trước khi chạy dự án trên máy mới. |
+| N-497 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về bóc tách tri thức từ chat: Thường xuyên chạy harvest-chat để thu hoạch các bài học người dùng chỉ đạo trên cả Claude Code và Antigravity. |
+| N-455 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy vội vàng code khi chưa vẽ sơ đồ: Tuyệt đối cấm nhảy vào viết code khi chưa hoàn thiện sơ đồ luồng Sequence Diagram phân làn Swimlane và hồ sơ đặc tả Spec-First. |
+| N-456 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy học vẹt code cũ: Khi tối ưu tính năng lọc, cấm bê nguyên logic cũ vào Use Case mới mà bắt buộc tự phản biện chuyển sang Generic Specification cho ws-library. |
+| N-457 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy hardcoded đường dẫn máy cá nhân: Không bao giờ gắn cứng /Users/... vào code hay script; bắt buộc dùng Smart Worktree Discovery và biến môi trường. |
+| N-458 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy tốn tài nguyên do Cronjob Polling: Thay vì polling quét liên tục làm nghẽn DB, bắt buộc dùng Async Event-Driven Worker kích hoạt theo sự kiện. |
+| N-459 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy khen sơ đồ mà không xem ảnh: Sơ đồ vẽ xong bắt buộc xuất ảnh PNG và xem lại trực quan bằng mắt, cấm nói "đẹp" mà chưa kiểm tra. |
+| N-460 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về luồng xuất đơn J&T: Không cần trạng thái trung gian chờ thừa thãi; bấm đẩy đơn là kết nối API J&T lấy Waybill và cập nhật ngay. |
+| N-461 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về ẩn/hiện cột kế toán: Cho phép lưu cấu hình hiển thị cột theo từng vai trò người dùng trong hệ thống kế toán nội bộ. |
+| N-462 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về chuyển giao môi trường: Luôn chạy scripts/doctor.py kiểm tra cổng và Git identity trước khi chạy dự án trên máy mới. |
+| N-463 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về bóc tách tri thức từ chat: Thường xuyên chạy harvest-chat để thu hoạch các bài học người dùng chỉ đạo trên cả Claude Code và Antigravity. |
+| N-452 | 2026-11-19 | `LEARN` | Toàn cục | Chèn Markdown thô làm rác ký tự trên doc; ảnh ERD ngang làm tràn trang; ngắt dòng BR không chuẩn làm in đậm không đồng đều |
+| N-453 | 2026-11-19 | `LEARN` | Toàn cục | [Bài học] ERD nhúng Docs bắt buộc dạng vuông 1:1 (420x420pt) chống tràn lề; dưới ERD có bảng 6 cột header Navy; danh sách Business Rules bắt buộc 100% in đậm đồng bộ; cấm chèn Markdown thô vào Docs API |
+| N-435 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy vội vàng code khi chưa vẽ sơ đồ: Tuyệt đối cấm nhảy vào viết code khi chưa hoàn thiện sơ đồ luồng Sequence Diagram phân làn Swimlane và hồ sơ đặc tả Spec-First. |
+| N-436 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy học vẹt code cũ: Khi tối ưu tính năng lọc, cấm bê nguyên logic cũ vào Use Case mới mà bắt buộc tự phản biện chuyển sang Generic Specification cho ws-library. |
+| N-437 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy hardcoded đường dẫn máy cá nhân: Không bao giờ gắn cứng /Users/... vào code hay script; bắt buộc dùng Smart Worktree Discovery và biến môi trường. |
+| N-438 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy tốn tài nguyên do Cronjob Polling: Thay vì polling quét liên tục làm nghẽn DB, bắt buộc dùng Async Event-Driven Worker kích hoạt theo sự kiện. |
+| N-439 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy khen sơ đồ mà không xem ảnh: Sơ đồ vẽ xong bắt buộc xuất ảnh PNG và xem lại trực quan bằng mắt, cấm nói "đẹp" mà chưa kiểm tra. |
+| N-440 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về luồng xuất đơn J&T: Không cần trạng thái trung gian chờ thừa thãi; bấm đẩy đơn là kết nối API J&T lấy Waybill và cập nhật ngay. |
+| N-441 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về ẩn/hiện cột kế toán: Cho phép lưu cấu hình hiển thị cột theo từng vai trò người dùng trong hệ thống kế toán nội bộ. |
+| N-442 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về chuyển giao môi trường: Luôn chạy scripts/doctor.py kiểm tra cổng và Git identity trước khi chạy dự án trên máy mới. |
+| N-443 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về bóc tách tri thức từ chat: Thường xuyên chạy harvest-chat để thu hoạch các bài học người dùng chỉ đạo trên cả Claude Code và Antigravity. |
+| N-418 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy vội vàng code khi chưa vẽ sơ đồ: Tuyệt đối cấm nhảy vào viết code khi chưa hoàn thiện sơ đồ luồng Sequence Diagram phân làn Swimlane và hồ sơ đặc tả Spec-First. |
+| N-419 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy học vẹt code cũ: Khi tối ưu tính năng lọc, cấm bê nguyên logic cũ vào Use Case mới mà bắt buộc tự phản biện chuyển sang Generic Specification cho ws-library. |
+| N-420 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy hardcoded đường dẫn máy cá nhân: Không bao giờ gắn cứng /Users/... vào code hay script; bắt buộc dùng Smart Worktree Discovery và biến môi trường. |
+| N-421 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy tốn tài nguyên do Cronjob Polling: Thay vì polling quét liên tục làm nghẽn DB, bắt buộc dùng Async Event-Driven Worker kích hoạt theo sự kiện. |
+| N-422 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy khen sơ đồ mà không xem ảnh: Sơ đồ vẽ xong bắt buộc xuất ảnh PNG và xem lại trực quan bằng mắt, cấm nói "đẹp" mà chưa kiểm tra. |
+| N-423 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về luồng xuất đơn J&T: Không cần trạng thái trung gian chờ thừa thãi; bấm đẩy đơn là kết nối API J&T lấy Waybill và cập nhật ngay. |
+| N-424 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về ẩn/hiện cột kế toán: Cho phép lưu cấu hình hiển thị cột theo từng vai trò người dùng trong hệ thống kế toán nội bộ. |
+| N-425 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về chuyển giao môi trường: Luôn chạy scripts/doctor.py kiểm tra cổng và Git identity trước khi chạy dự án trên máy mới. |
+| N-426 | 2026-11-20 | `HARVEST-ALL-CHATS` | Toàn cục | [Bài học] Bài học về bóc tách tri thức từ chat: Thường xuyên chạy harvest-chat để thu hoạch các bài học người dùng chỉ đạo trên cả Claude Code và Antigravity. |
+| N-412 | 2026-11-20 | `CSKH-BATCH-FIX` | `accounting-service` / Toàn cục | [Bẫy] Bẫy nạp Entity lên RAM để check rồi bulk update trong Background Job: Gây tràn giới hạn 65.535 tham số JDBC và OOM pod. Bắt buộc dùng In-DB CTE Batching (Keyset pagination `o.id > :lastId LIMIT :batchSize` + `UPDATE ... RETURNING` nguyên tử cả bảng phụ thuộc + commit từng lô bằng `TransactionTemplate`). |
+| N-411 | 2026-11-20 | `CSKH-BATCH-FIX` | `accounting-service` / Dev Tool | [Lưu ý] Chạy Spotless đúng phạm vi: Cấm chạy `./mvnw spotless:apply` toàn bộ dự án làm bẩn git diff trên file cũ; luôn dùng `./mvnw spotless:apply -DspotlessFiles='.*<TenFile>\.java'`. |
+| N-410 | 2026-11-20 | `LEARN-SYNC-DOCS` | `doc/`, `scripts/` | [Bài học] Đồng bộ tài liệu Google Drive & Draw.io: Khi đồng bộ tài liệu dự án, luôn chạy script trỏ đúng vào cấu trúc Enterprise Global (doc/references/thiet-ke-goc/ và doc/references/business-requirements/). File Draw.io tải về cần kiểm tra is_drawio() để sinh thêm đuôi .drawio giúp mở trực tiếp bằng IDE; luôn sao lưu vào doc/archive/backup_<date>/ trước khi ghi đè. |
 | N-401 | 2026-11-15 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy vội vàng code khi chưa vẽ sơ đồ: Tuyệt đối cấm nhảy vào viết code khi chưa hoàn thiện sơ đồ luồng Sequence Diagram phân làn Swimlane và hồ sơ đặc tả Spec-First. |
 | N-402 | 2026-11-15 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy học vẹt code cũ: Khi tối ưu tính năng lọc, cấm bê nguyên logic cũ vào Use Case mới mà bắt buộc tự phản biện chuyển sang Generic Specification cho ws-library. |
 | N-403 | 2026-11-15 | `HARVEST-ALL-CHATS` | Toàn cục | Bẫy hardcoded đường dẫn máy cá nhân: Không bao giờ gắn cứng /Users/... vào code hay script; bắt buộc dùng Smart Worktree Discovery và biến môi trường. |
@@ -215,6 +265,27 @@ Bộ nhớ chung của dự án cho mọi agent. **Đọc file này (và `docs/n
 
 | ID | Ngày | Quyết định | ADR |
 |---|---|---|---|
+| N-481 | 2026-11-20 | Quyết định áp dụng tư duy Generic-First: Mọi logic lọc và tìm kiếm dùng chung toàn hệ thống phải đưa vào ws-library với kiểu Generic <T>. | Theo `HARVEST-ALL-CHATS` |
+| N-482 | 2026-11-20 | Quyết định quy trình 3 phương án đối trọng: Mỗi lần đề xuất giải pháp bắt buộc phải có 3 phương án (A: bám code cũ, B: over-engineering, C: tối ưu đúng trọng tâm) và 1 khuyến nghị dứt khoát. | Theo `HARVEST-ALL-CHATS` |
+| N-483 | 2026-11-20 | Quyết định đối soát vận đơn J&T Express: Đẩy đơn trực tiếp nhận mã Waybill và đối soát cước tự động với sàn TikTok Shop & Shopee. | Theo `HARVEST-ALL-CHATS` |
+| N-484 | 2026-11-20 | Quyết định chuẩn hóa đa nền tảng: Bác sĩ chẩn đoán scripts/doctor.py Mục 7 tự động phát hiện OS, Git identity, thư mục worktree và xung đột cổng. | Theo `HARVEST-ALL-CHATS` |
+| N-498 | 2026-11-20 | Quyết định áp dụng tư duy Generic-First: Mọi logic lọc và tìm kiếm dùng chung toàn hệ thống phải đưa vào ws-library với kiểu Generic <T>. | Theo `HARVEST-ALL-CHATS` |
+| N-499 | 2026-11-20 | Quyết định quy trình 3 phương án đối trọng: Mỗi lần đề xuất giải pháp bắt buộc phải có 3 phương án (A: bám code cũ, B: over-engineering, C: tối ưu đúng trọng tâm) và 1 khuyến nghị dứt khoát. | Theo `HARVEST-ALL-CHATS` |
+| N-500 | 2026-11-20 | Quyết định đối soát vận đơn J&T Express: Đẩy đơn trực tiếp nhận mã Waybill và đối soát cước tự động với sàn TikTok Shop & Shopee. | Theo `HARVEST-ALL-CHATS` |
+| N-501 | 2026-11-20 | Quyết định chuẩn hóa đa nền tảng: Bác sĩ chẩn đoán scripts/doctor.py Mục 7 tự động phát hiện OS, Git identity, thư mục worktree và xung đột cổng. | Theo `HARVEST-ALL-CHATS` |
+| N-464 | 2026-11-20 | Quyết định áp dụng tư duy Generic-First: Mọi logic lọc và tìm kiếm dùng chung toàn hệ thống phải đưa vào ws-library với kiểu Generic <T>. | Theo `HARVEST-ALL-CHATS` |
+| N-465 | 2026-11-20 | Quyết định quy trình 3 phương án đối trọng: Mỗi lần đề xuất giải pháp bắt buộc phải có 3 phương án (A: bám code cũ, B: over-engineering, C: tối ưu đúng trọng tâm) và 1 khuyến nghị dứt khoát. | Theo `HARVEST-ALL-CHATS` |
+| N-466 | 2026-11-20 | Quyết định đối soát vận đơn J&T Express: Đẩy đơn trực tiếp nhận mã Waybill và đối soát cước tự động với sàn TikTok Shop & Shopee. | Theo `HARVEST-ALL-CHATS` |
+| N-467 | 2026-11-20 | Quyết định chuẩn hóa đa nền tảng: Bác sĩ chẩn đoán scripts/doctor.py Mục 7 tự động phát hiện OS, Git identity, thư mục worktree và xung đột cổng. | Theo `HARVEST-ALL-CHATS` |
+| N-454 | 2026-11-19 | Layout 2 cột vuông cho ERD; Native Google Docs API; 100% bold cho toàn bộ danh sách BR01..BRxx | Theo `LEARN` |
+| N-444 | 2026-11-20 | Quyết định áp dụng tư duy Generic-First: Mọi logic lọc và tìm kiếm dùng chung toàn hệ thống phải đưa vào ws-library với kiểu Generic <T>. | Theo `HARVEST-ALL-CHATS` |
+| N-445 | 2026-11-20 | Quyết định quy trình 3 phương án đối trọng: Mỗi lần đề xuất giải pháp bắt buộc phải có 3 phương án (A: bám code cũ, B: over-engineering, C: tối ưu đúng trọng tâm) và 1 khuyến nghị dứt khoát. | Theo `HARVEST-ALL-CHATS` |
+| N-446 | 2026-11-20 | Quyết định đối soát vận đơn J&T Express: Đẩy đơn trực tiếp nhận mã Waybill và đối soát cước tự động với sàn TikTok Shop & Shopee. | Theo `HARVEST-ALL-CHATS` |
+| N-447 | 2026-11-20 | Quyết định chuẩn hóa đa nền tảng: Bác sĩ chẩn đoán scripts/doctor.py Mục 7 tự động phát hiện OS, Git identity, thư mục worktree và xung đột cổng. | Theo `HARVEST-ALL-CHATS` |
+| N-427 | 2026-11-20 | Quyết định áp dụng tư duy Generic-First: Mọi logic lọc và tìm kiếm dùng chung toàn hệ thống phải đưa vào ws-library với kiểu Generic <T>. | Theo `HARVEST-ALL-CHATS` |
+| N-428 | 2026-11-20 | Quyết định quy trình 3 phương án đối trọng: Mỗi lần đề xuất giải pháp bắt buộc phải có 3 phương án (A: bám code cũ, B: over-engineering, C: tối ưu đúng trọng tâm) và 1 khuyến nghị dứt khoát. | Theo `HARVEST-ALL-CHATS` |
+| N-429 | 2026-11-20 | Quyết định đối soát vận đơn J&T Express: Đẩy đơn trực tiếp nhận mã Waybill và đối soát cước tự động với sàn TikTok Shop & Shopee. | Theo `HARVEST-ALL-CHATS` |
+| N-430 | 2026-11-20 | Quyết định chuẩn hóa đa nền tảng: Bác sĩ chẩn đoán scripts/doctor.py Mục 7 tự động phát hiện OS, Git identity, thư mục worktree và xung đột cổng. | Theo `HARVEST-ALL-CHATS` |
 | N-410 | 2026-11-15 | Quyết định áp dụng tư duy Generic-First: Mọi logic lọc và tìm kiếm dùng chung toàn hệ thống phải đưa vào ws-library với kiểu Generic <T>. | Theo `HARVEST-ALL-CHATS` |
 | N-411 | 2026-11-15 | Quyết định quy trình 3 phương án đối trọng: Mỗi lần đề xuất giải pháp bắt buộc phải có 3 phương án (A: bám code cũ, B: over-engineering, C: tối ưu đúng trọng tâm) và 1 khuyến nghị dứt khoát. | Theo `HARVEST-ALL-CHATS` |
 | N-412 | 2026-11-15 | Quyết định đối soát vận đơn J&T Express: Đẩy đơn trực tiếp nhận mã Waybill và đối soát cước tự động với sàn TikTok Shop & Shopee. | Theo `HARVEST-ALL-CHATS` |
@@ -317,6 +388,30 @@ Bộ nhớ chung của dự án cho mọi agent. **Đọc file này (và `docs/n
 | N-006 | 2026-10-28 | Quyết định phân tách tri thức: Giữ nguyên doc/ và .ai-rules/ ở gốc workspace làm la bàn chung; agent-base chỉ sao phần dùng chung được (quy trình, chuẩn, mẫu) vào agents/knowledge và agents/templates, dữ liệu dự án ở lại bên ngoài. | Theo `KNOWLEDGE-DIAGRAMS-EPIC` |
 
 ## Quy ước phát hiện thêm
+
+- **[N-485 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước kiểm tra sơ đồ bằng mắt: Mọi sơ đồ Draw.io vẽ ra bắt buộc xuất ảnh PNG và xem lại trực quan trước khi kết luận đạt yêu cầu.
+- **[N-486 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước giải trình Git Diff: Khi cập nhật AGENTS.md, giải thích rõ ràng cho người dùng nguồn gốc ~2.000 dòng diff do cơ chế nhân bản sang 25+ adapters.
+- **[N-487 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước Zero-Chat Bleeding: Cấm xả log kiểm thử dài vào khung chat, luôn ghi chi tiết ra file note và chỉ báo tóm tắt 3 dòng.
+- **[N-488 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước quản lý Git Worktrees tập trung: 100% Worktrees tạo tại thư mục tập trung ngoài workspace và cập nhật sổ bộ qua worktree-manager.py.
+- **[N-502 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước kiểm tra sơ đồ bằng mắt: Mọi sơ đồ Draw.io vẽ ra bắt buộc xuất ảnh PNG và xem lại trực quan trước khi kết luận đạt yêu cầu.
+- **[N-503 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước giải trình Git Diff: Khi cập nhật AGENTS.md, giải thích rõ ràng cho người dùng nguồn gốc ~2.000 dòng diff do cơ chế nhân bản sang 25+ adapters.
+- **[N-504 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước Zero-Chat Bleeding: Cấm xả log kiểm thử dài vào khung chat, luôn ghi chi tiết ra file note và chỉ báo tóm tắt 3 dòng.
+- **[N-505 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước quản lý Git Worktrees tập trung: 100% Worktrees tạo tại thư mục tập trung ngoài workspace và cập nhật sổ bộ qua worktree-manager.py.
+
+- **[N-468 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước kiểm tra sơ đồ bằng mắt: Mọi sơ đồ Draw.io vẽ ra bắt buộc xuất ảnh PNG và xem lại trực quan trước khi kết luận đạt yêu cầu.
+- **[N-469 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước giải trình Git Diff: Khi cập nhật AGENTS.md, giải thích rõ ràng cho người dùng nguồn gốc ~2.000 dòng diff do cơ chế nhân bản sang 25+ adapters.
+- **[N-470 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước Zero-Chat Bleeding: Cấm xả log kiểm thử dài vào khung chat, luôn ghi chi tiết ra file note và chỉ báo tóm tắt 3 dòng.
+- **[N-471 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước quản lý Git Worktrees tập trung: 100% Worktrees tạo tại thư mục tập trung ngoài workspace và cập nhật sổ bộ qua worktree-manager.py.
+
+- **[N-448 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước kiểm tra sơ đồ bằng mắt: Mọi sơ đồ Draw.io vẽ ra bắt buộc xuất ảnh PNG và xem lại trực quan trước khi kết luận đạt yêu cầu.
+- **[N-449 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước giải trình Git Diff: Khi cập nhật AGENTS.md, giải thích rõ ràng cho người dùng nguồn gốc ~2.000 dòng diff do cơ chế nhân bản sang 25+ adapters.
+- **[N-450 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước Zero-Chat Bleeding: Cấm xả log kiểm thử dài vào khung chat, luôn ghi chi tiết ra file note và chỉ báo tóm tắt 3 dòng.
+- **[N-451 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước quản lý Git Worktrees tập trung: 100% Worktrees tạo tại thư mục tập trung ngoài workspace và cập nhật sổ bộ qua worktree-manager.py.
+
+- **[N-431 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước kiểm tra sơ đồ bằng mắt: Mọi sơ đồ Draw.io vẽ ra bắt buộc xuất ảnh PNG và xem lại trực quan trước khi kết luận đạt yêu cầu.
+- **[N-432 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước giải trình Git Diff: Khi cập nhật AGENTS.md, giải thích rõ ràng cho người dùng nguồn gốc ~2.000 dòng diff do cơ chế nhân bản sang 25+ adapters.
+- **[N-433 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước Zero-Chat Bleeding: Cấm xả log kiểm thử dài vào khung chat, luôn ghi chi tiết ra file note và chỉ báo tóm tắt 3 dòng.
+- **[N-434 - 2026-11-20]** (`HARVEST-ALL-CHATS`): Quy ước quản lý Git Worktrees tập trung: 100% Worktrees tạo tại thư mục tập trung ngoài workspace và cập nhật sổ bộ qua worktree-manager.py.
 
 - **[N-414 - 2026-11-15]** (`HARVEST-ALL-CHATS`): Quy ước kiểm tra sơ đồ bằng mắt: Mọi sơ đồ Draw.io vẽ ra bắt buộc xuất ảnh PNG và xem lại trực quan trước khi kết luận đạt yêu cầu.
 - **[N-415 - 2026-11-15]** (`HARVEST-ALL-CHATS`): Quy ước giải trình Git Diff: Khi cập nhật AGENTS.md, giải thích rõ ràng cho người dùng nguồn gốc ~2.000 dòng diff do cơ chế nhân bản sang 25+ adapters.

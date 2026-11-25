@@ -272,9 +272,15 @@ def get_all_changed_files(
     changed = set()
     # 1. git diff --name-status -z initial_head
     if initial_head:
+        diff_args = ["diff", "--name-status", "-z", initial_head]
+        if initial_status is not None and initial_fp is not None:
+            # Đã có baseline các thay đổi chưa commit (mục 2 xử lý): ở đây chỉ lấy phần commit mới
+            # (initial_head..HEAD). Nếu so cả working tree thì mọi file đã sửa dở từ trước khi chạy
+            # cũng bị tính là agent sửa và bị báo vi phạm sai.
+            diff_args.append("HEAD")
         try:
             res = subprocess.run(
-                ["git", "-C", str(repo_dir), "diff", "--name-status", "-z", initial_head],
+                ["git", "-C", str(repo_dir), *diff_args],
                 capture_output=True,
             )
             if res.returncode == 0:

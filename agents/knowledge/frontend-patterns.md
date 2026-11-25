@@ -201,4 +201,29 @@ Mọi lập trình viên và nhà thiết kế trước khi nộp task Frontend 
 - [ ] Trạng thái focus hiển thị rõ nét khi bấm phím Tab.
 - [ ] Tôn trọng tùy chọn giảm chuyển động `prefers-reduced-motion`.
 - [ ] Đã kiểm tra responsive mượt mà trên 4 kích thước: 375px, 768px, 1024px, 1440px.
+- [ ] Lỗi thuộc ô nhập liệu trên form (viền đỏ + helper text dưới ô) KHÔNG hiển thị lặp lại trong Alert Banner tổng quan ở đầu dialog.
+- [ ] Bảng dữ liệu đang có Background Job (SSE/Polling) áp dụng Silent Background Refresh (tắt `refreshing` khi job đang chạy để không làm mờ `opacity-60` hay khóa chuột `pointer-events-none`, debounce >= 2.5s).
+
+---
+
+## 7. Quy Chuẩn Form Error Banner, i18n Refactoring & Silent Background Refresh
+
+*(Đúc kết thực chiến từ UC-03 J&T Export — chống trùng lặp thông báo lỗi và giật lag khi cập nhật ngầm)*
+
+### 7.1. Ranh Giới Lỗi Form-Field vs Non-Form Error Banner
+- **Field-Level Errors** (`phone`, `province`, `city`, `barangay`, `street`, `remarks`): Khi lỗi đã được ánh xạ vào ô nhập trên form (có viền đỏ + helper text bên dưới ô), **CẤM TUYỆT ĐỐI** hiển thị lặp lại nội dung lỗi đó trong Alert Banner tổng quan (`ERROR REASON`) ở đầu dialog.
+- **Non-Form Error Banner**: Banner tổng quan ở đầu dialog **CHỈ render** khi `hasNonFormError === true` (lỗi ngoài phạm vi chỉnh sửa trên form: ngoài vùng giao `OUT_OF_ZONE`, mã lỗi từ chối từ đối tác, sai cân nặng/COD/SKU, lỗi kết nối/cấu hình).
+
+### 7.2. Bọc Đa Ngôn Ngữ (i18n Refactoring Scope Boundary)
+- Khi thêm đa ngôn ngữ cho hàm validate/thông báo lỗi có sẵn, **CHỈ** truyền hàm `t(key, fallback)` để dịch các thông điệp nguyên bản.
+- **TUYỆT ĐỐI CẤM** tự ý chế thêm nhánh điều kiện `if/else`, thêm mã lỗi mới hoặc thay đổi ngữ nghĩa thông điệp gốc.
+
+### 7.3. Silent Background Refresh cho Bảng Có Background Job (SSE / Polling)
+- Với các trang danh sách kết hợp tiến trình chạy ngầm (SSE progress / polling):
+  1. **Không khóa tương tác người dùng**: Nếu component bảng áp dụng `opacity-60` / `pointer-events-none` theo prop `refreshing`, BẮT BUỘC ngắt cờ này khi job đang chạy:
+     ```tsx
+     refreshing={listQuery.isFetching && !listQuery.isLoading && !isJobRunning}
+     ```
+  2. **Debounce làm mới dữ liệu**: Gom các event tiến trình liên tục (debounce tối thiểu $\ge 2.5s$) rồi mới invalidate bảng và KPI, giúp dữ liệu vẫn cập nhật đều đặn theo thời gian thực mà không giật UI hay spam backend.
+  3. **Cho phép thu nhỏ modal tiến trình**: Luôn cung cấp nút *"Chạy ngầm & Tiếp tục làm việc"* để giải phóng vùng thao tác chính cho người dùng.
 

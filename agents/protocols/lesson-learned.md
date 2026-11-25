@@ -20,3 +20,12 @@ Nguồn: quy trình công ty (`quy-trinh-cong-ty.md` mục 1 và 4). Bổ sung c
 ## Quy tắc
 
 Chỉ ghi điều có bằng chứng. Mỗi bài học phải có hành động. Không ghi chung chung kiểu "cần cẩn thận hơn".
+
+## Chuẩn `/learn` 5 bước cho mọi phiên chat (Self-Toolization & Anti-Bloat)
+
+Khi người dùng chạy `/learn` hoặc yêu cầu đúc kết cuối phiên, thực hiện đủ 5 bước trước khi sửa file hệ thống:
+1. **Audit lỗ hổng & điểm mù:** Đối chiếu điểm bị người dùng sửa với tri thức/rule sẵn có — chỉ rõ vì sao có tri thức nhưng không tự áp dụng (sai đường dẫn gọi, tự suy diễn thiếu quyền, đọc bản mirror cũ, hay thiếu trigger).
+2. **Chắt lọc sự thật có bằng chứng:** Chốt quy chuẩn/bẫy kỹ thuật kèm dẫn chứng (file, log, test xanh).
+3. **Tool hóa thao tác lặp lại ($\ge 2$ lần):** Chuỗi lệnh dài, nạp auth/token hoặc script tạm lặp lại phải đóng gói thành 1 CLI tool chuẩn trong `scripts/` (`~/Documents/agent-base/scripts/`).
+4. **Chống trùng lặp & Khai báo 3 tầng:** Kiểm tra cái đã có trước — ưu tiên **sửa trigger / rút gọn** thay vì nối đuôi gây phình `AGENTS.md`. Phân loại đúng chỗ: Rule (`AGENTS.md`), Runbook/Skill (`agents/knowledge/`), Tool (`scripts/`), Ngữ cảnh riêng (`PROJECT-NOTES.md`).
+5. **Đề xuất trước khi sửa:** Trình bày bản đề xuất (Artifact `learning_proposal.md` hoặc diff) và chỉ ghi cấu hình sau khi người dùng duyệt, rồi chạy `refresh.py`.

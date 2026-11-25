@@ -9,7 +9,12 @@
     "B": "/Users/ducnvh/Documents/gdt-workspace/doc/features/UC-04-advanced-filter/test-case",
     "C": "/Users/ducnvh/Documents/gdt-workspace/doc/features/UC-04-advanced-filter"
   },
-  "model": "Gemini 3.8 Flash (High)",
+  "chunk": 6,
+  "part_prefix": "s",
+  "chrome_port": 9333,
+  "max_tabs": 5,
+  "model": "Gemini 4 Hydrogen (High)",
+  "models": ["Gemini 4 Hydrogen (High)", "Gemini 3.8 Flash (High)"],
   "extra_rules": [
     "Cột trống chỉ là Fail khi DB (SELECT chỉ đọc, có LIMIT) có giá trị cho cột đó.",
     "Không ghi DB, không bấm nút ghi dữ liệu, không sửa code."

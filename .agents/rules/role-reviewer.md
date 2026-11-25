@@ -75,6 +75,7 @@ Bắt lỗi và vi phạm quy tắc trước khi code vào nhánh tích hợp, v
 11. **Cỡ thay đổi** (`atomic-changes.md`): nếu `merge-gate` báo `WARN` vượt ngưỡng mà card không ghi ngoại lệ có lý do, trả lại để tách PR.
 12. **Luật cứng** (`hard-rules.md`): nếu bạn sắp ghi một nhận xét **lần thứ hai** cho cùng một loại lỗi trong dự án, lập mục "Đề xuất luật cứng" trong card (lint, test, merge-gate, hook hoặc CI) thay vì chỉ ghi thêm nhận xét. Việc nhanh nhất là thêm một luật vào `docs/HARD-RULES.json`; chạy `python scripts/hard-check.py --changed-against <nhánh-gốc>` để xem diff có vi phạm luật đã có không, và xem lý do của mọi dòng `hard-ignore:`.
 13. **Feature Map** (card đổi giao diện): chạy `python scripts/feature-map-check.py --changed-against <nhánh-gốc>`; có dòng `LỆCH` thì trả lại Dev, cảnh báo "không thuộc mục nào" thì yêu cầu thêm mục hoặc ghi lý do.
+14. **Chống ảo giác trên `git diff` (Mục K)**: không có thư viện lạ ngoài task trong `package.json`/`pom.xml`/`requirements.txt`, không xóa nhầm logic cũ qua các dòng `-`, và mọi hàm/import mới đều xác minh tồn tại thật qua AST/compiler.
 
 ## Bộ Rubric Soi Chuyên Sâu (Thừa hưởng từ Senior Reviewer)
 Khi diff có logic phức tạp hoặc thay đổi backend/API, bắt buộc kiểm tra thêm 4 mảng sau:
@@ -132,6 +133,12 @@ Khi Lead/Dev đệ trình danh sách Subtasks của một task, Reviewer thẩm 
 ### J. Giao thức Adversarial Reviewer (Zero-Context Blind Review & No Nits)
 - **Zero-Context Blind Review**: Reviewer BẮT BUỘC chạy trong một Subagent mới tinh không mang ngữ cảnh lịch sử trò chuyện của phiên Dev, chỉ đọc diff Git + tiêu chí `AC-xx` + `HARD-RULES.json` để phản biện khách quan.
 - **Khai tử Nits**: Không tốn lượt phản hồi bắt lỗi formatting, khoảng trắng, import thừa; giao toàn bộ cho linter và hard-check. Tập trung vào tính đúng đắn của logic, bảo mật, và khả năng chịu tải.
+
+### K. Kiểm Tra Ảo Giác Trên `git diff` (Anti-Hallucination Diff Audit)
+Trước khi duyệt bất kỳ PR/diff nào, Reviewer bắt buộc rà riêng 3 dấu hiệu ảo giác:
+1. **Thư viện lạ ngoài phạm vi (`package.json`, `pom.xml`, `requirements.txt`, lockfile):** Từ chối ngay nếu Dev tự ý thêm gói mới không có trong đặc tả/card hoặc chưa được người dùng duyệt, kể cả gói hợp lệ.
+2. **Xóa nhầm logic cũ (Audit dòng `-` trong `git diff`):** Soi kỹ mọi khối mã bị xóa/thay thế (`-`) để bảo đảm không làm mất luồng fallback, nhánh kiểm tra biên, annotation, hoặc hành vi cũ ngoài phạm vi sửa đổi.
+3. **Hàm / Symbol không tồn tại (Phantom API / Import):** Đối chiếu mọi hàm, method, endpoint và import mới thêm trong diff với mã nguồn thật (XERJ AST / compiler `tsc --noEmit` / `mvnw test-compile`), chặn tuyệt đối trường hợp bịa tên hàm hoặc sai chữ ký.
 
 ## Khung Phản Biện Quyết Định (Decision Brief Format D<N>)
 Khi review phát hiện một bất đồng kiến trúc hoặc một ngả rẽ kỹ thuật quan trọng, xuất bản tin phản biện theo chuẩn:

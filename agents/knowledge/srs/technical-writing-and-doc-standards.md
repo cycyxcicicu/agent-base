@@ -85,6 +85,9 @@ flowchart LR
 ### Checklist Tự Kiểm Tra Tài Liệu Cho AI Agent (Quality Gate)
 - [ ] Mọi bước thao tác đều bắt đầu bằng động từ mệnh lệnh hành động.
 - [ ] Không có câu dài quá 30 từ; câu phức tạp đã được tách thành danh sách gạch đầu dòng.
+- [ ] Sơ đồ ERD nhúng vào tài liệu văn phòng (Google Docs/Word) có tỷ lệ xấp xỉ hình vuông (1:1), layout 2 cột cân xứng chống tràn lề.
+- [ ] Dưới sơ đồ ERD có bảng giải thích trường dữ liệu chuẩn 6 cột (`No | Cột / Field | Kiểu dữ liệu | Giải thích | Dùng làm gì | Ghi chú / Index`).
+- [ ] Toàn bộ Business Rules (BR01..BRxx) được định dạng đồng nhất 100% in đậm (`bold: true`), mỗi quy tắc là 1 bullet súc tích.
 - [ ] Mọi thông số kỹ thuật (URL, mã lỗi, tên biến, tên cột) đều được bọc trong backticks (`` `cột_id` ``).
 - [ ] Các rủi ro hoặc bẫy tiềm ẩn đều có hộp cảnh báo `> [!WARNING]` hoặc `> [!IMPORTANT]`.
 - [ ] Tài liệu có bảng tra cứu tóm tắt ở đầu trang để người đọc nắm bắt trong 10 giây.

@@ -93,3 +93,18 @@ flowchart TD
 1. Tạo bảng `outbox` ngay trong cùng CSDL PostgreSQL của service.
 2. Trong **cùng một Transaction CSDL duy nhất**, lưu cả bản ghi `orders` và bản ghi sự kiện vào `outbox`. Đảm bảo tính toàn vẹn 100%.
 3. Một tiến trình nền (Message Relay hoặc Debezium Change Data Capture - CDC) đọc bảng `outbox` và đẩy sang RabbitMQ. Đẩy xong đánh dấu bản ghi đã gửi hoặc xóa đi.
+
+---
+
+## 3. Tích Hợp API Đối Tác Bên Thứ 3 (3rd-Party Logistics & Webhook)
+
+1. **Phân tách `CONFIG_ERROR` và `DATA_ERROR` (Cấm đánh lỗi oan đơn hàng):**
+   - Lỗi cấu hình/xác thực hệ thống (thiếu secret/key, sai chữ ký `digest`, sai `apiAccount` / `customerCode`, thiếu thông tin kho gửi `sender`) **TUYỆT ĐỐI KHÔNG** đánh trạng thái `ERROR`/`FAILED` lên từng đơn hàng.
+   - Hệ thống phải nhả claim để trả đơn về trạng thái chờ ban đầu (`Chờ xuất`), dừng ngay lượt/hàng đợi đang chạy và hiển thị thông báo nêu rõ tên tham số cấu hình sai/thiếu cho quản trị/vận hành.
+2. **Đối chiếu trực tiếp tài liệu live & sandbox trước khi khóa DTO:**
+   - Không tin tuyệt đối bản dịch tiếng Anh hoặc JSON mẫu cũ (bản dịch có thể nhầm `Int` thay vì `2 decimal places`; JSON thực tế có thể lệch chính tả như `fourSortingCode` vs `fourthSortingCode`, `staffConcatPhone` vs `staffContact`, `sigPicUrl` vs `signPicUrl`, `billcode` vs `billCode`, hoặc trả `details` dạng map `{"0":...}` thay vì mảng).
+   - Dùng `@JsonAlias`, parse `BigDecimal` cho tiền/cân nặng (chịu được cả số lẫn chuỗi), và **loại bỏ** các field không thuộc spec khu vực (ví dụ `orderType`, `goodsType`, `countryCode` khi cổng khu vực tắt `isShowCountryCode`).
+3. **Lưu JSON thô & nguyên tắc Webhook Push vs Polling/Trace:**
+   - Lưu nguyên payload JSON thô (`raw_create_response`, `raw_webhook_response` / `delivery_tracking.raw_payload`) để giữ đủ dữ liệu hậu kiểm (ảnh POD, shipper, tọa độ, mã phân loại phụ) mà không cần nở cột DB quá sớm.
+   - Phân biệt API trả danh sách tích lũy (`trace`) với Webhook chỉ đẩy sự kiện mới phát sinh (`subscribe`): ghi lịch sử hành trình theo kiểu **append-only chống trùng** (không ghi đè mốc cũ) và chỉ cập nhật trạng thái đơn theo cơ chế **chỉ tiến (monotonic)**.
+   - Endpoint webhook nhận dữ liệu từ đối tác phải mở quyền `permitAll` ở JWT/Security filter và tự xác thực chữ ký (`digest` + `apiAccount`).

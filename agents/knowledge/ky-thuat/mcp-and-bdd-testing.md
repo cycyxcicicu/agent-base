@@ -130,3 +130,17 @@ public class OrderStepDefinitions {
     }
 }
 ```
+
+---
+
+## 4. Chuẩn Xuất Bộ Kiểm Thử Postman All-in-One (API Đối Tác + Webhook)
+
+Khi người dùng cần bộ Postman kiểm thử tích hợp (bao gồm cả gọi đi tới đối tác lẫn giả lập Webhook gọi về service local):
+
+1. **Ưu tiên 1 file Collection duy nhất, cấu hình tại 1 nơi:**
+   - Đóng gói toàn bộ vào **1 file `.postman_collection.json` duy nhất** (không tách nhiều file Environment rời gây rối trừ khi người dùng yêu cầu riêng).
+   - Khai báo tất cả biến cấu hình (`baseUrl`, `appUrl`, `apiAccount`, `privateKey`, `customerCode`, `txlogisticId`, `billCode`...) tại tab **Variables** của Collection để chỉ cần chỉnh ở một chỗ duy nhất.
+2. **Pre-request Script cấp Collection & Auto-Chaining (Đầu ra $\rightarrow$ Đầu vào):**
+   - Đặt Pre-request Script ở cấp Collection để tự động tính chữ ký `digest` (MD5 + Base64), gắn `timestamp`, `apiAccount`, và sinh các mốc `scanTime` tăng dần theo thời gian. Dùng cờ biến nội bộ (`_testWrongDigest`, `_testWrongAccount`) cho các request negative test.
+   - Dùng Test Script lưu output của request tạo đơn (`txlogisticId`, `billCode`) vào `pm.collectionVariables` để mọi request phía sau (tra cứu, in nhãn, và toàn bộ chuỗi Webhook E2E về local) tự động kế thừa không cần copy-paste tay.
+3. **Dọn bản cũ tránh trùng lặp:** Khi thay thế hoặc hợp nhất collection mới, chuyển collection/environment lỗi thời vào `archive/` (khi được duyệt) để trong thư mục chỉ tồn tại 1 nguồn chuẩn duy nhất.

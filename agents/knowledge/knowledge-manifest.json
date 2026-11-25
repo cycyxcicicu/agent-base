@@ -34,7 +34,7 @@
       "content_ref": "agents/roles/reviewer.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "7afc8d0c4ad9937a0f27cfe3a36a8e22c5b6b2fb7f70fa7720cfdb0477dd531a",
+      "content_sha256": "189cdcd1ee9ebda639b32c19c5dd78161139e427267bddeb39b05e3121e3171b",
       "provenance": []
     },
     {
@@ -240,7 +240,7 @@
           "target": "Design:md-to-office-fidelity"
         }
       ],
-      "content_sha256": "fbf3570010c31072122e30b858efae9233fe4f8dd85f2f1d0111b02ba2a054f3",
+      "content_sha256": "b796a31894d842d044b5870b4d96af34ea8805fb161cfae860b026b78fcd9ae8",
       "provenance": [
         "Source:notebook1-agile-sdlc"
       ],
@@ -608,7 +608,7 @@
           "target": "Design:playwright-and-k6-testing"
         }
       ],
-      "content_sha256": "f3097fa6876d5f45fcc5837e9816b2223bc5d2aa2701f09bcd5c7552c53022f2",
+      "content_sha256": "f9d981236475d841ad68290272e3dddb8bd27ccf5a55de800360d41d51c4e6be",
       "provenance": []
     },
     {
@@ -1036,7 +1036,7 @@
           "target": "Requirement:release-note"
         }
       ],
-      "content_sha256": "01e6f88c8253b928d3c804f11c766b1fa16cfc6f4c0c656ba17257d42bee929b",
+      "content_sha256": "ef4867ea19e7dca4125416191a8027439cd3d839e07cbb818e5135d6d466668b",
       "provenance": [
         "Source:company-process"
       ],
@@ -1900,7 +1900,7 @@
           "target": "Requirement:spec-writing"
         }
       ],
-      "content_sha256": "f4b12dba02822b36ba7815e84c72931ea6916b796b5a5561781bad09fd2fcc2a",
+      "content_sha256": "27e1f5bae2be410d6f8d98d1fa9ffe84c5ebbc8a9cbec4e187e564bbc3d49683",
       "provenance": []
     },
     {
@@ -2067,7 +2067,7 @@
           "target": "Role:lead"
         }
       ],
-      "content_sha256": "9bb3fe3e4592d6c9429958f5d2c183e3c8fd88ee02c73cc1e3c09f8ffe65d6eb",
+      "content_sha256": "d4f701aacb57601523c435f00b89d75d2626643e6990484f7b01b17169e197ad",
       "provenance": []
     },
     {
@@ -2187,7 +2187,7 @@
           "target": "Requirement:test-cases"
         }
       ],
-      "content_sha256": "1a367722e378371a0b9869631f3e71ef684e9569608744f3b32aa71922735b7b",
+      "content_sha256": "a42d89ff43a6e4e2af51ca754d418c7d16057643e9df0da00d325603646d4f36",
       "provenance": []
     },
     {
@@ -2278,7 +2278,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "6a22eefa6d4d1f4b31b1f3c11d4d04d3e072b145a071d9fa0ffdac02eab7e7f0",
+      "content_sha256": "2e516bdb6289d498cc503fe7fd151ac659441fb126d8b74c8ade679cf495c968",
       "provenance": []
     },
     {
@@ -2806,7 +2806,7 @@
           "target": "Requirement:change-request"
         }
       ],
-      "content_sha256": "0d234715840af17525fb856bc17dec722727b32b05e08368c19cedd99f87ad31",
+      "content_sha256": "9c8b80ab90723875ca1e47b7e5076f47d73e2909ccd7209f93f958a86454be38",
       "provenance": []
     },
     {
@@ -3355,7 +3355,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "2eef52654898b0aee2367d44f8284287e68662a168d61eaa0161615900b9a693",
+      "content_sha256": "2b3c8b2a899c2d6051ab93c085f59ce98cfc04fae49b59f351e7664f947063c1",
       "provenance": []
     },
     {
@@ -3821,7 +3821,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "e84eb74cd1e4c3c23b8b39df23295b6a7edaf2c7721118b6435f55d0d29af967",
+      "content_sha256": "597d13a441b50c5a4214b61e527b843e5aeedd4e3b413c0c1d1a7f71771853ae",
       "provenance": []
     },
     {
@@ -4426,6 +4426,27 @@
         }
       ],
       "content_sha256": "7bd2f96be8a3ddce7d9d7e044275a8dc13533204589df91b6c2919a0af6b9454",
+      "provenance": []
+    },
+    {
+      "id": "Design:gdocs-publishing-runbook",
+      "kind": "Design",
+      "title": "Chuẩn cập nhật tài liệu phân tích (SRS / UC) lên Google Docs bằng `gdocs`",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/gdocs-publishing-runbook.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "6b02bd47ef71d753eddbda624e7608310cac80701a76474d0b1dfa997d1b18f0",
       "provenance": []
     },
     {

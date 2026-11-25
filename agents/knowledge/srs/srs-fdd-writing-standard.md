@@ -29,10 +29,12 @@
 6. **Đơn nhiệm:** Mỗi lần làm 1 task; ghi nhật ký `NhatKyThayDoi`.
 7. **Bỏ chữ mẫu:** Thay text mẫu (News System, Lorem ipsum) bằng dữ liệu thật.
 8. **Tư duy BA:** Đọc code thật, bao phủ ca biên, phản biện trung thực.
+9. **Tách rạch ròi User Story nghiệp vụ và Tham chiếu kỹ thuật:** Mọi User Story bắt buộc đủ `Là <vai trò>, tôi muốn <hành động>, để <giá trị>.` kèm bảng `| A/C | Nội dung |` viết thuần bằng hành vi và nhãn UI thật; **cấm** trộn tên class, enum, biến kỹ thuật, tên cột DB vào A/C của người dùng — đặt riêng dưới dòng `> *Tham chiếu kỹ thuật:*` bên dưới mỗi Story.
 
 ## 3. Mục C: Checklist Trước Khi Bàn Giao
 - [ ] Có ID chức năng ở: Use-case/US, WBS, RTM, TestCases.
 - [ ] A/C đánh số, mỗi A/C có ít nhất 1 test case.
+- [ ] A/C viết thuần ngôn ngữ nghiệp vụ/UI, không lẫn tên class/biến dev (đã tách ra `Tham chiếu kỹ thuật`).
 - [ ] Story đã đánh 4 tiêu chí; cần 2 nhóm thao tác hoặc vượt ngưỡng thì tách (`danh-gia-user-story.md`).
 - [ ] API, bảng DB, mã trạng thái đối chiếu khớp code thật.
 - [ ] Không còn chữ mẫu rác ("News System", "Lorem ipsum", NFR mẫu).

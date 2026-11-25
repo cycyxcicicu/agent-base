@@ -18,7 +18,7 @@ Khuôn mẫu prompt: xem [delegation-prompt.md](file:///Users/ducnvh/Documents/a
 5. Kiểm bằng máy (mục 6). Không tin lời agy tự báo "xong".
 6. Báo người dùng: kết quả thật, phần chưa kiểm chứng, bước tiếp. Không commit trừ khi người dùng yêu cầu.
 - **Mã thoát**: `0` ok/warn; `2` agy thất bại; `3` vi phạm ghi ngoài phạm vi; `4` xung đột lock; `5` xung đột apply; `6` lỗi worktree; `7` hết quota.
-- **Phải dừng và báo ngay**: mã 7 (bảo người dùng đổi tài khoản), `VIOLATION` hoặc mã 3/5/6 (báo nguyên văn, không tự sửa).
+- **Phải dừng và báo ngay**: mã 7 (bảo người dùng đổi tài khoản), `VIOLATION` hoặc mã 3/5/6 (báo nguyên văn, không tự sửa). Riêng mã 3 hoặc `STATUS: fail`: trước khi báo, tìm lý do theo mục 8 (có thể là báo sai); không được ghi nhận "fail" rồi bỏ qua mà không tìm nguyên nhân.
 - Một lượt giao việc chạy xong rồi mới đổi luật hay chạy lượt khác; không dừng/chạy lại giữa chừng.
 
 ## 3. Chọn model theo độ khó
@@ -68,3 +68,13 @@ Mặc định cho phép; chỉ chặn nhóm nguy hiểm. Agy không bị dừng 
 - AI chỉ đạo không tự commit/push/xóa worktree/nhánh khi người dùng chưa nói rõ.
 - Chính sách mục 4 đã nằm trong `scripts/agy-acp-bridge.py` (kiểm 2026-11-15: 139 test OK, bảng 26 lệnh cho phép và 40 lệnh chặn đúng). Chưa sửa: khi mọi lệnh bị từ chối, STATUS vẫn có thể là `ok` thay vì `warn`; luôn đọc `denied=` và `FILES`.
 - Dọn worktree `~/Documents/worktrees/agy/<repo>-<slug>-<ts>` và nhánh `agy/*` sau mỗi lượt đã kiểm và đã `--apply`, khi người dùng cho phép dọn. Bridge không tự xóa.
+
+## 8. Bẫy đã gặp
+**`STATUS: fail` mã 3 (VIOLATION) mà agy vẫn làm xong việc.**
+- **Triệu chứng:** báo cáo ở mục "Vi phạm" liệt kê các file agy không được giao (`pom.xml`, DAO, `target/`...), "Danh sách file thay đổi" lên hàng trăm file, nhưng agy chỉ đổi đúng file trong `--allow-write`.
+- **Nguyên nhân (tìm ra 18/11/2026, UC-03):** chạy tại chỗ (không `--worktree`) trên cây làm việc đã sửa dở. `get_all_changed_files` trong `scripts/agy-bridge.py` chạy `git diff <HEAD đầu>` so cả cây làm việc, nên mọi file đã sửa dở từ trước bị tính là agy sửa. Đã vá cùng ngày: khi có baseline trạng thái chưa commit, chỉ lấy `initial_head..HEAD` cộng phần chênh so với baseline. Test: `tests/test_agy_bridge.py`, lớp `TestAgyBridgeDirtyTreeChangedFiles`. Lượt chạy bằng bản bridge trước ngày vá vẫn có thể báo sai.
+- **Cách kiểm thật, không tin cả "fail" lẫn "xong":** chụp thư mục nguồn trước khi chạy (lệnh `rm -rf` bị chặn nên dùng tên thư mục mới), sau đó `diff -rq` với bản chụp để biết file nào thật sự đổi; đối chiếu danh sách đó với `--allow-write`. Chỉ khi có file ngoài phạm vi thật thì mới báo vi phạm. Sau đó tự chạy biên dịch, định dạng và test có lọc.
+- **Nguyên nhân thứ hai (18/11/2026, sau khi đã vá nguyên nhân trên):** mã 3 vẫn xuất hiện, nhưng mục "Vi phạm" chỉ còn các file dưới `target/`. Đó là kết quả biên dịch do agy chạy `./mvnw` tại chỗ; `is_ignored_cache_file` chủ ý chỉ bỏ qua `__pycache__`. Cách xử lý: với việc có chạy Maven, thêm thư mục `<repo>/target` vào `--allow-write` (bridge chấp nhận đường dẫn thư mục). Để kiểm: lọc mục "Vi phạm" của báo cáo, nếu mọi dòng đều dưới `target/` thì không phải vi phạm thật.
+- **Nguyên nhân thứ ba (18/11/2026):** mục "Vi phạm" chỉ còn `logs/app.log`. Đó là log của chính dịch vụ người dùng đang chạy trong worktree đó (`./manage.sh` chạy dịch vụ từ worktree), không phải agy ghi. Chạy agy trong lúc dịch vụ đang chạy ở cùng thư mục thì nên thêm `<repo>/logs` vào `--allow-write`, hoặc bỏ qua dòng này khi đã đối chiếu. Cách kiểm chung: chụp thư mục nguồn trước, `diff -rq` sau, rồi so với `--allow-write`.
+- **Hết hạn mức mà bridge vẫn báo `STATUS: ok` (18/11/2026):** dấu hiệu là `tokens=0`, `FILES: 0 changed`, và phần "Phản hồi của Agent" trong báo cáo ghi `Individual quota reached ... Resets in ...`. Lượt đó KHÔNG làm gì. Cách xử lý: chạy `agy models` xem nhóm model còn lại; hạn mức tách theo nhóm (Gemini riêng, Claude/GPT riêng), giao lại đúng brief với một model nhóm khác (ví dụ `claude-sonnet-5-5-high`), hoặc chờ hết thời gian ghi trong thông báo. Luôn đối chiếu `FILES` và `diff -rq` với bản chụp trước khi coi là "xong".
+- **Khuyến nghị:** vẫn ưu tiên `--worktree` như mục 2. Chạy tại chỗ chỉ khi việc nhỏ, cần `node_modules` hoặc seed quá nhiều file, và phải chụp bản trước như trên.

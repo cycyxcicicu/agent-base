@@ -7,6 +7,7 @@ Dùng cùng `agy-acp-bridge.py`. Hướng dẫn: docs/agy-queue.md. Cấu hình 
   agy-queue.py run    --config C --workdir W --lane A   # chạy hàng đợi của một lượt (chạy nền, mỗi lượt một tiến trình)
   agy-queue.py status --config C --workdir W     # số case đã chạy / còn lại theo đơn vị
   agy-queue.py watch  --config C --workdir W     # mỗi dòng in ra là một sự kiện (dùng với Monitor)
+  agy-queue.py janitor --config C --workdir W    # dọn tab thừa của Chrome riêng mỗi 2 phút (chạy nền cùng các lượt)
 
 Quy ước: "đơn vị" = một file case (vd một màn hình). Mỗi dòng case có cột mã (id_regex) ở cột 1 và cột tên
 (không rỗng) ở cột 2; dòng bước có cột tên rỗng. Kết quả ghi `<result_dir>/<đơn vị>.<phần>.md`, mỗi case một
@@ -19,7 +20,8 @@ DEFAULTS = {
     "chunk": 12,                       # tối đa case mỗi phần (phiên agy tối đa ~60 phút)
     "part_prefix": "x",
     "statuses": ["Pass", "Fail", "Blocked", "Chờ duyệt ghi"],
-    "not_done_regex": "chrome|quota|devtools|kết nối",  # dòng Blocked khớp mẫu này coi là chưa chạy
+    # dòng Blocked khớp mẫu này (thiếu công cụ trình duyệt, quota, mất kết nối) coi là chưa chạy
+    "not_done_regex": "chrome|quota|devtools|kết nối|trình duyệt|không có công cụ|công cụ điều khiển|công cụ browser|mcp",
     "model": "claude-sonnet-5-5-medium",
     "retries": 12,
     "retry_sleep": 30,
@@ -122,9 +124,47 @@ def log(wd, lane, msg):
         f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
 
 
-def cmd_run(cfg, wd, lane):
+def _state_file(wd):
+    return os.path.join(wd, "models-state.json")
+
+
+def _load_state(wd):
+    try:
+        return json.load(open(_state_file(wd)))
+    except (OSError, ValueError):
+        return {}
+
+
+def reset_seconds(txt):
+    """Đọc 'Resets in 4h58m1s' từ báo cáo; không có thì mặc định 30 phút."""
+    m = re.search(r"Resets in (?:(\d+)d)?\s*(?:(\d+)h)?\s*(?:(\d+)m)?\s*(?:(\d+)s)?", txt)
+    if m and any(m.groups()):
+        d, h, mi, s = (int(x or 0) for x in m.groups())
+        return d * 86400 + h * 3600 + mi * 60 + s
+    return 1800
+
+
+def cool_model(wd, model, secs):
+    """Ghi mô hình hết hạn mức đến thời điểm nào; chung cho mọi lượt (file trong workdir)."""
+    st = _load_state(wd)
+    st[model] = max(st.get(model, 0), time.time() + secs)
+    json.dump(st, open(_state_file(wd), "w"))
+
+
+def pick_model(cfg, wd):
+    """Mô hình đầu tiên (theo thứ tự ưu tiên trong cấu hình) chưa hết hạn mức; None + số giây đợi nếu hết cả."""
+    models = cfg.get("models") or [cfg["model"]]
+    st, now = _load_state(wd), time.time()
+    for m in models:
+        if st.get(m, 0) <= now:
+            return m, 0
+    return None, min(st.get(m, 0) for m in models) - now
+
+
+def cmd_run(cfg_path, wd, lane):
     qf = os.path.join(wd, f"queue-{lane}.txt")
     while True:
+        cfg = load(cfg_path)  # đọc lại cấu hình mỗi phần: đổi mô hình/giới hạn không cần dừng lượt
         lines = [x for x in open(qf).read().split("\n") if x]
         if not lines:
             log(wd, lane, "HET HANG DOI")
@@ -137,24 +177,87 @@ def cmd_run(cfg, wd, lane):
         if os.path.exists(out):
             log(wd, lane, f"bỏ qua {item} (đã có file)")
             continue
-        for attempt in range(1, cfg["retries"] + 1):
-            log(wd, lane, f"{item} lần {attempt}")
-            cmd = [sys.executable, BRIDGE, "run", "--dir", cfg["lanes"][lane], "--task-file", brief, "--model", cfg["model"],
+        attempt = 0
+        while attempt < cfg["retries"]:
+            cfg = load(cfg_path)
+            model, wait = pick_model(cfg, wd)
+            if model is None:  # mọi mô hình đang hết hạn mức: đợi giờ hồi sớm nhất
+                log(wd, lane, f"CHO HAN MUC: mọi mô hình hết, đợi {int(wait / 60) + 1} phút")
+                time.sleep(min(wait + 60, 900))
+                continue
+            attempt += 1
+            log(wd, lane, f"{item} lần {attempt} ({model})")
+            cmd = [sys.executable, BRIDGE, "run", "--dir", cfg["lanes"][lane], "--task-file", brief, "--model", model,
                    "--allow-write", cfg["result_dir"], "--timeout", str(cfg["timeout"])]
             if cfg["report_dir"]:
                 cmd += ["--report-dir", cfg["report_dir"]]
             r = subprocess.run(cmd, capture_output=True, text=True)
             txt = r.stdout + r.stderr
-            if re.search(r"Individual quota reached|quota", txt, re.I) and not os.path.exists(out):
-                log(wd, lane, f"QUOTA {item}: dừng lượt, báo người dùng")
-                open(qf, "w").write(item + "\n" + "".join(x + "\n" for x in lines[1:]))
-                return
+            m = re.search(r"REPORT:\s*(\S+)", txt)  # thông báo quota nằm trong file báo cáo, không ở stdout
+            if m and os.path.exists(m.group(1)):
+                txt += open(m.group(1), encoding="utf-8", errors="replace").read()[-3000:]
+            if re.search(r"Individual quota reached|RESOURCE_EXHAUSTED", txt):
+                cool_model(wd, model, reset_seconds(txt))
+                log(wd, lane, f"QUOTA {model}: đổi mô hình khác (hoặc đợi hồi)")
+                if os.path.exists(out):  # đã ghi một phần: giữ lại, case chưa chạy sẽ được `plan` lại tính vào đợt sau
+                    log(wd, lane, f"{item} dở dang do hết hạn mức; chạy lại `plan` khi xong hàng đợi để lấy phần còn lại")
+                    break
+                attempt -= 1  # hết hạn mức không tính là lần thử lỗi
+                continue
+            if re.search(r"No capacity available|UNAVAILABLE \(code 503\)", txt) and not os.path.exists(out):
+                cool_model(wd, model, 600)  # máy chủ quá tải tạm thời: sang mô hình khác, quay lại sau 10 phút
+                log(wd, lane, f"QUOTA {model} quá tải 503, tạm bỏ qua 10 phút")
+                attempt -= 1
+                continue
+            if re.search(r"not recognized as a known model", txt):
+                cool_model(wd, model, 3600)
+                log(wd, lane, f"QUOTA mô hình {model} không có trong tài khoản này, bỏ qua 1 giờ")
+                attempt -= 1
+                continue
             if os.path.exists(out):
                 break
             log(wd, lane, f"{item} KHONG CO FILE (mã thoát {r.returncode}), thử lại")
             time.sleep(cfg["retry_sleep"])
         else:
             log(wd, lane, f"LOI {item}: hết {cfg['retries']} lần vẫn không có file")
+
+
+def _cdp(port, path):
+    import urllib.request
+    with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=5) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def close_extra_tabs(port, keep):
+    """Đóng bớt tab trang của Chrome riêng, giữ `keep` tab gần dùng nhất (CDP /json xếp tab dùng gần nhất trước)."""
+    try:
+        pages = [t for t in json.loads(_cdp(port, "/json")) if t.get("type") == "page"]
+    except (OSError, ValueError):
+        return 0, 0
+    closed = 0
+    for t in pages[keep:]:
+        try:
+            _cdp(port, f"/json/close/{t['id']}")
+            closed += 1
+        except OSError:
+            pass
+    return closed, len(pages)
+
+
+def cmd_janitor(cfg, wd):
+    """Dọn tab thừa định kỳ để Chrome riêng không phình RAM khi chạy qua đêm; xong hàng đợi thì giữ 1 tab và thoát."""
+    port, keep = cfg.get("chrome_port", 9333), cfg.get("max_tabs", 5)
+    idle = 0
+    while True:
+        alive = subprocess.run(["pgrep", "-f", "agy-queue.py run"], capture_output=True).returncode == 0
+        closed, total = close_extra_tabs(port, keep if alive else 1)
+        if closed:
+            log(wd, "janitor", f"đóng {closed}/{total} tab")
+        idle = 0 if alive else idle + 1
+        if idle >= 2:
+            print("DON TAB XONG: hàng đợi đã hết, giữ lại 1 tab", flush=True)
+            return
+        time.sleep(120)
 
 
 def cmd_status(cfg, wd):
@@ -167,6 +270,10 @@ def cmd_status(cfg, wd):
 
 def cmd_watch(cfg, wd):
     seen_files, offs = set(glob.glob(os.path.join(cfg["result_dir"], "*.md"))), {}
+    for lane in cfg["lanes"]:  # bắt đầu từ cuối log: chỉ báo sự kiện mới, không phát lại log cũ
+        p = os.path.join(wd, f"lane-{lane}.log")
+        if os.path.exists(p):
+            offs[p] = os.path.getsize(p)
     while True:
         for f in glob.glob(os.path.join(cfg["result_dir"], "*.md")):
             if f not in seen_files:
@@ -186,7 +293,7 @@ def cmd_watch(cfg, wd):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["plan", "run", "status", "watch"])
+    ap.add_argument("cmd", choices=["plan", "run", "status", "watch", "janitor"])
     ap.add_argument("--config", required=True)
     ap.add_argument("--workdir", required=True, help="thư mục tạm chứa brief, hàng đợi, log (ngoài repo)")
     ap.add_argument("--lane")
@@ -198,9 +305,11 @@ def main():
     elif a.cmd == "run":
         if not a.lane or a.lane not in cfg["lanes"]:
             sys.exit("cần --lane khớp khóa trong cấu hình lanes")
-        cmd_run(cfg, a.workdir, a.lane)
+        cmd_run(a.config, a.workdir, a.lane)
     elif a.cmd == "status":
         cmd_status(cfg, a.workdir)
+    elif a.cmd == "janitor":
+        cmd_janitor(cfg, a.workdir)
     else:
         cmd_watch(cfg, a.workdir)
 

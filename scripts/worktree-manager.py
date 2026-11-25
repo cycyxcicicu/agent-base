@@ -792,6 +792,87 @@ def cmd_remove(args):
     print(f"[OK] Đã xóa worktree '{wt_name}' và cập nhật registry.")
 
 
+def _resolve_inspect_target(target: str | None) -> tuple[str, Path]:
+    """Xác định tên và thư mục worktree cần inspect từ tên sổ bộ hoặc đường dẫn."""
+    if not target:
+        cwd = Path.cwd().resolve()
+        return cwd.name, cwd
+    cand_path = Path(target).expanduser()
+    if cand_path.exists():
+        resolved = cand_path.resolve()
+        return resolved.name, resolved
+    reg = load_registry()
+    item = reg.get("worktrees", {}).get(target)
+    if item and item.get("path"):
+        return target, Path(item["path"]).resolve()
+    wt_cand = WORKTREES_DIR / target
+    if wt_cand.exists():
+        return target, wt_cand.resolve()
+    svc_dir = resolve_service_dir(target)
+    if svc_dir and svc_dir.exists():
+        return target, svc_dir.resolve()
+    print(f"[ERROR] Không tìm thấy worktree hoặc thư mục: {target}")
+    sys.exit(1)
+
+
+def cmd_inspect(args):
+    """Kiểm tra nhanh nhánh hiện tại, nguồn gốc checkout (reflog) và độ lệch với nhánh gốc."""
+    wt_name, wt_path = _resolve_inspect_target(args.target)
+    rc, top, err = run_cmd("git rev-parse --show-toplevel", cwd=wt_path)
+    if rc != 0:
+        print(f"[ERROR] {wt_path} không phải git repository/worktree: {err}")
+        sys.exit(1)
+
+    if getattr(args, "fetch", False):
+        print(">>> Đang fetch origin --prune...")
+        run_cmd("git fetch origin --prune", cwd=wt_path)
+
+    _, branch, _ = run_cmd("git rev-parse --abbrev-ref HEAD", cwd=wt_path)
+    _, head_line, _ = run_cmd("git log -1 --oneline", cwd=wt_path)
+    _, upstream, _ = run_cmd("git rev-parse --abbrev-ref --symbolic-full-name @{u}", cwd=wt_path)
+    _, dirty_out, _ = run_cmd("git status --short", cwd=wt_path)
+    dirty_cnt = len(dirty_out.splitlines()) if dirty_out else 0
+
+    # Tìm nguồn gốc tạo nhánh từ reflog
+    origin_hint = "(không có reflog tạo nhánh)"
+    if branch and branch != "HEAD":
+        rc_ref, ref_out, _ = run_cmd(f"git reflog show {branch} --date=iso", cwd=wt_path)
+        if rc_ref == 0 and ref_out:
+            lines = ref_out.splitlines()
+            created_lines = [ln for ln in lines if "branch: Created from" in ln]
+            origin_hint = created_lines[-1] if created_lines else lines[-1]
+
+    print("=" * 95)
+    print(f" WORKTREE INSPECT: {wt_name}")
+    print(f" Đường dẫn : {top}")
+    print(f" Nhánh     : {branch} | Upstream: {upstream or '(chưa set)'}")
+    print(f" HEAD      : {head_line}")
+    print(f" Dirty     : {dirty_cnt} file(s) chưa commit")
+    print(f" Nguồn gốc : {origin_hint}")
+    print("-" * 95)
+    print(f" {'NHÁNH ĐỐI CHIẾU':<34} {'MERGE-BASE':<12} {'AHEAD':<7} {'BEHIND':<7}")
+    print("-" * 95)
+
+    _, rel_out, _ = run_cmd("git branch -r --list 'origin/release/*' --sort=-committerdate", cwd=wt_path)
+    release_refs = [r.strip() for r in rel_out.splitlines()[:4]] if rel_out else []
+    compare_refs = []
+    for ref in ([upstream] if upstream else []) + ["origin/develop", "origin/main"] + release_refs:
+        if ref and ref not in compare_refs:
+            compare_refs.append(ref)
+
+    for ref in compare_refs:
+        rc_v, _, _ = run_cmd(f"git rev-parse --verify {ref}", cwd=wt_path)
+        if rc_v != 0:
+            continue
+        _, mb, _ = run_cmd(f"git merge-base HEAD {ref}", cwd=wt_path)
+        _, cnt_out, _ = run_cmd(f"git rev-list --left-right --count HEAD...{ref}", cwd=wt_path)
+        parts = cnt_out.split()
+        ahead = parts[0] if len(parts) == 2 else "?"
+        behind = parts[1] if len(parts) == 2 else "?"
+        print(f" {ref:<34} {mb[:10]:<12} {ahead:<7} {behind:<7}")
+    print("=" * 95)
+
+
 def cmd_check(args):
     """Kiểm tra xem có worktree nào vi phạm (nằm trong workspace hoặc service con)"""
     violations = []
@@ -926,6 +1007,10 @@ def main():
     p_sync.add_argument("--quiet", action="store_true", help="Không in log khi chạy ngầm")
     # check
     subparsers.add_parser("check", help="Kiểm tra xem có worktree nào vi phạm nằm trong workspace")
+    # inspect
+    p_insp = subparsers.add_parser("inspect", help="Kiểm tra nhánh gốc (reflog), upstream và ahead/behind của worktree")
+    p_insp.add_argument("target", nargs="?", default=None, help="Tên worktree trong sổ bộ hoặc đường dẫn (mặc định: thư mục hiện tại)")
+    p_insp.add_argument("--fetch", action="store_true", help="Chạy git fetch origin --prune trước khi đối chiếu")
     # install-watcher / uninstall-watcher
     subparsers.add_parser("install-watcher", help="Cài macOS LaunchAgent WatchPaths tự động sync khi có worktree mới")
     subparsers.add_parser("uninstall-watcher", help="Gỡ macOS LaunchAgent tự động sync worktree")
@@ -958,6 +1043,8 @@ def main():
             print("[OK] Đã đồng bộ sổ bộ worktree thành công!")
     elif args.command == "check":
         cmd_check(args)
+    elif args.command == "inspect":
+        cmd_inspect(args)
     elif args.command == "install-watcher":
         p = install_watcher()
         print(f"[OK] Đã bật theo dõi tự động ({WATCHER_LABEL}) tại {p} -> theo dõi {WORKTREES_DIR}")

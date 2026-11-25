@@ -1328,5 +1328,78 @@ class TestAgyBridgeP6gRegressions(unittest.TestCase):
         self.assertEqual(msg, "HTTP 429: Rate limit reached")
 
 
+class TestAgyBridgeDirtyTreeChangedFiles(unittest.TestCase):
+    """Chạy tại chỗ trên cây làm việc đã sửa dở: file sửa sẵn không được tính là agent sửa."""
+
+    def _git(self, repo: Path, *args: str) -> None:
+        subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+
+    def _baseline(self, repo: Path):
+        head = agy_bridge.get_git_head(repo)
+        status = agy_bridge.get_git_status(repo)
+        fingerprints = {f: agy_bridge.get_file_fingerprint(repo, f) for f in status}
+        return head, status, fingerprints
+
+    def test_preexisting_dirty_files_are_not_reported_as_changed_by_agent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._git(repo, "init", "-q")
+            self._git(repo, "config", "user.email", "t@example.com")
+            self._git(repo, "config", "user.name", "t")
+            for name in ("pre.txt", "allowed.txt", "other.txt"):
+                (repo / name).write_text("v0\n")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-q", "-m", "base")
+
+            (repo / "pre.txt").write_text("sửa sẵn\n")
+            (repo / "new_pre.txt").write_text("mới sẵn\n")
+            head, status, fingerprints = self._baseline(repo)
+
+            (repo / "allowed.txt").write_text("agent sửa\n")
+            (repo / "pre.txt").write_text("agent sửa tiếp\n")
+
+            changed = agy_bridge.get_all_changed_files(repo, head, status, fingerprints)
+
+            self.assertEqual(changed, ["allowed.txt", "pre.txt"])
+
+    def test_commit_made_by_agent_is_still_detected_with_baseline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._git(repo, "init", "-q")
+            self._git(repo, "config", "user.email", "t@example.com")
+            self._git(repo, "config", "user.name", "t")
+            for name in ("pre.txt", "allowed.txt"):
+                (repo / name).write_text("v0\n")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-q", "-m", "base")
+
+            (repo / "pre.txt").write_text("sửa sẵn\n")
+            head, status, fingerprints = self._baseline(repo)
+
+            (repo / "allowed.txt").write_text("agent sửa\n")
+            self._git(repo, "add", "allowed.txt")
+            self._git(repo, "commit", "-q", "-m", "agent commit")
+
+            changed = agy_bridge.get_all_changed_files(repo, head, status, fingerprints)
+
+            self.assertIn("allowed.txt", changed)
+
+    def test_without_baseline_keeps_diff_against_initial_head(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self._git(repo, "init", "-q")
+            self._git(repo, "config", "user.email", "t@example.com")
+            self._git(repo, "config", "user.name", "t")
+            (repo / "a.txt").write_text("v0\n")
+            self._git(repo, "add", ".")
+            self._git(repo, "commit", "-q", "-m", "base")
+            head = agy_bridge.get_git_head(repo)
+            (repo / "a.txt").write_text("v1\n")
+
+            changed = agy_bridge.get_all_changed_files(repo, head)
+
+            self.assertEqual(changed, ["a.txt"])
+
+
 if __name__ == "__main__":
     unittest.main()

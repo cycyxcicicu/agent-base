@@ -551,14 +551,15 @@ def run_erd(spec):
             xm = int((xa + xb) // 2 + lech[id(r)])
             pts = [(xa, ya), (xb, yb)] if ya == yb else [(xa, ya), (xm, ya), (xm, yb), (xb, yb)]
             label = r.get("label", "") if n == len(fk_cols) // 2 else ""
-            edges.append((pts, label, ida, idb, ra, rb))
+            card = r.get("cardinality", "1-n")
+            edges.append((pts, label, ida, idb, ra, rb, card))
             routes.append((r["from"], r["to"], pts))
     if loi:
         return None, loi, []
     l2, cb = check_boxes(ts, routes, "bảng")
     loi += l2
     cb += check_shared_segments([(f"{a}>{b}", f"quan hệ {a}->{b}", pts) for a, b, pts in routes])
-    cb += check_labels([(f"quan hệ {a}->{b}", lab, pts, None, (a, b)) for (a, b, pts), (_, lab, _, _, _, _) in zip(routes, edges)], ts)
+    cb += check_labels([(f"quan hệ {a}->{b}", lab, pts, None, (a, b)) for (a, b, pts), (_, lab, _, _, _, _, _) in zip(routes, edges)], ts)
     doc = Doc(spec, max(rect(t)[2] for t in ts) + 200, max(rect(t)[3] for t in ts) + 120)
     plain = spec.get("plain", True)  # mặc định đen trắng; "plain": false để tô màu theo bảng
     cell = "rounded=0;html=0;fontSize=12;strokeColor=#cbd5e1;align=left;spacingLeft=6;whiteSpace=nowrap;"
@@ -581,9 +582,18 @@ def run_erd(spec):
                     st += "fontColor=#6b21a8;"
                 doc.vertex(t["_x"] + sum(cw[:i]), yy, cw[i], row, txt, st, f"tbl_{t['id']}_{ri}_{i}")
             yy += row
+    er_arrows = {
+        "1-n": ("ERmandOne", "ERmany"),
+        "1-0..1": ("ERmandOne", "ERzeroToOne"),
+        "0..1-1": ("ERzeroToOne", "ERmandOne"),
+        "0..1-0..1": ("ERzeroToOne", "ERzeroToOne"),
+        "1-1": ("ERmandOne", "ERmandOne"),
+        "0..1-n": ("ERzeroToOne", "ERmany"),
+    }
     # đường có nhãn vẽ SAU CÙNG để các đường chung trục không đè lên chữ
-    for k, (pts, label, ida, idb, ra, rb) in sorted(enumerate(edges, 1), key=lambda t: bool(t[1][1])):
-        doc.edge(pts, label, "#1f2937", "startArrow=ERmandOne;startFill=0;endArrow=ERmany;endFill=0;", eid=f"rel_{k}",
+    for k, (pts, label, ida, idb, ra, rb, card) in sorted(enumerate(edges, 1), key=lambda t: bool(t[1][1])):
+        sa_arrow, ea_arrow = er_arrows.get(card, ("ERmandOne", "ERmany"))
+        doc.edge(pts, label, "#1f2937", f"startArrow={sa_arrow};startFill=0;endArrow={ea_arrow};endFill=0;", eid=f"rel_{k}",
                  src=ida, dst=idb, ra=ra, rb=rb)
     return doc, loi, cb
 
