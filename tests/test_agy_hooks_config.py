@@ -39,6 +39,7 @@ class TestAgyHooksConfig(unittest.TestCase):
             "agent-base-session",
             "agent-base-knowledge",
             "agent-base-role-guard",
+            "agent-base-knowledge-gate",
             "agent-base-read-tracker",
         }
         self.assertEqual(set(data.keys()), expected_keys)
@@ -56,7 +57,12 @@ class TestAgyHooksConfig(unittest.TestCase):
         pre_tool = data["agent-base-role-guard"]["PreToolUse"][0]
         self.assertIn("run_command", pre_tool["matcher"])
         self.assertIn("edit_file", pre_tool["matcher"])
-        self.assertIn("hooks", pre_tool)
+        self.assertIn("--mode tiered", pre_tool["hooks"][0]["command"])
+
+        kg_pre_tool = data["agent-base-knowledge-gate"]["PreToolUse"][0]
+        self.assertIn("edit_file", kg_pre_tool["matcher"])
+        self.assertIn("replace_file_content", kg_pre_tool["matcher"])
+        self.assertIn("--mode tiered", kg_pre_tool["hooks"][0]["command"])
 
         post_tool = data["agent-base-read-tracker"]["PostToolUse"][0]
         self.assertEqual(post_tool["matcher"], "read_file|view_file")

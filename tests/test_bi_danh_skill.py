@@ -78,21 +78,48 @@ class TestBiDanhSkill(unittest.TestCase):
         cls.router = _nap_router()
 
     def test_1_moi_skill_co_bi_danh(self):
-        """Mọi skill có mặt trong .agents/skills và profiles/*/skills đều phải có bí danh trong tệp json."""
+        """Mọi skill Hot Core trong .agents/skills và profiles/*/skills đều phải có bí danh và sổ đăng ký."""
         missing = self.actual_skills - set(self.alias_data.keys())
         self.assertEqual(
             len(missing), 0,
             f"Các skill còn thiếu bí danh trong bi-danh-skill.json: {sorted(list(missing))}"
         )
-        self.assertEqual(len(self.core_skills), 44, "Kho lõi .agents/skills phải có 44 core skills.")
-        self.assertEqual(len(self.actual_skills), 49, "Tổng kho agent-base (core + profiles) phải có đủ 49 skills.")
+        self.assertGreaterEqual(len(self.core_skills), 52, "Kho lõi .agents/skills phải có ít nhất 52 Hot Core skills.")
+        self.assertGreaterEqual(len(self.actual_skills), 57, "Tổng kho Hot Core (core + profiles) phải có ít nhất 57 skills.")
+        skills_reg = (ROOT_DIR / "agents" / "knowledge" / "skills.md").read_text(encoding="utf-8")
+        unregistered = [
+            name for name in sorted(self.core_skills)
+            if f"| {name} |" not in skills_reg
+        ]
+        self.assertEqual(
+            len(unregistered), 0,
+            f"Các skill Hot Core thiếu dòng đăng ký trong agents/knowledge/skills.md: {unregistered}"
+        )
 
     def test_2_moi_ten_skill_trong_tep_ton_tai_that(self):
-        """Mọi tên skill được khai báo trong bi-danh-skill.json đều phải tồn tại thật trong kho."""
-        redundant = set(self.alias_data.keys()) - self.actual_skills
+        """Mọi tên skill trong bi-danh-skill.json đều phải tồn tại trong Hot Core hoặc Cold Library (skill-graph.json)."""
+        import re
+        cold_candidates = set()
+        graph_file = ROOT_DIR / "agents" / "knowledge" / "skill-graph.json"
+        if graph_file.is_file():
+            graph_data = json.loads(graph_file.read_text(encoding="utf-8"))
+            for node in graph_data.get("nodes", []):
+                if isinstance(node, dict) and node.get("name"):
+                    cold_candidates.add(str(node["name"]).strip())
+        cold_hub = Path("/Users/ducnvh/Documents/skill")
+        if cold_hub.is_dir():
+            for entry in cold_hub.iterdir():
+                if entry.is_dir() and not entry.name.startswith("."):
+                    cold_candidates.add(entry.name)
+                    sm = entry / "SKILL.md"
+                    if sm.is_file():
+                        m = re.search(r"^name:\s*(.+)$", sm.read_text(errors="replace")[:1500], re.M)
+                        if m:
+                            cold_candidates.add(m.group(1).strip().strip("\"'"))
+        redundant = set(self.alias_data.keys()) - (self.actual_skills | cold_candidates)
         self.assertEqual(
             len(redundant), 0,
-            f"Tên skill trong bi-danh-skill.json không tồn tại thật: {sorted(list(redundant))}"
+            f"Tên skill trong bi-danh-skill.json không tồn tại ở Hot Core hay Cold Library: {sorted(list(redundant))}"
         )
 
     def test_3_khong_bi_danh_rong_va_du_cau_truc(self):

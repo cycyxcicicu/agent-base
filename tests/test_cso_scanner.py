@@ -166,5 +166,33 @@ h = hashlib.md5(b'test_data', usedforsecurity=False).hexdigest()
         self.assertEqual(finding.rule_id, "INJ-02")
         self.assertEqual(reason, "lệnh literal cố định")
 
+    def test_js_regexp_literal_exec_not_flagged(self):
+        code = "const m = /<svg[^>]*>/i.exec(html);\n"
+        findings = self.scanner.scan_file_content(code, "scripts/lib.mjs")
+        self.assertFalse(any(f.rule_id == "INJ-04" for f in findings))
+
+    def test_js_regexp_variable_exec_not_flagged(self):
+        code = (
+            "const tags = /<\\/?svg>/gi;\n"
+            "const hit = tags.exec(html);\n"
+            'const rx = new RegExp("a");\n'
+            "const found = rx.exec(s);\n"
+        )
+        findings = self.scanner.scan_file_content(code, "scripts/parser.js")
+        self.assertFalse(any(f.rule_id == "INJ-04" for f in findings))
+
+    def test_js_child_process_exec_still_flagged(self):
+        code = "child_process.exec(userCmd);\ncp.exec(userCmd);\n"
+        findings = self.scanner.scan_file_content(code, "scripts/run.js")
+        inj04 = [f for f in findings if f.rule_id == "INJ-04"]
+        self.assertEqual(len(inj04), 2)
+        self.assertTrue(all(f.severity == "CRITICAL" for f in inj04))
+
+    def test_bare_js_and_python_exec_still_flagged(self):
+        js_findings = self.scanner.scan_file_content("exec(userCmd);\n", "scripts/unsafe.ts")
+        py_findings = self.scanner.scan_file_content("exec(user_code)\n", "scripts/unsafe.py")
+        self.assertTrue(any(f.rule_id == "INJ-04" and f.severity == "CRITICAL" for f in js_findings))
+        self.assertTrue(any(f.rule_id == "INJ-04" and f.severity == "CRITICAL" for f in py_findings))
+
 if __name__ == "__main__":
     unittest.main()
