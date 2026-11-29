@@ -202,7 +202,9 @@
         "agents/roles/**",
         "docs/source/**",
         ".kilo/**",
-        ".agents/**",
+        ".agents/hooks.json",
+        ".agents/rules/**",
+        ".agents/skills.json",
         ".env*",
         "**/.env*",
         ".deploy.json",
@@ -214,7 +216,8 @@
       ],
       "downstream_edit_deny": [
         "scripts/**",
-        "agent_core/**"
+        "agent_core/**",
+        ".agents/skills/**"
       ],
       "bash_mode": "full",
       "bash_allow": [

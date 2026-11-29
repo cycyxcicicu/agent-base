@@ -238,6 +238,23 @@ class CsoScanner:
 
         return findings
 
+    @staticmethod
+    def _is_js_regexp_exec(file_path: str, line: str, content: str) -> bool:
+        """Bỏ qua false positive INJ-04 cho JS/TS RegExp.prototype.exec()."""
+        if not file_path.endswith((".js", ".mjs", ".cjs", ".ts", ".tsx")):
+            return False
+        if re.search(r"/[gimsuyd]*\.exec\s*\(", line):
+            return True
+        m = re.search(r"\b([A-Za-z_$][A-Za-z0-9_$]*)\.exec\s*\(", line)
+        if not m:
+            return False
+        recv = m.group(1)
+        if recv.lower() in {"child_process", "cp", "childprocess", "shell", "sh", "proc", "process"}:
+            return False
+        return bool(
+            re.search(rf"\b(?:const|let|var)\s+{re.escape(recv)}\s*=\s*(?:/|new\s+RegExp\s*\()", content)
+        )
+
     def scan_file_content(self, content: str, file_path: str) -> List[CsoFinding]:
         findings: List[CsoFinding] = []
         lines = content.splitlines()
@@ -295,6 +312,8 @@ class CsoScanner:
             for rule_id, severity, pattern, msg in all_rules:
                 # If AST already covered code syntax for this python file, skip AST-covered rules in regex
                 if parsed_ast_successfully and rule_id in ast_covered_rules:
+                    continue
+                if rule_id == "INJ-04" and self._is_js_regexp_exec(file_path, line, content):
                     continue
 
                 key = (rule_id, line_idx)

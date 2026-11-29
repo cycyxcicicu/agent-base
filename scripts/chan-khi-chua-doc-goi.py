@@ -78,6 +78,19 @@ SOURCE_EXTENSIONS = {
     ".java", ".ts", ".tsx", ".js", ".jsx", ".py", ".sql",
     ".go", ".kt", ".rs", ".c", ".cpp", ".h", ".cs", ".rb", ".php",
 }
+EDIT_TOOL_NAMES = {
+    "Edit", "Write", "MultiEdit",
+    "edit_file", "write_file", "write_to_file", "replace_file_content", "multi_replace_file_content",
+}
+DEFAULT_TRUNK_PATHS = (
+    "AGENTS.md", "agents/**", "scripts/**", "agent_core/**",
+    ".agents/**", ".githooks/**", "**/migrations/**", "**/auth/**",
+    "**/security/**", "**/core/**",
+)
+HUMAN_DOC_GLOBS = (
+    "README.md", "docs/spec/**", "docs/requirements/**", "docs/product/**",
+    "doc/spec/**", "doc/requirements/**", "doc/product/**",
+)
 
 TEST_FILE_PATTERNS = [
     r"[\\/]test[\\/]",
@@ -119,6 +132,8 @@ def _match_glob(rel_path: str, pattern: str) -> bool:
         return True
     parts = [re.escape(p).replace(r"\*", "[^/]*").replace(r"\?", "[^/]") for p in pat.split("**")]
     regex_str = ("^" + ".*".join(parts) + "$").replace("/.*/", "/(?:.*/)?")
+    if regex_str.startswith("^.*/"):
+        regex_str = "^(?:.*/)?" + regex_str[4:]
     return bool(re.match(regex_str, rel_path))
 
 
@@ -407,6 +422,128 @@ def _build_missing_result(
     }
 
 
+def _load_quyen_policy(root_dir: Path) -> Dict[str, Any]:
+    """Đọc agents/quyen-theo-vai.json từ project_root hoặc fallback sang hub_root."""
+    hub_root = Path(__file__).resolve().parent.parent
+    for cand in (root_dir / "agents" / "quyen-theo-vai.json", hub_root / "agents" / "quyen-theo-vai.json"):
+        if not cand.is_file():
+            continue
+        try:
+            data = json.loads(cand.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            continue
+    return {}
+
+
+def _read_active_role(root_dir: Path, payload_role: str = "") -> str:
+    """Đọc vai hiện hành từ payload hoặc .local/role."""
+    if payload_role.strip():
+        return payload_role.strip()
+    state_dir = resolve_state_dir(root_dir)
+    for cand in (state_dir / "role", root_dir / ".local" / "role"):
+        if not cand.is_file():
+            continue
+        try:
+            lines = cand.read_text(encoding="utf-8").strip().splitlines()
+        except Exception:
+            continue
+        if lines and lines[0].strip():
+            return lines[0].strip()
+    return ""
+
+
+def _collect_tiered_requirements(
+    rel_target: str,
+    root_dir: Path,
+    card_path: Optional[Path],
+    policy: Dict[str, Any],
+    role: str,
+) -> Tuple[Set[str], Set[str], bool, bool]:
+    """Hợp nhất yêu cầu từ Task Card, skills_bat_buoc của vai, file_knowledge_map và human doc."""
+    req_nodes: Set[str] = set()
+    req_skills: Set[str] = set()
+    if card_path:
+        cn, cs = extract_required_knowledge_from_card(card_path)
+        req_nodes |= cn
+        req_skills |= cs
+    gd = policy.get("global_defaults", {})
+    role_cfg = policy.get("roles", {}).get(role, {}) if role else {}
+    for sk in role_cfg.get("skills_bat_buoc", []) or []:
+        if isinstance(sk, str) and sk.strip():
+            req_skills.add(sk.strip())
+    map_matched = False
+    for entry in gd.get("file_knowledge_map", []) or []:
+        globs = entry.get("globs") or []
+        if rel_target and any(_match_glob(rel_target, g) for g in globs):
+            map_matched = True
+            req_nodes.update(str(k).strip() for k in (entry.get("knowledge_ids") or []) if str(k).strip())
+            req_skills.update(str(s).strip() for s in (entry.get("skills") or []) if str(s).strip())
+    is_human_doc = bool(
+        role_cfg.get("writing_audience") == "human"
+        and rel_target
+        and any(_match_glob(rel_target, g) for g in HUMAN_DOC_GLOBS)
+    )
+    return req_nodes, req_skills, map_matched, is_human_doc
+
+
+def _has_any_doing_card(root_dir: Path) -> bool:
+    """Kiểm tra có Task Card nào đang ở trạng thái doing/in_progress trong tasks/ hoặc doc/delivery/tasks/."""
+    for rel in ("tasks", "doc/delivery/tasks"):
+        tdir = root_dir / rel
+        if not tdir.is_dir():
+            continue
+        for card in tdir.rglob("*.md"):
+            if card.name in ("BOARD.md", "README.md", "INDEX.md", "quick-log.md"):
+                continue
+            if re.search(r"^status:\s*['\"]?(?:doing|in_progress|DOING)['\"]?", card.read_text(encoding="utf-8", errors="ignore"), re.M):
+                return True
+    return False
+
+
+def _is_tier2(card_path: Optional[Path], rel_target: str, policy: Dict[str, Any], root_dir: Path) -> bool:
+    """Xác định Tier 2: có Task Card doing hoặc file đích thuộc trunk_paths."""
+    if card_path is not None or _has_any_doing_card(root_dir):
+        return True
+    trunk_paths = policy.get("global_defaults", {}).get("trunk_paths") or list(DEFAULT_TRUNK_PATHS)
+    return bool(rel_target and any(_match_glob(rel_target, pat) for pat in trunk_paths))
+
+
+def _check_tiered_gate(
+    target_file: str,
+    root_dir: Path,
+    cli_card: Optional[str],
+    role_hint: str,
+) -> Dict[str, Any]:
+    """Kiểm tra cổng tri thức theo 2 tầng (Tier 1 Leaf nhắc nhẹ, Tier 2/Card/Trunk ép đọc)."""
+    if is_test_file(target_file):
+        return {"decision": "allow", "reason": f"File '{Path(target_file).name}' là kiểm thử (TDD Fast-Path), cho phép sửa."}
+    policy = _load_quyen_policy(root_dir)
+    role = _read_active_role(root_dir, role_hint)
+    rel_target = _rel_posix(target_file, root_dir)
+    card_path = find_active_task_card(root_dir, cli_card, target_file=target_file)
+    tier2 = _is_tier2(card_path, rel_target, policy, root_dir)
+    req_nodes, req_skills, map_matched, is_human_doc = _collect_tiered_requirements(
+        rel_target, root_dir, card_path, policy, role
+    )
+    if not is_source_code_file(target_file) and not (tier2 and is_human_doc):
+        return {"decision": "allow", "reason": f"File '{Path(target_file).name}' phi mã nguồn, cho phép sửa."}
+    if not tier2:
+        if map_matched:
+            sys.stderr.write(f"[Tier 1 nhắc nhẹ] Nên đọc trước: {', '.join(sorted(req_skills | req_nodes))}\n")
+        return {"decision": "allow", "reason": "Tier 1 (Leaf không có Task Card): cho phép Fast-Path."}
+    used_nodes, used_skills = load_knowledge_usage_history(root_dir)
+    if is_human_doc and ("in-your-own-words" in used_skills or "humanizer" in used_skills):
+        req_skills.discard("in-your-own-words")
+        req_skills.discard("humanizer")
+    missing_nodes, missing_skills = _find_missing_items(req_nodes, req_skills, used_nodes, used_skills)
+    if not missing_nodes and not missing_skills:
+        return {"decision": "allow", "reason": "Tier 2: đã đọc đủ gói tri thức & kỹ năng bắt buộc."}
+    label = card_path or Path(rel_target or target_file)
+    return _build_missing_result(label, missing_nodes, missing_skills, enforce=True)
+
+
 def check_knowledge_gate(
     target_file: str,
     tool_name: str,
@@ -414,12 +551,16 @@ def check_knowledge_gate(
     cli_card: Optional[str] = None,
     enforce: bool = False,
     bypass: bool = False,
+    mode: str = "",
+    role_hint: str = "",
 ) -> Dict[str, Any]:
     """Hàm lõi kiểm tra cổng tri thức trước khi sửa file mã nguồn."""
-    if tool_name not in ("Edit", "Write"):
+    if tool_name not in EDIT_TOOL_NAMES:
         return {"decision": "allow", "reason": f"Công cụ '{tool_name}' không thuộc đối tượng kiểm soát sửa mã nguồn."}
     if bypass or os.environ.get("AGENT_BASE_NO_GATE") == "1":
         return {"decision": "allow", "reason": "Cổng kiểm đã được bỏ qua qua AGENT_BASE_NO_GATE=1 hoặc cờ bypass."}
+    if mode == "tiered":
+        return _check_tiered_gate(target_file, root_dir, cli_card, role_hint)
     if not is_source_code_file(target_file):
         return {"decision": "allow", "reason": f"File '{Path(target_file).name}' là tài liệu/cấu hình phi mã nguồn, được phép sửa mà không cần chặn."}
     if is_test_file(target_file):
@@ -440,10 +581,19 @@ def check_knowledge_gate(
     return _build_missing_result(card_path, missing_nodes, missing_skills, enforce)
 
 
-def _emit_gate_output(res: Dict[str, Any]) -> None:
-    """Xuất JSON chuẩn Claude Code PreToolUse và ghi stderr nếu cảnh báo/chặn."""
+def _emit_gate_output(res: Dict[str, Any], engine: str = "claude") -> None:
+    """Xuất JSON chuẩn Claude Code PreToolUse hoặc Antigravity và ghi stderr nếu cảnh báo/chặn."""
     decision = res["decision"]
     reason = res["reason"]
+    if engine == "antigravity":
+        if decision == "deny":
+            print(json.dumps({"decision": "deny", "reason": reason}, ensure_ascii=False))
+            sys.stderr.write(f"{reason}\n")
+            return
+        if decision == "warn":
+            sys.stderr.write(f"{reason}\n")
+        print(json.dumps({"decision": "allow"}, ensure_ascii=False))
+        return
     if decision == "deny":
         payload = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": reason}}
         print(json.dumps(payload, indent=2, ensure_ascii=False))
@@ -507,7 +657,7 @@ def _lookup_manifest_node_ids(rel_posix_path: str, root_dir: Path) -> List[str]:
 
 
 def record_read_usage(file_path: str, root_dir: Path) -> bool:
-    """Ghi nhận lượt đọc trực tiếp SKILL.md hoặc tài liệu tri thức vào knowledge-usage.jsonl."""
+    """Ghi nhận lượt đọc trực tiếp SKILL.md (trong hoặc ngoài repo) hoặc tài liệu tri thức."""
     raw = (file_path or "").replace("\\", "/").strip()
     if not raw:
         return False
@@ -515,8 +665,7 @@ def record_read_usage(file_path: str, root_dir: Path) -> bool:
     skills: List[str] = []
     hits: List[str] = []
     if p.name.upper() == "SKILL.MD" and p.parent.name and p.parent.name not in (".", "/"):
-        if "skills" in p.parts:
-            skills.append(p.parent.name)
+        skills.append(p.parent.name)
     norm_rel = _rel_posix(raw, root_dir)
     knowledge_marker = "agents/knowledge/"
     if knowledge_marker in raw or knowledge_marker in norm_rel:
@@ -534,18 +683,24 @@ def record_read_usage(file_path: str, root_dir: Path) -> bool:
     return True
 
 
-def main() -> int:
+def _parse_cli_args() -> argparse.Namespace:
+    """Phân tích tham số dòng lệnh của chan-khi-chua-doc-goi."""
     parser = argparse.ArgumentParser(description="Hook PreToolUse/PostToolUse kiểm tra & ghi nhận đọc gói tri thức/skill.")
     parser.add_argument("--root", type=str, default=None, help="Thư mục gốc làm việc.")
     parser.add_argument("--card", type=str, default=None, help="Đường dẫn trực tiếp tới file Task Card.")
     parser.add_argument("--event", default="", choices=("", "PreToolUse", "PostToolUse"), help="Loại sự kiện hook.")
-    parser.add_argument("--enforce", action="store_true", help="Bật chế độ chặn cứng (trả permissionDecision: deny).")
-    parser.add_argument("--warn-only", action="store_true", help="Chỉ cảnh báo, không chặn (mặc định).")
+    parser.add_argument("--engine", default="auto", choices=("auto", "claude", "antigravity"), help="Nền tảng hook.")
+    parser.add_argument("--mode", default="", choices=("", "warn-only", "enforce", "tiered"), help="Chế độ thực thi.")
+    parser.add_argument("--enforce", action="store_true", help="Bật chế độ chặn cứng.")
+    parser.add_argument("--warn-only", action="store_true", help="Chỉ cảnh báo, không chặn.")
     parser.add_argument("--bypass", action="store_true", help="Bỏ qua kiểm tra.")
     parser.add_argument("--tool", type=str, default=None, help="Tên công cụ (dùng khi test CLI).")
     parser.add_argument("--file", type=str, default=None, help="Tệp tin mục tiêu (dùng khi test CLI).")
-    args = parser.parse_args()
+    return parser.parse_args()
 
+
+def main() -> int:
+    args = _parse_cli_args()
     hook_input = _read_stdin_payload()
     tool_call = hook_input.get("toolCall") if isinstance(hook_input.get("toolCall"), dict) else {}
     tool_name = args.tool or hook_input.get("tool_name", "") or tool_call.get("name", "")
@@ -558,15 +713,21 @@ def main() -> int:
     ws_paths = hook_input.get("workspacePaths") if isinstance(hook_input.get("workspacePaths"), list) else []
     hook_cwd = hook_input.get("cwd") or (ws_paths[0] if ws_paths else None)
     root_dir = resolve_project_root(args.root, hook_cwd)
+    is_agy = (args.engine == "antigravity") or (args.engine == "auto" and ("toolCall" in hook_input or "conversationId" in hook_input))
     event_name = args.event or str(hook_input.get("hook_event_name") or hook_input.get("hookEventName") or "PreToolUse")
     if event_name == "PostToolUse":
         record_read_usage(str(file_path), root_dir)
-        if "toolCall" in hook_input or "conversationId" in hook_input:
+        if is_agy:
             print("{}")
         return 0
     enforce_mode = args.enforce and (not args.warn_only)
-    res = check_knowledge_gate(file_path, tool_name, root_dir, cli_card=args.card, enforce=enforce_mode, bypass=args.bypass)
-    _emit_gate_output(res)
+    eff_mode = args.mode or ("enforce" if enforce_mode else "warn-only")
+    role_hint = str(hook_input.get("agent_type") or hook_input.get("role") or "")
+    res = check_knowledge_gate(
+        file_path, tool_name, root_dir, cli_card=args.card,
+        enforce=(eff_mode == "enforce"), bypass=args.bypass, mode=eff_mode, role_hint=role_hint,
+    )
+    _emit_gate_output(res, engine=("antigravity" if is_agy else "claude"))
     return 0
 
 

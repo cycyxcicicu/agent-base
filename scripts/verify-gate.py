@@ -141,6 +141,35 @@ def _build_all_gate_steps(
     return steps
 
 
+def _run_toolify_hint(root: Path) -> None:
+    """Gọi nhẹ auto-learn-detect --toolify --quiet sau khi toàn bộ cổng PASS; không bao giờ làm fail gate."""
+    script = SCRIPTS_DIR / "auto-learn-detect.py"
+    if not script.is_file():
+        return
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script), "--toolify", "--quiet", "--root", str(root)],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=5,
+        )
+        if proc.returncode != 0 or not proc.stdout.strip():
+            return
+        candidates = json.loads(proc.stdout).get("candidates") or []
+        if not candidates:
+            return
+        top = candidates[0]
+        print(
+            f"[toolify] Phát hiện {len(candidates)} thao tác lặp >= 2 lần "
+            f"(vd: {top.get('suggested_tool')}, {top.get('count')}x) — "
+            "chạy `python3 scripts/auto-learn-detect.py --toolify --write-drafts` để đóng gói CLI."
+        )
+    except Exception:
+        return
+
+
 def run_bundle(
     root: Path,
     changed_against: str | None = None,
@@ -161,6 +190,8 @@ def run_bundle(
         test_rc = run_tests_and_record(root, test_cmd)
         if test_rc != 0 and overall_rc == 0:
             overall_rc = test_rc
+    if overall_rc == 0:
+        _run_toolify_hint(root)
     return overall_rc
 
 
@@ -219,7 +250,8 @@ def run_stop_hook(project_root: Path, trust_file: Path = DEFAULT_TRUST_FILE) -> 
     return 0
 
 
-def main() -> int:
+def _build_cli_parser() -> argparse.ArgumentParser:
+    """Xây dựng bộ phân tích tham số dòng lệnh cho verify-gate."""
     ap = argparse.ArgumentParser(description="Cổng kiểm tổng hợp & Stop Hook tin cậy.")
     sub = ap.add_subparsers(dest="subcmd")
 
@@ -239,7 +271,11 @@ def main() -> int:
     ap.add_argument("--trust", action="store_true", help="Ghi dấu tin cậy lệnh `agentbase:verify:` trong CLAUDE.md của --root")
     ap.add_argument("--root", default=".", help="Thư mục gốc dự án khi chạy --trust")
     ap.add_argument("--trust-file", default=str(DEFAULT_TRUST_FILE))
+    return ap
 
+
+def main() -> int:
+    ap = _build_cli_parser()
     args = ap.parse_args()
     if args.trust:
         ws = Path(args.root).resolve()

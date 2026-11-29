@@ -1,0 +1,181 @@
+{
+  "$schema_version": 1,
+  "description": "Danh mục 25 công cụ CLI thực chiến trong scripts/ phục vụ Tool Router 4-trong-1.",
+  "tools": [
+    {
+      "id": "ve-so-do",
+      "script": "scripts/ve-so-do.py",
+      "command_template": "python3 scripts/ve-so-do.py <spec.json>",
+      "intents": ["vẽ sơ đồ", "so do", "drawio", "spec.json", "flowchart", "sequence diagram", "architecture diagram", "mermaid"],
+      "roles": ["architect", "designer", "ba", "dev"]
+    },
+    {
+      "id": "diagram-describe",
+      "script": "scripts/diagram-describe.py",
+      "command_template": "python3 scripts/diagram-describe.py <diagram.drawio>",
+      "intents": ["mô tả sơ đồ", "mo ta so do", "đọc drawio", "doc drawio", "inspect diagram"],
+      "roles": ["architect", "designer", "ba", "reviewer", "qa"]
+    },
+    {
+      "id": "kiem-bo-so-do",
+      "script": "scripts/kiem-bo-so-do.py",
+      "command_template": "python3 scripts/kiem-bo-so-do.py <diagram-dir>",
+      "intents": ["kiểm tra bộ sơ đồ", "kiem bo so do", "duyệt sơ đồ", "diagram suite check"],
+      "roles": ["architect", "designer", "reviewer", "qa"]
+    },
+    {
+      "id": "gdoc-tool",
+      "script": "scripts/gdoc-tool.py",
+      "command_template": "python3 scripts/gdoc-tool.py inspect <google-doc-url>",
+      "intents": ["google doc", "docs.google.com", "gdoc", "đọc google docs", "thay ảnh google doc"],
+      "roles": ["ba", "product", "architect", "writer", "lead"]
+    },
+    {
+      "id": "doc-preflight",
+      "script": "scripts/doc-preflight.py",
+      "command_template": "python3 scripts/doc-preflight.py --root . --uc <UC>",
+      "intents": ["preflight tài liệu", "active source", "bản mới nhất uc", "check stale docx", "doc preflight"],
+      "roles": ["lead", "ba", "analyst", "architect", "dev", "qa"]
+    },
+    {
+      "id": "tim-tai-lieu",
+      "script": "scripts/tim-tai-lieu.py",
+      "command_template": "python3 scripts/tim-tai-lieu.py -q \"<từ khóa>\" --index doc/DOC-INDEX.json",
+      "intents": ["tìm tài liệu", "tim tai lieu", "tra cứu doc", "srs", "fdd", "doc-index"],
+      "roles": ["lead", "ba", "analyst", "architect", "dev", "qa", "writer"]
+    },
+    {
+      "id": "build-doc-index",
+      "script": "scripts/build-doc-index.py",
+      "command_template": "python3 scripts/build-doc-index.py --root .",
+      "intents": ["đánh chỉ mục tài liệu", "build doc index", "cập nhật doc-index", "reindex docs"],
+      "roles": ["ba", "writer", "analyst", "lead"]
+    },
+    {
+      "id": "md-to-docx",
+      "script": "scripts/md_to_docx.py",
+      "command_template": "python3 scripts/md_to_docx.py <input.md> <output.docx>",
+      "intents": ["xuất docx", "xuat word", "markdown sang docx", "md to docx", "export word"],
+      "roles": ["ba", "writer", "product", "architect"]
+    },
+    {
+      "id": "xlsx-dien-mau",
+      "script": "scripts/xlsx-dien-mau.py",
+      "command_template": "python3 scripts/xlsx-dien-mau.py --template <template.xlsx> --data <data.json> --out <out.xlsx>",
+      "intents": ["điền excel", "dien mau xlsx", "14 sheet", "fdd excel", "test case excel", "export xlsx"],
+      "roles": ["ba", "qa", "product", "writer"]
+    },
+    {
+      "id": "verify-gate",
+      "script": "scripts/verify-gate.py",
+      "command_template": "python3 scripts/verify-gate.py run --root . --changed-against main",
+      "intents": ["verify gate", "cổng kiểm tra", "kiểm tra trước mr", "pre-merge check", "all gates"],
+      "roles": ["dev", "qa", "reviewer", "devops", "lead"]
+    },
+    {
+      "id": "verify-repos",
+      "script": "scripts/verify-repos.py",
+      "command_template": "python3 scripts/verify-repos.py --root .",
+      "intents": ["chạy test repo", "verify repos", "test toàn workspace", "run tests"],
+      "roles": ["dev", "qa", "runner", "devops"]
+    },
+    {
+      "id": "cso",
+      "script": "scripts/cso.py",
+      "command_template": "python3 scripts/cso.py --strict",
+      "intents": ["quét bảo mật", "security audit", "cso", "owasp", "lộ bí mật", "credential scan"],
+      "roles": ["security", "reviewer", "devops", "dev"]
+    },
+    {
+      "id": "hard-check",
+      "script": "scripts/hard-check.py",
+      "command_template": "python3 scripts/hard-check.py --root .",
+      "intents": ["kiểm tra luật cứng", "hard rules", "hard-check", "HARD-RULES.json"],
+      "roles": ["dev", "reviewer", "qa", "lead"]
+    },
+    {
+      "id": "worktree-manager",
+      "script": "scripts/worktree-manager.py",
+      "command_template": "python3 scripts/worktree-manager.py list",
+      "intents": ["worktree", "quản lý worktree", "list worktree", "sync worktree"],
+      "roles": ["lead", "dev", "devops", "qa"]
+    },
+    {
+      "id": "task-branch",
+      "script": "scripts/task-branch.py",
+      "command_template": "python3 scripts/task-branch.py start --task <T-xx> --worktree",
+      "intents": ["tạo nhánh task", "task branch", "bắt đầu task", "branch worktree"],
+      "roles": ["lead", "dev", "qa"]
+    },
+    {
+      "id": "task-checkpoint",
+      "script": "scripts/task-checkpoint.py",
+      "command_template": "python3 scripts/task-checkpoint.py create --task <T-xx>",
+      "intents": ["checkpoint", "rollback", "lưu mốc an toàn", "khôi phục trước sửa"],
+      "roles": ["dev", "qa", "dba", "devops"]
+    },
+    {
+      "id": "repro-trace",
+      "script": "scripts/repro-trace.py",
+      "command_template": "python3 scripts/repro-trace.py --bug-id <BUG-ID> --url <http://localhost:...>",
+      "intents": ["tái hiện lỗi", "repro bug", "trace.zip", "video lỗi", "console error", "playwright trace"],
+      "roles": ["qa", "dev", "sre"]
+    },
+    {
+      "id": "dieu-phoi",
+      "script": "scripts/dieu-phoi.py",
+      "command_template": "python3 scripts/dieu-phoi.py --task-card <tasks/T-xx.md>",
+      "intents": ["điều phối", "dieu phoi", "giao việc subagent", "tạo task card", "orchestrate"],
+      "roles": ["lead", "architect", "product"]
+    },
+    {
+      "id": "hoi-vai",
+      "script": "scripts/hoi-vai.py",
+      "command_template": "python3 scripts/hoi-vai.py --toi <vai> --hoi <vai-chu-vung> --vung <vung> --cau-hoi \"<câu hỏi>\"",
+      "intents": ["hỏi vai khác", "hoi vai", "ngoài vùng tri thức", "out of zone", "cross-role question"],
+      "roles": ["dev", "qa", "ba", "architect", "designer", "reviewer", "security", "dba"]
+    },
+    {
+      "id": "chon-vai",
+      "script": "scripts/chon-vai.py",
+      "command_template": "python3 scripts/chon-vai.py <role>",
+      "intents": ["đổi vai", "chọn vai", "chon vai", "set role", ".local/role", "switch role"],
+      "roles": ["lead", "dev", "qa", "ba", "architect", "reviewer", "designer", "security", "dba"]
+    },
+    {
+      "id": "claim-verify",
+      "script": "scripts/claim-verify.py",
+      "command_template": "python3 scripts/claim-verify.py --root .",
+      "intents": ["kiểm chứng claim", "xác minh tuyên bố", "verify claim", "hallucination check"],
+      "roles": ["reviewer", "qa", "lead", "security"]
+    },
+    {
+      "id": "safe-search",
+      "script": "scripts/safe-search.py",
+      "command_template": "python3 scripts/safe-search.py -q \"<chuỗi>\" -d <dir>",
+      "intents": ["tìm text", "safe search", "nhãn ui", "i18n label", "chuỗi văn bản"],
+      "roles": ["dev", "qa", "ba", "analyst", "reviewer"]
+    },
+    {
+      "id": "safe-exec",
+      "script": "scripts/safe-exec.py",
+      "command_template": "python3 scripts/safe-exec.py -c \"<lệnh>\"",
+      "intents": ["chạy lệnh dài", "safe exec", "build timeout", "run maven", "run gradle"],
+      "roles": ["dev", "qa", "runner", "devops"]
+    },
+    {
+      "id": "knowledge",
+      "script": "scripts/knowledge.py",
+      "command_template": "python3 scripts/knowledge.py query -q \"<từ khóa>\" --role <vai>",
+      "intents": ["tra cứu tri thức", "knowledge query", "learn bài học", "validate knowledge"],
+      "roles": ["lead", "dev", "qa", "ba", "architect", "reviewer", "writer"]
+    },
+    {
+      "id": "quan-ly-skill-toan-cuc",
+      "script": "scripts/quan-ly-skill-toan-cuc.py",
+      "command_template": "python3 scripts/quan-ly-skill-toan-cuc.py --status",
+      "intents": ["quản lý skill toàn cục", "compact skills", "hot core skills", "~/.agents/skills", "restore skills"],
+      "roles": ["lead", "ai-eng", "devops", "dev"]
+    }
+  ]
+}
