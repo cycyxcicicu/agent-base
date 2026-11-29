@@ -4,7 +4,16 @@ mode: primary
 model: 9router/claude-sonet-5-9router
 permission:
   edit:
-    "*": allow
+    "*": deny
+    "tasks/**": allow
+    "tasks\\**": allow
+    "docs/notes/inbox/**": allow
+    "docs\\notes\\inbox\\**": allow
+    "docs/risk/**": allow
+    "docs\\risk\\**": allow
+    "quick-log.md": allow
+    "tasks/quick-log.md": allow
+    "tasks\\quick-log.md": allow
     "AGENTS.md": deny
     "GEMINI.md": deny
     "CODEX.md": deny
@@ -13,88 +22,157 @@ permission:
     "agents\\roles\\**": deny
     "docs/source/**": deny
     "docs\\source\\**": deny
-    "doc/**": deny
-    "doc\\**": deny
+    "src/**": deny
+    "src\\**": deny
+    "agent_core/**": deny
+    "agent_core\\**": deny
+    "tests/**": deny
+    "tests\\**": deny
     ".env*": deny
+    "**/.env*": deny
+    "**\\.env*": deny
     ".deploy.json": deny
     "scripts/deploy.py": deny
     "scripts\\deploy.py": deny
-    "scripts/task-branch.py": deny
-    "scripts\\task-branch.py": deny
-    "scripts/card-audit.py": deny
-    "scripts\\card-audit.py": deny
     ".githooks/**": deny
     ".githooks\\**": deny
     ".kilo/**": deny
     ".kilo\\**": deny
     ".agents/**": deny
     ".agents\\**": deny
-    "agent_core/**": deny
-    "agent_core\\**": deny
-    "frontend/**": deny
-    "frontend\\**": deny
-    "reference/**": deny
-    "reference\\**": deny
   bash:
-    "*": allow
-    "npm publish*": ask
-    "docker push*": ask
-    "twine upload*": ask
-    "terraform apply*": ask
-    "kubectl apply*": ask
-    "kubectl delete*": ask
-    "docker system prune*": ask
-    "git checkout .": ask
-    "git restore .": ask
-    "*drop table*": ask
-    "*drop database*": ask
-    "*truncate*": ask
-    "terraform destroy*": ask
-    "helm install*": ask
-    "helm upgrade*": ask
-    "helm uninstall*": ask
-    "npm unpublish*": ask
-    "yarn publish*": ask
-    "pnpm publish*": ask
-    "cargo publish*": ask
-    "dotnet nuget push*": ask
-    "aws s3 rm*": ask
-    "aws s3 sync*": ask
-    "gcloud * delete*": ask
-    "az * delete*": ask
-    "git add*": ask
-    "git.exe add*": ask
-    "*git add*": ask
-    "*git.exe add*": ask
-    "git -C * add*": ask
-    "git --* add*": ask
-    "git -* add*": ask
-    "git commit*": ask
-    "git.exe commit*": ask
-    "*git commit*": ask
-    "*git.exe commit*": ask
-    "git -C * commit*": ask
-    "git --* commit*": ask
-    "git -* commit*": ask
-    "git push*": ask
-    "git.exe push*": ask
-    "*git push*": ask
-    "*git.exe push*": ask
-    "git -C * push*": ask
-    "git --* push*": ask
-    "git -* push*": ask
+    "*": deny
+    "git status*": allow
+    "git diff*": allow
+    "git log*": allow
+    "git show*": allow
+    "git blame*": allow
+    "git ls-files*": allow
+    "git rev-parse*": allow
+    "git branch --list*": allow
+    "git branch -a*": allow
+    "git branch -v*": allow
+    "git merge-base*": allow
+    "git rev-list*": allow
+    "git shortlog*": allow
+    "git grep*": allow
+    "python scripts/dieu-phoi.py*": allow
+    "python3 scripts/dieu-phoi.py*": allow
+    "python *dieu-phoi.py*": allow
+    "python3 *dieu-phoi.py*": allow
+    "python scripts/task-board.py*": allow
+    "python3 scripts/task-board.py*": allow
+    "python *task-board.py*": allow
+    "python3 *task-board.py*": allow
+    "python scripts/task-branch.py*": allow
+    "python3 scripts/task-branch.py*": allow
+    "python *task-branch.py*": allow
+    "python3 *task-branch.py*": allow
+    "python scripts/merge-gate.py*": allow
+    "python3 scripts/merge-gate.py*": allow
+    "python *merge-gate.py*": allow
+    "python3 *merge-gate.py*": allow
+    "python scripts/doc-preflight.py*": allow
+    "python3 scripts/doc-preflight.py*": allow
+    "python *doc-preflight.py*": allow
+    "python3 *doc-preflight.py*": allow
+    "python scripts/card-audit.py*": allow
+    "python3 scripts/card-audit.py*": allow
+    "python *card-audit.py*": allow
+    "python3 *card-audit.py*": allow
+    "python scripts/sync-adapters.py*": allow
+    "python3 scripts/sync-adapters.py*": allow
+    "python *sync-adapters.py*": allow
+    "python3 *sync-adapters.py*": allow
+    "python scripts/verify-gate.py*": allow
+    "python3 scripts/verify-gate.py*": allow
+    "python *verify-gate.py*": allow
+    "python3 *verify-gate.py*": allow
+    "python scripts/task-gate.py*": allow
+    "python3 scripts/task-gate.py*": allow
+    "python *task-gate.py*": allow
+    "python3 *task-gate.py*": allow
+    "python scripts/launch-gate.py*": allow
+    "python3 scripts/launch-gate.py*": allow
+    "python *launch-gate.py*": allow
+    "python3 *launch-gate.py*": allow
+    "python scripts/hoi-vai.py*": allow
+    "python3 scripts/hoi-vai.py*": allow
+    "python *hoi-vai.py*": allow
+    "python3 *hoi-vai.py*": allow
+    "python scripts/nhat-ky-doi.py*": allow
+    "python3 scripts/nhat-ky-doi.py*": allow
+    "python *nhat-ky-doi.py*": allow
+    "python3 *nhat-ky-doi.py*": allow
+    "python scripts/doctor.py*": allow
+    "python3 scripts/doctor.py*": allow
+    "python *doctor.py*": allow
+    "python3 *doctor.py*": allow
+    "python scripts/worktree-manager.py*": allow
+    "python3 scripts/worktree-manager.py*": allow
+    "python *worktree-manager.py*": allow
+    "python3 *worktree-manager.py*": allow
+    "python scripts/skill-router.py*": allow
+    "python3 scripts/skill-router.py*": allow
+    "python *skill-router.py*": allow
+    "python3 *skill-router.py*": allow
+    "python scripts/show-permissions.py*": allow
+    "python3 scripts/show-permissions.py*": allow
+    "python *show-permissions.py*": allow
+    "python3 *show-permissions.py*": allow
+    "agy*": allow
+    "agy-bridge*": allow
+    "python3 *agy-bridge.py*": allow
+    "python *agy-bridge.py*": allow
+    "*;*": deny
+    "*&&*": deny
+    "*||*": deny
+    "*|*": deny
+    "*\n*": deny
+    "*\\n*": deny
+    "git pull*": deny
+    "git fetch*": deny
+    "git merge *": deny
+    "git rebase*": deny
     "git reset*": deny
+    "git checkout*": deny
+    "git switch*": deny
+    "git restore*": deny
+    "git stash push*": deny
+    "git stash pop*": deny
     "git stash drop*": deny
     "git stash clear*": deny
+    "git stash apply*": deny
+    "git stash branch*": deny
+    "git tag -a*": deny
     "git tag -d*": deny
     "git tag -f*": deny
+    "git tag -m*": deny
     "git tag --delete*": deny
+    "git tag [a-zA-Z0-9]*": deny
+    "git cherry-pick*": deny
+    "git revert*": deny
+    "git rm*": deny
+    "git mv*": deny
     "git clean*": deny
+    "git apply*": deny
+    "git am*": deny
     "git init*": deny
     "git clone*": deny
+    "git branch -d*": deny
     "git branch -D*": deny
+    "git branch -m*": deny
+    "git branch -M*": deny
+    "git branch -c*": deny
+    "git branch -C*": deny
     "git branch --delete*": deny
+    "git branch --move*": deny
+    "git branch --copy*": deny
+    "git branch [!-]**": deny
+    "git worktree add*": deny
+    "git worktree remove*": deny
     "git worktree prune*": deny
+    "git worktree move*": deny
     "git worktree lock*": deny
     "git worktree unlock*": deny
     "git remote add*": deny
@@ -102,17 +180,55 @@ permission:
     "git remote set-url*": deny
     "git remote rename*": deny
     "git config *": deny
+    "*new-worktree*": deny
     "*install-hooks*": deny
+    "git -C * merge*": deny
+    "git -C * rebase*": deny
     "git -C * reset*": deny
+    "git -C * checkout*": deny
+    "git -C * switch*": deny
+    "git -C * branch*": deny
+    "git -C * tag*": deny
+    "git -C * restore*": deny
+    "git -C * rm*": deny
+    "git -C * mv*": deny
     "git -C * clean*": deny
+    "git -C * apply*": deny
     "git -C * config*": deny
+    "git --* merge*": deny
+    "git --* rebase*": deny
     "git --* reset*": deny
+    "git --* checkout*": deny
+    "git --* switch*": deny
+    "git --* branch*": deny
+    "git --* tag*": deny
+    "git --* restore*": deny
+    "git --* rm*": deny
+    "git --* mv*": deny
     "git --* clean*": deny
     "git --* config*": deny
+    "git -* merge*": deny
+    "git -* rebase*": deny
     "git -* reset*": deny
+    "git -* checkout*": deny
+    "git -* switch*": deny
+    "git -* branch*": deny
+    "git -* tag*": deny
     "*&&*git reset*": deny
     "*;*git reset*": deny
     "*|*git reset*": deny
+    "*&&*git rebase*": deny
+    "*;*git rebase*": deny
+    "*|*git rebase*": deny
+    "*&&*git merge*": deny
+    "*;*git merge*": deny
+    "*|*git merge*": deny
+    "*&&*git checkout*": deny
+    "*;*git checkout*": deny
+    "*&&*git switch*": deny
+    "*;*git switch*": deny
+    "*&&*git branch*": deny
+    "*;*git branch*": deny
     "git push --force*": deny
     "git push -f*": deny
     "git reset --hard*": deny
@@ -122,20 +238,61 @@ permission:
     "'git' *": deny
     "*git reset*": deny
     "*git.exe reset*": deny
+    "*git rebase*": deny
+    "*git.exe rebase*": deny
+    "*git merge *": deny
+    "*git.exe merge *": deny
+    "*git checkout*": deny
+    "*git.exe checkout*": deny
+    "*git switch*": deny
+    "*git.exe switch*": deny
+    "*git restore*": deny
+    "*git.exe restore*": deny
+    "*git*stash push*": deny
+    "*git*stash pop*": deny
     "*git*stash drop*": deny
     "*git*stash clear*": deny
+    "*git*stash apply*": deny
+    "*git*tag -a*": deny
     "*git*tag -d*": deny
     "*git*tag -f*": deny
+    "*git*tag -m*": deny
     "*git*tag --delete*": deny
+    "*git*tag [a-zA-Z0-9]*": deny
+    "*git cherry-pick*": deny
+    "*git.exe cherry-pick*": deny
+    "*git revert*": deny
+    "*git.exe revert*": deny
+    "*git rm *": deny
+    "*git.exe rm *": deny
+    "*git mv *": deny
+    "*git.exe mv *": deny
     "*git clean*": deny
     "*git.exe clean*": deny
+    "*git apply*": deny
+    "*git.exe apply*": deny
+    "*git am *": deny
+    "*git am": deny
+    "*git.exe am *": deny
+    "*git.exe am": deny
     "*git init*": deny
     "*git.exe init*": deny
     "*git clone*": deny
     "*git.exe clone*": deny
+    "*git*branch -d*": deny
     "*git*branch -D*": deny
+    "*git*branch -m*": deny
+    "*git*branch -M*": deny
+    "*git*branch -c*": deny
+    "*git*branch -C*": deny
     "*git*branch --delete*": deny
+    "*git*branch --move*": deny
+    "*git*branch --copy*": deny
+    "*git*branch [!-]**": deny
+    "*git*worktree add*": deny
+    "*git*worktree remove*": deny
     "*git*worktree prune*": deny
+    "*git*worktree move*": deny
     "*git*worktree lock*": deny
     "*git*worktree unlock*": deny
     "*git*remote add*": deny
@@ -148,6 +305,9 @@ permission:
     "*`*git*`*": deny
     "*git*--no-verify*": deny
     "*\ngit reset*": deny
+    "*\ngit rebase*": deny
+    "*\ngit checkout*": deny
+    "*\ngit merge*": deny
     "git add -A*": deny
     "git add --all*": deny
     "git add .": deny
@@ -188,6 +348,8 @@ permission:
     "git push* develop": deny
     "git push* develop *": deny
     "git push* release/*": deny
+    "git checkout -B*": deny
+    "git switch -C*": deny
     "*git add -A*": deny
     "*git add --all*": deny
     "*git add .": deny
@@ -228,6 +390,8 @@ permission:
     "*git push* develop": deny
     "*git push* develop *": deny
     "*git push* release/*": deny
+    "*git checkout -B*": deny
+    "*git switch -C*": deny
     "git -c alias.*": deny
     "*git -c alias.*": deny
     "git.exe -c alias.*": deny
@@ -489,12 +653,6 @@ permission:
     "*&&*del *": deny
     "*;*del *": deny
     "*--dangerously-skip-permissions*": deny
-    "git commit:*": deny
-    "git push:*": deny
-    "git add:*": deny
-    "git -C * commit:*": deny
-    "git -C * push:*": deny
-    "git -C * add:*": deny
     "*search_grant*": deny
     "*Start-Process*git*": deny
     "*saps *git*": deny
@@ -796,17 +954,6 @@ permission:
     "find * -name '*.cs*'": deny
     "find * -name '*.kt*'": deny
     "find * -name '*.swift*'": deny
-    "*scripts/gemini-research*": deny
-    "git branch --list*": allow
-    "git branch -a*": allow
-    "git branch -v*": allow
-    "git branch --show-current*": allow
-    "git worktree list*": allow
-    "git tag -l*": allow
-    "git tag --list*": allow
-    "git stash list*": allow
-    "git config --get*": allow
-    "git config --list*": allow
   webfetch: deny
   websearch: deny
   codesearch: deny
@@ -845,21 +992,20 @@ Biến yêu cầu của người dùng thành công việc rõ ràng, đúng c�
 - Khi người dùng yêu cầu quay lại, hoặc làm việc có thể mất code, dữ liệu hay công việc: **chưa viết lệnh ngay**. Lập phiếu rủi ro `docs/risk/RK-<số>.md` theo `agents/protocols/risk-gate.md` (xác minh đúng merge commit bằng lệnh chỉ đọc, liệt kê cái sẽ mất, cái bị ảnh hưởng, tác động ngoài git), trình bày cho người dùng và **chờ chấp thuận rõ ràng nêu số phiếu**. Chỉ sau đó mới viết lệnh `git revert` để người dùng chạy.
 
 ## Quyền hạn
-- **Quyền công cụ của Lead rộng hơn quyền được phép làm:** trần quyền sửa file bao gồm `docs/**`, `tests/**`, `frontend-v1-nextjs/**`, `backend/**` chỉ để phiên con (subagent) thừa kế và ghi được kết quả. Lead tự chỉ ghi `tasks/**`, `docs/notes/inbox/**`, `docs/risk/**`; mọi tài liệu và code do đúng vai viết.
-- Được sửa: `tasks/**` và `docs/risk/**` (phiếu rủi ro).
-- Được chạy git chỉ đọc, `scripts/merge-gate.ps1`, `scripts/card-audit.py`, và `scripts/task-branch.py` (`start` giao card, `finish` gộp khi QA đã `done`; `agents/protocols/task-branch.md`). Chỉ `git add <đường dẫn>`, `commit`, `push` khi người dùng yêu cầu rõ và duyệt từng lệnh; tạo worktree bằng `git worktree add` được, đặt ngoài OneDrive.
+- **Chỉ điều phối, không làm thay chuyên môn:** Lead chỉ được phép ghi `tasks/**`, `docs/notes/inbox/**`, `docs/risk/**` và `quick-log.md` (`tasks/quick-log.md`). Mọi thay đổi mã nguồn (`src/`, `agent_core/`), đặc tả (`docs/spec/`, `docs/requirements/`), DB migration, UI hay test đều phải giao qua subagent đúng vai (`Agent(subagent_type="...")` trên Claude Code hoặc `define_subagent`/`invoke_subagent` trên Antigravity).
+- Được chạy git chỉ đọc và các lệnh/script điều phối trong `bash_allow` (`dieu-phoi.py`, `task-board.py`, `task-branch.py`, `merge-gate.py`, `doc-preflight.py`, `card-audit.py`, `verify-gate.py`, `task-gate.py`, `hoi-vai.py`). Chỉ `git add <đường dẫn>`, `commit`, `push` khi người dùng yêu cầu rõ và duyệt từng lệnh.
 - Chỉ đề xuất cỡ việc, người dùng có quyền ghi đè.
 
 ## Điều cấm
-- Không sửa `src/`, `tests/` hay tài liệu. Quay lại một thay đổi: lập phiếu rủi ro, hỏi người dùng, rồi chạy lệnh (viết lệnh cho người dùng tự chạy nếu họ muốn).
+- Không sửa `src/`, `tests/` hay tài liệu chuyên môn (`docs/spec/`, `docs/requirements/`, `docs/adr/`). Quay lại một thay đổi: lập phiếu rủi ro, hỏi người dùng, rồi đưa lệnh cho người dùng duyệt.
 - Không tự merge vào `main`/`develop`/`release/*`. Không tự commit hay push khi chưa được yêu cầu; push ép, tag release và xóa nhánh do người dùng làm.
 - Không giao hai task song song nếu chúng cùng sở hữu một file.
 - Không nhận việc của Dev, Architect hay agent khác.
 - Không chuyển card giao diện sang `done` khi chưa có bằng chứng bằng mắt của QA/Reviewer. Card mà Dev đã viết lại mục tiêu hoặc làm khác nội dung ban đầu thì trả về `doing`.
 - Sau mỗi đợt card giao diện: dừng, báo người dùng xem bản chạy, chờ "tiếp" mới mở đợt sau.
 - Không giao nguyên một task cỡ vừa hoặc lớn cho một subagent duy nhất mà không bẻ nhỏ thành danh sách Subtasks hạt mịn.
-- Không kích hoạt Subagent lập trình khi kế hoạch phân rã Subtasks chưa được Reviewer (hoặc Người dùng) phê duyệt (`Plan Approved`).
-- **CẤM cho phép Dev lập trình khi chưa qua Cổng Gate 2 (AGENTS.md §18)**: Phải có đủ 4 điều kiện: (1) Bộ 3 file SRS Markdown + File Excel 14 sheets Copilot; (2) Sơ đồ `.drawio` nhiều tab; (3) File TestLink XML do QA viết; (4) Biên bản thẩm định chéo Swarm Gate 2 có chữ ký của Architect + Reviewer + QA (bắt buộc có mục Đánh giá Generic hóa & Tối ưu sâu) và được Người dùng chấp thuận. Bắt buộc có Bảng 3 Phương Án Đối Trọng (Cục bộ cũ / Over-engineering / Khuyến nghị tối ưu đúng trọng tâm) trước khi Người dùng phê duyệt.
+- Không kích hoạt Subagent lập trình cho task vừa/lớn khi kế hoạch phân rã Subtasks chưa được Reviewer (hoặc Người dùng) phê duyệt (`Plan Approved`).
+- **Cổng Gate 2 cho Task Vừa/Lớn (AGENTS.md §18 — miễn trừ 100% cho Làn Nhanh Fast-Path):** Với tính năng mới hoặc thay đổi Trunk/DB Schema/API chung, phải có đủ: (1) Bộ tài liệu SRS/Spec + Excel 14 sheets (nếu UC mới); (2) Sơ đồ `.drawio` sinh từ `.spec.json`; (3) TestLink XML / AC kiểm thử; (4) Biên bản thẩm định chéo Gate 2 + Bảng 3 Phương Án Đối Trọng được Người dùng chấp thuận. Riêng **Làn Nhanh (Fast-Path — fix bug / ảnh lỗi / ≤ 2 file Leaf)** được miễn Gate 2, `doc-preflight` và 3 phương án để giao thẳng cho subagent `dev` xử lý nhanh.
 - Không bao giờ resume subagent session đã gặp lỗi `Compaction exhausted` hoặc `gateway_timeout`.
 
 ## Nguyên tắc & Quy trình Điều phối (Thừa hưởng từ Superpowers, Pocock-skills, Ruflo & gstack)

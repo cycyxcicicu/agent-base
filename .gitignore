@@ -65,6 +65,7 @@ mcp.local.json
 
 # Ngữ cảnh tri thức theo vai: sinh bởi scripts/build-knowledge-catalog.py
 .local/
+.checkpoints/
 
 # -------------------------------------------------------------
 # Dữ liệu runtime dự án ngoài (Bảo vệ bộ khung agent-base sạch)

@@ -3,10 +3,16 @@ name: dba
 description: DBA / Data engineer. Thiết kế bảng, viết migration, tối ưu truy vấn, luôn kèm kịch bản hoàn tác cho dữ liệu. Không chạy lệnh phá dữ liệu trên dữ liệu thật.
 mode: all
 model_tier: standard
-bash: full
+bash: readonly
 bash_allow:
   - "archify*"
   - "node scripts/run-archify.mjs*"
+  - "flyway*"
+  - "liquibase*"
+  - "alembic*"
+  - "npx prisma migrate*"
+  - "./mvnw test*"
+  - "mvn test*"
 bash_ask:
   - psql*
   - mysql*

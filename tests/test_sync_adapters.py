@@ -150,26 +150,27 @@ class TestQoderAdapters(unittest.TestCase):
             self.assertIn("OK: generated files are up to date.", out)
 
     def test_build_claude_excludes_powershell_and_keeps_posix_tools(self):
-        # Role dev has bash: full, edit_allow
+        # Role dev has bash: full, edit_allow (Grep removed from tools because it is in disallowedTools)
         text = sync_adapters.build_claude(_meta(name="dev", bash="full", edit_allow=["src/**"]), "body", "agents/roles/dev.md")
-        self.assertIn("tools: Read, Grep, Glob, Edit, Write, Bash", text)
+        self.assertIn("tools: Read, Glob, Edit, Write, Bash", text)
+        self.assertIn("disallowedTools: Grep", text)
         self.assertNotIn("PowerShell", text)
 
         # Role runner has bash: readonly, no edit_allow
         text_runner = sync_adapters.build_claude(_meta(name="runner", bash="readonly"), "body", "agents/roles/runner.md")
-        self.assertIn("tools: Read, Grep, Glob, Bash", text_runner)
+        self.assertIn("tools: Read, Glob, Bash", text_runner)
         self.assertNotIn("PowerShell", text_runner)
 
         # Role researcher has bash: deny, web: allow
         text_researcher = sync_adapters.build_claude(_meta(name="researcher", bash="deny", web="allow"), "body", "agents/roles/researcher.md")
-        self.assertIn("tools: Read, Grep, Glob, WebFetch, WebSearch", text_researcher)
+        self.assertIn("tools: Read, Glob, WebFetch, WebSearch", text_researcher)
         self.assertNotIn("PowerShell", text_researcher)
 
     def test_all_generated_claude_agents_have_no_powershell_and_only_valid_posix_tools(self):
         claude_agents_dir = ROOT / ".claude" / "agents"
         agent_files = list(claude_agents_dir.glob("*.md"))
         self.assertEqual(len(agent_files), 20)
-        allowed_tools = {"Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch"}
+        allowed_tools = {"Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "SendMessage"}
 
         for f in agent_files:
             content = f.read_text(encoding="utf-8")

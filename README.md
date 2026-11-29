@@ -93,16 +93,16 @@ Vì mỗi agent ghi vào một file riêng, các nhánh chạy song song **khôn
 
 Theo bài giảng GitFlow (chi tiết `agents/protocols/git-rules.md`):
 
-- AI tự chạy được `status`, `diff`, `log`, `show`... Khi bạn nói "commit hộ tôi", AI chạy `git add <đường dẫn>`, `git commit`, `git push` (nhánh cá nhân, không ép) và **công cụ hỏi bạn duyệt từng lệnh**; commit dùng danh tính của bạn kèm `Co-Authored-By: Claude`. `rebase`, `merge`, `tag`, push ép, push vào `main`/`develop`/`release/*`, `add -A`, `commit --amend`, `--no-verify` luôn do **người dùng** chạy. AI viết **kế hoạch commit** (`agents/protocols/commit-plan.md`) vào task card: các lệnh chia commit theo chức năng, kèm rebase và đẩy.
+- AI tự chạy được `status`, `diff`, `log`, `show`... Khi bạn nói "commit hộ tôi", AI chạy `git add <đường dẫn>`, `git commit`, `git push` (nhánh cá nhân, không ép) và **công cụ hỏi bạn duyệt từng lệnh**. Không chèn `Co-Authored-By` hay chữ ký AI vào commit/MR. `rebase`, `merge`, `tag`, push ép, push vào `main`/`develop`/`release/*`, `add -A`, `commit --amend`, `--no-verify` luôn do **người dùng** chạy. AI viết **kế hoạch commit** (`agents/protocols/commit-plan.md`) vào task card: các lệnh chia commit theo chức năng, kèm rebase và đẩy.
 - Nhánh `main`, `develop`, `release/*`, `feature/*`, `fix/*`, `hotfix/*`. Tên nhánh `<type>/<ticket>-<mô-tả>` (ví dụ `feature/12-token-check`). Commit `<type>(scope): <tóm tắt>`, một commit một thay đổi logic.
 - Nhánh cá nhân **rebase** trước khi tạo Merge Request, không rebase `develop`/`release`, đẩy lại bằng `--force-with-lease`. Tag `v<MAJOR>.<MINOR>.<PATCH>`.
 - Mọi thay đổi vào `main`/`develop`/`release/*` qua Merge Request (CI qua, tiêu đề và mô tả đúng mẫu `.github/pull_request_template.md`).
 - **Cổng rủi ro** (`agents/protocols/risk-gate.md`): hoàn tác hoặc bất cứ việc gì có thể làm mất code, dữ liệu, công việc phải có đánh giá, phiếu `docs/risk/RK-<số>.md` và **người dùng chấp thuận rõ ràng** trước khi AI viết lệnh. Commit hoàn tác hoặc xóa từ 10 file trở lên phải có dòng `Risk-Approved: RK-<số>`; hook và CI kiểm.
 - **Worktree** (`agents/protocols/worktree-lifecycle.md`): người dùng tạo bằng `scripts/new-worktree.ps1` (`-Root` để đặt ngoài OneDrive); bản cuối là kết quả đã merge vào `develop`, người dùng tự cập nhật nhánh hiện tại.
 
-## Kỹ năng (31 Skills Tích Hợp)
+## Kỹ năng (44 Core Skills + Profile dự án)
 
-Hệ thống đã tích hợp sẵn 31 kỹ năng chuẩn hóa, danh sách đầy đủ ở `agents/knowledge/skills.md` (bên dưới là phần nổi bật; đặc tả Markdown quy chuẩn đặt tại `.agents/skills/<tên>/SKILL.md` kèm các script tiện ích an toàn đã kiểm duyệt được đăng ký tại `agents/knowledge/skills.md`):
+Hệ thống tích hợp sẵn **44 kỹ năng lõi** đặt tại `.agents/skills/<tên>/SKILL.md` (đăng ký trong `agents/knowledge/skills.md`) và các **Profile nghiệp vụ tùy chọn** trong `profiles/<tên>/skills/` (ví dụ `profiles/gdt/` gồm 5 skill đặc thù cho `gdt-workspace`, cài thêm bằng `--profile gdt` khi bootstrap). Bên dưới là các nhóm nổi bật:
 
 ### 1. Phương pháp luận & Quy trình Cốt lõi
 - `subagent-driven-development`: Điều phối subagents độc lập, dọn sạch context window, cơ chế Rulings.
@@ -151,6 +151,8 @@ Cài bằng một lệnh, chạy từ thư mục agent-base:
 ```
 python scripts/bootstrap-project.py --target <thư mục dự án> --mode hidden --dry-run
 python scripts/bootstrap-project.py --target <thư mục dự án> --mode hidden
+# Nếu dự án dùng profile nghiệp vụ riêng (vd gdt-workspace):
+python scripts/bootstrap-project.py --target <thư mục dự án> --mode hidden --profile gdt
 ```
 
 - `--mode hidden`: agent-base chỉ nằm trên máy, tự ghi `.git/info/exclude` (cần `git init -b main` ở dự án trước). `--mode git`: agent-base lên git của dự án.

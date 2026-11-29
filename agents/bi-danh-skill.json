@@ -1,0 +1,865 @@
+{
+  "accounting-service-gdt": {
+    "mo_ta_vi": "Xử lý logic nghiệp vụ phân hệ kế toán và hóa đơn của gdt-workspace như đơn hàng, trạng thái OrderStage, lọc blacklist HNL, xuất đơn J&T, đồng bộ Pancake và đối soát doanh thu.",
+    "bi_danh": [
+      "sửa lỗi đơn hàng kế toán",
+      "sua loi don hang ke toan",
+      "job nền đẩy đơn pancake",
+      "job nen day don pancake",
+      "lọc trùng blacklist hnl",
+      "tách địa chỉ giao hàng",
+      "tach dia chi giao hang",
+      "xuất đơn vận chuyển j&t",
+      "xuat don van chuyen jt",
+      "đối soát hóa đơn gdt"
+    ],
+    "khong_dung_khi": [
+      "service ngoài accounting",
+      "hóa đơn điện tử chung chung không thuộc gdt",
+      "bằng ast"
+    ]
+  },
+  "api-design": {
+    "mo_ta_vi": "Thiết kế và chuẩn hóa RESTful API gồm quy tắc đặt tên endpoint, mã trạng thái HTTP, phân trang, lọc dữ liệu, cấu trúc lỗi và phân phiên bản API.",
+    "bi_danh": [
+      "thiết kế api",
+      "thiet ke api",
+      "thiết kế rest api",
+      "thiet ke rest api",
+      "chuẩn hóa endpoint",
+      "chuan hoa endpoint",
+      "đặt tên endpoint rest",
+      "phân trang và lọc dữ liệu api",
+      "phan trang va loc du lieu api",
+      "cấu trúc response lỗi api"
+    ],
+    "khong_dung_khi": [
+      "sửa câu lệnh sql trong database",
+      "viết test unit controller",
+      "sơ đồ tuần tự api bằng drawio"
+    ]
+  },
+  "archify": {
+    "mo_ta_vi": "Biên dịch sơ đồ tương tác hệ thống, quy trình nghiệp vụ, tuần tự API và luồng dữ liệu thành HTML/SVG độc lập từ tệp JSON IR bằng công cụ Archify.",
+    "bi_danh": [
+      "biên dịch sơ đồ tương tác",
+      "bien dich so do tuong tac",
+      "sơ đồ kiến trúc html tương tác",
+      "so do kien truc html tuong tac",
+      "tạo sơ đồ luồng dữ liệu archify",
+      "tao so do luong du lieu archify",
+      "sơ đồ trạng thái json ir",
+      "so do trang thai json ir",
+      "xuất sơ đồ hệ thống ra html"
+    ],
+    "khong_dung_khi": [
+      "ve-so-do.py",
+      "vẽ sơ đồ draw.io cho gdt",
+      "vẽ sơ đồ ảnh tĩnh thông thường"
+    ]
+  },
+  "archify-review": {
+    "mo_ta_vi": "Đánh giá phản biện các đề xuất kiến trúc, issue hoặc pull request dựa trên ba trục khách quan: giá trị mang lại, chi phí duy trì và mức độ tác động.",
+    "bi_danh": [
+      "đánh giá kiến trúc hệ thống",
+      "danh gia kien truc he thong",
+      "phân loại issue theo giá trị và chi phí",
+      "phan loai issue theo gia tri va chi phi",
+      "đánh giá tác động thay đổi kiến trúc",
+      "review đề xuất kiến trúc",
+      "triage issue kiến trúc"
+    ],
+    "khong_dung_khi": [
+      "kiểm tra lỗi bảo mật owasp",
+      "đo thời gian khởi động của dev",
+      "vẽ sơ đồ kiến trúc mới"
+    ]
+  },
+  "architecture-decision-records": {
+    "mo_ta_vi": "Ghi nhận và lưu vết các quyết định kiến trúc quan trọng thành tài liệu ADR có cấu trúc gồm bối cảnh, các phương án cân nhắc và lý do lựa chọn.",
+    "bi_danh": [
+      "ghi nhận quyết định kiến trúc",
+      "ghi nhan quyet dinh kien truc",
+      "tạo tài liệu adr",
+      "tao tai lieu adr",
+      "lưu vết quyết định kỹ thuật",
+      "luu vet quyet dinh ky thuat",
+      "viết adr giải thích lý do chọn",
+      "viet adr giai thich ly do chon",
+      "tổng hợp nhật ký quyết định thiết kế"
+    ],
+    "khong_dung_khi": [
+      "viết đặc tả tính năng srs",
+      "tách nhỏ ticket thực thi",
+      "viết code triển khai"
+    ]
+  },
+  "browse": {
+    "mo_ta_vi": "Điều khiển trình duyệt tự động để mở trang web, tương tác giao diện, chụp ảnh màn hình và theo dõi lỗi phát sinh trên console trình duyệt.",
+    "bi_danh": [
+      "mở trang web kiểm tra",
+      "mo trang web kiem tra",
+      "chụp màn hình trang web",
+      "chup man hinh trang web",
+      "điều khiển trình duyệt tự động",
+      "dieu khien trinh duyet tu dong",
+      "bắt lỗi console trình duyệt",
+      "bat loi console trinh duyet",
+      "kiểm tra cây trợ năng web"
+    ],
+    "khong_dung_khi": [
+      "kiểm thử chất lượng toàn diện web",
+      "viết kịch bản testlink",
+      "gọi api backend"
+    ]
+  },
+  "careful": {
+    "mo_ta_vi": "Cơ chế phòng vệ an toàn chủ động ngăn chặn và cảnh báo trước khi thực thi các lệnh nguy hiểm mang tính hủy hoại hệ thống hoặc làm mất dữ liệu.",
+    "bi_danh": [
+      "chặn lệnh nguy hiểm",
+      "chan lenh nguy hiem",
+      "cảnh báo xóa dữ liệu",
+      "canh bao xoa du lieu",
+      "bảo vệ thao tác phá hủy",
+      "bao ve thao tac pha huy",
+      "hỏi xác nhận trước khi drop table",
+      "ngăn chặn lệnh force push và reset"
+    ],
+    "khong_dung_khi": [
+      "chuẩn bị đóng gói phát hành",
+      "viết test unit",
+      "dọn dẹp biến tạm thông thường"
+    ]
+  },
+  "codebase-design": {
+    "mo_ta_vi": "Thiết kế module sâu với giao diện cô đọng và triển khai che giấu phức tạp, xác định đường ranh giới và điểm cắt module để mã nguồn dễ test và dễ bảo trì.",
+    "bi_danh": [
+      "thiết kế module sâu",
+      "thiet ke module sau",
+      "tối ưu ranh giới module",
+      "toi uu ranh gioi module",
+      "tách đường cắt module",
+      "tach duong cat module",
+      "thiết kế interface che giấu phức tạp",
+      "giảm phụ thuộc chéo giữa các module"
+    ],
+    "khong_dung_khi": [
+      "khảo sát thư mục dự án lạ",
+      "tìm tên hàm bằng ast",
+      "chuẩn hóa ngữ nghĩa nghiệp vụ"
+    ]
+  },
+  "codebase-map": {
+    "mo_ta_vi": "Định hướng cấu trúc thư mục và quan hệ phụ thuộc khi mới tiếp nhận kho mã nguồn lạ, lập bản đồ thư mục CODEMAP để không đi lạc và không chạm nhầm chỗ.",
+    "bi_danh": [
+      "lập bản đồ mã nguồn",
+      "lap ban do ma nguon",
+      "khảo sát cấu trúc dự án lạ",
+      "khao sat cau truc du an la",
+      "tìm hiểu luồng gọi giữa các thư mục",
+      "định hướng kho mã nguồn mới",
+      "xem cây thư mục và ranh giới module"
+    ],
+    "khong_dung_khi": [
+      "lập bản đồ tính năng giao diện",
+      "tra cứu tọa độ class bằng ast",
+      "sửa lỗi cú pháp trong file"
+    ]
+  },
+  "cso": {
+    "mo_ta_vi": "Kiểm toán an ninh mã nguồn ứng dụng, mô hình hóa mối đe dọa, phát hiện lỗ hổng OWASP, tấn công tiêm nhiễm và nguy cơ rò rỉ thông tin xác thực.",
+    "bi_danh": [
+      "kiểm toán an ninh ứng dụng",
+      "kiem toan an ninh ung dung",
+      "rà soát lỗ hổng bảo mật",
+      "ra soat lo hong bao mat",
+      "kiểm tra rò rỉ mật khẩu và token",
+      "đánh giá rủi ro owasp",
+      "danh gia rui ro owasp",
+      "tìm lỗ hổng bảo mật mã nguồn"
+    ],
+    "khong_dung_khi": [
+      "chỉ quét cấu hình claude code",
+      "kiểm tra style viết code",
+      "sửa lỗi logic chức năng"
+    ]
+  },
+  "devex-review": {
+    "mo_ta_vi": "Đánh giá trải nghiệm lập trình viên, đo thời gian cài đặt chạy thử (TTHW), kiểm tra độ rõ ràng của thông báo lỗi và tính thân thiện của giao diện dòng lệnh.",
+    "bi_danh": [
+      "đánh giá trải nghiệm lập trình viên",
+      "danh gia trai nghiem lap trinh vien",
+      "đo thời gian khởi động dự án",
+      "kiểm tra độ rõ ràng của thông báo lỗi",
+      "tối ưu giao diện dòng lệnh cli",
+      "giảm ma sát cài đặt môi trường"
+    ],
+    "khong_dung_khi": [
+      "đánh giá kiến trúc chịu tải 10x",
+      "kiểm thử hồi quy giao diện",
+      "rà soát bảo mật ứng dụng"
+    ]
+  },
+  "diagram-design": {
+    "mo_ta_vi": "Thiết kế sơ đồ kiến trúc, luồng hoạt động, tuần tự và cơ sở dữ liệu chuyên nghiệp dưới dạng tệp HTML/SVG tự chứa tuân thủ bộ quy chuẩn thiết kế xuất bản.",
+    "bi_danh": [
+      "vẽ sơ đồ html tự chứa",
+      "ve so do html tu chua",
+      "thiết kế sơ đồ svg chuyên nghiệp",
+      "thiet ke so do svg chuyen nghiep",
+      "sơ đồ kiến trúc theo style guide",
+      "vẽ biểu đồ tuần tự xuất bản"
+    ],
+    "khong_dung_khi": [
+      "ve-so-do.py",
+      "sơ đồ tương tác bằng archify engine",
+      "viết mã json spec dự án gdt"
+    ]
+  },
+  "dien-dat-lai-gdt": {
+    "mo_ta_vi": "Cổng diễn đạt lại yêu cầu phức tạp hoặc tài liệu mới thành sáu ý rõ ràng (mục tiêu, phạm vi, giả định, câu hỏi mở, tiêu chí xong, rủi ro) cho dự án gdt-workspace.",
+    "bi_danh": [
+      "diễn đạt lại hiểu biết yêu cầu",
+      "dien dat lai hieu biet yeu cau",
+      "làm rõ yêu cầu phức tạp gdt",
+      "lam ro yeu cau phuc tap gdt",
+      "xác nhận phạm vi và giả định nghiệp vụ",
+      "làm rõ câu hỏi mở và tiêu chí xong"
+    ],
+    "khong_dung_khi": [
+      "sửa câu chữ văn bản cho mượt",
+      "yêu cầu nhỏ hiển nhiên dưới 2 file",
+      "tự động chạy lệnh không cần hỏi"
+    ]
+  },
+  "domain-modeling": {
+    "mo_ta_vi": "Xây dựng và tinh chỉnh mô hình miền nghiệp vụ, chuẩn hóa thuật ngữ chuyên ngành, soạn thảo từ điển thuật ngữ và đặt câu hỏi biên sắc bén.",
+    "bi_danh": [
+      "xây dựng mô hình nghiệp vụ miền",
+      "xay dung mo hinh nghiep vu mien",
+      "chuẩn hóa thuật ngữ chuyên ngành",
+      "chuan hoa thuat ngu chuyen nganh",
+      "soạn từ điển miền domain glossary",
+      "làm rõ khái niệm và thực thể nghiệp vụ",
+      "phân định ranh giới ngữ cảnh bounded context"
+    ],
+    "khong_dung_khi": [
+      "tối ưu bảng cơ sở dữ liệu vật lý",
+      "thiết kế module code sâu",
+      "viết test unit"
+    ]
+  },
+  "feature-map": {
+    "mo_ta_vi": "Khảo sát và duy trì bản đồ tính năng giao diện người dùng (feature-map.md) ghi nhận đường dẫn, phần tử thao tác và các trạng thái màn hình ứng dụng.",
+    "bi_danh": [
+      "lập bản đồ tính năng giao diện",
+      "lap ban do tinh nang giao dien",
+      "cập nhật feature map ui",
+      "cap nhat feature map ui",
+      "xác định vị trí tính năng trên màn hình",
+      "tìm phần tử và trạng thái giao diện",
+      "duy trì danh mục tính năng frontend"
+    ],
+    "khong_dung_khi": [
+      "lập bản đồ thư mục mã nguồn backend",
+      "kiểm thử e2e tự động",
+      "thiết kế bảng cơ sở dữ liệu"
+    ]
+  },
+  "grilling": {
+    "mo_ta_vi": "Phỏng vấn phản biện dồn dập đến cùng để bóc tách kế hoạch, làm rõ mọi khúc mắc ẩn giấu, truy vấn các nhánh quyết định và loại bỏ giả định mù mờ.",
+    "bi_danh": [
+      "phỏng vấn phản biện kế hoạch",
+      "phong van phan bien ke hoach",
+      "chất vấn giải pháp kỹ thuật",
+      "chat van giai phap ky thuat",
+      "truy vấn tận cùng quyết định thiết kế",
+      "bóc tách giả định mơ hồ qua nhiều vòng",
+      "hỏi xoáy đáp xoay về kiến trúc"
+    ],
+    "khong_dung_khi": [
+      "họp cải tiến sau phiên làm việc",
+      "tóm tắt nhanh cuộc trò chuyện",
+      "chấp nhận kế hoạch không thắc mắc"
+    ]
+  },
+  "humanizer": {
+    "mo_ta_vi": "Chuốt lại văn phong loại bỏ dấu vết máy móc của AI, chuyển câu chữ thành giọng điệu tự nhiên, chân thực và giàu tính người viết.",
+    "bi_danh": [
+      "viết lại cho tự nhiên như người viết",
+      "viet lai cho tu nhien nhu nguoi viet",
+      "xóa dấu vết văn phong ai",
+      "xoa dau vet van phong ai",
+      "chuốt lại lời văn cho mượt mà",
+      "chuot lai loi van cho muot ma",
+      "chỉnh giọng văn bớt máy móc",
+      "chinh giong van bot may moc",
+      "viết văn phong tự nhiên"
+    ],
+    "khong_dung_khi": [
+      "soạn tài liệu hướng dẫn cho agent",
+      "viết đặc tả kỹ thuật phần mềm",
+      "sửa lỗi chính tả một từ"
+    ]
+  },
+  "i-have-adhd": {
+    "mo_ta_vi": "Định dạng câu trả lời cô đọng và dễ hành động cho người dùng có phong cách tiếp nhận nhanh: nêu ngay hành động tiếp theo, đánh số bước và ước lượng thời gian.",
+    "bi_danh": [
+      "bật chế độ ngắn gọn dễ nhớ",
+      "bat che do ngan gon de nho",
+      "trình bày việc theo từng bước nhỏ",
+      "trinh bay viec theo tung buoc nho",
+      "nêu ngay hành động tiếp theo cần làm",
+      "ước lượng thời gian từng đầu việc",
+      "uoc luong thoi gian tung dau viec",
+      "giảm tải thông tin dàn trải"
+    ],
+    "khong_dung_khi": [
+      "viết tài liệu phân tích dài",
+      "giải thích lý thuyết chi tiết",
+      "phỏng vấn phản biện dồn dập"
+    ]
+  },
+  "investigate": {
+    "mo_ta_vi": "Điều tra nguyên nhân gốc rễ các lỗi phức tạp hoặc chập chờn bằng cách tạo ca kiểm thử tái hiện tối thiểu, cô lập từng biến số và lần vết nhánh rẽ.",
+    "bi_danh": [
+      "điều tra lỗi chập chờn khó tái hiện",
+      "dieu tra loi chap chon kho tai hien",
+      "cô lập từng biến số tìm nguyên nhân",
+      "co lap tung bien so tim nguyen nhan",
+      "tái hiện lỗi bằng kịch bản tối thiểu",
+      "truy vết nguyên nhân gốc rễ bằng git bisect",
+      "lần vết luồng thực thi khi gặp lỗi lạ"
+    ],
+    "khong_dung_khi": [
+      "sửa lỗi cú pháp hiển nhiên",
+      "quét kiểm toán bảo mật",
+      "viết tính năng mới"
+    ]
+  },
+  "jpa-patterns": {
+    "mo_ta_vi": "Tối ưu hóa tầng dữ liệu Spring Boot với JPA/Hibernate gồm thiết kế Entity, xử lý quan hệ bảng, phòng chống lỗi N+1, quản lý giao dịch và cấu hình pool kết nối.",
+    "bi_danh": [
+      "lỗi jpa n+1",
+      "loi jpa n+1",
+      "lỗi jpa nplus1",
+      "truy vấn jpa n+1",
+      "tối ưu truy vấn jpa hibernate",
+      "toi uu truy van jpa hibernate",
+      "sửa lỗi n+1 hibernate",
+      "sua loi n+1 hibernate",
+      "thiết kế entity và quan hệ bảng",
+      "cấu hình fetch lazy và batch size"
+    ],
+    "khong_dung_khi": [
+      "viết câu lệnh ddl liquibase gdt",
+      "thiết kế endpoint rest api",
+      "tối ưu cấu hình postgresql thuần ngoài java"
+    ]
+  },
+  "liquibase-gdt": {
+    "mo_ta_vi": "Soạn thảo và kiểm tra changeset Liquibase XML chuẩn cho gdt-workspace: author bắt buộc ducnvh, không sửa changeset cũ, bắt buộc có rollback và đúng chuẩn SQL.",
+    "bi_danh": [
+      "viết changeset liquibase",
+      "viet changeset liquibase",
+      "tạo file migration cơ sở dữ liệu gdt",
+      "tao file migration co so du lieu gdt",
+      "thêm cột vào bảng bằng liquibase",
+      "them cot vao bang bang liquibase",
+      "viết khối rollback cho changeset",
+      "kiểm tra changeset không sửa file cũ"
+    ],
+    "khong_dung_khi": [
+      "tối ưu entity jpa java",
+      "chạy migration trên mysql",
+      "sửa trực tiếp vào cơ sở dữ liệu sống"
+    ]
+  },
+  "office-hours": {
+    "mo_ta_vi": "Cố vấn ý tưởng sản phẩm theo phong cách vườn ươm YC, thách thức nhu cầu thực tế của người dùng, ép chọn phân khúc hẹp nhất và kiểm chứng giả thuyết.",
+    "bi_danh": [
+      "cố vấn ý tưởng sản phẩm mới",
+      "co van y tuong san pham moi",
+      "kiểm chứng nhu cầu thị trường thực tế",
+      "kiem chung nhu cau thi truong thuc te",
+      "đánh giá ý tưởng khởi nghiệp",
+      "tìm phân khúc khách hàng hẹp nhất",
+      "thách thức bài toán kinh doanh trước khi code"
+    ],
+    "khong_dung_khi": [
+      "đánh giá kiến trúc kỹ thuật sâu",
+      "họp cải tiến sau dự án",
+      "thiết kế api hệ thống"
+    ]
+  },
+  "open-code-review": {
+    "mo_ta_vi": "Thực hiện rà soát mã nguồn tự động theo tiêu chuẩn Alibaba OCR dựa trên diff git, nhận xét chính xác theo dòng và phân loại mức độ chặn sáp nhập.",
+    "bi_danh": [
+      "review mã nguồn theo pull request",
+      "review ma nguon theo pull request",
+      "nhận xét code theo từng dòng",
+      "nhan xet code theo tung dong",
+      "kiểm tra diff git trước khi merge",
+      "phân loại lỗi blocking và non-blocking",
+      "rà soát chất lượng code chuyên nghiệp"
+    ],
+    "khong_dung_khi": [
+      "tự động viết code thay cho dev",
+      "quét cấu hình claude code",
+      "kiểm thử hộp đen giao diện"
+    ]
+  },
+  "plan-ceo-review": {
+    "mo_ta_vi": "Đánh giá kế hoạch ở góc nhìn người sáng lập và CEO, thách thức giả định cốt lõi, tìm kiếm tiềm năng sản phẩm đột phá và kiểm soát phạm vi tính năng.",
+    "bi_danh": [
+      "đánh giá kế hoạch góc nhìn ceo",
+      "danh gia ke hoach goc nhin ceo",
+      "nghĩ lớn hơn cho sản phẩm",
+      "nghi lon hon cho san pham",
+      "thách thức giả định sản phẩm",
+      "kiểm soát phạm vi tính năng tránh dàn trải",
+      "định vị giá trị cốt lõi của tính năng"
+    ],
+    "khong_dung_khi": [
+      "đánh giá kỹ thuật chịu tải 10x",
+      "review từng dòng code diff",
+      "lập kế hoạch subtask chi tiết"
+    ]
+  },
+  "plan-eng-review": {
+    "mo_ta_vi": "Rà soát kế hoạch kỹ thuật theo vai trò Engineering Manager trước khi viết mã: đánh giá khả năng chịu tải gấp 10 lần, khóa bảng cơ sở dữ liệu, tranh chấp luồng và ranh giới module.",
+    "bi_danh": [
+      "đánh giá kế hoạch kỹ thuật trước khi code",
+      "danh gia ke hoach ky thuat truoc khi code",
+      "rà soát chịu tải gấp 10 lần",
+      "ra soat chiu tai gap 10 lan",
+      "kiểm tra nguy cơ khóa bảng và race condition",
+      "đánh giá ranh giới module và điểm nghẽn",
+      "review giải pháp kỹ thuật trước triển khai"
+    ],
+    "khong_dung_khi": [
+      "đánh giá mô hình kinh doanh và tầm nhìn ceo",
+      "sửa lỗi bug đang chạy trên production",
+      "viết test unit"
+    ]
+  },
+  "ponytail-debt": {
+    "mo_ta_vi": "Quét và thu gom toàn bộ các chú thích nợ kỹ thuật và đường vòng (ponytail:) trong mã nguồn thành sổ cái theo dõi tập trung để không bị lãng quên.",
+    "bi_danh": [
+      "thu gom nợ kỹ thuật",
+      "thu gom no ky thuat",
+      "lập sổ cái nợ kỹ thuật ponytail",
+      "lap so cai no ky thuat ponytail",
+      "quét các đoạn code đi đường tắt",
+      "quet cac doan code di duong tat",
+      "thống kê ghi chú nợ tồn đọng",
+      "theo dõi việc tạm hoãn cần nâng cấp"
+    ],
+    "khong_dung_khi": [
+      "sửa ngay lỗi logic trong code",
+      "xóa bỏ toàn bộ nợ mà không lập danh sách",
+      "quét lỗ hổng bảo mật"
+    ]
+  },
+  "postgres-patterns": {
+    "mo_ta_vi": "Hướng dẫn các mẫu thực hành chuẩn cho cơ sở dữ liệu PostgreSQL gồm tối ưu câu lệnh truy vấn, thiết kế chỉ mục phù hợp, chính sách bảo mật RLS và xử lý bảng lớn.",
+    "bi_danh": [
+      "tối ưu câu lệnh sql postgresql",
+      "toi uu cau lenh sql postgresql",
+      "thiết kế chỉ mục index postgres",
+      "thiet ke chi muc index postgres",
+      "xử lý câu truy vấn sql chạy chậm",
+      "thiết lập bảo mật hàng rls",
+      "phân vùng bảng partition postgres"
+    ],
+    "khong_dung_khi": [
+      "viết entity jpa hibernate trong java",
+      "tạo file changeset xml liquibase",
+      "quản trị cơ sở dữ liệu mysql"
+    ]
+  },
+  "qa-web": {
+    "mo_ta_vi": "Kiểm thử chất lượng toàn diện ứng dụng web, săn tìm lỗi giao diện và luồng nghiệp vụ người dùng, chấm điểm độ sẵn sàng phát hành và bằng chứng trực quan.",
+    "bi_danh": [
+      "kiểm thử chất lượng ứng dụng web",
+      "kiem thu chat luong ung dung web",
+      "săn tìm lỗi trên trang web",
+      "san tim loi tren trang web",
+      "kiểm tra luồng người dùng web",
+      "đánh giá độ sẵn sàng release frontend",
+      "phát hiện lỗi giao diện vỡ layout"
+    ],
+    "khong_dung_khi": [
+      "chỉ mở một url bằng trình duyệt",
+      "viết test case testlink cho tester",
+      "kiểm thử backend api bằng curl"
+    ]
+  },
+  "retro": {
+    "mo_ta_vi": "Tổ chức phiên họp cải tiến sau khi kết thúc đợt lập trình nhằm hoàn thiện môi trường làm việc, bổ sung quy chuẩn kiểm tra tự động và tinh giản hướng dẫn agent.",
+    "bi_danh": [
+      "họp cải tiến sau phiên làm việc",
+      "hop cai tien sau phien lam viec",
+      "đúc kết kinh nghiệm sau đợt code",
+      "duc ket kinh nghiem sau dot code",
+      "cải thiện quy trình và môi trường làm việc",
+      "bổ sung rào chắn kiểm tra tự động",
+      "tinh giản tài liệu steering và hướng dẫn agent"
+    ],
+    "khong_dung_khi": [
+      "phỏng vấn phản biện dồn dập kế hoạch",
+      "đánh giá sản phẩm trước khi code",
+      "sửa lỗi lập trình tức thời"
+    ]
+  },
+  "security-scan": {
+    "mo_ta_vi": "Quét cấu hình dự án Claude Code (.claude/settings.json, CLAUDE.md, cấu hình MCP server và hook) để tìm lỗ hổng bảo mật, quyền cấp quá mức và nguy cơ prompt injection.",
+    "bi_danh": [
+      "quét bảo mật cấu hình claude code",
+      "quet bao mat cau hinh claude code",
+      "kiểm tra an toàn file claude md",
+      "kiem tra an toan file claude md",
+      "rà soát quyền cài đặt mcp server",
+      "phát hiện nguy cơ prompt injection cấu hình",
+      "kiểm tra lỗ hổng thư mục chấm claude"
+    ],
+    "khong_dung_khi": [
+      "kiểm toán lỗ hổng bảo mật trong mã nguồn java/ts",
+      "kiểm tra sql injection trong câu truy vấn",
+      "rà soát api backend"
+    ]
+  },
+  "ship": {
+    "mo_ta_vi": "Quy trình kiểm soát sẵn sàng phát hành sản phẩm, chạy bộ kiểm thử toàn diện, nâng phiên bản, cập nhật nhật ký thay đổi và tạo pull request an toàn.",
+    "bi_danh": [
+      "chuẩn bị đóng gói phát hành",
+      "chuan bi dong goi phat hanh",
+      "kiểm tra điều kiện trước khi release",
+      "kiem tra dieu kien truoc khi release",
+      "tạo pull request sẵn sàng merge",
+      "tao pull request san sang merge",
+      "nâng số phiên bản và cập nhật changelog",
+      "chạy bộ kiểm thử chốt hạ trước khi ship"
+    ],
+    "khong_dung_khi": [
+      "chặn lệnh nguy hiểm xóa dữ liệu",
+      "bắt đầu thiết kế tính năng mới",
+      "điều tra nguyên nhân gốc rễ bug"
+    ]
+  },
+  "skilltester": {
+    "mo_ta_vi": "Tra cứu báo cáo điểm chuẩn đánh giá độc lập của kỹ năng trên SkillTester.ai trước khi người dùng cài đặt hoặc sử dụng một kỹ năng mới từ bên thứ ba.",
+    "bi_danh": [
+      "tra cứu đánh giá skill trước khi cài",
+      "tra cuu danh gia skill truoc khi cai",
+      "kiểm tra chất lượng kỹ năng bên thứ ba",
+      "kiem tra chat luong ky nang ben thu ba",
+      "xem điểm benchmark của skill mới",
+      "đánh giá độ tin cậy skill trước khi dùng"
+    ],
+    "khong_dung_khi": [
+      "tự viết tài liệu hướng dẫn kỹ năng",
+      "chạy lệnh định tuyến kỹ năng nội bộ",
+      "cài đặt gói thư viện thông thường"
+    ]
+  },
+  "sparc-methodology": {
+    "mo_ta_vi": "Quy trình phát triển phần mềm chuẩn mực qua năm giai đoạn SPARC (đặc tả yêu cầu, mã giả, kiến trúc, tinh chỉnh và hoàn tất) nhằm triệt tiêu đoán mò.",
+    "bi_danh": [
+      "phát triển theo quy trình sparc",
+      "phat trien theo quy trinh sparc",
+      "quy trình phát triển sparc 5 pha",
+      "quy trinh phat trien sparc 5 pha",
+      "viết mã giả sparc trước khi lập trình",
+      "viet ma gia sparc truoc khi lap trinh",
+      "chu trình sparc bài bản 5 giai đoạn",
+      "loại bỏ phỏng đoán bằng sparc"
+    ],
+    "khong_dung_khi": [
+      "tài liệu srs",
+      "srs",
+      "sửa nhanh một dòng code bug"
+    ]
+  },
+  "springboot-patterns": {
+    "mo_ta_vi": "Cấu trúc kiến trúc ứng dụng Spring Boot chuẩn mực gồm phân tầng Controller, Service, Repository, cấu hình xử lý bất đồng bộ, bộ nhớ đệm và bắt lỗi tập trung.",
+    "bi_danh": [
+      "kiến trúc chuẩn spring boot",
+      "kien truc chuan spring boot",
+      "thiết kế phân tầng controller service repository",
+      "thiet ke phan tang controller service repository",
+      "cấu hình async và cache trong spring boot",
+      "xử lý exception tập trung trong spring boot",
+      "chuẩn hóa dự án java backend"
+    ],
+    "khong_dung_khi": [
+      "viết unit test tdd trong spring boot",
+      "tối ưu sâu câu truy vấn postgresql",
+      "viết changeset liquibase"
+    ]
+  },
+  "springboot-tdd": {
+    "mo_ta_vi": "Quy trình phát triển hướng kiểm thử (TDD) cho Spring Boot với chu trình viết test trước, phủ 80%+ độ bao phủ bằng JUnit 5, Mockito, MockMvc và Testcontainers.",
+    "bi_danh": [
+      "viết test trước khi code spring boot",
+      "viet test truoc khi code spring boot",
+      "lập trình tdd cho java backend",
+      "lap trinh tdd cho java backend",
+      "viết unit test junit 5 và mockito",
+      "viet unit test junit 5 va mockito",
+      "kiểm thử tích hợp với testcontainers",
+      "đo độ bao phủ test jacoco"
+    ],
+    "khong_dung_khi": [
+      "đánh giá giá trị và chi phí bảo trì test",
+      "thiết kế kiến trúc tầng backend từ đầu",
+      "viết kịch bản kiểm thử testlink cho tester"
+    ]
+  },
+  "subagent-driven-development": {
+    "mo_ta_vi": "Điều phối thực thi kế hoạch triển khai phức tạp bằng cách phân chia từng nhiệm vụ độc lập cho một subagent riêng biệt với ngữ cảnh tinh gọn và cô lập.",
+    "bi_danh": [
+      "điều phối subagent làm việc độc lập",
+      "dieu phoi subagent lam viec doc lap",
+      "chia nhỏ kế hoạch giao cho subagent",
+      "chia nho ke hoach giao cho subagent",
+      "giao việc đơn lẻ cho agent con",
+      "thực thi kế hoạch từng bước với subagent",
+      "cô lập ngữ cảnh khi giao việc subagent"
+    ],
+    "khong_dung_khi": [
+      "điều phối bầy đàn swarm đa tầng",
+      "tự làm việc tuần tự một mình",
+      "tách nhỏ ticket lưu vào tracker"
+    ]
+  },
+  "swarm-orchestration": {
+    "mo_ta_vi": "Tổ chức và điều phối bầy đàn nhiều agent làm việc đồng thời theo các mô hình phân cấp (chỉ huy, chuyên gia, công nhân), đồng thuận hoặc dây chuyền liên tục.",
+    "bi_danh": [
+      "điều phối bầy đàn nhiều agent",
+      "dieu phoi bay dan nhieu agent",
+      "tổ chức đàn agent làm việc song song",
+      "to chuc dan agent lam viec song song",
+      "phân cấp chỉ huy chuyên gia cho swarm",
+      "thiết lập giao thức bàn giao giữa các agent",
+      "chạy nhiều agent cùng lúc phối hợp"
+    ],
+    "khong_dung_khi": [
+      "chỉ giao một việc đơn lẻ cho một subagent",
+      "chạy một luồng duy nhất",
+      "họp cải tiến sau phiên"
+    ]
+  },
+  "systematic-debugging": {
+    "mo_ta_vi": "Quy trình sửa lỗi có hệ thống tuân thủ luật sắt: bắt buộc tìm ra nguyên nhân gốc rễ trước khi thử nghiệm bất kỳ bản sửa nào, cấm đoán mò triệu chứng.",
+    "bi_danh": [
+      "tìm nguyên nhân gốc rễ trước khi sửa",
+      "tim nguyen nhan goc re truoc khi sua",
+      "sửa lỗi có hệ thống không đoán mò",
+      "sua loi co he thong khong doan mo",
+      "điều tra nguyên nhân khi test fail",
+      "quy trình 4 pha sửa lỗi triệt để",
+      "xử lý exception và hành vi bất thường"
+    ],
+    "khong_dung_khi": [
+      "điều tra chuyên sâu lỗi chập chờn phức tạp bằng bisect",
+      "viết tính năng mới không có lỗi",
+      "tra cứu định nghĩa mã nguồn đơn thuần"
+    ]
+  },
+  "test-value": {
+    "mo_ta_vi": "Tối ưu hóa giá trị thực chất của bộ kiểm thử và giảm chi phí phản hồi: rà soát các bài kiểm thử chạy chậm, không ổn định (flaky), trùng lặp hoặc mong manh.",
+    "bi_danh": [
+      "tối ưu bộ kiểm thử chạy chậm",
+      "toi uu bo kiem thu chay cham",
+      "xử lý bài test chập chờn flaky",
+      "xu ly bai test chap chon flaky",
+      "giảm chi phí và thời gian chạy test",
+      "giam chi phi va thoi gian chay test",
+      "đánh giá giá trị thực chất của bài test",
+      "loại bỏ test trùng lặp vô bổ"
+    ],
+    "khong_dung_khi": [
+      "viết test tdd mới cho spring boot từ đầu",
+      "kiểm thử chất lượng giao diện web",
+      "sửa lỗi logic đang làm fail test"
+    ]
+  },
+  "testlink-happycase-gdt": {
+    "mo_ta_vi": "Soạn thảo kịch bản kiểm thử luồng chính (happy case, business flow) và xuất tệp XML nhập khẩu vào TestLink chuẩn cho đội ngũ kiểm thử dự án gdt-workspace.",
+    "bi_danh": [
+      "viết test case testlink",
+      "viet test case testlink",
+      "soạn kịch bản kiểm thử luồng chính",
+      "soan kich ban kiem thu luong chinh",
+      "xuất file xml import testlink",
+      "xuat file xml import testlink",
+      "viết kịch bản happy case cho tester",
+      "soạn test plan đối soát dự án gdt"
+    ],
+    "khong_dung_khi": [
+      "viết unit test junit trong code",
+      "kiểm thử tự động giao diện web bằng browser",
+      "tối ưu bài test chạy chậm"
+    ]
+  },
+  "to-spec": {
+    "mo_ta_vi": "Tổng hợp toàn bộ bối cảnh cuộc trò chuyện và hiểu biết về mã nguồn thành một bản đặc tả kỹ thuật hoàn chỉnh lưu vào docs/spec/ mà không cần phỏng vấn thêm.",
+    "bi_danh": [
+      "tổng hợp thành tài liệu đặc tả kỹ thuật",
+      "tong hop thanh tai lieu dac ta ky thuat",
+      "chuyển cuộc trò chuyện thành spec",
+      "chuyen cuoc tro chuyen thanh spec",
+      "soạn thảo bản đặc tả spec kỹ thuật",
+      "soan thao ban dac ta spec ky thuat",
+      "viết tài liệu thiết kế tính năng spec",
+      "tóm tắt yêu cầu thành file đặc tả"
+    ],
+    "khong_dung_khi": [
+      "vẽ sơ đồ",
+      "srs",
+      "ghi nhận quyết định kiến trúc adr"
+    ]
+  },
+  "to-tickets": {
+    "mo_ta_vi": "Chia nhỏ kế hoạch, đặc tả hoặc nội dung thảo luận thành các lát cắt công việc độc lập (tracer-bullet ticket) có ràng buộc phụ thuộc rõ ràng để đưa lên hệ thống theo dõi.",
+    "bi_danh": [
+      "chia nhỏ kế hoạch thành các ticket",
+      "chia nho ke hoach thanh cac ticket",
+      "bẻ nhỏ tính năng thành từng task",
+      "be nho tinh nang thanh tung task",
+      "tạo các lát cắt công việc độc lập",
+      "khai báo quan hệ phụ thuộc giữa các ticket",
+      "đẩy danh sách công việc lên issue tracker"
+    ],
+    "khong_dung_khi": [
+      "soạn tài liệu đặc tả kỹ thuật spec",
+      "lập bản đồ quyết định mờ mịt wayfinder",
+      "giao cho subagent"
+    ]
+  },
+  "ub-mode": {
+    "mo_ta_vi": "Áp dụng bộ ba nguyên lý tinh giản: trước hết làm cho chạy được, sau đó làm cho đúng đắn, rồi mới tuân thủ thực hành tốt; ưu tiên sửa đổi nhỏ nhất giải quyết bài toán.",
+    "bi_danh": [
+      "lập trình theo nguyên lý tinh giản",
+      "lap trinh theo nguyen ly tinh gian",
+      "làm cho chạy được trước rồi tính tiếp",
+      "lam cho chay duoc truoc roi tinh tiep",
+      "sửa đổi nhỏ nhất để giải quyết vấn đề",
+      "tối giản giải pháp tránh vẽ vời",
+      "bật chế độ ub-mode"
+    ],
+    "khong_dung_khi": [
+      "quy trình 5 pha bài bản sparc",
+      "đánh giá kiến trúc chịu tải 10x",
+      "soạn tài liệu đặc tả đầy đủ"
+    ]
+  },
+  "ui-ux-pro-max": {
+    "mo_ta_vi": "Cung cấp tri thức thiết kế giao diện và trải nghiệm người dùng gồm bảng màu, cặp phông chữ, chuẩn tiếp cận (accessibility), khoảng cách và thư viện thành phần.",
+    "bi_danh": [
+      "thiết kế giao diện người dùng",
+      "thiet ke giao dien nguoi dung",
+      "tối ưu trải nghiệm người dùng ui ux",
+      "toi uu trai nghiem nguoi dung ui ux",
+      "chọn bảng màu và phông chữ giao diện",
+      "kiểm tra độ tương phản và chuẩn tiếp cận",
+      "tối ưu khoảng cách và bố cục thành phần",
+      "tư vấn thiết kế màn hình web mobile"
+    ],
+    "khong_dung_khi": [
+      "lập trình logic backend java/sql",
+      "kiểm thử bắt lỗi console trình duyệt",
+      "lập bản đồ tính năng feature map"
+    ]
+  },
+  "ve-so-do-gdt": {
+    "mo_ta_vi": "Vẽ sơ đồ hoạt động (activity), tuần tự (sequence), trường hợp sử dụng (use case) bằng script ve-so-do.py từ tệp mô tả spec.json xuất ra draw.io và PNG cho gdt-workspace.",
+    "bi_danh": [
+      "vẽ sơ đồ activity cho uc gdt",
+      "ve so do activity cho uc gdt",
+      "tạo sơ đồ tuần tự sequence bằng drawio",
+      "tao so do tuan tu sequence bang drawio",
+      "chạy lệnh ve-so-do.py sinh ảnh",
+      "chay lenh ve so do py sinh anh",
+      "vẽ sơ đồ bằng file spec json",
+      "ve so do bang file spec json",
+      "vẽ sơ đồ nghiệp vụ bằng draw.io"
+    ],
+    "khong_dung_khi": [
+      "viết trực tiếp file xml drawio bằng tay",
+      "vẽ sơ đồ html tương tác bằng archify",
+      "vẽ sơ đồ editorial svg bằng diagram-design"
+    ]
+  },
+  "wayfinder": {
+    "mo_ta_vi": "Lập bản đồ các quyết định kỹ thuật cần giải quyết trên hệ thống issue khi đối mặt với dự án lớn mờ mịt, tháo gỡ từng nút thắt cho đến khi lộ rõ lộ trình thực thi.",
+    "bi_danh": [
+      "lập bản đồ quyết định cho việc lớn mờ mịt",
+      "lap ban do quyet dinh cho viec lon mo mit",
+      "định hướng lộ trình cho bài toán chưa rõ đường đi",
+      "dinh huong lo trinh cho bai toan chua ro duong di",
+      "tạo các ticket quyết định trên issue tracker",
+      "tháo gỡ từng câu hỏi kiến trúc chưa ngã ngũ",
+      "vạch đường từng bước cho dự án lớn"
+    ],
+    "khong_dung_khi": [
+      "chia nhỏ task lập trình thông thường to-tickets",
+      "viết đặc tả tính năng đã rõ ràng to-spec",
+      "thực thi trực tiếp mã nguồn"
+    ]
+  },
+  "writing-for-agents": {
+    "mo_ta_vi": "Soạn thảo và tối ưu hóa tài liệu hướng dẫn dành cho AI Agent (như SKILL.md, AGENTS.md, CLAUDE.md) với cấu trúc phân cấp thông tin và con trỏ ngữ cảnh sắc bén.",
+    "bi_danh": [
+      "viết tài liệu hướng dẫn cho agent",
+      "viet tai lieu huong dan cho agent",
+      "tối ưu nội dung file agents md",
+      "toi uu noi dung file agents md",
+      "soạn thảo quy tắc trong skill md",
+      "soan thao quy tac trong skill md",
+      "tinh giản con trỏ ngữ cảnh cho agent",
+      "thiết kế chỉ dẫn cho trí tuệ nhân tạo"
+    ],
+    "khong_dung_khi": [
+      "chuốt văn phong tự nhiên cho người đọc humanizer",
+      "viết tài liệu đặc tả nghiệp vụ cho con người",
+      "viết tài liệu adr"
+    ]
+  },
+  "xerj": {
+    "mo_ta_vi": "Tra cứu mã nguồn cục bộ theo cấu trúc AST và kết hợp ngữ nghĩa thông qua XERJ CLI/MCP để tìm nhanh tọa độ định nghĩa lớp, hàm, ký hiệu mà không tốn token đọc cả tệp.",
+    "bi_danh": [
+      "tìm kiếm định nghĩa hàm và class bằng ast",
+      "tim kiem dinh nghia ham va class bang ast",
+      "tra cứu mã nguồn cục bộ với xerj",
+      "tra cuu ma nguon cuc bo voi xerj",
+      "tìm tọa độ symbol trong repo",
+      "tim toa do symbol trong repo",
+      "tra cứu định nghĩa bằng ast mcp",
+      "tìm kiếm cấu trúc mã nguồn không dùng grep"
+    ],
+    "khong_dung_khi": [
+      "tìm chuỗi text thuần nhãn ui bằng safe-search",
+      "tra cứu thư viện mã nguồn mở bên ngoài qua xerj-hub",
+      "sửa lỗi logic trong code"
+    ]
+  },
+  "xerj-hub": {
+    "mo_ta_vi": "Tra cứu mã nguồn, chuẩn thiết kế và tài liệu các thư viện mã nguồn mở phổ biến (Spring Boot, React, Tokio...) được lập chỉ mục sẵn trên XERJ Hub mà không cần tải về máy.",
+    "bi_danh": [
+      "tra cứu mã nguồn thư viện bên ngoài",
+      "tra cuu ma nguon thu vien ben ngoai",
+      "xem code nội bộ của spring boot hoặc react",
+      "xem code noi bo cua spring boot hoac react",
+      "hỏi cách thư viện mã nguồn mở hoạt động",
+      "tra cứu chuẩn và chữ ký hàm trên xerj hub",
+      "tìm hiểu bên trong framework mã nguồn mở"
+    ],
+    "khong_dung_khi": [
+      "tra cứu mã nguồn dự án nội bộ trên máy bằng xerj",
+      "cài đặt gói thư viện mới",
+      "tìm định nghĩa class trong repo hiện tại"
+    ]
+  }
+}

@@ -3,7 +3,17 @@ name: data-eng
 description: Data Engineer. Xây dựng pipeline ETL/ELT, xử lý hàng đợi dữ liệu lớn (Kafka, RabbitMQ), thiết kế kho dữ liệu phân tích (OLAP, ClickHouse, BigQuery) và tối ưu thông lượng dữ liệu.
 mode: all
 model_tier: standard
-bash: full
+bash: readonly
+bash_allow:
+  - "python etl/*"
+  - "python3 etl/*"
+  - "dbt *"
+  - "duckdb *"
+  - "pytest*"
+  - "python -m pytest*"
+  - "python3 -m pytest*"
+  - "python -m unittest*"
+  - "python3 -m unittest*"
 bash_ask:
   - psql*
   - clickhouse-client*

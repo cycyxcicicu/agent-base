@@ -81,7 +81,22 @@ def _check_immutability(file_path: Path, base_ref: str) -> list[str]:
     return violations
 
 
-def check_liquibase_file(file_path: Path, base_ref: str | None = None) -> list[str]:
+def _check_rollback_presence(file_path: Path, content: str) -> list[str]:
+    """Kiểm tra changeset mới có khai báo <rollback> (XML) hoặc --rollback (SQL) không."""
+    suffix = file_path.suffix.lower()
+    low = content.lower()
+    if suffix == ".xml" and "<changeset" in low and "<rollback" not in low:
+        return [
+            f"{file_path} [MISSING_LIQUIBASE_ROLLBACK] Changeset XML thiếu khối <rollback> hoặc tham chiếu rollbackSqlFile."
+        ]
+    if suffix == ".sql" and "--liquibase" in low and "--changeset" in low and "--rollback" not in low:
+        return [
+            f"{file_path} [MISSING_LIQUIBASE_ROLLBACK] Changeset SQL thiếu dòng `--rollback`."
+        ]
+    return []
+
+
+def check_liquibase_file(file_path: Path, base_ref: str | None = None, require_rollback: bool = False) -> list[str]:
     """Kiểm tra toàn diện 1 file changeset liquibase."""
     if not file_path.is_file():
         return []
@@ -92,6 +107,8 @@ def check_liquibase_file(file_path: Path, base_ref: str | None = None) -> list[s
         return []
 
     violations = _check_author_violations(file_path, content)
+    if require_rollback:
+        violations.extend(_check_rollback_presence(file_path, content))
     if base_ref:
         violations.extend(_check_immutability(file_path, base_ref))
     return violations
@@ -125,12 +142,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Liquibase Migration Guard")
     parser.add_argument("paths", nargs="*", help="File migration cần kiểm tra")
     parser.add_argument("--changed-against", help="So sánh với commit/nhánh gốc (vd: origin/develop)")
+    parser.add_argument("--require-rollback", action="store_true", help="Bắt buộc mọi changeset có <rollback> / --rollback")
     args = parser.parse_args()
 
     files = _resolve_target_files(args)
     all_violations: list[str] = []
     for f in files:
-        all_violations.extend(check_liquibase_file(f, base_ref=args.changed_against))
+        all_violations.extend(check_liquibase_file(f, base_ref=args.changed_against, require_rollback=args.require_rollback))
 
     if not all_violations:
         print(f"✅ [LIQUIBASE GUARD] Đã quét {len(files)} file migration: 100% hợp chuẩn.")

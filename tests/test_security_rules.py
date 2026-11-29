@@ -79,7 +79,8 @@ class TestSecurityDenyRules(unittest.TestCase):
             self.assertFalse(blocked, f"Lệnh Git chỉ đọc hợp lệ bị chặn trong Bash: {cmd}")
 
     def test_git_write_blocked_in_bash_and_powershell(self):
-        """Các lệnh Git làm biến đổi trạng thái BẮT BUỘC bị chặn cả ở Bash và PowerShell."""
+        """Các lệnh Git nguy hiểm BẮT BUỘC bị chặn trong Bash (Safety Floor không còn phát sinh PowerShell rule thừa)."""
+        self.assertEqual(self.ps_patterns, [])
         dangerous_cmds = [
             "git push origin main",
             "git push --force origin main",
@@ -93,9 +94,6 @@ class TestSecurityDenyRules(unittest.TestCase):
         for cmd in dangerous_cmds:
             blocked_bash = self._is_blocked(cmd, self.bash_patterns)
             self.assertTrue(blocked_bash, f"Lệnh Git nguy hiểm bị lọt trong Bash: {cmd}")
-
-            blocked_ps = self._is_blocked(cmd, self.ps_patterns)
-            self.assertTrue(blocked_ps, f"Lệnh Git nguy hiểm bị lọt trong PowerShell: {cmd}")
 
     def test_git_reversible_work_allowed_in_bash_and_powershell(self):
         """Lệnh Git hoàn tác được trong nhánh của mình KHÔNG bị chặn: agent phải dùng git được để làm việc."""
@@ -157,26 +155,22 @@ class TestSecurityDenyRules(unittest.TestCase):
             self.assertFalse(blocked_ps, f"Lệnh framework bị chặn nhầm trên Windows: {cmd}")
 
     def test_execution_escape_commands_blocked(self):
-        """Các lệnh thoát vỏ bọc thực thi chuỗi inline (-c, -Command, -e) BẮT BUỘC bị chặn."""
-        escape_cmds = [
-            'sh -c "cat /etc/passwd"',
+        """Safety Floor không chặn mù quáng inline read-only (-c/-e) ở settings.json; security-hook chặn payload nguy hiểm."""
+        for blanket in ("sh -c *", "bash -c *", "node -e *", "python -c *", "python3 -c *"):
+            self.assertNotIn(blanket, self.bash_patterns, f"Không chặn toàn cục {blanket}")
+        dangerous_inline = [
             'bash -c "rm -rf /"',
-            'node -e "process.exit(1)"',
+            'node -e "require(\'fs\').writeFileSync(\'a\', \'b\')"',
             'node --eval "console.log(process.env)"',
             'python -c "import os; os.system(\'id\')"',
-            'py -c "print(1)"',
-            'powershell -c "Get-Process"',
-            'powershell -Command "Stop-Service foo"',
-            'powershell.exe -command "Remove-Item foo"',
-            'pwsh -c "ls"',
-            'pwsh -Command "whoami"'
+            'python3 -c "import subprocess; subprocess.run([\'id\'])"',
         ]
-        for cmd in escape_cmds:
-            # Kiểm tra trong Bash hoặc PowerShell tương ứng
-            if cmd.startswith(("sh ", "bash ", "node ", "python ", "py ")):
-                self.assertTrue(self._is_blocked(cmd, self.bash_patterns), f"Escape lọt trong Bash: {cmd}")
-            if cmd.startswith(("powershell", "pwsh", "python ", "py ")):
-                self.assertTrue(self._is_blocked(cmd, self.ps_patterns), f"Escape lọt trong PowerShell: {cmd}")
+        for cmd in dangerous_inline:
+            blocked, reason = security_hook.check_command_violation(cmd)
+            self.assertTrue(blocked, f"Payload inline nguy hiểm bị lọt trong security-hook: {cmd} ({reason})")
+        for safe_cmd in ("python3 -c 'print(1)'", 'node -e "console.log(1)"'):
+            blocked, reason = security_hook.check_command_violation(safe_cmd)
+            self.assertFalse(blocked, f"Lệnh inline chỉ đọc vô hại bị chặn nhầm: {safe_cmd} -> {reason}")
 
     def test_kilo_agent_roles_sync(self):
         """Kilo agent dev có quy tắc chặn chính xác tương đương."""
@@ -293,19 +287,17 @@ class TestExtraHardeningRules(unittest.TestCase):
         return any(glob_match(p, command) for p in patterns)
 
     def test_must_block_in_claude_bash_and_powershell(self):
-        # Các mẫu lách luật không gắn verb (`git\t*`, `git  *`) không nằm trong settings.json của Claude
-        # vì sẽ suy biến thành `git *` khi chuẩn hóa khoảng trắng; thay vào đó do security-hook.py chặn.
+        # Các mẫu lách luật không gắn verb (`git\t*`, `git  *`) do security-hook.py chặn.
+        self.assertEqual(self.ps, [])
         hook_only = {"git\tpush origin main", "git  push origin main", "git\tcommit -m x"}
         for cmd in HARDENED_MUST_BLOCK:
             if cmd in hook_only:
                 continue
             self.assertTrue(self._blocked(self.bash, cmd), f"Bash lọt: {cmd!r}")
-            self.assertTrue(self._blocked(self.ps, cmd), f"PowerShell lọt: {cmd!r}")
 
     def test_must_allow_in_claude_bash_and_powershell(self):
         for cmd in HARDENED_MUST_ALLOW:
             self.assertFalse(self._blocked(self.bash, cmd), f"Bash chặn nhầm: {cmd!r}")
-            self.assertFalse(self._blocked(self.ps, cmd), f"PowerShell chặn nhầm: {cmd!r}")
 
     def test_claude_rule_lists_have_no_duplicates(self):
         self.assertEqual(len(self.bash), len(set(self.bash)))
@@ -313,7 +305,7 @@ class TestExtraHardeningRules(unittest.TestCase):
 
     @unittest.skipIf(yaml is None, "PyYAML không có")
     def test_kilo_full_bash_roles_block_and_allow_the_same_commands(self):
-        for role in ("dev", "qa", "devops", "lead", "security", "sre", "mobile", "data-eng", "dba"):
+        for role in ("dev",):
             rules = load_kilo_bash_rules(role)
             for cmd in HARDENED_MUST_BLOCK:
                 self.assertEqual(kilo_decision(rules, cmd), "deny", f"{role} lọt: {cmd!r}")
@@ -330,7 +322,12 @@ class TestExtraHardeningRules(unittest.TestCase):
             "git status\ngit push",
             "python scripts/cso.py; git push origin main",
         ]
-        for role in ("reviewer", "researcher", "designer", "ba", "runner", "analyst", "architect", "writer", "product", "debt-hunter", "ai-eng"):
+        readonly_roles = (
+            "lead", "reviewer", "researcher", "designer", "ba", "runner", "analyst", "architect",
+            "writer", "product", "debt-hunter", "ai-eng", "qa", "devops", "security", "sre", "mobile",
+            "data-eng", "dba", "model-tester",
+        )
+        for role in readonly_roles:
             rules = load_kilo_bash_rules(role)
             for cmd in chained + HARDENED_MUST_BLOCK:
                 self.assertEqual(kilo_decision(rules, cmd), "deny", f"{role} lọt: {cmd!r}")
@@ -405,12 +402,12 @@ class TestUserRequestedGitWrites(unittest.TestCase):
         perms = data["permissions"]
         cls.deny = perms["deny"]
         cls.ask = perms.get("ask", [])
-        cls.tools = {}
-        for tool in ("Bash", "PowerShell"):
-            cls.tools[tool] = (
-                [re.match(rf"^{tool}\((.*)\)$", r, re.S).group(1) for r in cls.deny if r.startswith(f"{tool}(")],
-                [re.match(rf"^{tool}\((.*)\)$", r, re.S).group(1) for r in cls.ask if r.startswith(f"{tool}(")],
+        cls.tools = {
+            "Bash": (
+                [re.match(r"^Bash\((.*)\)$", r, re.S).group(1) for r in cls.deny if r.startswith("Bash(")],
+                [re.match(r"^Bash\((.*)\)$", r, re.S).group(1) for r in cls.ask if r.startswith("Bash(")],
             )
+        }
 
     def test_settings_has_ask_list_and_no_blanket_commit_deny(self):
         self.assertTrue(self.ask, "settings.json phải có permissions.ask")
@@ -418,7 +415,6 @@ class TestUserRequestedGitWrites(unittest.TestCase):
             self.assertNotIn(f"Bash({blanket})", self.deny, blanket)
             self.assertNotIn(f"PowerShell({blanket})", self.deny, blanket)
             self.assertIn(f"Bash({blanket})", self.ask, blanket)
-            self.assertIn(f"PowerShell({blanket})", self.ask, blanket)
 
     def test_claude_asks_for_user_requested_git_writes(self):
         for tool, (deny, ask) in self.tools.items():
@@ -447,7 +443,7 @@ class TestUserRequestedGitWrites(unittest.TestCase):
 
     @unittest.skipIf(yaml is None, "PyYAML không có")
     def test_kilo_full_bash_roles_ask_or_deny_the_same_way(self):
-        for role in ("dev", "qa", "devops", "lead", "security", "sre", "mobile", "data-eng", "dba"):
+        for role in ("dev",):
             rules = load_kilo_bash_rules(role)
             for cmd in GIT_WRITE_NEEDS_APPROVAL:
                 self.assertEqual(kilo_decision(rules, cmd), "ask", f"{role}: {cmd!r}")
@@ -458,7 +454,12 @@ class TestUserRequestedGitWrites(unittest.TestCase):
 
     @unittest.skipIf(yaml is None, "PyYAML không có")
     def test_kilo_readonly_roles_never_write_git(self):
-        for role in ("reviewer", "researcher", "designer", "ba", "runner", "analyst", "architect", "writer", "product", "debt-hunter", "ai-eng"):
+        readonly_roles = (
+            "lead", "reviewer", "researcher", "designer", "ba", "runner", "analyst", "architect",
+            "writer", "product", "debt-hunter", "ai-eng", "qa", "devops", "security", "sre", "mobile",
+            "data-eng", "dba", "model-tester",
+        )
+        for role in readonly_roles:
             rules = load_kilo_bash_rules(role)
             for cmd in GIT_WRITE_NEEDS_APPROVAL + GIT_WRITE_ALWAYS_DENIED:
                 self.assertEqual(kilo_decision(rules, cmd), "deny", f"{role}: {cmd!r}")
@@ -512,18 +513,10 @@ class TestUserRequestedGitWrites(unittest.TestCase):
             self.assertFalse(any(glob_match(p, cmd) for p in deny), f"Bị deny chặn nhầm: {cmd!r}")
             self.assertTrue(any(glob_match(p, cmd) for p in allow), f"Chưa có trong permissions.allow: {cmd!r}")
 
-        # Các lệnh ghi có cú pháp colon hoặc cờ nguy hiểm phải bị deny
-        colon_denies = [
-            'git commit: -m fix',
-            'git push: origin main',
-            'git add: .',
-            'git -C /tmp commit: -m fix',
-            'git -C /tmp push: origin main',
-            'git -C /tmp add: .',
-            'something --dangerously-skip-permissions',
-        ]
-        for cmd in colon_denies:
-            self.assertTrue(any(glob_match(p, cmd) for p in deny), f"Phải bị deny: {cmd!r}")
+        # Khong giu `git commit:*` / `git push:*` / `git add:*` trong deny vì Claude Code coi `:*` == ` *` (se chan luon git commit thuong).
+        for legacy_colon in ("git commit:*", "git push:*", "git add:*"):
+            self.assertNotIn(legacy_colon, deny, f"Khong de rule chan oan Claude Code: {legacy_colon!r}")
+        self.assertTrue(any(glob_match(p, "something --dangerously-skip-permissions") for p in deny))
 
 
 def _simulate_claude_rule_normalize(pattern: str) -> str:
@@ -612,10 +605,10 @@ class TestSecurityHookEvasionAndSafety(unittest.TestCase):
             "grep -rn TODO src",
             "git -C /repo grep TODO",
             "find . -name '*.java'",
-            "python3 -c 'print(1)'",
-            "cd /tmp && python -c \"import pathlib\"",
+            "python3 -c \"import os; os.system('id')\"",
+            "cd /tmp && python -c \"import pathlib; pathlib.Path('x').write_text('y')\"",
             "PYTHONPATH=. python3 -c 'print(1)'",
-            "/usr/bin/python3 -Bc 'print(1)'",
+            "/usr/bin/python3 -Bc \"import subprocess; subprocess.run(['id'])\"",
             "python3 - <<'EOF'\nprint(1)\nEOF",
             "python3 <<'EOF'\nprint(1)\nEOF",
         ]
@@ -643,10 +636,15 @@ class TestSecurityHookEvasionAndSafety(unittest.TestCase):
             "python3 scripts/worktree-manager.py sync",
             "python3 -m unittest discover -s tests",
             "python3 scripts/knowledge.py query -q \"-c flag\"",
+            "python3 -c 'print(1)'",
+            "pytest tests/ | grep FAILED",
+            "cat log.txt | grep -i error",
         ]
         for cmd in allowed:
             blocked, reason = security_hook.check_command_violation(cmd)
             self.assertFalse(blocked, f"Hook chặn nhầm lệnh hợp lệ: {cmd!r} -> {reason}")
+        self.assertFalse(security_hook.check_file_edit_violation(".env.example")[0])
+        self.assertTrue(security_hook.check_file_edit_violation(".env.local")[0])
 
     def test_hook_cli_exits_2_on_evasion_and_0_on_valid_git(self):
         bad_payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": "git  commit -m x"}})

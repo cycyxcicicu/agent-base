@@ -1,0 +1,546 @@
+> **Loại: tham khảo.** Thuật ngữ gom từ mọi phần của tài liệu; không vào catalog (quá nhiều từ khóa làm lệch xếp hạng).
+
+# Thuật ngữ
+
+- `NhatKyThayDoi`
+- `No.`
+- `updated date`
+- `updated by`
+- `updated part`
+- `updated info`
+- `notes`
+- `=ROW()-1`
+- `Create new`
+- `Create Design file`
+- `Update`
+- `Ha Mai`
+- `Demoggook`, `Domeggook`
+- `Toktak`
+- `Content`
+- `apis`
+- `user`
+- `PJT_Definition`
+- `Item`
+- `Value`
+- `Project Start Date`
+- `StartDate`
+- `StartSprint`
+- `=B2`
+- `15.0`
+- `DauMucTaiLieuCanLam`
+- `LỰA CHỌN HẠNG MỤC THIẾT KẾ CẦN LÀM CHO EPIC/ USE-CASE/ USER-STORY/ PAGE/ FUNCTION/ SERVICE`
+- `STT`
+- `Tên Sheet`
+- `Nội dung cần Phân tích`
+- `PM, QAO, EPIC Leader`
+- `SEPG Head`
+- `Sử dụng (Yes/No)`
+- `Hiệu chỉnh so với mẫu (Yes/No)`
+- `Lý do thay đổi so với mẫu tài liệu gốc`
+- `Phê duyệt thay đổi (Yes/No)`
+- `Ghi chú`
+- `Chú thích`
+- `Component_Detail_Design`
+- `Function_RTM`
+- `Functions_Services_Detail_Desig`
+- `Yêu cầu nghiệp vụ`
+- `Luồng nghiệp vụ / Business Flow Diagram`
+- `Yêu cầu chức năng`
+- `Thiết kế tổng quan luồng chức năng (Functions Design)`
+- `Luồng thiết kế các màn hình làm việc của người dùng`
+- `Wire Frame`
+- `User-Story Map / Use-Case Diagram`
+- `Lựa chọn 1 - User-Story Map`
+- `Lựa chọn 2 - UseCase Diagram`
+- `Thiết kế hệ thống/ thành phần (System and/ or Components Design)`
+- `Component Diagram`
+- `System/ Deployment Diagram`
+- `Công nghệ sử dụng ở mỗi Layers`
+- `Công nghệ sử dụng trên mỗi layers`
+- `Các gói cần cài đặt`
+- `ma trận truy vế yêu cầu`
+- `Thiết kế chi tiết cho một cửa sổ/ service/ user-story/ Use-Case`
+- `Mô Use-Case`
+- `Lựa chọn 1 - Use-Case`
+- `Lựa chọn 2 - User-Story`
+- `Thiết kế giao diện`
+- `Mô Giao diện người dùng`
+- `Mô tả service`
+- `Diagram`
+- `Sequence Diagram (bỏ qua nếu đã đưa vào use-case)`
+- `ERD/ Biểu đồ lớp`
+- `Yêu cầu phi chức năng`
+- `Đánh giá tác động`
+- `Công nghệ sử dụng và yêu cầu cài đặt`
+- `II. Mục tiêu thiết kế chức năng hệ thống:`
+- `III. Mục tiêu thiết kế kiến trúc hệ thống:`
+- `News System`
+- `Content Provider`
+- `JSON,XML`
+- `CMS system`
+- `Home page`
+- `Detail article page`
+- `hottest articles`
+- `view ranking`
+- `like/ unlike/ comment`
+- `1000 requests/ second`
+- `high availability, scalable, failover`
+- `high security requirements`
+- `authentication and authorization`
+- `sensitive and prohibit data handling`
+- `Screen Design`
+- `ERD`
+- `Sequence diagram`
+- `High secure system`
+- `system architecture document`
+- `technology stack document`
+- `What and Why`
+- `monitoring, security, testing`
+- `CI/ CD`
+- `System Architect`
+- `System Architect Design`
+- `Migration/ Communication Solution (with Other systems)`
+- `Software Architect`
+- `Tổng quan thiết kế phần mềm`
+- `Architect Detail Design for a layer`
+- `Load balancer`
+- `F5`
+- `WebApps`
+- `NodeJS`
+- `ReactJS/ VueJS/ Angular`
+- `Jquery`
+- `JS MQTT`
+- `SocketJS, JavaScript Websockets client`
+- `Brokers`
+- `MQTT`
+- `WAS`
+- `Web As Service`
+- `Micro service`
+- `Python, Flash and/ or FastAPI`
+- `Rest API, JSON, SSL, HTTPS`
+- `Sorl`
+- `Lucense Search`
+- `OAuth 2, JWT`
+- `WebSocket`
+- `Authen and Security`
+- `Flash Framework - Security`
+- `Flash/ Fast API for Oauth 2`
+- `public and private key`
+- `Tokent`
+- `Salt password`
+- `Account Manager`
+- `Account management systems`
+- `Logging`
+- `FTP server`
+- `Elastic search`
+- `DataBases`
+- `Log Analize`
+- `attach, crawling data, errors, unclear data…`
+- `Message Queue`
+- `Rabbit MQ`
+- `Jobs`
+- `Batch Job servers`
+- `ShellScript`
+- `Spring batch`
+- `Hot Articles`
+- `Oracle`
+- `data warehouse`
+- `MongoDB`
+- `Redis`
+- `BigData (HDFS, Hbase, Hive, Spark)`
+- `Discovery and monitoring`
+- `AgoCD`
+- `CloudWatch`
+- `SchellScript`
+- `SSH`
+- `Service/ Function - No`
+- `Gói gần cài đặt`
+- `Mô tả/ Hướng dẫn/ File cài đặt`
+- `ELK`
+- `Socket`
+- `S3 Connection`
+- `Logstash`
+- `Kibana`
+- `Logger`
+- `BẢNG PHÂN RÃ CHỨC NĂNG VÀ ƯỚC LƯỢNG CHI PHÍ`
+- `Trong phạm vị` *(giữ nguyên lỗi chính tả gốc)*
+- `Ngoài phạm vi`
+- `Giả định`
+- `Đầu vào từ Stakeholders/ BA ...`
+- `WBS và Ước lượng thời gian xử lý`
+- `RACI`
+- `Objectives`
+- `No`
+- `Task `
+- `Notes/ Assumptions/ Description/ Result/ Links `
+- `Est (MH)`
+- `Est (MD)`
+- `Pre`
+- `Assignee`
+- `Start Date`
+- `Due Date`
+- `Duration`
+- `Status`
+- `PCT of Task Complete`
+- `Task Color`
+- `M`, `T`, `W`, `R`, `F`
+- `Cawling_1` *(giữ nguyên lỗi chính tả gốc)*
+- `Define Requirements`
+- `Mai Hà`, `Vũ`, `Đông`, `Linh`, `Nam`, `V.Phong`, `N.Phong`, `Hương`
+- `Cawling_1-1.1` *(giữ nguyên lỗi chính tả gốc)*
+- `Cawling_2` *(giữ nguyên lỗi chính tả gốc)*
+- `Cawling_2-2.1` *(giữ nguyên lỗi chính tả gốc)*
+- `Cài thiện performance cho các consummer khi xử lý dữ liệu từ queue để tăng tốc độ crawl data khi có llượng người dùng lớn, trành lỗi botlennake` *(giữ nguyên toàn bộ lỗi chính tả gốc)*
+- `Solution Design`
+- `WBS_1: áp dụng cùng chức năng html_ai_analize từ Craw Data using Virtual web sang Craw Data using Proxy and Libs; then build this module to libs for both modules` *(giữ nguyên lỗi chính tả gốc)*
+- `AWS (Amazon Web Services)`
+- `Scaling an Auto Scaling Group based on SQS`
+- `Scaling based on Amazon SQS`
+- `Celery Documentation`
+- `Celery Worker Guide - Autoscaling`
+- `Judoscale`
+- `Scaling Python Task Queues`
+- `K8S`
+- `Celery/RQ`
+- `Virtual web`
+- `Proxy and Libs`
+- `html_ai_analize`
+- `Ha`
+- `workday`
+- `vlookup`
+- `Cawling_2-2.2` *(giữ nguyên lỗi chính tả gốc)*
+- `Cawling_2-2.3` *(giữ nguyên lỗi chính tả gốc)*
+- `Cawling_3-3.1` *(giữ nguyên lỗi chính tả gốc)*
+- `WBS_2: Xây dựng riêng một module phân tích html bằng AI và khởi tạo thành một job độc lập, tăng tốc độ xử lý `
+- `WBS_3: hiệu chỉnh ,nâng cấp crawl data với trình duyệt, tools, ai ...` *(giữ nguyên khoảng trắng trước dấu phẩy và dấu 3 chấm)*
+- `Setup environment`
+- `Prepare repo for coding`
+- `html bằng AI`
+- `job độc lập`
+- `crawl data với trình duyệt, tools, ai ...`
+- `Tien`
+- `PJT_Definition!$B$3`
+- `Workday`
+- `Cawling_3-3.2` *(giữ nguyên lỗi chính tả gốc)*
+- `Cawling_4` *(giữ nguyên lỗi chính tả gốc)*
+- `setup local environment`
+- `Development`
+- `WBS_Planning`
+- `WBS_1.4.1`, `WBS_1.4.2`
+- `Cawling_3-3.2`, `Cawling_4-4.1` (nguyên văn lỗi chính tả chữ Crawling trong file gốc)
+- `POC project`, `repo chính`
+- `import package`
+- `Stragery` (nguyên văn lỗi chính tả Strategy trong ô C25)
+- `Strategy & adapter design patterns` (ô C27)
+- `Adapter Design Pattern`
+- `proxy`, `httpclient`, `request`
+- `VWB`, `API`, `Proxy + lib`
+- `Completed for Test Environment`
+- `Poxy & Libs` (nguyên văn lỗi chính tả Proxy trong ô B27)
+- `Workday`, `vlookup`, `ISBLANK`, `LEN`, `TRIM`
+- `WBS_1.4.3`, `WBS_1.4.4`, `WBS_1.4.5`
+- `Crawl data sử dụng Trình duyệt ảo` / `Trình Duyệt Ảo`
+- `Virtual Web Browser` (VWB)
+- `Proxy + Lib` / `Proxy và lib`
+- `Queue`
+- `job`
+- `mã lỗi trả về`
+- `độ dài trung bình của html`
+- `phân tích nội dung HTML của trang sản phẩm sử dụng AI`
+- `AI Analyzer`
+- `HTML`, `metadata`
+- `browser`, `HTTP client`, `logging`, `context`
+- `boundary cho thư viện`, `module độc lập`
+- `trùng lặp code`, `tái cấu trúc code`
+- `rủii ro` (nguyên văn lỗi chính tả chữ rủi ro trong ô C30)
+- `refeences code` (nguyên văn lỗi chính tả chữ reference code trong ô C30)
+- `trung lặp` (nguyên văn lỗi chính tả chữ trùng lặp trong ô C30)
+- `WBS_1.4.5`
+- `WBS_1.4.5.1`
+- `Cawling_4-4.2` (nguyên văn mã có lỗi chính tả `Cawling`)
+- `Version-2`
+- `Clone code`
+- `HTML analize sử dụng AI` (nguyên văn lỗi chính tả `HTML analize`)
+- `Crawl data với Virtualweb` / `Module Crawl Data sử dụng Virtual Web Browser`
+- `crawl data sử dụng Proxy + Lib` / `Crawl data sử dụng Proxy và lib` / `Crawl Data sử dung Proxy và lib`
+- `Chấp nhận trùng lặp code`
+- `rủii ro` (nguyên văn lỗi chính tả chữ rủi ro trong ô C31)
+- `Build và chạy thử code`
+- `Xây dựng lib rành riêng cho chức năng phân tích HTML với AI` (nguyên văn chữ `rành riêng` trong ô C33)
+- `Workday`, `vlookup`, `ISBLANK`, `LEN`, `TRIM`, `AND`
+- `WBS_1`
+- `WBS_1.4.5.2`, `WBS_1.4.5.2.1`
+- `Cawling_6-6.1.3` (nguyên văn mã tiền nhiệm có lỗi chính tả `Cawling`)
+- `Craw sử dụng Virtual Web` (nguyên văn lỗi chính tả `Craw` trong ô B35)
+- `Crawl Sử dụng Proxy + Lib`
+- `Virtual Web Browser`
+- `headless-crawler` / `repo headless-crawler` / `Headless Browser` / `Headless Crawler cũ`
+- `ProductExtraction`
+- `model riêng`
+- `biến môi trường của OpenAI`
+- `repo riêng`
+- `libs`, `refeences code` (nguyên văn lỗi chính tả `refeences code` trong ô B36, C35)
+- `html_ai_analyzer` (tên thư viện/repo lõi)
+- `OpenAICaller`
+- `core service`
+- `logging`
+- `exception`: `OpenAI`, `timeout`, `Parse`
+- `throw các exception`
+- `Actors_Peronas` *(nguyên văn tên sheet trong file gốc)*
+- `Avatar`
+- `Name`
+- `Description`
+- `Copy Avatar From Here →`
+- `Admin`
+- `Payment Manager`
+- `Basic User`
+- `Standard User`
+- `Free User ` *(nguyên văn có dấu cách ở cuối)*
+- `Cosmo Spencer`
+- `Lorem ipsum dolor sit amet, consectetur adipiscing elit`
+- `Fusce convallis nibh ac nibh imperdiet, vel congue quam aliquet`
+- `Mauris a ultrices lectus`
+- `Morbi et orci et quam dignissim iaculis`
+- `Nulla mi libero, auctor ut pellentesque vitae`
+- `Proin id eleifend lectus`
+- `MA TRẬN TRUY VẾT YÊU CẦU - RTM`
+- `REQUIREMENTS TRACEABILITY MATRIX FOR DESINGED FUNCTION` *(nguyên văn có từ "DESINGED")*
+- `Mã yêu cầu: P-06-002`
+- `Người thực hiện / EPIC Leader: XYZ`
+- `Layer`
+- `Requirement and Design Documents`
+- `Coding`
+- `Testing`
+- `1.0`, `2.0`, `3.0`, `4.0`, `5.0`, `No.`
+- `Yêu cầu`
+- `Description/ GitLab Project's link`
+- `Tham chiếu Business Requirement Docs  ⏎ (BRD Reference)`
+- `Tham chiếu Tài liệu đặc tả hoặc link đến Google Sheet  ⏎ (SRS Reference/ Sheet URL)`
+- `UI Reference`
+- `SS Reference`
+- `PS Reference`
+- `Code Reference`
+- `Unit Test Reference`
+- `Integration Test Reference`
+- `System Test Reference`
+- `User Acceptance Test Reference`
+- `Front - End `
+- `Domeme/ Speed Go`
+- `Authentication (SSO) using SessionID and verfirySessionID` *(nguyên văn "verfirySessionID")*
+- `Product list by Curent User` *(nguyên văn "Curent User")*
+- `Create content `
+- `Upload to SNS`
+- `History (created contents)`
+- `FE-Admin`
+- `FE-Multi Link`
+- `Backend - API`
+- `Create Content`
+- `Basic`
+- `Create Batch ID and Start Content Creation Progress`
+- `Check Content Creation Progress Status`
+- `Advance`
+- `Tools `
+- `Robots`
+- `test Too many connection`
+- `Create Content Robot`
+- `Coupang Crawl`
+- `Ali Express, Domeggook`
+- `Services/ Function/ Batchjob `
+- `Collect & preprocess data`
+- `OCR - Image Process (GPU - Internal)`
+- `OCR - Vision`
+- `Optimize product information`
+- `Create Blog`
+- `Create content for SNS (caption, Description, post's main content)`
+- `Voice Choice Google/ TypeCast`
+- `Create Video`
+- `Create Image`
+- `Create content for SNS (image)`
+- `Define main-string, color for Image`
+- `Create Images `
+- `Post Conent to SNS` *(nguyên văn "Post Conent to SNS")*
+- `NOTES:`
+- `Program Structure Specification`
+- `Mô tả Use-Case`
+- `TT`
+- `Tên Use-Case`
+- `Mô tả`
+- `Tên tác nhân chính`
+- `Tên tác nhân phụ`
+- `Tiền điều kiện`
+- `Mô tả trường hợp`
+- `Luồng chính (hoặc Sequence Diagram)`
+- `Luồng thay thế`
+- `Luồng ngoai lệ` *(nguyên văn thiếu dấu nặng)*
+- `Điều kiện sau khi hoàn thành `
+- `Mức độ cần thiết`
+- `Mức độ của UC`
+- `Phân loại`
+- `Xem danh sách học viên `
+- `Nhân viên phòng Đào tạo`, `Nhân viên Chăm sóc khách hàng`, `Nhân viên Hỗ trợ đào tạo`
+- `CBQLTV, BĐ`, `Quản lý gia hạn mượn tài liệu`
+- `As a [role], I want to [goal] so that [benefits].`
+- `Acceptance Criteria:`, `[Conditions of Satisfaction]`, `A/C:`
+- `Thiết kế giao diện `
+- `Mô Giao diện người dùng` *(nguyên văn thiếu chữ "tả")*
+- `Giao diện `
+- `Business Rules`
+- `Tìm kiếm nhanh`, `Download`, `In`, `Phân trang hiển thị`
+- `Add New`, `Delete`, `Tạo thông tin học viên mới`, `Xoá thông tin học viên`, `Chỉnh sửa thông tin học viên`
+- `Mô tả service`, `Services`
+- `AD`
+- `Hệ thống quản lý trung tâm anh văn`
+- `Service Đăng ký tài khoản`
+- `Service Cập nhập thông tin tài khoản`
+- `Service Đổi mật khẩu tài khoản`
+- `Service tìm kiếm tài khoản (tìm kiếm nhanh)`
+- `Service tìm kiếm tài khoản theo các thông tin chi tiết`
+- `Service 1 - Thông tin chi tiết tài khoản`
+- `REQUEST PARAM`, `PATHNAME`, `/quanlyhocvien/themmoihocvien`, `Method`, `POST`
+- `No`, `Param`, `Type`, `Duplicate`, `Mandatory`, `Sample value`, `Description`, `Remark`
+- `tenhocvien`, `gioitinh`, `ngaysinh`, `diachi`, `email`, `sodienthoai`, `khoahoc`
+- `REQUEST SAMPLE`
+- `RESPONSE FIELD`, `FORMAT`, `JSON`, `Item New`, `RESPONSE SAMPLE`
+- `Diagram`, `Sequence Diagram (bỏ qua nếu đã đưa vào use-case)`, `Sequence Diagram`, `Activities Diagram`, `ERD/ Biểu đồ lớp `
+- `Yêu cầu phi chức năng `, `Hiệu năng (Performance)`, `Bảo mật (Security)`, `Khả năng sử dụng (Usability)`, `Mã hoá dữ liệu `, `Xác thực giao dịch `, `Ngăn chặn đánh lừa giao dịch `, `Lưu nhật ký hệ thống `, `Brute-forc`
+- `Đánh giá tác động`, `Các cấu phần kích hoạt code `, `Source code:`, `● FE :`, `●BE:`, `Cấu phần thay đổi do yêu cầu phát triển?`
+- Source code, Library, Config/Environments, Assets, Infrastructure
+- Load balancer, F5, Hardware device for load-balancing
+- WebApps, NodeJS, ReactJS, VueJS, Angular, Jquery, JS MQTT, SocketJS, JavaScript Websockets client
+- Brokers, MQTT
+- WAS (Web As Service), Micro service, Rest API, JSON, SSL, HTTPS, Python, Flash [Flask], FastAPI, Logger, Sorl [Solr], Lucense Search [Lucene], OAuth 2, JWT, WebSocket
+- Authen and Security, Flash Framework - Security, Flash/ Fast API for Oauth 2, Tokent [Token], Salt password
+- Account Manager, Account management systems
+- Logging, FTP server, Elastic search, DataBases
+- Log Analize [Log Analyze], attach [attack], crawling data
+- Message Queue, Rabbit MQ, Jobs server
+- Jobs, Batch Job servers, ShellScript, Spring batch, schedule, real time, event listening
+- Hot Articles, data warehouse, Oracle, MongoDB, Semi-structured data, document database, Redis, BigData (HDFS, Hbase, Hive, Spark)
+- Discovery and monitoring, service alias, AgoCD [ArgoCD], CloudWatch, SchellScript, SSH
+- ELK, Socket, S3 Connection, Logstash, Kibana
+- Đa ngôn ngữ (i18n), 11 ngôn ngữ khác nhau
+- toktak.ai/K, toktak.ai/g, bản K, bản G
+- NodeVPN, giải IP
+- Payment, Toss, Paypal
+- i18n-UserJourney - Test Scenario.pdf
+- Site map
+- Test planing and Assignment [Test planning and Assignment]
+- Preconditioinal [Preconditional]
+- Admin Site, Template media, Caption, Mesage/ notif, Prompting, prompt samples, AI Genertor [AI Generator], Voice, Tone, intro/ Outtro, Background music, Captioon style [Caption style]
+- Clone Data, Logic Flow, nợ kỹ thuật
+- AI Generator, place-holder
+- Video Template, Crawl data, Shopee, transcription
+- Create Content, Tạo nhanh dùng AI, Custom
+- Generative AI, Explore tab, AI Created Tab
+- My Content, My Content _ Posted, My Content Temporary Storage, My Content Content_AI Content
+- Multi Link, Multilink_Edit Content, MultilinkEdit Style, Multilink_Edit Product
+- Follow Us, Service Guide Book
+- Notification
+- My Page, My Page_My Iinformation, M y Page _ Rate Plan, MyPage _ Social Channel - M anagement
+- Upload SNS, U pload S N S _U pload M edia
+- Tên cột và nhãn: `ID issues`, `ID testcase`, `Name`, `Summary`, `Step`, `Expected results`, `Trạng thái test`, `Trạng thái dev xử lý`, `Ghi chú`.
+- Trạng thái kiểm thử và xử lý: `Pass`, `Fail`, `Not run`, `Đã xong`.
+- Mã testcase và thành phần: `UAT_1`, `UAT_2.1`, `UAT_2.2`, `UAT_2.3`, `phần mềm kho`, `logo`, `đơn vị công tác`, `avatar`, `pop-up`, `Thông tin tài khoản`, `Đổi mật khẩu`, `Đơn vị quản lý`.
+- Thuật ngữ cấu trúc màn hình: `Screen ID`, `Screen Name`, `updated by`, `updated date`, `Wireframe`, `Feature Requirements`, `Related issues`, `Screen Items`, `Data Source`, `Event`, `No.`, `Item Name`, `Item Type`, `IOE`, `Required`, `Data Type`, `Digits`, `min`, `max`, `Default`, `Note`, `Key Item`, `Operation ID`, `Error/Success Message`.
+- Thành phần giao diện: `title dialog/ ダイアログタイトル`, `close_icon/ 閉じる_アイコン`, `mail address_box nhập/ メールアドレス_入力ボックス`, `quyền hạn_listbox/ 権限_リストボックス`, `cancel_link/ キャンセル_リンク`, `invite_button/ 招待_ボタン`.
+- Loại thành phần giao diện (Item Type): `Label`, `Textbox`, `Textarea`, `Button`, `Listbox`, `Combobox`, `RadioButton`, `CheckBox`, `Link`, `Table`, `Row`, `Calendar`, `ImageArea`, `window`, `dialog(modal)`, `Bottom Sheet`, `Snackbar`, `ドロワー`, `繰り返し(nested form)`, `CSVファイル`, `CSV項目`, `hidden field`, `Icon button`, `ファイル選択(dropZone)`, `Avatar`, `Badge`, `Chip`, `Tabs`, `Accordion`, `pagination`.
+- Kiểu dữ liệu (Data Type): `全角半角`, `全角半角記号`, `全角`, `全角数値`, `全角英`, `全角英数`, `半角`, `半角数値`, `半角英`, `半角英数`, `半角英数記号`, `整数`, `少数点数`, `電話番号`, `郵便番号`, `金額`, `URL`, `時刻 HH:mm`, `日付 yyyy/MM/dd `, `日付＋曜日 yyyy/MM/dd （曜日）`, `日付＋時刻 yyyy/MM/dd HH:mm`, `パスワード`, `メールアドレス`.
+- Mã màn hình và API: `SE2-2-1`, `SE2-1_Quản lý account/ アカウント管理`, `CM-SR-010_đăng ký mới` / `CM-SR-010_新規登録`, `API-CA-010_Đăng ký account doanh nghiệp` / `API-CA-010_企業アカウント登録`, `[POST]/users`.
+- Key dữ liệu và Role: `email`, `role`, `status`, `manager` (`企業管理者`), `personnel` (`採用担当者`), `staff` (`メンバー`).
+- Trạng thái người dùng và giao diện: `Active`, `Inactive`, `Error`, `送信失敗(not_invited)`, `認証待ち(invited)`, `Left side Snackbar： Error`, `Left side Snackbar： Success`.
+- Câu thông báo: `招待の送信に失敗しました。`, `招待を送信しました。`, `メールアドレス形式で入力してください`.
+- Nhánh và lỗi nghiệp vụ: `4-2`, `Lỗi gửi mail invite`, `招待メール送信エラー`, `Tạo account`, `Accountを作成する`.
+- Tên trường và trạng thái tài khoản: `loại tình trạng đăng ký user (Status)`, `ユーザー登録状況種類(status)`, `送信失敗(not_invited)`, `status`.
+- Thao tác gửi mail và liên kết: `gửi mail`, `mail`, `URL`, `CM-SR-010_đăng ký mới`, `CM-SR-010_新規登録`.
+- Điều hướng màn hình: `Di chuyển tới màn [SE2-1_quản lý account]`, `[SE2-1_アカウント管理]へ遷移する`, `SE2-1_quản lý account`, `SE2-1_アカウント管理`.
+- Thông báo lỗi và UI: `hiển thị message lỗi`, `Error messageを表示`, `招待の送信に失敗しました。`, `  đã gửi invite thất bại`, `Left side Snackbar： Error`, `Snackbar`.
+- Cấu trúc mục lưu ý: `Notices`, `No`, `Contents`, `Note`.
+- `DauMucTaiLieuCanLam`, `Layer H - Phần mềm tác nghiệp`, `CSDLQGTSC`, `QLTSC`, `Data Ware-House`, `ESB/ETL`, `SSO`, `Staging Data`, `Staging Area`, `SAN`.
+- `QTHT`, `QTĐV`, `LĐ-BTC`, `CBNV-BTC`, `CBNV đơn vị cấp 1`, `CBNV đơn vị cấp 2`, `CBNV đơn vị cấp 3`, `CBNV đơn vị cấp 4`, `LĐ đơn vị cấp 1`, `LĐ đơn vị cấp 2`, `LĐ đơn vị cấp 3`, `LĐ đơn vị cấp 4`, `HT SSO`, `NSD`.
+- `Software Architect`, `POC/POT`, `Acid/cap Theorem`, `MVCC`, `Spark Handoop Hive`, `Mule Soft/ Run Scope`, `Microservice userManager`, `SimpleCORSFilter`, `AuthorizationServerEndpointsConfigurer`, `ClientDetailsServiceConfigurer`, `ResourceServerSecurityConfigurer`.
+- `Component_Detail_Design`, `Model`, `ViewModel`, `View`, `Data Biding`, `Commands`, `Binding`, `Messages To/From other ViewModels`, `Window/UserControl`, `data model`.
+- `Chương trình`, `Dự án`, `Tác vụ`, `Tiểu tác vụ`, `Gói công việc`, `Mức độ nỗ lực`.
+- `Packages`, `Package nhỏ`, `Modules`.
+- `Steps to prepare`, `User Need`, `Epic`, `User story`, `Tasks`, `Acceptance criteria`.
+- `Trục tích hợp`, `Kho cơ sở dữ liệu`, `Quản lý danh mục`, `Nghiệp vụ 01`, `Nghiệp vụ N`, `Danh mục dùng chung`, `Phần mềm nghiệp vụ 01`, `Phần mềm nghiệp vụ N`.
+- `Work breakdown structure`, `Activities`, `Phase or Deliverable`, `Work package`.
+- `Business Analysis`, `Logic Analysis`, `System Analysis`, `UI/UX`.
+- Tiếng Anh**: `Web browser`, `Mobile app`, `WAF`, `WAS`, `Action log and/or`, `Layer 01`, `Layer 02`, `Layer 03`, `Application Components`, `Package`, `View`, `ViewModel`, `Model Business Logic and Data`, `Proxy`, `Auditer`, `Decype`, `Monitoring`, `health Message`, `MQTT Broker`, `Verify Token`, `Business Service`, `OTP`, `OCR`, `QA`, `Data`, `Message Queue`, `Bank APIs`, `Business Job/Tool`, `Subscriber`, `Logging`, `Log Data`, `Log Analysis`, `invoice`, `Result`, `Request`, `Verify`, `Configuration`, `WebSecurityConfig`, `globalUserDetails`, `passwordEncoder`, `authenticationManagerBean`, `configure`, `HttpSecurity`, `WebSecurity`, `AuthenticationServerConfiguration`, `resourceId`, `accessTokenValiditySeconds`, `authenticationManager`, `AuthorizationServerEndpointsConfigurer`, `endpoints`, `accessTokenConverter`, `ClientDetailsServiceConfigurer`, `clients`, `AuthorizationServerSecurityConfigurer`, `oauthServer`, `ResourceServerConfiguration`, `ROOT_PATTERN`, `ResourceServerSecurityConfigurer`, `resources`, `AppUserDetailService`, `Service`, `restCall`, `userDetails`, `loadUserByUsername`, `buildUserForAuthentication`, `getUserAuthority`, `UserAuthentication`, `AppPasswordEncoder`, `SimpleCORSFilter`, `doFilter`, `init`, `destroy`, `CallRestTemplate`, `resourceBundle`, `restTemplate`, `USER_MANAGER`, `ROLE_MANAGER`, `callServiceUrl`, `getAllRecords`, `getRecordById`, `postForSave`, `deleteObject`, `postForEntity`, `Spring Security 5`, `Client Server`, `Login request`, `MicroService userManager`, `Collect & preprocess data`, `Product's Data`, `OCR - Image Process (GPU - Internal)`, `OCR - Vision`, `Google-Vision OCR`, `Optimize product information`, `Product's optimized info`, `Create content for SNS (Image)`, `Define Main-String, color for Image`, `Create Images`, `Images`, `Create Blog`, `Content`, `Create content for SNS (Caption, description, post's main content)`, `Voice Choice Google/ TypeCast`, `voices`, `Create Video`, `Video`, `Post Conent to SNS`, `customerId`, `fullName`, `address`, `phone`, `image`, `userName`, `password`, `customer`, `admin`, `manager`, `HTTPS`, `domain/rest/accounts/register`, `Port`, `Method`, `Post`, `Rest & JSON`, `AD Server`, `ECMS Web Server`, `Decision`, `Yes`, `No`, `Loopback`.
+- Tiếng Việt** (kể cả lỗi chính tả trong ảnh): `Thông tin cá nhân`, `Chuyển/ Rút Tiền`, `Lịch sử giao dịch`, `Thực hiện Bán`, `Thực hiện Mua`, `Quét QR code`, `Thông tin cá nhân/ ví cá nhân`, `Quét máy thanh toán tại quầy`, `Xác nhận đơn`, `Chuyển tiền thanh toán`, `Thanh toán trên web bán hàng`, `Thanh toán online`, `Hủy đơn hàng`, `Package: Lịch sử giao dịch`, `Thanh toán`, `Quét QR`, `Hóa đơn`, `Hóa đơn mua hàng`, `Nhập OTP`, `Xác nhận Mã Pin`, `Đọc QR Code`, `Ví khởi tạo mã OTP cho thanh toán`, `Xác nhận OTP`, `Thanh toán hóa đơn mua hàng`, `Yêu cầu thanh toán`, `Kết quả thanh toán`, `Giao tiếp với ngân hàng`, `Đăng ký UserDetailService bean`, `Đăng ký passwordEncoder bean`, `nạp UserDetailService bean`, `nạp passwordEncoder bean`, `Service Đăng ký tài khoản`, `Service Cập nhật thông tin tài khoản`, `Service Đổi mật khẩu tài khoản`, `Service Xoá tài khoản`, `Service tìm kiếm tài khoản (tìm kiếm nhanh)`, `Service tìm kiếm tài khoản theo các thông tin chi tiết`, `Tên sơ đồ:...`, `Marketing khoá sát thị trường để đưa yêu cầu bài toán đào tạo, nhu cầu đào tạo/ học tập`, `Tổng hợp nhu cầu`, `Marketing đi khảo sát lại nhu cầu/ đánh giá của thị trường`, `Xây dựng khung chương trình đào tạo`, `Xây dựng giáo trình chi tiết cho giảng viên, học liệu/ bài tập cho học viên, đề kiểm tra, bài test đầu vào, bài thi đầu ra ....`, `Xây dựng chương trình marketing, tiếp cận và tìm kiếm khách hàng`, `Tập danh sách khách hàng tiềm năng (thu thập qua marketing hoặc mua dữ liệu)`, `Phân bổ dữ liệu cho các trung tâm đào tạo/ cán bộ chăm sóc khách hàng`, `Cập nhật thông tin chăm sóc khách hàng và phân loại khách hàng`, `Cập nhật dữ liệu`, `Với ứng viên/ khách hàng tiến hành mua hàng/ đăng ký học thì xếp lịch kiểm tra đầu vào`, `Học viên cũ đăng ký học tiếp các khoá nâng cao hơn`, `Xếp lịch làm bài test`, `Học viên vãng lai đến đăng ký lớp học`, `Quản lý giảng viên, trợ giảng`, `Xếp lớp`, `Cập nhật kết quả thi`, `Lập lịch học cho lớp và chọn giảng viên phù hợp`, `Mở lớp học`, `Lớp dự kiến mở`, `Thông tin lớp học : - Lớp của khóa học nào - Giảng viên/ trợ giảng - Danh sách học viên - Lịch học - Tài liệu học của lớp`, `Đăng ký đổi lịch học, học bù`, `Cập nhật tài liệu cho lớp (tài liệu tham khảo, bài tập, thực hành ...)`, `Quản lý học viên`, `Bảo lưu`, `Đăng ký bảo lưu`, `Duyệt yêu cầu bảo lưu`, `Đồng ý`, `Quản lý lớp, điểm danh các buổi học, đánh giá giảng viên/ trợ giảng, đánh giá học viên`, `Lập danh sách tài liệu cần mua, xây dựng đề cho vào thư viện`, `Lập yêu cầu mua sắm`, `Lập kế hoạch mua sắm`, `Xin báo giá các nhà cung cấp`, `Lựa chọn nhà cung cấp/ nhà in`, `Mua sắm (lập hợp đồng và mua)`, `Nhập kho`, `Phiếu nhập kho`, `Thông tin kho sách, tài liệu thư viện`, `Học viên/ giảng viên tra cứu tài liệu muốn mượn`, `Đăng ký mượn`, `Lập phiếu mượn`, `Xuất kho mượn hồ sơ`, `Phiếu mượn hồ sơ/ xuất kho mượn`, `Xin gia hạn trả tài liệu`, `Duyệt`, `Đồng ý gia hạn mượn tài liệu`, `Trả tài liệu`, `Cập nhật trạng thái tài liệu mang trả`, `Có phải bồi thường không?`, `Sách có mất không?`, `Lập phiếu thanh toán/ bồi thường`, `Mua sách`, `Phiếu/ hoá đơn bán sách`, `Lập kế hoạch kiểm kê tài liệu trong kho / thư viện`, `Kiểm kê hồ sơ tài liệu`, `Biên bản kiểm kê tài liệu`, `Lập kế hoạch tiêu huỷ/ xử lý tài liệu`, `Thực hiện tiêu huỷ/ xử lý tài liệu/ dữ liệu sau kiểm kê`, `Xuất kho cho tiêu huỷ tài liệu`, `Báo cáo nhập`, `Báo cáo Xuất`, `Báo cáo Tồn`, `Báo cáo kiểm kê`, `Báo cáo tiêu huỷ/ xử lý sau kiểm kê`, `Báo cáo mượn`, `Báo cáo trả`, `Báo cáo quá hạn trả`.
+- Tiếng Anh**: `Pool`, `Start`, `End`, `use`, `User`, `Internet/ LAN/ WAN`, `FireWall`, `Proxy Server (Loadbalancing)`, `AD Server`, `Cache Server`, `Web Server 1`, `Web Server 2`, `Web Server 3`, `FTP Server`, `DB Server`, `Replication`, `Cluster`, `WAN/ Internet`, `Proxy`, `Staging Servers`, `ETL Server`, `SAN`, `Switch`, `Not logged in`, `Press All filter`, `Applied Filter / CREATE BUTTON`, `Preview Sample`, `Use Sample Prompt`, `Exceed Limit!`, `Input Prompt`, `Select Draft`, `Generating State`, `Fail flow`, `Success flow`, `1:1`, `16:9`, `9:16`, `Upload`, `Asset Manager`, `Microsoft Excel Worksheet`.
+- Tiếng Việt**: `Phòng Marketing`, `Phòng Chuyên môn/ Đào tạo`, `Thư viện`, `Kế toán`, `Quy trình Khảo sát thị trường để lập khoá học theo nhu cầu thị trường`, `Quy trình Marketing quảng bá khoá học`, `Quy trình chăm sóc khách hàng`, `Quy trình xây dựng chương trình đào tạo`, `Quy trình mở lớp học`, `Quy trình quản lý lớp học`, `Bài kiểm tra cuối khoá`, `Quy trình quản lý thư viện tài liệu`, `Quản lý chi phí lớp học`, `Quản lý thông tin người dùng`, `Quản lý tài khoản`, `Quản lý nhóm người dùng`, `Quản lý danh sách chức năng trên hệ thống`, `Quản lý phân quyền người dùng/ nhóm người dùng trên chức năng của hệ thống`, `Đăng nhập hệ thống`, `Cập nhật thông tin cá nhân`, `Quản lý học viên`, `QL DS học viên`, `Bảo lưu học viên`, `Chuyển đổi trạng thái học viên`, `Xếp lớp cho học viên`, `Lịch sử/quá trình học`, `Xem đánh giá của học viên`, `Quản lý giáo viên - trợ giảng`, `QL DS giáo viên, trợ giảng`, `Xem trạng thái giáo viên, trợ giảng`, `Xếp lớp cho giáo viên, trợ giảng`, `Lịch dạy của giáo viên/ trợ giảng`, `Đánh giá của giáo viên, trợ giảng`, `Quản lý chương trình học`, `QL Danh sách chương trình học`, `QL Danh sách các lớp theo chương trình học`, `QL Danh sách nội dung, tài liệu đào tạo`, `Quản lý chương trình marketing/ khuyến mại`, `Thêm mới`, `Sửa`, `Xóa`, `Phiếu/ mã giảm giá theo chương trình marketing`, `Đăng ký học`, `Danh sách đăng ký học/ học viên tiềm năng`, `Xếp lớp`, `Cập nhật thông tin tư vấn`, `Tổ chức kiểm tra đánh giá`, `Quản lý lớp học`, `QL danh sách lớp học`, `Thông tin chi tiết lớp học`, `Xem thông tin chung`, `Xem danh sách học viên`, `Xem danh sách giảng viên/trợ giảng đã tham gia dạy`, `Xem thời khoá biểu / lịch học của lớp`, `Danh sách tài liệu cho giảng viên`, `Danh sách học liệu cho học viên`, `Xem đánh giá`, `Quản lý lịch dạy và học`, `QL lịch dạy cho giáo viên`, `QL lịch học cho học viên`, `QL lịch dạy cho trợ giảng`, `Quản lý tài liệu, sách tham khảo cho các lớp`, `QL DS tài liệu, sách tham khảo cho các lớp`, `Tải tài liệu đào tạo`, `Gửi tài liệu cho giáo viên, trợ giảng`, `Quản lý kho tài liệu, sách tham khảo`, `Nhập nguồn tài liệu`, `Xuất kho`, `Kiểm kê`, `Quản lý thư viện tài liệu`, `Quản lí độc giả`, `Quản lí kho sách`, `Tra cứu tài liệu`, `Đăng kí mượn tài liệu`, `Trả tài liệu`, `Đăng kí gia hạn mượn tài liệu`, `Quản lí thống kê`, `Quản lý chi phí`, `Phân loại tài sản`, `Quản lý tài sản`, `Quản lý danh sách phòng học`, `Quản lý tài sản lớp học`, `Quản lý học phí thu được`, `Quản lý chi phí giảng viên`, `Tính toán chi phí`, `Người dùng nội bộ`, `Người dùng bên ngoài`, `Máy chủ PM`, `Thiết bị cân bằng tải`, `Cụm máy chủ Ứng dụng`, `Máy chủ đồng bộ số liệu`, `Các phần mềm nghiệp vụ khác`, `Máy chủ CSDL`.
+- Tiếng Anh: `Context`, `Stakeholder 1`, `Stakeholder 2`, `Stakeholder 3`, `Need 1`, `Solution1`, `Solution2`, `User story1`, `Software Architect`, `Architectural Pattern and Characteristics`, `Microservice`, `Master Slave`, `Publisher Subscriber`, `Layered`, `Event Driven`, `Sharding/Caching`, `Important Skills`, `Technology, Architecture and Design`, `Decision (POC/POT)`, `Leadership / Mentorship`, `Problem Solving / Critical Thinking`, `Estimate and Evaluation`, `Collaboration, Strategy`, `Communication and Negotiation`, `Operational Knowledge`, `Container / Orchestration`, `Cloud Provider`, `Infrastructure as a code`, `Distributed Systems`, `CI-CD`, `Cloud Design Principal`, `Serverless`, `LB/CDN/Gateway`, `Design Principal and Pattern`, `Acid/cap Theorem`, `OOPS/GOF/Actors/MVCC`, `Domain Driven/TDD`, `Clean Code`, `Tools`, `GIT Maven SBT Findbugs`, `Confluent (Jira, Wiki)`, `Sonar Jenkins`, `Jvisual VM Jmeter Postman`, `Splunk/ Data Dog/ ELK`, `API and Integration`, `REST/SOAP/GraphQL`, `Mule Soft/ Run Scope`, `Messaging Queue`, `Data and Analytics`, `SQL Database`, `Nosql Database`, `Spark Handoop Hive`, `Streaming (flink, Spark, akka)`, `Data Science`, `Security`, `MFS/oAUTH/Open Connect`, `TLS (Trust Store, Key Store)`, `JWT`, `Encryption`, `Credential Management`, `Sub Section`, `User`, `Admin`, `CXO`, `Extends`, `Use`, `Login`.
+- Tiếng Việt (kể cả lỗi chính tả trong ảnh): `Hệ thống ....`, `Quản trị hệ thống`, `Quản lý tài khoản`, `Tạo mới tài khoản cho người dùng`, `Quản lý thông tin người dùng`, `Danh sách người dùng (tìm kiếm và xem kết quả tìm kiếm)`, `Xem chi tiết thông tin người dùng`, `Xem các nhóm mà người dùng được gán vào`, `Xoá nhóm khỏi người dùng hiện tại`, `Thêm/ sửa thông tin người dùng`, `Sửa thôgn tin người dùng`, `Thêm thông tin người dùng`, `Xoá người dùng`, `Quản lý nhóm người dùng`, `Danh sách nhóm người dùng tìm kiếm và xem kết quả tìm kiếm)`, `Thêm/ sửa nhóm người dùng`, `Sửa thôgn tin nhóm người dùng`, `Thêm nhóm người dùng`, `Xoá nhóm người dùng`, `Thêm người dùng vào nhóm`, `Xem danh sách người dùng thuộc nhóm`, `Xoá người dùng khỏi nhóm`, `Xem danh sách các nhóm đã được tạo, tìm kiếm nhóm theo tiêu chí`, `Tạo nhóm người dùng`, `Sửa nhóm người dùng`, `Tìm các tài khoản người dùng đang được đưa vào một nhóm`, `Thêm người dùng vào nhóm người dùng cụ thể`, `Xoá người dùng khỏi một nhóm nào đó`, `Liệt kê các nhóm đã được gán cho một tài khoản`.
+- Thuật ngữ kiến trúc và luồng (kể cả lỗi chính tả trong ảnh gốc):
+- `URL`
+- `In list Url support?` / `In list url support`
+- `API` / `Using API`
+- `Proxy + Lib` / `Proxy +Lib`
+- `Scaper Anything` (lỗi chính tả từ gốc, chuẩn là Scraper)
+- `Call Virtual Web`
+- `Comsumer/Job Processing crawl data` (lỗi chính tả từ gốc, chuẩn là Consumer)
+- `Producer`
+- `Receive message`
+- `<<Library>> html_ai_analyze`
+- `Has Structure` / `Has struture?` (lỗi chính tả từ gốc, chuẩn là structure)
+- `Parse HTML`
+- `Is succes` (lỗi chính tả từ gốc, chuẩn là success)
+- `Error`
+- `Check status`
+- `State`
+- `Success`
+- `Fail`
+- `Result Manager` / `Result manager`
+- `Redis` / `Pooling redis` / `Polling redis` (hình 1 ghi Pooling, hình 2-3 ghi Polling)
+- `Payload message has:`
+- `+Batch id`
+- `+ Method Crawling`
+- `+ HTML Content`
+- `Manage Browser & tool`
+- `Browser pool`
+- `Manage Scenarios:`
+- `- Behaviors`
+- `- User FingerPrinter`
+- `Manage Consumer/ Workers`
+- `Personas`, `Name`, `Age`, `Work`, `Location`, `Bio`, `Adjectives`, `Descriptors`, `Quotes`, `Motivations`, `Goals`, `Frustrations`, `Interests`.
+- Tên sheet gốc: `Actors_Peronas`.
+- `Category`, `Article`, `Comment`, `LikeComment`, `LikeArticle`, `User`, `UserGroup`, `Authorization`, `Source`
+- `Danh sách Học Viên`, `TÌM KIẾM NHANH`, `TÌM KIẾM NÂNG CAO`, `Nhập từ khóa tìm kiếm...`, `Tìm kiếm`, `Tìm kiếm nâng cao`, `Tìm kiếm nhanh`
+- `[ ] All`, `ID`, `Họ và Tên`, `Ngày Sinh`, `Địa chỉ`, `Số điện thoại`, `#`, `Add new (+)`, `Delete`, `Số dòng/ trang:`
+- `Mã học viên :`, `Họ và tên :`, `Tỉnh/ Thành phố :`, `Chọn Tỉnh/ Thành phố`, `TP Hà Nội`, `TP Hồ Chí Minh`, `Đà Nẵng`, `Quận/ Huyện:`, `Xã/ Phường:`, `Phone:`
+- `November 2015`, `SUN`, `MON`, `TUE`, `WED`, `THU`, `FRI`, `SAT`
+- `NguoiDung`, `ChamCong`, `DanhGiaTrongBuoiHoc`, `LopHocHocVien`, `TinhTrangHocVienLopHoc`, `Lophoc`, `Lichdayhoc`, `LophocTrogiang`, `LophocGiaoVien`, `DanhSachUngVien`, `XepLop`, `TuVanKhachHang`, `DangKyTest`, `BaiKiemTraDauVao`, `DeKiemTraDauVao`, `KhoaHoc`, `Chuongtrinhhoc`, `ChuongTrinhHocSach`, `NoiDung/TailieuLophocChuongtrinhhoc`
+- `Batch ID`, `Log 1`, `Log 2`, `L 3`, `L 4`, `L 9`, `LS` / `L 5`, `L 7`, `Xâu chuỗi log theo product: BatchID`
+- `EMPLOYEE`, `Employee_ID`, `Employee_Name`, `Address`, `Skill`, `Date_Employed`, `Years_Employed`
+- `Thuộc tính đơn trị`, `Thuộc tính đa trị`, `Thuộc tính chứa`, `Thuộc tính dẫn xuất`
+- `Customer_2`, `Create Content (basic)`, `Controller`, `CreateContent-Steps`, `Redis Cache`, `Web-Socket/ Notification`, `MySQL`, `Excel - Coupang URL`, `LogAnalysis Service`, `SlackChannel`, `LogFiles`, `Log Shipper`
+- `Get Demoggook and AliExpress URL (one for each sites)`, `Random from DB: 01 Demoggook URL, 01 AliExpress URL`, `Get unUsed Coupang URL`, `New CoupangURL`
+- `LOOP: create content for 3 links (Demoggook, Ali Express, Coupang)`
+- `Send URL, register a BachID`, `Create BachID`, `Batch ID`, `URL, request to create content`, `get request`, `URL`, `Execute 8 steps to create content`, `Update Progress`, `Update Progress's log (for each steps)`, `Get LogData`, `Get Progress Status based on BatchID`, `Create Content Progress status`, `send LogFiles`, `Update Results Message`
+- `Content Creation falses`, `Analize Logs based on BatchID`, `Logs`, `Prepare message for false create content request`, `Send message to Slack channel with : Analize Logs based on BatchID`
+- `Người dùng`, `System`, `Chọn mục QL Học viên`, `Gửi lệnh`, `Trả dữ liệu`, `Hiển thị danh sách Học viên`, `Chọn mục tìm kiếm học viên`, `Gửi form tìm kiếm`, `Gửi trả form cho người dùng`, `Nhập thông tin tìm kiếm theo form`, `Kiểm tra thông tin hợp lệ, truy vấn dữ liệu`, `Không hợp lệ`, `Kết thúc tìm kiếm`, `Hiển thị kết quả`, `Điều chỉnh số bản thông tin học viên hiển thị`, `Thao tác chuyển đổi trang hiển thị`
+- `ECMS Web Server`, `AD Server`, `Service Đăng ký tài khoản`, `Service Cập nhật thông tin tài khoản`, `Service Đổi mật khẩu tài khoản`, `Service Xoá tài khoản`, `Service tìm kiếm tài khoản (tìm kiếm nhanh)`, `Service tìm kiếm tài khoản theo các thông tin chi tiết`
+- `HTTPS: domain/rest/accounts/register`, `Port: 443`, `Method: Post`, `Rest & JSON`
+- `customerId`, `fullName`, `address`, `phone`, `image`, `userName`, `password`, `customer`, `admin`, `manager`
+- `Bài toán thực tế`, `Mô hình thực thể ER`, `Mô hình CSDL Quan hệ`, `Database`
+- `NodeVPN`, `đổi IP cho K và G`, `Đổi IP và login`, `Chọn ngôn ngữ làm việc`
+- `Video Template`, `prompts`, `tạo content`, `Ngôn ngữ hiển thị trên template (image,video, blogs)`, `Ngôn ngữ (text, voice) được tạo ra trong thành phẩm (image,video, blogs)`
+- `AI Generator`, `promt`, `place holder trong prompting`, `Trang Admin quản lý các message`, `check: voices, message, setting cho templates`, `Data lấy ra phải theo đúng ngôn ngữ`
+- `i18n`, `Kiểm tra 8 ngôn ngữ đã dịch hết chưa`, `sử dụng excel, module quản lý ngôn ngữ`, `Dịch đủ`, `Qua file excel`, `qua form quản lý ngôn ngữ`, `Title , message ... genereate bằng excel và AI : Tiếng Anh và Việt đã đảm bảo dịch đủ hết các thành phần?`
+- `Dịch đúng`, `Dịch đúng tiếng bản xứ`, `Cancel`, `Giao diện không lỗi`, `Kiểm tra từng giao diện`
+- `Sửa bản dịch cho đẹp UI`, `Tìm text theo chiều dài (nếu quá fixed size )`, `Dùng AI/ ChatGPT để dịch theo nghĩa ngắn hơn`, `Mỗi ngôn ngữ làm với màn Home, chụp màn hình rồi gửi ChatGPT để kiểm tra`, `done cho 11 ngôn ngữ`
+- `Payment`, `Các gói payment theo ngôn ngữ`, `Payment đúng theo khu vực:`, `K --> toss`, `G --> Paypal`, `Trang mô tả payment đúng ngôn ngữ`, `Message gửi về sau thanh toán`
+- `Publish Page`, `Kiểm tra IP của user`, `Global IP`, `Korea IP`, `Hiển thị router basePath theo IP:`, `Korea IP: /k`, `Global Ip: /g`, `Load Localizing`
+- `Login`, `Đăng nhập qua SSO / Google hoặc Facebook`, `Kiểm tra country của tài khoản đã đăng ký`, `Korea user`, `Global user`, `Hiển thị router basePath / theo Country user:`
+- `Payment Korea`, `Payment Global`, `Payment Package`, `Collaborate`, `Draft first version`, `Submit`
+- `Phase 3`, `Deliver`, `Print / email`, `Publish`
+- `Phase 4`, `Store / Archive`, `Active or inactive`, `Retention`, `Removal`
+- `Site Map`, `0. Home Page`, `0.0 Home Page`, `0.2 Sign In/Sign Up`, `1. Create Content`, `1.0 Custom Content (PopUp)`, `1.1 Choose Template`, `1.1 AI Face & Scripts`, `1.1 Choose Video Option`, `1.2 Creating Content`, `1.3 Content Created`, `1.4 Upload Content`, `0-1. Generative AI`, `0.1 Explore Tab`, `AI Created Tab`, `2. My Content`, `2.1 My Content_Posted`, `2.2 My Content_Temporary Storage`, `2.3 My Content_AI Created`, `3. Multilink`, `3.1 Multilink`, `3.2 Multilink_Edit Content`, `3.3 Multilink_Edit Style`, `3.4 Multilink_Edit Product`, `4. Follow Us`, `4.1 Follow Us`, `5. Service Guidebook`, `5.1 Service Guidebook`, `6. Payment`, `6.1 Pricing_Personal`, `6.2 Pricing_Business`, `7. Customer Service`, `7.1 Customer Service`, `8. Notification`, `8.1 Notification`, `9. My Page`, `9.1 My Page_My Information`, `9.2 My Page_Data Plan`, `9.3 My Page_Social Channel Management`, `10. Upload SNS`, `10.1 Upload SNS_Upload Media`, `10.2 Upload SNS_Upload Media`
+- Mã định danh và hệ thống:** `SE2-2-1`, `SE2-1_quản lý account`, `SE2-1_アカウント管理`, `CM-SR-010_đăng ký mới`, `CM-SR-010_新規登録`, `API-CA-010_Đăng ký account doanh nghiệp`, `API-CA-010_企業アカウント登録`, `[POST]/users`.
+- Thành phần giao diện và điều khiển:** `title dialog`, `ダイアログタイトル`, `close_icon`, `閉じる_アイコン`, `mail address_box nhập`, `メールアドレス_入力ボックス`, `quyền hạn_listbox`, `権限_リストボックス`, `cancel_link`, `キャンセル_リンク`, `invite_button`, `招待_ボタン`, `Left side Snackbar`, `Snackbar： Success`, `Snackbar： Error`, `Helper text`, `Floating label`, `Outlined box`.
+- Trạng thái điều khiển:** `Inactive`, `Active`, `Error`, `IOE`, `Required: ◯`, `Digits min/max`.
+- Thông điệp hệ thống:** `招待を送信しました。`, `招待の送信に失敗しました。`, `メールアドレス形式で入力してください`, `エラーコード:1023`.
+- Vai trò và quyền hạn (Role):** `manager` (`企業管理者`), `personnel` (`採用担当者`), `staff` (`メンバー`).
+- Trạng thái tài khoản và người dùng:** `ユーザー登録状況種類(status)`, `送信失敗(not_invited)`, `認証待ち(invited)`.
+- Dữ liệu tổ chức và nhân sự trên ảnh:** `Legaseed`, `legaseed.co.jp`, `j.kawakami@legaseed.co.jp`, `川上 次郎`, `Katsuya`.
+- Cấu trúc cây Menu:** `設定`, `個人設定` (`プロフィール`, `パスワード`, `通知`, `外部サービス連携`), `メッセージ` (`送信履歴`, `メッセージテンプレート`, `自社資料URL`, `変数管理`), `プロジェクト管理` (`プロジェクト`), `企業設定` (`企業情報`, `アカウント管理`, `アーカイブ`).

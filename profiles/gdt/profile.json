@@ -1,0 +1,7 @@
+{
+  "name": "gdt",
+  "description": "Profile nghiệp vụ cho gdt-workspace (accounting-service, Liquibase, TestLink, vẽ sơ đồ GDT)",
+  "skill_suffix": "-gdt",
+  "skills_dir": "skills",
+  "registry": "skills.md"
+}

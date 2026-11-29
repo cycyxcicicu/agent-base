@@ -40,4 +40,4 @@ Mỗi Ca Sử Dụng được phân rã thành:
 - **Main Success Scenario (Happy Path):** Luồng hoàn hảo xuyên suốt từ đầu đến cuối.
 - **Alternative Flows:** Các luồng rẽ nhánh hợp lệ.
 - **Exception Flows:** Các luồng xử lý lỗi/ngoại lệ.
-$$\text{Số ca} = 1 \text{ (Golden Thread)} + \sum (\text{Alternative}) + \sum (\text{Exception})$$
+$$\text{Số ca} = 1 \text{ (Happy path)} + \sum (\text{Alternative}) + \sum (\text{Exception})$$

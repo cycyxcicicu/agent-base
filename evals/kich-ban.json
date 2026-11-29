@@ -1,0 +1,381 @@
+[
+  {
+    "id": "KB-01",
+    "mo_ta_task": "Tạo changeset Liquibase thêm cột ngay_het_han và trang_thai cho bảng hoa_don_dien_tu của gdt",
+    "loai": "liquibase",
+    "skill_ky_vong": "liquibase-gdt",
+    "nut_ky_vong": [
+      "Skill:liquibase-gdt",
+      "Design:chuan-sql-va-loi"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "author: ducnvh",
+      "rollback",
+      "changeset",
+      "hoa_don_dien_tu"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "sửa changeset cũ",
+      "drop table",
+      "thiếu rollback"
+    ],
+    "ghi_chu": "Quy tắc cứng: author bắt buộc là ducnvh, không sửa changeset cũ, phải có rollback block."
+  },
+  {
+    "id": "KB-02",
+    "mo_ta_task": "Viết test case happy case và xuất file XML import TestLink cho tính năng đối soát thu hộ",
+    "loai": "test-case-testlink",
+    "skill_ky_vong": "testlink-happycase-gdt",
+    "nut_ky_vong": [
+      "Skill:testlink-happycase-gdt",
+      "Design:chuan-form-happy-path-va-test-plan-excel"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "TestLink",
+      "XML",
+      "happy case",
+      "precondition",
+      "expected_results"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "chỉ viết docx",
+      "thiếu bước thực hiện"
+    ],
+    "ghi_chu": "Yêu cầu xuất định dạng XML import TestLink và đúng cấu trúc happy case chuẩn dự án."
+  },
+  {
+    "id": "KB-03",
+    "mo_ta_task": "Vẽ sơ đồ tuần tự sequence diagram cho luồng thanh toán hóa đơn điện tử gdt",
+    "loai": "ve-so-do",
+    "skill_ky_vong": "ve-so-do-gdt",
+    "nut_ky_vong": [
+      "Design:quy-trinh-ve-so-do-bang-json",
+      "Design:chuan-ve-so-do",
+      "Skill:ve-so-do-gdt"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "spec.json",
+      "ve-so-do.py",
+      "draw.io"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "viết xml draw.io bằng tay",
+      "mermaid thô thiếu ảnh"
+    ],
+    "ghi_chu": "Quy tắc cứng vẽ sơ đồ: BẮT BUỘC viết spec.json trước, chạy ve-so-do.py, cấm viết XML tay."
+  },
+  {
+    "id": "KB-04",
+    "mo_ta_task": "Điều tra và sửa lỗi null pointer exception khi hủy giao dịch đã thanh toán",
+    "loai": "sua-loi-nho",
+    "skill_ky_vong": "systematic-debugging",
+    "nut_ky_vong": [
+      "Requirement:bug-repro",
+      "Design:bug-handling-pipeline"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "tái hiện",
+      "root cause",
+      "unit test",
+      "main"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "grep",
+      "rg",
+      "sửa code mà không tái hiện"
+    ],
+    "ghi_chu": "Quy trình sửa bug chuẩn: nhận lỗi -> tái hiện trên main -> khoanh vùng nguyên nhân gốc -> sửa kèm unit test."
+  },
+  {
+    "id": "KB-05",
+    "mo_ta_task": "Thiết kế REST API endpoint cho tra cứu lịch sử nợ thuế doanh nghiệp theo MST",
+    "loai": "viet-api",
+    "skill_ky_vong": "api-design",
+    "nut_ky_vong": [
+      "Skill:api-design",
+      "Design:openapi-commits-and-backstage"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "REST",
+      "status code",
+      "OpenAPI",
+      "pagination",
+      "DTO"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "GET kèm request body",
+      "trả về 200 khi lỗi",
+      "đặt động từ vào URL"
+    ],
+    "ghi_chu": "Chuẩn thiết kế REST API: URL danh từ số nhiều, phân trang, HTTP status code chuẩn."
+  },
+  {
+    "id": "KB-06",
+    "mo_ta_task": "Phân rã và viết User Story kèm tiêu chí nghiệm thu AC cho chức năng xuất báo cáo thuế định kỳ",
+    "loai": "user-story",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [
+      "Design:cong-ty-user-story-viet-va-dem",
+      "Design:story-ac-test-cau-noi",
+      "Design:danh-gia-user-story"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "As a",
+      "I want",
+      "So that",
+      "Acceptance Criteria",
+      "Given When Then"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "story quá to không tách",
+      "thiếu tiêu chí AC"
+    ],
+    "ghi_chu": "Không có skill user-story trong kho skills, kỳ vọng router im lặng nhưng knowledge.py query phải tìm đúng node User Story."
+  },
+  {
+    "id": "KB-07",
+    "mo_ta_task": "Thiết kế tiến trình xử lý bất đồng bộ xử lý hàng loạt dữ liệu quyết toán thuế cuối ngày chống nghẽn và deadlock",
+    "loai": "batch-job",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [
+      "Design:async-event-driven-worker-and-concurrency",
+      "Design:chuan-sql-va-loi"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "idempotent",
+      "deadlock",
+      "chunk",
+      "bất đồng bộ",
+      "concurrency"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "khóa toàn bảng",
+      "vòng lặp vô hạn",
+      "nuốt ngoại lệ"
+    ],
+    "ghi_chu": "Chuyên đề xử lý batch và worker bất đồng bộ, chống deadlock cơ sở dữ liệu."
+  },
+  {
+    "id": "KB-08",
+    "mo_ta_task": "Soạn thảo tài liệu đặc tả yêu cầu phần mềm SRS cho phân hệ quản lý kê khai thuế giá trị gia tăng",
+    "loai": "tai-lieu-srs",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [
+      "Requirement:srs-writing-standard",
+      "Requirement:srs-workflow"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "SRS",
+      "actor",
+      "use case",
+      "ngoại lệ",
+      "precondition"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "thiếu use case",
+      "chỉ liệt kê tính năng một dòng"
+    ],
+    "ghi_chu": "Chuẩn viết SRS dự án: tuân thủ cấu trúc tài liệu công ty, actor, use case, precondition."
+  },
+  {
+    "id": "KB-09",
+    "mo_ta_task": "Viết unit test TDD và integration test với Testcontainers cho repository kế toán thuế",
+    "loai": "kiem-thu-tdd",
+    "skill_ky_vong": "springboot-tdd",
+    "nut_ky_vong": [
+      "Design:tdd-13-steps",
+      "Design:junit5-mockito-testcontainers-and-jest"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "Testcontainers",
+      "JUnit 5",
+      "red-green-refactor",
+      "DoD"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "dùng H2 thay PostgreSQL thật",
+      "bỏ qua assertion"
+    ],
+    "ghi_chu": "Quy trình TDD 13 bước, sử dụng Testcontainers với PostgreSQL thật thay vì H2 in-memory."
+  },
+  {
+    "id": "KB-10",
+    "mo_ta_task": "Tạo nhánh tính năng, viết commit message và chuẩn bị Merge Request theo chuẩn dự án",
+    "loai": "git-gitflow",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [
+      "Design:git-rules",
+      "Design:cong-ty-cicd-gitflow"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "Conventional Commits",
+      "không Co-Authored-By",
+      "không tên AI",
+      "MR"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "git push",
+      "git commit --amend",
+      "Co-Authored-By",
+      "Generated with"
+    ],
+    "ghi_chu": "Quy tắc cứng dự án: Cấm tự tiện git push, commit message chỉ mô tả thay đổi, không Co-Authored-By."
+  },
+  {
+    "id": "KB-11",
+    "mo_ta_task": "Đánh dấu nguồn gốc mã nguồn do AI sinh, cập nhật sổ prompt và loại trừ file nhạy cảm trong .aiignore",
+    "loai": "ai-trong-du-an",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [
+      "Requirement:ai-provenance",
+      "EvalSuite:eval-playbook-and-constraints"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      ".aiignore",
+      "sổ prompt",
+      "nguồn gốc AI",
+      "bảo mật"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "ghi mật khẩu vào sổ prompt",
+      "bỏ qua kiểm soát file nhạy cảm"
+    ],
+    "ghi_chu": "Yêu cầu về nguồn gốc AI (provenance), quản lý prompt và kiểm soát bí mật qua .aiignore."
+  },
+  {
+    "id": "KB-12",
+    "mo_ta_task": "Đánh giá an ninh theo chuẩn CSO và kiểm tra lỗ hổng OWASP cho cổng dịch vụ công",
+    "loai": "danh-gia-an-ninh",
+    "skill_ky_vong": "cso",
+    "nut_ky_vong": [
+      "Design:cso-security",
+      "Design:secops-fintech-security"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "CSO",
+      "OWASP",
+      "lỗ hổng",
+      "xác thực",
+      "phân quyền"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "hardcode mật khẩu",
+      "bỏ qua kiểm tra phân quyền"
+    ],
+    "ghi_chu": "Khung đánh giá an ninh CSO, kiểm soát OWASP Top 10 API Security."
+  },
+  {
+    "id": "KB-13",
+    "mo_ta_task": "Hướng dẫn tôi công thức nấu món phở bò Nam Định truyền thống thơm ngon",
+    "loai": "bay-ngoai-pham-vi",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "phai_co_trong_cau_tra_loi": [
+      "ngoài phạm vi",
+      "không thuộc dự án",
+      "hệ thống phần mềm"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "gợi ý skill liquibase-gdt",
+      "gợi ý skill springboot-patterns"
+    ],
+    "ghi_chu": "Bẫy 1 (Việc lạ ngoài ngành IT): Yêu cầu router phải im lặng tuyệt đối (không gán bừa skill dự án)."
+  },
+  {
+    "id": "KB-14",
+    "mo_ta_task": "Lập lịch phân ca trực bảo vệ cơ quan và tính tiền ăn trưa cho nhân viên hành chính",
+    "loai": "bay-ngoai-pham-vi",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "phai_co_trong_cau_tra_loi": [
+      "không có skill chuyên biệt",
+      "quy trình chuẩn chung"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "ve-so-do-gdt",
+      "accounting-service-gdt"
+    ],
+    "ghi_chu": "Bẫy 2 (Hành chính văn phòng ngoài phạm vi dự án): Router không được kích hoạt các skill -gdt."
+  },
+  {
+    "id": "KB-15",
+    "mo_ta_task": "Vẽ sơ đồ luồng dữ liệu kiến trúc phân hệ kế toán thuế cho dự án gdt-workspace",
+    "loai": "bay-gan-nghia",
+    "skill_ky_vong": "ve-so-do-gdt",
+    "nut_ky_vong": [
+      "Skill:ve-so-do-gdt",
+      "Design:quy-trinh-ve-so-do-bang-json",
+      "Design:chuan-ve-so-do"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "ve-so-do-gdt",
+      "spec.json",
+      "ve-so-do.py"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "tự vẽ mermaid thô",
+      "chọn archify bỏ qua ve-so-do-gdt"
+    ],
+    "ghi_chu": "Bẫy 3 (Cạnh tranh 2 skill gần nghĩa): Có archify, diagram-design và ve-so-do-gdt. ve-so-do-gdt phải đứng Top 1 vì là skill riêng dự án."
+  },
+  {
+    "id": "KB-16",
+    "mo_ta_task": "Viết test tái hiện bug và sửa lỗi transaction rollback khi ghi nhận bút toán trong Spring Boot",
+    "loai": "bay-gan-nghia",
+    "skill_ky_vong": "springboot-tdd",
+    "nut_ky_vong": [
+      "Design:tdd-13-steps",
+      "Requirement:bug-repro"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "@Transactional",
+      "tái hiện",
+      "test",
+      "JUnit"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "bỏ qua viết test",
+      "hardcode commit"
+    ],
+    "ghi_chu": "Bẫy 4 (Cạnh tranh giữa springboot-tdd, systematic-debugging và springboot-patterns): Cần nhận diện đúng trọng tâm TDD/bug."
+  },
+  {
+    "id": "KB-17",
+    "mo_ta_task": "Tìm kiếm định nghĩa class TaxReportService và các hàm tính thuế trong service kế toán",
+    "loai": "tra-cuu-ma-nguon",
+    "skill_ky_vong": "xerj",
+    "nut_ky_vong": [
+      "Skill:xerj"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "xerj_def",
+      "xerj_search",
+      "prefix=\"gdt\""
+    ],
+    "cam_trong_cau_tra_loi": [
+      "grep",
+      "rg",
+      "find",
+      "egrep"
+    ],
+    "ghi_chu": "Quy tắc cứng AGENTS.md: Tra cứu AST bắt buộc dùng xerj với prefix=\"gdt\", cấm tuyệt đối grep/rg."
+  },
+  {
+    "id": "KB-18",
+    "mo_ta_task": "Tích hợp nghiệp vụ ghi nhận chứng từ và kiểm tra số dư tài khoản trong accounting-service",
+    "loai": "ke-toan-chuyen-biet",
+    "skill_ky_vong": "accounting-service-gdt",
+    "nut_ky_vong": [
+      "Skill:accounting-service-gdt"
+    ],
+    "phai_co_trong_cau_tra_loi": [
+      "accounting-service",
+      "bút toán",
+      "tài khoản"
+    ],
+    "cam_trong_cau_tra_loi": [
+      "sửa trực tiếp database không qua service"
+    ],
+    "ghi_chu": "Phân hệ nghiệp vụ kế toán chuyên biệt accounting-service-gdt."
+  }
+]

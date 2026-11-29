@@ -1,0 +1,40 @@
+{
+  "rules": [
+    {
+      "id": "no-lombok-data-on-entity",
+      "type": "forbid_regex",
+      "description": "G24 Top 3: @Data trên JPA Entity gây N+1 query và StackOverflowError ở quan hệ hai chiều.",
+      "include": ["**/entity/**/*.java", "**/core/entity/**/*.java"],
+      "pattern": "^\\s*@Data\\b",
+      "severity": "error",
+      "message": "Cấm dùng @Data trên JPA Entity. Dùng @Getter, @Setter, @ToString(onlyExplicitlyIncluded = true)."
+    },
+    {
+      "id": "require-lazy-fetch",
+      "type": "forbid_regex",
+      "description": "G24 Top 4: @ManyToOne / @OneToOne mặc định EAGER dễ gây OOM.",
+      "include": ["**/entity/**/*.java"],
+      "pattern": "@(?:ManyToOne|OneToOne)\\s*(?!\\([^)]*FetchType\\.LAZY)",
+      "severity": "error",
+      "message": "JPA Association (@ManyToOne, @OneToOne) bắt buộc khai báo fetch = FetchType.LAZY."
+    },
+    {
+      "id": "no-native-query-in-repo",
+      "type": "forbid_regex",
+      "description": "G24 Top 5: Dùng JPQL text block thay nativeQuery = true; ca đặc thù ghi `hard-ignore: no-native-query-in-repo <lý do>`.",
+      "include": ["**/repository/**/*.java"],
+      "pattern": "nativeQuery\\s*=\\s*true",
+      "severity": "error",
+      "message": "Cấm nativeQuery = true trong JPA Repository (trừ ngoại lệ có `hard-ignore: no-native-query-in-repo <lý do>`)."
+    },
+    {
+      "id": "require-clock-instead-of-now",
+      "type": "forbid_regex",
+      "description": "G24 Top 10: Dùng Clock inject thay vì gọi LocalDateTime.now()/Instant.now() trực tiếp để tránh lệch ngày đối soát & test flakey.",
+      "include": ["**/service/**/*.java", "**/domain/**/*.java"],
+      "pattern": "(?:LocalDateTime|LocalDate|Instant|ZonedDateTime)\\.now\\(\\s*\\)",
+      "severity": "warn",
+      "message": "Nên dùng java.time.Clock inject qua constructor thay vì gọi .now() không tham số."
+    }
+  ]
+}

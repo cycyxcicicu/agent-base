@@ -136,8 +136,6 @@ danger_deny = [
     '*&&*Remove-Item*', '*;*Remove-Item*',
     '*&&*del *', '*;*del *',
     '*--dangerously-skip-permissions*',
-    'git commit:*', 'git push:*', 'git add:*',
-    'git -C * commit:*', 'git -C * push:*', 'git -C * add:*'
 ]
 
 
@@ -663,32 +661,82 @@ def build_kilo(meta: dict, body: str, src_rel: str) -> str:
     return '\n'.join(lines)
 
 
+def _load_role_policy_map() -> dict:
+    """Đọc bảng cấu hình roles từ agents/quyen-theo-vai.json."""
+    try:
+        return json.loads(ROLE_POLICY_PATH.read_text(encoding='utf-8')).get('roles', {})
+    except (OSError, ValueError):
+        return {}
+
+
 def build_claude(meta: dict, body: str, src_rel: str) -> str:
-    """Claude Code subagent (.claude/agents/<name>.md). Claude Code chỉ giới hạn được CÔNG CỤ, không giới hạn theo đường dẫn
-    như Kilo, nên phạm vi sửa file vẫn dựa vào task card, merge-gate và .claude/settings.json."""
+    """Claude Code subagent (.claude/agents/<name>.md) với disallowedTools, permissionMode và PreToolUse --enforce."""
     tools = ['Read', 'Grep', 'Glob']
     if get_list(meta, 'edit_allow'):
         tools += ['Edit', 'Write']
-    bash = meta.get('bash')
-    if bash in ('readonly', 'full'):
+    if meta.get('bash') in ('readonly', 'full'):
         tools += ['Bash']
-    web = meta.get('web', 'deny')
-    if web in ('allow', 'ask'):
+    if meta.get('web', 'deny') in ('allow', 'ask'):
         tools += ['WebFetch', 'WebSearch']
+
+    role_cfg = _load_role_policy_map().get(meta['name'], {})
+    if role_cfg.get('co_the_hoi'):
+        tools.append('SendMessage')
+    disallowed = list(dict.fromkeys(role_cfg.get('disallowedTools', ['Grep'])))
+    tools = [t for t in tools if t not in disallowed]
 
     notes = []
     if get_list(meta, 'edit_allow'):
-        notes.append('Phạm vi sửa file của vai này nằm trong phần `edit_allow`/`edit_deny` của file vai trò ở trên; '
-                     'Claude Code không tự ép được, hãy tự tuân thủ và để merge-gate kiểm.')
-    if bash == 'readonly':
-        notes.append('Quyền Bash của vai này là CHỈ ĐỌC (git đọc và lệnh trong `bash_allow`). '
-                     'Claude Code không tự ép được, hãy tự tuân thủ.')
+        notes.append('Phạm vi sửa file (`edit_allow`/`edit_deny`) và vùng tri thức của vai này được ép cứng bởi hook `PreToolUse --enforce`.')
+    if meta.get('bash') == 'readonly':
+        notes.append('Quyền Bash của vai này là CHỈ ĐỌC (`bash_allow` + pipe lọc stdout). Khi cần ngoài phạm vi, dùng `hoi-vai.py` / `SendMessage` hoặc báo `@lead`.')
     note_block = ('\n> ' + '\n> '.join(notes) + '\n') if notes else ''
 
     lines = ['---', f"name: {meta['name']}", f"description: {yq(str(meta.get('description', '')))}",
-             f"tools: {', '.join(tools)}", 'model: inherit', '---',
-             f'<!-- {MARKER} from {src_rel}. Do not edit. -->']
+             f"tools: {', '.join(tools)}"]
+    if disallowed:
+        lines.append(f"disallowedTools: {', '.join(disallowed)}")
+    lines += ['permissionMode: default', 'model: inherit']
+    lines += role_permission_hook_lines(meta['name'], has_edit=bool(get_list(meta, 'edit_allow')))
+    lines += ['---', f'<!-- {MARKER} from {src_rel}. Do not edit. -->']
     return '\n'.join(lines) + '\n' + note_block + '\n' + ANTI_LOOP_PROMPT.strip() + '\n\n' + body.rstrip('\n') + '\n'
+
+
+ROLE_POLICY_PATH = ROOT / 'agents' / 'quyen-theo-vai.json'
+SECURITY_HOOK_COMMAND = 'python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/security-hook.py"'
+ROLE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/ep-quyen-theo-vai.py" '
+                     '--config "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/quyen-theo-vai.json" '
+                     '--root . --enforce')
+LEAD_ROLE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/ep-quyen-theo-vai.py" '
+                          '--config "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/quyen-theo-vai.json" '
+                          '--root . --default-role lead --enforce')
+GATE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chan-khi-chua-doc-goi.py" '
+                     '--root . --enforce')
+KNOWLEDGE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/kiem-vung-tri-thuc.py" '
+                          '--config "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/quyen-theo-vai.json" '
+                          '--vung "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/vung-tri-thuc.json" '
+                          '--root . --enforce')
+
+
+def role_permission_hook_lines(role_name: str, has_edit: bool = True) -> list:
+    """Hook PreToolUse --enforce riêng của subagent trong .claude/agents/<vai>.md."""
+    if role_name not in _load_role_policy_map():
+        return []
+    lines = [
+        'hooks:', '  PreToolUse:',
+        '    - matcher: "Edit|Write|Bash"', '      hooks:',
+        '        - type: command', f'          command: {json.dumps(ROLE_HOOK_COMMAND, ensure_ascii=False)}',
+    ]
+    if has_edit:
+        lines += [
+            '    - matcher: "Edit|Write"', '      hooks:',
+            '        - type: command', f'          command: {json.dumps(GATE_HOOK_COMMAND, ensure_ascii=False)}',
+        ]
+    lines += [
+        '    - matcher: "Read|Grep|Glob|Bash|mcp__xerj__.*|mcp__graphify__.*"', '      hooks:',
+        '        - type: command', f'          command: {json.dumps(KNOWLEDGE_HOOK_COMMAND, ensure_ascii=False)}',
+    ]
+    return lines
 
 
 def build_qoder(meta: dict, body: str, src_rel: str) -> str:
@@ -767,188 +815,316 @@ def sweep_stale(root: Path, outputs: dict, check: bool = False) -> int:
     return problems
 
 
-def main():
-    outputs = {}
-    roles_dir = ROOT / 'agents' / 'roles'
-    role_files = sorted(list(roles_dir.glob('*.md')), key=lambda x: x.name)
+_CLAUDE_INLINE_SKIP_PREFIXES = (
+    'python -c ', 'python.exe -c ', 'python3 -c ', 'py -c ', 'py.exe -c ',
+    'powershell', 'pwsh', 'bash -c ', 'bash.exe -c ', 'sh -c ', 'sh.exe -c ',
+    'zsh -c ', 'zsh.exe -c ', 'node -e ', 'node.exe -e ', 'node --eval ',
+    'node.exe --eval ', 'ruby -e ', 'ruby.exe -e ', 'perl -e ', 'perl.exe -e ',
+)
+_CLAUDE_NON_SAFETY_GH = (
+    'gh pr create', 'gh pr comment', 'gh pr review', 'gh pr edit', 'gh pr ready',
+    'gh issue create', 'gh issue comment', 'gh issue reopen', 'gh issue edit',
+    'gh workflow run', 'gh run rerun', 'gh label ',
+)
+_CLAUDE_EVASION_VERBLESS = {
+    'command git *', '/usr/bin/git *', '"git" *', "'git' *",
+    '*$(*git*)*', '*`*git*`*',
+    'git\t*', '*git\t*', 'git.exe\t*', '*git.exe\t*',
+    'git  *', '*git  *', 'git.exe  *', '*git.exe  *',
+}
+for _pre in ('', '*; ', '*| ', '*|| ', '*&& ', '*( ', '*{ ', '*\n'):
+    for _t in ('git', '"git"', "'git'", '*git.exe'):
+        _CLAUDE_EVASION_VERBLESS.add(f'{_pre}& {_t}*')
 
-    for f in role_files:
+
+def _balance_claude_pattern(c: str) -> str:
+    diff = c.count("(") - c.count(")")
+    if diff > 0:
+        return c + (")" * diff)
+    return ("(" * (-diff)) + c if diff < 0 else c
+
+
+def _is_claude_safety_floor_deny(pattern: str) -> bool:
+    """Chỉ giữ Safety Floor thực sự phá hủy/RCE/bí mật trong .claude/settings.json."""
+    if pattern in _CLAUDE_EVASION_VERBLESS or pattern in code_search_deny:
+        return False
+    low = pattern.lower()
+    if low.startswith(_CLAUDE_INLINE_SKIP_PREFIXES):
+        return False
+    if any(gh in low for gh in _CLAUDE_NON_SAFETY_GH):
+        return False
+    return True
+
+
+def _build_claude_commit_asks() -> list[str]:
+    """Tạo mẫu ask cho git add/commit/push theo ranh giới lệnh (tránh *git add* trùng chuỗi con)."""
+    asks = []
+    for verb in ('add', 'commit', 'push'):
+        asks += [
+            f'git {verb}*', f'git.exe {verb}*', f'git -C * {verb}*',
+            f'git --* {verb}*', f'git -* {verb}*',
+            f'*&& git {verb}*', f'*&&git {verb}*',
+            f'*; git {verb}*', f'*;git {verb}*',
+            f'*|| git {verb}*', f'*||git {verb}*',
+        ]
+    return asks
+
+
+def _build_claude_safety_allow() -> list[str]:
+    """Danh sách allow cơ bản cho đọc, test, kiểm tra và điều phối không gây phiền."""
+    extra_tools = [
+        'pytest*', 'python -m pytest*', 'python3 -m pytest*',
+        'python -m unittest*', 'python3 -m unittest*',
+        'npm test*', 'npm run test*', 'npm run lint*', 'npm run build*',
+        'pnpm test*', 'pnpm run test*', 'mvn test*', './mvnw test*', './mvnw verify*',
+        'gradlew test*', './gradlew test*', 'npx tsc --noEmit*', 'ruff check*',
+        'echo *', 'stat *', 'file *', 'sort *', 'uniq *', 'diff *', 'jq *',
+        'python3 *scripts/safe-exec.py*', 'python3 *scripts/doctor.py*',
+        'python3 *scripts/task-board.py*', 'python3 *scripts/dieu-phoi.py*',
+        'python3 *scripts/hoi-vai.py*', 'python3 *scripts/repro-trace.py*',
+        'python3 *scripts/lay-doan.py*', 'python3 *scripts/skill-router.py*',
+        'python3 *scripts/check-skills.py*', 'python3 *scripts/show-permissions.py*',
+        'python3 *scripts/merge-gate.py*', 'python3 *scripts/sync-adapters.py*',
+        'python3 *scripts/cso.py*', 'python3 *scripts/code-craft-check.py*',
+        'python3 *scripts/nhat-ky-doi.py*', 'python3 *scripts/ap-dung-gate.py*',
+        'python3 *scripts/harness-reflect.py*', 'python3 *scripts/launch-gate.py*',
+    ]
+    return list(dict.fromkeys(claude_read_allow + extra_tools))
+
+
+def _resolve_claude_additional_dirs(root: Path) -> list[str]:
+    """Chuẩn hóa additionalDirectories (mặc định ../worktrees) về đường dẫn tương đối."""
+    settings_file = root / '.claude' / 'settings.json'
+    existing_dirs = []
+    if settings_file.exists():
+        try:
+            raw_dirs = json.loads(settings_file.read_text(encoding='utf-8')).get("permissions", {}).get("additionalDirectories", [])
+            existing_dirs = raw_dirs if isinstance(raw_dirs, list) else []
+        except Exception:
+            existing_dirs = []
+    final_dirs = []
+    for d in (existing_dirs or ["../worktrees"]):
+        if not isinstance(d, str):
+            continue
+        p = Path(d)
+        rel_d = os.path.relpath(str(p), str(root)).replace("\\", "/") if p.is_absolute() else d.replace("\\", "/")
+        if rel_d != "." and rel_d not in final_dirs:
+            final_dirs.append(rel_d)
+    return final_dirs or ["../worktrees"]
+
+
+def _build_claude_hooks() -> dict:
+    """Cấu hình toàn bộ hooks chuẩn Claude Code (SessionStart, UserPromptSubmit, PreToolUse, SubagentStart/Stop, Stop)."""
+    base = '"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts'
+    return {
+        "SessionStart": [{"hooks": [{"type": "command", "command": f'python3 {base}/session-map.py"', "timeout": 10}]}],
+        "UserPromptSubmit": [{"hooks": [{"type": "command", "command": f'python3 {base}/knowledge-hook.py"', "timeout": 15}]}],
+        "PreToolUse": [
+            {"matcher": "Edit|Write|Bash|PowerShell", "hooks": [
+                {"type": "command", "command": SECURITY_HOOK_COMMAND, "timeout": 10},
+                {"type": "command", "command": LEAD_ROLE_HOOK_COMMAND, "timeout": 10},
+            ]},
+            {"matcher": "Edit|Write", "hooks": [{"type": "command", "command": GATE_HOOK_COMMAND, "timeout": 10}]},
+            {"matcher": "Read|Grep|Glob|Bash|mcp__xerj__.*|mcp__graphify__.*", "hooks": [
+                {"type": "command", "command": KNOWLEDGE_HOOK_COMMAND, "timeout": 10},
+            ]},
+        ],
+        "PostToolUse": [
+            {"matcher": "Read|read_file|view_file", "hooks": [
+                {"type": "command", "command": f'python3 {base}/chan-khi-chua-doc-goi.py" --root . --event PostToolUse', "timeout": 5},
+            ]},
+        ],
+        "SubagentStart": [{"hooks": [{"type": "command", "command": f'python3 {base}/ep-quyen-theo-vai.py" --config "${{AGENT_BASE_DIR:-$HOME/Documents/agent-base}}/agents/quyen-theo-vai.json" --root . --event SubagentStart', "timeout": 10}]}],
+        "SubagentStop": [{"hooks": [{"type": "command", "command": f'python3 {base}/ep-quyen-theo-vai.py" --config "${{AGENT_BASE_DIR:-$HOME/Documents/agent-base}}/agents/quyen-theo-vai.json" --root . --event SubagentStop', "timeout": 10}]}],
+        "Stop": [{"hooks": [{"type": "command", "command": f'python3 {base}/verify-gate.py" hook --root .', "timeout": 180}]}],
+    }
+
+
+def _build_claude_settings(root: Path, include_powershell: bool = False) -> dict:
+    """Sinh .claude/settings.json gọn nhẹ theo chuẩn Safety Floor + PreToolUse --enforce."""
+    safe_denies = [c for c in (git_hard_deny + danger_deny) if _is_claude_safety_floor_deny(c)]
+    safe_allows = _build_claude_safety_allow()
+    safe_asks = danger_ask + _build_claude_commit_asks() + ['gh pr create*', 'gh release create*']
+    secret_reads = ['Read(.env)', 'Read(**/.env)', 'Read(**/.env.local)', 'Read(**/.env.prod*)', 'Read(**/.env.staging*)', 'Read(**/.env.secret*)']
+
+    allow_rules = [f"Bash({_balance_claude_pattern(c)})" for c in safe_allows]
+    deny_rules = secret_reads + [f"Bash({_balance_claude_pattern(c)})" for c in safe_denies]
+    ask_rules = [f"Bash({_balance_claude_pattern(c)})" for c in safe_asks]
+    if include_powershell:
+        allow_rules += [f"PowerShell({_balance_claude_pattern(c)})" for c in safe_allows]
+        deny_rules += [f"PowerShell({_balance_claude_pattern(c)})" for c in safe_denies]
+        ask_rules += [f"PowerShell({_balance_claude_pattern(c)})" for c in safe_asks]
+
+    return {
+        "$schema": "https://json.schemastore.org/claude-code-settings.json",
+        "permissions": {
+            "additionalDirectories": _resolve_claude_additional_dirs(root),
+            "allow": list(dict.fromkeys(allow_rules)),
+            "deny": list(dict.fromkeys(deny_rules)),
+            "ask": list(dict.fromkeys(ask_rules)),
+        },
+        "hooks": _build_claude_hooks(),
+    }
+
+
+def _build_antigravity_orchestration_rule(role_metas: list[dict]) -> str:
+    """Sinh 1 file điều phối gọn cho Antigravity (.agents/rules/01-orchestration.md) thay vì 21 file trộn context."""
+    rows = []
+    for meta in role_metas:
+        name = meta['name']
+        write_flag = "true" if get_list(meta, 'edit_allow') else "false"
+        allow_str = ", ".join(get_list(meta, 'edit_allow')) or "read-only"
+        rows.append(f"| `{name}` | `{write_flag}` | `{allow_str}` | {meta.get('description', '')} |")
+    table = "\n".join(rows)
+    return (
+        "---\ntrigger: model_decision\n"
+        'description: "Hướng dẫn điều phối 21 vai trò qua define_subagent / invoke_subagent trong Antigravity."\n'
+        f"---\n<!-- {MARKER} from agents/roles/*.md. Do not edit. -->\n"
+        "# Điều phối Đa Vai Trò (Antigravity Subagent Isolation)\n\n"
+        "- Phiên chính mặc định đóng vai **`lead`** (chỉ điều phối, sửa `tasks/**`, `docs/notes/inbox/**`, `docs/risk/**`, `quick-log.md`).\n"
+        "- Không tự làm thay việc chuyên môn: dùng `define_subagent` (`EnableWriteTools=true/false`) + `invoke_subagent` (`Workspace=\"share\"` khi sửa song song), trỏ tới `agents/roles/<vai>.md`.\n"
+        "- Chạy `python3 scripts/dieu-phoi.py -t \"<mô tả>\"` để nhận blueprint phân vai + gói tri thức; dùng `python3 scripts/hoi-vai.py` khi cần hỏi liên vai.\n\n"
+        "| Vai trò | EnableWriteTools | Phạm vi sửa (`edit_allow`) | Mô tả |\n"
+        "|---|---|---|---|\n"
+        f"{table}\n"
+    )
+
+
+def check_role_policy_parity(root: Path, role_metas: list[dict]) -> int:
+    """Kiểm tra khớp bash_mode giữa agents/roles/*.md và agents/quyen-theo-vai.json."""
+    policy_path = root / 'agents' / 'quyen-theo-vai.json'
+    if not policy_path.is_file():
+        return 0
+    try:
+        roles_cfg = json.loads(policy_path.read_text(encoding='utf-8')).get('roles', {})
+    except (OSError, ValueError):
+        return 0
+    problems = 0
+    for meta in role_metas:
+        name = meta.get('name', '')
+        rcfg = roles_cfg.get(name)
+        if not rcfg:
+            print(f"ROLE_DRIFT {name}: thiếu trong agents/quyen-theo-vai.json")
+            problems += 1
+            continue
+        md_bash = meta.get('bash', '')
+        json_bash = rcfg.get('bash_mode', '')
+        if md_bash != json_bash:
+            print(f"ROLE_DRIFT {name}: roles/{name}.md bash={md_bash!r} != quyen-theo-vai.json bash_mode={json_bash!r}")
+            problems += 1
+    return problems
+
+
+def _process_role_outputs(root: Path, outputs: dict) -> int:
+    """Đọc agents/roles/*.md và sinh adapter cho Kilo, Qoder, Claude, Codex và Antigravity orchestration."""
+    role_metas = []
+    for f in sorted((root / 'agents' / 'roles').glob('*.md'), key=lambda x: x.name):
         src_rel = f"agents/roles/{f.name}"
         front, body = split_front_matter(f.read_text(encoding='utf-8'))
         meta = parse_meta(front)
-
         for k in ('name', 'description', 'mode', 'bash'):
             if not meta.get(k):
                 raise ValueError(f"role {src_rel} is missing '{k}'")
-
         if meta['name'] != f.stem:
             raise ValueError(f"role {src_rel}: name '{meta['name']}' does not match file name")
-
+        role_metas.append(meta)
         outputs[f".kilo/agents/{meta['name']}.md"] = build_kilo(meta, body, src_rel)
         outputs[f".qoder/agents/{meta['name']}.md"] = build_qoder(meta, body, src_rel)
-        # Antigravity bỏ im lặng rule trong .agents/rules/ không có frontmatter `trigger` hợp lệ.
-        # model_decision: agent chỉ thấy mô tả, nạp nguyên vai khi việc khớp (hoặc khi người dùng @ nhắc tên).
-        rule_front = f"---\ntrigger: model_decision\ndescription: {yq(str(meta.get('description', '')))}\n---\n"
-        outputs[f".agents/rules/role-{meta['name']}.md"] = rule_front + f"<!-- {MARKER} from {src_rel}. Do not edit. -->\n" + ANTI_LOOP_PROMPT.strip() + '\n\n' + body
-        # Vai `primary` (lead) là phiên chính, không đăng ký thành subagent vì subagent Claude Code không gọi được subagent khác.
         if meta['mode'] != 'primary':
             outputs[f".claude/agents/{meta['name']}.md"] = build_claude(meta, body, src_rel)
             outputs[f".codex/agents/{meta['name']}.toml"] = build_codex(meta, body, src_rel)
+    outputs['.agents/rules/01-orchestration.md'] = _build_antigravity_orchestration_rule(role_metas)
+    return check_role_policy_parity(root, role_metas)
+
+
+def _write_or_check_outputs(root: Path, outputs: dict, check: bool) -> int:
+    """Ghi hoặc kiểm tra drift cho toàn bộ file sinh ra."""
+    problems = 0
+    for rel, content in outputs.items():
+        full = root / rel
+        new_text = norm(content)
+        if rel.startswith('.kilo/agents/'):
+            problems += _report_kilo_problems(new_text, rel)
+        rule_len = len(re.sub(r'^---\n.*?\n---\n', '', new_text, count=1, flags=re.S))
+        if rel.startswith('.agents/rules/') and rule_len > ANTIGRAVITY_LIMIT:
+            print(f"WARNING: {rel} is {rule_len} chars, over Antigravity rule limit of {ANTIGRAVITY_LIMIT}")
+            problems += 1
+        if check:
+            problems += _check_single_file(full, rel, new_text)
+        else:
+            _write_single_file(full, rel, new_text)
+    return problems + sweep_stale(root, outputs, check)
+
+
+def _report_kilo_problems(new_text: str, rel: str) -> int:
+    msgs = validate_kilo_frontmatter(new_text, rel)
+    for msg in msgs:
+        print(f"INVALID  {msg}")
+    return len(msgs)
+
+
+def _check_single_file(full: Path, rel: str, new_text: str) -> int:
+    if not full.exists():
+        print(f"MISSING  {rel}")
+        return 1
+    if norm(full.read_text(encoding='utf-8')) != new_text:
+        print(f"OUTDATED {rel}")
+        return 1
+    return 0
+
+
+def _write_single_file(full: Path, rel: str, new_text: str) -> None:
+    if full.exists():
+        try:
+            existing = full.read_text(encoding='utf-8')
+        except UnicodeDecodeError:
+            existing = ''
+        if MARKER in new_text and MARKER not in existing:
+            print(f"WARNING  overwriting hand-written {rel}")
+    full.parent.mkdir(parents=True, exist_ok=True)
+    full.write_text(new_text, encoding='utf-8')
+    print(f"wrote    {rel}")
+
+
+def _run_post_sync(claude_settings: dict) -> None:
+    """Chỉ đồng bộ sang ~/.claude hoặc repo khác khi người dùng truyền cờ tường minh."""
+    if '--sync-global-claude' in sys.argv:
+        sync_global_claude_permissions(claude_settings)
+    if '--sync-projects' in sys.argv:
+        sync_registered_projects_claude(claude_settings, ROOT)
+    mcp_sync_script = ROOT / "scripts" / "sync-mcp.py"
+    if '--sync-mcp' in sys.argv and mcp_sync_script.is_file():
+        try:
+            subprocess.run([sys.executable, str(mcp_sync_script), "--global", "--all-projects"], check=False)
+        except Exception as e:
+            print(f"⚠️ Không thể chạy sync-mcp: {e}")
+
+
+def main():
+    outputs = {}
+    role_problems = _process_role_outputs(ROOT, outputs)
 
     agents_md = norm((ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
     outputs['GEMINI.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md + '\n' + norm(GEMINI_GUIDE).strip() + '\n'
     outputs['CLAUDE.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md + '\n' + norm(CLAUDE_GUIDE).strip() + '\n'
     outputs['CODEX.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md
     outputs['.github/copilot-instructions.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md
-    # Antigravity đã đọc AGENTS.md và GEMINI.md ở gốc repo (không frontmatter); bản này chỉ để @ nhắc khi cần, tránh nạp trùng.
-    outputs['.agents/rules/agents-core.md'] = ("---\ntrigger: manual\n---\n"
-                                               f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md)
-    # Qoder đọc rule Always Apply trước AGENTS.md; rule này chỉ là chỉ mục nạp vai trò/protocol,
-    # không chép lại AGENTS.md để tránh hai bản lệch nhau.
+    outputs['.agents/rules/agents-core.md'] = "---\ntrigger: manual\n---\n" + f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md
     outputs['.qoder/rules/00-agent-loader.md'] = QODER_LOADER_RULE
 
-    # Generate .claude/settings.json to enforce deny rules on Claude Code
-    # Use tool specifiers Bash(...) and PowerShell(...) strictly; no bare strings
-    def _balance_claude_pattern(c: str) -> str:
-        diff = c.count("(") - c.count(")")
-        if diff > 0:
-            return c + (")" * diff)
-        elif diff < 0:
-            return ("(" * (-diff)) + c
-        return c
-
-    # Claude Code chuẩn hóa khoảng trắng (\t, nhiều dấu cách -> ' ') và bỏ ngoặc quanh tên lệnh khi tách
-    # lệnh con (subcommandResults). Các mẫu `git` KHÔNG kèm verb cụ thể (như `git\t*`, `git  *`, `"git" *`,
-    # `'git' *`, `& git*`, `*$(*git*)*`) sẽ suy biến thành `git *` và chặn sạch mọi lệnh `git` hợp lệ.
-    # Việc phát hiện mẹo lách luật theo khoảng trắng/ngoặc/wrapper do scripts/security-hook.py xử lý ở tầng token.
-    _claude_evasion_verbless = {
-        'command git *', '/usr/bin/git *', '"git" *', "'git' *",
-        '*$(*git*)*', '*`*git*`*',
-        'git\t*', '*git\t*', 'git.exe\t*', '*git.exe\t*',
-        'git  *', '*git  *', 'git.exe  *', '*git.exe  *',
-    }
-    for _pre in ('', '*; ', '*| ', '*|| ', '*&& ', '*( ', '*{ ', '*\n'):
-        for _t in ('git', '"git"', "'git'", '*git.exe'):
-            _claude_evasion_verbless.add(f'{_pre}& {_t}*')
-
-    def _is_claude_safe_deny_pattern(pattern: str) -> bool:
-        return pattern not in _claude_evasion_verbless
-
-    claude_safe_denies = [c for c in (git_hard_deny + danger_deny) if _is_claude_safe_deny_pattern(c)]
-    claude_allow = list(dict.fromkeys(
-        [f"Bash({_balance_claude_pattern(c)})" for c in claude_read_allow]
-        + [f"PowerShell({_balance_claude_pattern(c)})" for c in claude_read_allow]
-    ))
-    claude_deny = ["Grep"] + list(dict.fromkeys(
-        [f"Bash({_balance_claude_pattern(c)})" for c in claude_safe_denies]
-        + [f"PowerShell({_balance_claude_pattern(c)})" for c in claude_safe_denies]
-    ))
-    claude_ask = list(dict.fromkeys(
-        [f"Bash({_balance_claude_pattern(c)})" for c in (danger_ask + git_commit_ask)]
-        + [f"PowerShell({_balance_claude_pattern(c)})" for c in (danger_ask + git_commit_ask)]
-    ))
-    
-    claude_settings_file = ROOT / '.claude' / 'settings.json'
-    existing_dirs = []
-    if claude_settings_file.exists():
-        try:
-            old_data = json.loads(claude_settings_file.read_text(encoding='utf-8'))
-            raw_dirs = old_data.get("permissions", {}).get("additionalDirectories", [])
-            if isinstance(raw_dirs, list):
-                existing_dirs = raw_dirs
-        except Exception:
-            pass
-
-    # Chuẩn hóa đường dẫn tương đối đa nền tảng (mỗi máy một khác):
-    # Dùng đường dẫn tương đối (ví dụ: ../worktrees) thay vì đường dẫn tuyệt đối gắn cứng username
-    default_dirs = ["../worktrees"]
-    rel_dirs = []
-    for d in (existing_dirs or default_dirs):
-        if not isinstance(d, str):
-            continue
-        p = Path(d)
-        if p.is_absolute():
-            try:
-                rel_p = os.path.relpath(str(p), str(ROOT))
-                rel_dirs.append(rel_p.replace("\\", "/"))
-            except Exception:
-                pass
-        else:
-            rel_dirs.append(d.replace("\\", "/"))
-
-    final_dirs = []
-    for d in (rel_dirs or default_dirs):
-        if d not in final_dirs and d != ".":
-            final_dirs.append(d)
-    if not final_dirs:
-        final_dirs = default_dirs
-
-    claude_settings = {
-        "$schema": "https://json.schemastore.org/claude-code-settings.json",
-        "permissions": {
-            "additionalDirectories": final_dirs,
-            "allow": claude_allow,
-            "deny": claude_deny,
-            "ask": claude_ask
-        }
-    }
+    claude_settings = _build_claude_settings(ROOT, include_powershell=('--include-powershell' in sys.argv))
     outputs['.claude/settings.json'] = json.dumps(claude_settings, indent=2, ensure_ascii=False) + '\n'
 
-    problems = 0
-    for rel, content in outputs.items():
-        full = ROOT / rel
-        new_text = norm(content)
-
-        if rel.startswith('.kilo/agents/'):
-            for msg in validate_kilo_frontmatter(new_text, rel):
-                print(f"INVALID  {msg}")
-                problems += 1
-
-        # Giới hạn tính trên phần nội dung, không tính frontmatter `trigger` (tài liệu Antigravity ghi 24 KB/file, ta giữ 12.000 cho an toàn).
-        rule_len = len(re.sub(r'^---\n.*?\n---\n', '', new_text, count=1, flags=re.S))
-        if rel.startswith('.agents/rules/') and rule_len > ANTIGRAVITY_LIMIT:
-            print(f"WARNING: {rel} is {rule_len} chars, over Antigravity rule limit of {ANTIGRAVITY_LIMIT}")
-            problems += 1
-
-        if CHECK:
-            if not full.exists():
-                print(f"MISSING  {rel}")
-                problems += 1
-            elif norm(full.read_text(encoding='utf-8')) != new_text:
-                print(f"OUTDATED {rel}")
-                problems += 1
-        else:
-            if full.exists():
-                try:
-                    existing = full.read_text(encoding='utf-8')
-                except UnicodeDecodeError:
-                    existing = ''
-                if MARKER in new_text and MARKER not in existing:
-                    print(f"WARNING  overwriting hand-written {rel}")
-            full.parent.mkdir(parents=True, exist_ok=True)
-            full.write_text(new_text, encoding='utf-8')
-            print(f"wrote    {rel}")
-
-    problems += sweep_stale(ROOT, outputs, CHECK)
-
+    problems = role_problems + _write_or_check_outputs(ROOT, outputs, CHECK)
     if CHECK:
         if problems > 0:
             print(f"FAIL: {problems} problem(s). Run python scripts/sync-adapters.py to regenerate.")
             sys.exit(1)
         print("OK: generated files are up to date.")
-    elif problems > 0:
+        return
+    if problems > 0:
         sys.exit(1)
-    else:
-        if '--sync-global-claude' in sys.argv:
-            sync_global_claude_permissions(claude_settings)
-        sync_registered_projects_claude(claude_settings, ROOT)
-        # Tự động đồng bộ MCP đa nền tảng (Universal MCP Sync)
-        mcp_sync_script = ROOT / "scripts" / "sync-mcp.py"
-        if mcp_sync_script.is_file():
-            try:
-                subprocess.run([sys.executable, str(mcp_sync_script), "--global", "--all-projects"], check=False)
-            except Exception as e:
-                print(f"⚠️ Không thể chạy sync-mcp: {e}")
+    _run_post_sync(claude_settings)
 
 
 def sync_registered_projects_claude(claude_settings: dict, root: Path) -> list[Path]:

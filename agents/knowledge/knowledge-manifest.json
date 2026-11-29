@@ -10,7 +10,7 @@
       "content_ref": "agents/roles/dev.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "ae0313ad815adaaa3245d8ed2005bfc2da114aaf0658fc2132b5332ea4fa266c",
+      "content_sha256": "fcb9c37d10dfb98a93c8f3294de467aacd9e0c3cd7f93230f3dce34ecfa8829a",
       "provenance": []
     },
     {
@@ -22,7 +22,7 @@
       "content_ref": "agents/roles/qa.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "37e468d650165595f4dd45e421125b697bb52a1dada36a61242041a5ea2a7af7",
+      "content_sha256": "daf2968d39788a5c5269b373f053a547cda06948fb1154ab7948283fa1c400b8",
       "provenance": []
     },
     {
@@ -82,7 +82,7 @@
       "content_ref": "agents/roles/lead.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "00cc7d7c6a242fde1628fa8707d3583e2a5cc0c1bd86a9eddd9c85528748fc08",
+      "content_sha256": "9399d99bc5c31c10995b96d23a3634ba780abb7e7b27db3ab57966f6f3b0ccc9",
       "provenance": []
     },
     {
@@ -94,7 +94,7 @@
       "content_ref": "agents/roles/security.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "350cd5bf3336e6f2b5278e169d18f7cd208120aef9ab11e0472ac13bfbe47a86",
+      "content_sha256": "182805d34f77277b1ae1b32169df8fbe04c31fa90f3c4024c25dc479d27950fa",
       "provenance": []
     },
     {
@@ -2470,6 +2470,27 @@
       "provenance": []
     },
     {
+      "id": "Requirement:engineering-mindsets",
+      "kind": "Requirement",
+      "title": "Tư duy Kỹ nghệ, Vùng ảnh hưởng & Đối kháng (Engineering Mindsets & Blast Radius)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/protocols/engineering-mindsets.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Rule:task-loop"
+        }
+      ],
+      "content_sha256": "feeb31d45c2193fb7d51f20111f012d5b8e59626ecb76855a1291a3ab2b2bc79",
+      "provenance": []
+    },
+    {
       "id": "Requirement:feature-map",
       "kind": "Requirement",
       "title": "Feature Map: bản đồ giao diện cho agent",
@@ -2672,6 +2693,27 @@
       "provenance": []
     },
     {
+      "id": "Requirement:multi-agent-runtime",
+      "kind": "Requirement",
+      "title": "Giao thức Vận hành Đa Tác tử Chuẩn Hóa (Multi-Agent Runtime Protocol)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/protocols/multi-agent-runtime.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Rule:task-loop"
+        }
+      ],
+      "content_sha256": "9e95fbb4f228828d7acf25bc0296a2dd8b2e9f8088d692e044cd38787817f345",
+      "provenance": []
+    },
+    {
       "id": "Requirement:onboarding",
       "kind": "Requirement",
       "title": "Giao thức khởi tạo và tiếp nhận dự án (Project Onboarding Protocol)",
@@ -2743,7 +2785,7 @@
           "target": "Requirement:change-request"
         }
       ],
-      "content_sha256": "c8a2f95c8289b01a63e05e5add6548dfdc2cddfcab32f61684ec72e271d8c5eb",
+      "content_sha256": "746e4ef4074251c33f537c64959c0a86b3951c9a43816241f1a05648719ba1cc",
       "provenance": []
     },
     {
@@ -2952,7 +2994,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "4255c7eac5c28dca206ef9edfac51a117504869a57038169b26fdb7a2f4d50b3",
+      "content_sha256": "44ad6d90d287b573ba2076063a85f8257c5d6ca3bc8de0befcb9ff9f1fe31b44",
       "provenance": []
     },
     {
@@ -3762,6 +3804,1675 @@
       "provenance": []
     },
     {
+      "id": "Design:cong-ty-video-agile-scrum",
+      "kind": "Design",
+      "title": "Đào tạo nội bộ về Agile và Scrum (từ video)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/agile-scrum-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-release-train-sdlc"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-ground-rules-agile-team"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-user-story-viet-va-dem"
+        }
+      ],
+      "keywords": "agile, scrum, sprint, product owner, scrum master, development team, product backlog, sprint backlog, user story, planning poker, use case point, burndown chart, kanban, pomodoro, pareto, daily standup, sprint review, retrospective, refactoring, tdd",
+      "summary": "Tóm tắt đào tạo nội bộ về Agile/Scrum từ phụ đề video (1 giờ 26 phút): bối cảnh chuyển từ CMMI sang Agile, 3 vai trò, quy trình Sprint, quy tắc 8/80, Planning Poker, Use Case Point trên Excel, Burndown Chart, Kanban, Pomodoro, Pareto 80/20, kiểm thử sớm và đối chiếu tài liệu công ty.",
+      "content_sha256": "c893961adc5a2bb73a64c8e0a1909d1e868c00d8ab1211830570a8fa1a7c3eaf",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-ai-in-sdlc",
+      "kind": "Design",
+      "title": "AI trong SDLC và cách làm việc tốt với AI (slide công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/ai-in-sdlc-lam-viec-voi-ai.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Requirement:approval"
+        },
+        {
+          "type": "related_to",
+          "target": "Requirement:challenger"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:prompt-as-code-registry"
+        }
+      ],
+      "keywords": "ai in sdlc gate 0 gate 1 rtm spec interface few-shot rubber duck debugging aiignore mcp plan critique",
+      "summary": "Quy tắc làm việc với AI trong chu trình task: viết Spec và Interface trước, ép AI theo kiến trúc, cổng GATE 0 và GATE 1 trên RTM, ba mẹo giảm ảo giác, debug và refactor hàm cũ, .aiignore và Plan and Critique.",
+      "content_sha256": "1454021309f69abf4eef4706a8d83a3485d5de7ae8d53bec5b2693df4eb51bb0",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-ai-trong-du-an",
+      "kind": "Design",
+      "title": "Sử dụng AI trong dự án xây dựng phần mềm (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/ai-trong-du-an-xay-dung-phan-mem.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:prompt-as-code-registry"
+        },
+        {
+          "type": "related_to",
+          "target": "Source:company-process"
+        }
+      ],
+      "keywords": "ai trong dự án sdlc janitor model force multiplier code churn tribal knowledge prompt registry prompt library ai-assisted ai-augmented ai-governed",
+      "summary": "Định vị AI như Intern hoặc Junior, bài học sập hệ thống, Janitor Model, các mô hình dùng AI (Copilot, Augmented, Governed), quản lý Prompt như tài sản trí tuệ và cấu trúc Prompt Registry.",
+      "content_sha256": "e5886de3684fffaefa2432a2beee218af59059c17e9101f659da5b9e2393da74",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-cicd-gitflow",
+      "kind": "Design",
+      "title": "CI/CD và quy trình nhánh Git cho Developer (slide bàn giao công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/cicd-gitflow-cho-developers.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Source:company-process"
+        }
+      ],
+      "keywords": "cicd gitlab gitflow nhánh release hotfix tag staging production code review squash rebase force-with-lease flake8 eslint snyk scan-code",
+      "summary": "Quy tắc CI tự động (flake8, ESLint, Snyk), vai trò từng nhánh, quy trình release và hotfix, review bắt buộc hai vai trò Tech Lead và PM, thời hạn review 24 đến 48 giờ, mức ưu tiên xử lý lỗi quét mã.",
+      "content_sha256": "e894e40b302dbe2a80961f164948725dfcac2f7e3a26607b96d717363cf8dfa5",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-video-detail-design-ba-sa",
+      "kind": "Design",
+      "title": "Thiết kế chi tiết (Detail Design) cho BA và SA từ video đào tạo",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-ba-sa-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "detail design, BA, SA, vòng đời phần mềm, V-model, Use Case, User Story, Sequence Diagram, ERD, RTM, Sizing, Microservice",
+      "summary": "Tổng hợp quy trình phân tích thiết kế chi tiết cho BA và SA từ video đào tạo nội bộ, kèm mốc thời gian, thuật ngữ, công cụ, lỗi thường gặp và đối chiếu khác biệt với bộ slide chuẩn.",
+      "content_sha256": "2c3cb149b477f01d91570badc68800d82ecdab8a8258b4cb11a7737c4d0d331e",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-video-detail-design-devteam-01",
+      "kind": "Design",
+      "title": "Thiết kế sơ bộ và thiết kế chi tiết cho DevTeam (buổi 01, video đào tạo)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-devteam-01-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "detail design, thiết kế sơ bộ, thiết kế chi tiết, cmmi level 3, dar, microservice, bảo mật, cân bằng tải, sao lưu",
+      "summary": "Nội dung buổi 01 đào tạo Detail Design cho DevTeam từ phụ đề tự động, gồm thiết kế sơ bộ, thiết kế chi tiết sơ lược, đối chiếu slide v3.5 và hỏi đáp kỹ thuật.",
+      "content_sha256": "5c553c495f9ebf1f29ff83d57b60cb7a585f608fe9c3f207623355ce404b455d",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-video-detail-design-devteam-02",
+      "kind": "Design",
+      "title": "Thiết kế chi tiết cho DevTeam và thực chiến kiến trúc (buổi 02, video đào tạo)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-devteam-02-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "detail design, thiết kế chi tiết, sizing hệ thống, solid, cap theorem, hdfs, spark, reactive, spring boot, api security",
+      "summary": "Buổi 02 đào tạo Detail Design cho DevTeam: quy trình thiết kế chi tiết, sizing hệ thống, định lý CAP, HDFS/Spark, SOLID, thực chiến và reactive.",
+      "content_sha256": "35af73c2781bc0b684320455e7b2bcadb4e18b947fa5b479a7365ebb1518ce5e",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-01",
+      "kind": "Design",
+      "title": "Phần phan-01 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-01.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-01 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-01 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "c2be0d5edadd839115a3f1f8c97a112d782762c3f64447812749bf7afd13fe2b",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-02",
+      "kind": "Design",
+      "title": "Phần phan-02 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-02.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-02 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-02 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "d23f784cc65d0807e3d7c9a25b5fb96418ec1935faed0c46d78820a897a7a58a",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-03",
+      "kind": "Design",
+      "title": "Phần phan-03 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-03.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-03 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-03 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "f39d559c2af9a46ed89b9d9c844bf026e28c7e232f790d763331297a19444536",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-04",
+      "kind": "Design",
+      "title": "Phần phan-04 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-04.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-04 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-04 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "9b2a702c156083bbfe1540cc964c268c2ec36c3bf0dfa7d3f668b7e5ddbffdf5",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-05",
+      "kind": "Design",
+      "title": "Phần phan-05 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-05.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-05 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-05 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "96a4a490055b652169f87d381f4f8b3bfccbc71586b64719591e55a3d7685e28",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-06",
+      "kind": "Design",
+      "title": "Phần phan-06 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-06.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-06 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-06 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "d656338dc3d99c5a6d81d3d9d54b08ca31fc74511706da9a787e4dcd0d5b8cd7",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-07",
+      "kind": "Design",
+      "title": "Phần phan-07 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-07.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-07 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-07 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "0ef8dea39e936a0e2203dcfd435d4e675af33381410e087619f00f41b3fdff96",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35-phan-08",
+      "kind": "Design",
+      "title": "Phần phan-08 trong Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/phan-08.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        }
+      ],
+      "keywords": "phần phan-08 detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Phần phan-08 của Chuẩn Detail Design v3.5 (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "c942f1a73edba824048da04c0db3fc7b7766fd826c4e39095fa42df9fc929167",
+      "provenance": []
+    },
+    {
+      "id": "Design:thuat-ngu-detail-design",
+      "kind": "Design",
+      "title": "Thuật ngữ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/thuat-ngu-detail-design.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "ee61d380e3bee2297efeab8c65ff2a61d9f3d2e94d9eabd1abb9b062564e64cd",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-detail-design-v35",
+      "kind": "Design",
+      "title": "Chuẩn Detail Design v3.5 (tài liệu công ty)",
+      "state": "draft",
+      "version": 2,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        }
+      ],
+      "keywords": "detail design v3.5 thiết kế chi tiết component sequence api database chuẩn",
+      "summary": "Quy định nội dung và cách viết tài liệu Detail Design phiên bản 3.5 của công ty.",
+      "content_sha256": "5422571ba1117f54c9743836516f393ec7cf588dae1c18613cd08f500b9b2455",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-ground-rules-agile-team",
+      "kind": "Design",
+      "title": "Ground Rules cho đội Agile và cho Epic Owner hoặc Feature Leader (tab Instructions)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/ground-rules-agile-team-va-epic-owner.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:quy-chuan-da-chot"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-ai-trong-du-an"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        }
+      ],
+      "keywords": "ground rules agile team epic owner feature leader definition of done dod peer review traceability pull dont push say no daily stand-up human-in-the-loop documentation first rotation rule raci accountable consulted",
+      "summary": "Quy tắc làm việc của đội Agile (cam kết và tự chủ, kỹ thuật và chất lượng, giao tiếp, sống cùng AI) và ràng buộc của Epic Owner hoặc Feature Leader (làm chủ scope, trách nhiệm DoD, điều phối, quan hệ với Dev, QA, PO và SA, hoán đổi vai trò).",
+      "content_sha256": "94ccca641df83a575c00e7b79aa5833e89d2db4bb7af49dd62c54947c555ed37",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-video-kiem-thu-dev-qa",
+      "kind": "Design",
+      "title": "Kỹ thuật kiểm thử phần mềm cho Dev và QA (video đào tạo)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/kiem-thu-dev-qa-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "keywords": "kiem thu phan mem dev va qa phan vung tuong duong gia tri bien bang quyet dinh pairwise testing doan loi unit test automation test",
+      "summary": "Tóm tắt buổi đào tạo nội bộ về kỹ thuật kiểm thử phần mềm cho Dev và QA, hệ thống hóa các kỹ thuật hộp đen toán học (phân vùng tương đương, giá trị biên, bảng quyết định, chuyển trạng thái, pairwise), tư duy kiểm thử, vai trò trách nhiệm giữa Dev và QA trong dự án thực tế.",
+      "content_sha256": "4919f6de2359b75ba5532e0c0057e65b06a73d940386ec6e936ca068242b6b93",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-kiem-thu-tdd-atdd",
+      "kind": "Design",
+      "title": "Quy trình kiểm thử phần mềm TDD và ATDD cho Dev (slide công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/kiem-thu-tdd-atdd-cho-dev.md",
+      "owner_role": "qa",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:story-ac-test-cau-noi"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:istqb-test-engineering-playbook"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-form-happy-path-va-test-plan-excel"
+        }
+      ],
+      "keywords": "quy trình kiểm thử happy path happy case business flow testlink mantis keyword mã task failed blocked severity full happy path mock data tdd atdd",
+      "summary": "Quy trình 7 bước từ nhận task đến đóng lỗi, phân biệt Business flow, Happy path, Happy case, cách dùng TestLink và Mantis, mức nghiêm trọng của lỗi, mẫu Full Happy Path kèm mock data.",
+      "content_sha256": "1127b5c0e979d8692438636ae9f730403af440de8b0c044451806e409e0ead6f",
+      "provenance": []
+    },
+    {
+      "id": "Design:quy-trinh-lay-tai-lieu-ngoai",
+      "kind": "Design",
+      "title": "Quy trình và công cụ lấy tài liệu ngoài (Web, Drive, YouTube)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/lay-tai-lieu-ngoai.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "keywords": "lay tai lieu, fetch-web-text, save-drive-result, youtube-transcript, google drive, cloudflare, phu de youtube, clipboard",
+      "summary": "Hướng dẫn chọn công cụ lấy tài liệu từ web công khai, Google Drive và video YouTube riêng tư/không công khai, kèm các giới hạn thực tế đã gặp.",
+      "content_sha256": "a62b730aac328a17b864e8d8df10c536df49072c533ee6d8953451a600d373ec",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-bao-cao-kiem-thu",
+      "kind": "Design",
+      "title": "Mẫu báo cáo kiểm thử của công ty (phần đã đọc)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-bao-cao-kiem-thu.md",
+      "owner_role": "qa",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        }
+      ],
+      "keywords": "báo cáo kiểm thử test report template kết quả test case",
+      "summary": "Cấu trúc mẫu báo cáo kiểm thử; chỉ một phần đầu được đọc.",
+      "content_sha256": "c36e96c0c8f17d93075516891093bc14b66b58dec55305b3b1bafb1f50f38098",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-20210620",
+      "kind": "Design",
+      "title": "Sheet 20210620 trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/20210620.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet 20210620 srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet 20210620 của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "f39d0b6a03304dcadd6e29a5ff738173176530c7b852d06ef756bf40b8e07d56",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-actors-peronas",
+      "kind": "Design",
+      "title": "Sheet Actors_Peronas trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/actors-peronas.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet Actors_Peronas srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet Actors_Peronas của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "4fb6b996182705f1ab955ab5434d39a1cb1dd3e55f19a5ad27ae183b07009a1e",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-adr-log",
+      "kind": "Design",
+      "title": "Sheet ADR_Log trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/adr-log.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet ADR_Log srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet ADR_Log của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "f44066a911de3e7a2ad18abfde70690df9fc5d5c34d4bf380f9a27808c7d06ae",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-component-detail-design",
+      "kind": "Design",
+      "title": "Sheet Component_Detail_Design trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/component-detail-design.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet Component_Detail_Design srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet Component_Detail_Design của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "753efd6e1b0c2fb3773c2a77a27706f1f8b4087f542e915fb7194baff1cfd3ea",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-daumuctailieucanlam",
+      "kind": "Design",
+      "title": "Sheet DauMucTaiLieuCanLam trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/daumuctailieucanlam.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet DauMucTaiLieuCanLam srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet DauMucTaiLieuCanLam của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "90ede3b3e7b128d2d3c5652ebc2f03e317da13138b1a2080f5eee2abd1abf88a",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-function-rtm",
+      "kind": "Design",
+      "title": "Sheet Function_RTM trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/function-rtm.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet Function_RTM srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet Function_RTM của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "0034ec2dae44e5a5af5ec078f3fe66ee6c7f7ab393559c1fbcab8662f35cc4ca",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-nhatkythaydoi",
+      "kind": "Design",
+      "title": "Sheet NhatKyThayDoi trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/nhatkythaydoi.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet NhatKyThayDoi srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet NhatKyThayDoi của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "ee32daa40ee7295f9edaaa5292c0dd61a0c75338454164a18184b7a0cdce29a6",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-risk-register",
+      "kind": "Design",
+      "title": "Sheet Risk_Register trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/risk-register.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet Risk_Register srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet Risk_Register của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "9351880dae7e97800515a82b7c7f66478a46c93cb1b4001da8cad4545270be11",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-tdd-testcases",
+      "kind": "Design",
+      "title": "Sheet TDD_TestCases trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/tdd-testcases.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet TDD_TestCases srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet TDD_TestCases của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "512e0ca2a1ee44c6b9ff3c721a1c2e8bae885aa10e9408df180d7d4ed7d71403",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-tdd-testscenario",
+      "kind": "Design",
+      "title": "Sheet TDD-TestScenario trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/tdd-testscenario.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet TDD-TestScenario srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet TDD-TestScenario của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "7d32793476e00500cba122b9305c603e3ca8560e765778d974e335f604574211",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-test-execution-report",
+      "kind": "Design",
+      "title": "Sheet Test_Execution_Report trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/test-execution-report.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet Test_Execution_Report srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet Test_Execution_Report của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "078c5be063c327ee93c2a1d248e7f5f8b4ceeed16b0bb7c447d403056d37dde8",
+      "provenance": []
+    },
+    {
+      "id": "Design:thuat-ngu-copilot",
+      "kind": "Design",
+      "title": "Thuật ngữ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/thuat-ngu-copilot.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "cc9255b4382a65a9e3baa714ced9fe65884e3e85f98f7bfa35f4dcbf8deb1869",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-use-case01-playwrightcreateor",
+      "kind": "Design",
+      "title": "Sheet Use-Case01-PlaywrightCreateor trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/use-case01-playwrightcreateor.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet Use-Case01-PlaywrightCreateor srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet Use-Case01-PlaywrightCreateor của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "932c12a5a637e895107aa151471760140b0d780caaefe1b38792761d99d88a77",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-userstories",
+      "kind": "Design",
+      "title": "Sheet UserStories trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/userstories.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet UserStories srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet UserStories của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "bf4c25b9beeaa0e3b6e748c4075339e9c623bb72163c8224b929d257e6251e81",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot-wbs",
+      "kind": "Design",
+      "title": "Sheet WBS trong Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/wbs.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "sheet WBS srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Sheet WBS của Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID: quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "dbcaf9da1bbf2ae8db962f1ca8bce4b1d37a231ad496f9923c457c881e08509d",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-copilot",
+      "kind": "Design",
+      "title": "Mẫu Excel SRS_FDD Copilot: từng sheet, cột và cách các sheet liên kết bằng ID",
+      "state": "draft",
+      "version": 2,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        }
+      ],
+      "keywords": "srs fdd copilot excel rtm function_rtm userstories use-case tdd testscenario testcases risk register adr log test execution report wbs component detail design nhật ký thay đổi",
+      "summary": "Rút từng sheet của file mẫu SRS_FDD Copilot: cột, kiểu dữ liệu, ví dụ điền, và cách sheet này tham chiếu ID sang sheet khác (không có công thức liên sheet).",
+      "content_sha256": "887c103139b303eefacd9e680e0976a97dd7c0ac90a6cc7114e32600e147faf4",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-20210620",
+      "kind": "Design",
+      "title": "Sheet 20210620 trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/20210620.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet 20210620 srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet 20210620 của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "840b0dbf005133cf67df4b19194fb912d08608a32e5f3fb6ffc3ca36dc21701e",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-actors-peronas",
+      "kind": "Design",
+      "title": "Sheet Actors_Peronas trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/actors-peronas.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet Actors_Peronas srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet Actors_Peronas của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "cbda196f63c14fb9a1141d6857b1fb23fb8d19c9d8b564e1a91ff00073c381e5",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-component-detail-design",
+      "kind": "Design",
+      "title": "Sheet Component_Detail_Design trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/component-detail-design.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet Component_Detail_Design srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet Component_Detail_Design của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "dd32284efeb3cb4e14948755d7b2d6c87073d232a4a1ab43dafb14769e6002b8",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-daumuctailieucanlam",
+      "kind": "Design",
+      "title": "Sheet DauMucTaiLieuCanLam trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/daumuctailieucanlam.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet DauMucTaiLieuCanLam srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet DauMucTaiLieuCanLam của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "a5a8f6c62f269a1396bfd505f7d3a8de2d0de7c9164d35156ce646df27053f8d",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-function-rtm",
+      "kind": "Design",
+      "title": "Sheet Function_RTM trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/function-rtm.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet Function_RTM srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet Function_RTM của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "5f44286cc08f07438c6e2cfb02c3c12b4fb879bdc500c256aa96c63295010689",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-functions-services-detail-desig",
+      "kind": "Design",
+      "title": "Sheet Functions_Services_Detail_Desig trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/functions-services-detail-desig.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet Functions_Services_Detail_Desig srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet Functions_Services_Detail_Desig của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "77b775b2bc4ebac1ed6e5b238f568d3fd6ba60b7559f8f8156beb38df225f7ef",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-nhatkythaydoi",
+      "kind": "Design",
+      "title": "Sheet NhatKyThayDoi trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/nhatkythaydoi.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet NhatKyThayDoi srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet NhatKyThayDoi của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "7d871f5d28f15bc2483c47c6da8de5ebea7b8507bae106378ee2b927b32035c0",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-pjt-definition",
+      "kind": "Design",
+      "title": "Sheet PJT_Definition trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/pjt-definition.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet PJT_Definition srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet PJT_Definition của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "0c7201ec237e6eb7008c6c1963a018d31db4eeb3290df014fc3b22502668e942",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-tdd-testcases",
+      "kind": "Design",
+      "title": "Sheet TDD_TestCases trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/tdd-testcases.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet TDD_TestCases srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet TDD_TestCases của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "948a3da9f450a7fd747c4550a910cd3ac4487040ddbe72e2a971bfa5f4f51370",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-tdd-testscenario",
+      "kind": "Design",
+      "title": "Sheet TDD-TestScenario trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/tdd-testscenario.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet TDD-TestScenario srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet TDD-TestScenario của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "7a4dfe487afc2caa1aca88856d9a6714350f88bb4340f3c872448c79c65bdb71",
+      "provenance": []
+    },
+    {
+      "id": "Design:thuat-ngu-v3",
+      "kind": "Design",
+      "title": "Thuật ngữ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/thuat-ngu-v3.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "7d1d7b1ea819d9be153b3b2869c24e678267315c50e47de5f93ca08fa1acfe46",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3-wbs-planning",
+      "kind": "Design",
+      "title": "Sheet WBS_Planning trong Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/wbs-planning.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-v3"
+        }
+      ],
+      "keywords": "sheet WBS_Planning srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Sheet WBS_Planning của Mẫu SRS_FDD v3 của công ty (template trống): quy tắc điền, cột và ID, liên kết sang sheet khác, chỗ chưa rõ.",
+      "content_sha256": "2552650ca74086754b2f65278156d15efe379f25df297871ba3e07ac5e0cb853",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-fdd-v3",
+      "kind": "Design",
+      "title": "Mẫu SRS_FDD v3 của công ty (template trống)",
+      "state": "draft",
+      "version": 2,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        }
+      ],
+      "keywords": "srs fdd v3 template layer wbs planning rtm yêu cầu epic",
+      "summary": "Cấu trúc các sheet của mẫu SRS_FDD v3: tiêu đề, cột, ô cần điền, bảng WBS Planning.",
+      "content_sha256": "c55b009b9292cb66bddc6d123940ca4e3d618193d68f0484c6cb501e4ce18960",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-mau-srs-word",
+      "kind": "Design",
+      "title": "Mẫu tài liệu SRS dạng Word của công ty",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/mau-srs-word.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "srs word template đặc tả yêu cầu mục lục",
+      "summary": "Các mục và nội dung yêu cầu của mẫu SRS Word.",
+      "content_sha256": "83a2c358bfa197f4355c72ec923ac5e19b317e9a6d1745f0182a0a8df275a5d6",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-prompt-engineering",
+      "kind": "Design",
+      "title": "Kỹ thuật Prompt Engineering và Quy chuẩn Câu lệnh AI Công ty",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/prompt-engineering-cong-ty.md",
+      "owner_role": "ai-eng",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-ai-in-sdlc"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-ai-trong-du-an"
+        }
+      ],
+      "keywords": "prompt-engineering zero-shot few-shot chain-of-thought rise-framework prompt engineering few-shot meta prompting react reflexion rag",
+      "summary": "Tổng hợp 19 kỹ thuật Prompt Engineering, 5 frameworks và quy chuẩn AI từ tài liệu chuẩn công ty.",
+      "content_sha256": "e8392a14bda867a15849145a58a055ad29f7b0b25616236061f096a554b89420",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-video-quan-ly-du-an",
+      "kind": "Design",
+      "title": "Quy trình quản lý dự án (video đào tạo nội bộ)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quan-ly-du-an-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        }
+      ],
+      "keywords": "quản lý dự án project management kế hoạch WBS tiến độ rủi ro stakeholder scrum jira đường găng critical path video đào tạo",
+      "summary": "Tóm tắt video đào tạo nội bộ về quy trình quản lý dự án: lập kế hoạch, phân tích stakeholder, ma trận Need-Want, bóc tách WBS và SRS, dung sai ước lượng và kiểm soát tiến độ trên đường găng (Critical Path).",
+      "content_sha256": "4a4ce7e5f5402437c6ea8b142734d91f4f2477205314f62beee31f7f851f3eb5",
+      "provenance": []
+    },
+    {
+      "id": "Design:quy-chuan-da-chot",
+      "kind": "Design",
+      "title": "Các quy chuẩn đã chốt khi tài liệu công ty mâu thuẫn nhau",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-chuan-da-chot.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-detail-design-v35"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        }
+      ],
+      "keywords": "quy chuẩn đã chốt vòng đời dự án cmmi wbs 6 tầng russian doll ba scrum batch jpql keyset hook đẩy tri thức task card user story crud",
+      "summary": "Quyết định của người dùng ngày 28/11/2026 cho các chỗ hai tài liệu công ty mâu thuẫn (vòng đời dự án, WBS, vai trò BA), cách viết truy vấn batch, cách đẩy tri thức cho agent và cách đếm user story.",
+      "content_sha256": "c94366a2cfc7f901a3583cab611bc989044481e2f16cb10cd956e43827fd3f7b",
+      "provenance": []
+    },
+    {
+      "id": "Design:quy-tac-phan-doan-agent",
+      "kind": "Design",
+      "title": "Bốn quy tắc phán đoán kỹ thuật cho agent",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-tac-phan-doan-agent.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        }
+      ],
+      "keywords": "quy tắc phán đoán tên task lệch happy path failed blocked nhiều happy case discriminative title tự kích hoạt skill signal matrix",
+      "summary": "Bốn quy tắc phán đoán kỹ thuật giúp agent tự động tư duy, phản biện và hành động chuẩn xác từ tài liệu công ty và AGENTS.md.",
+      "content_sha256": "b34c47d822204403ea6043a812616cec366793033d1b3ee3aaa9599cd310e72c",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quan-ly-du-an-phan-01",
+      "kind": "Design",
+      "title": "Phần phan-01 trong Quy trình quản lý dự án (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/phan-01.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        }
+      ],
+      "keywords": "phần phan-01 quản lý dự án project management kế hoạch vai trò báo cáo rủi ro",
+      "summary": "Phần phan-01 của Quy trình quản lý dự án (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "77b1e84f8190b90e1e3eb712bb062cee5f7fe5a0b4f2f40f63851284a5e50737",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quan-ly-du-an-phan-02",
+      "kind": "Design",
+      "title": "Phần phan-02 trong Quy trình quản lý dự án (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/phan-02.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        }
+      ],
+      "keywords": "phần phan-02 quản lý dự án project management kế hoạch vai trò báo cáo rủi ro",
+      "summary": "Phần phan-02 của Quy trình quản lý dự án (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "11ce3da17e6f38689adcd64f5348281a69bad34f09c45ae11f7135d740cad7c1",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quan-ly-du-an-phan-03",
+      "kind": "Design",
+      "title": "Phần phan-03 trong Quy trình quản lý dự án (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/phan-03.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        }
+      ],
+      "keywords": "phần phan-03 quản lý dự án project management kế hoạch vai trò báo cáo rủi ro",
+      "summary": "Phần phan-03 của Quy trình quản lý dự án (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "80adb877d192cb2aa8964b507cb5b70c7ad3b4df00ac58969011107339bba415",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quan-ly-du-an-phan-04",
+      "kind": "Design",
+      "title": "Phần phan-04 trong Quy trình quản lý dự án (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/phan-04.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        }
+      ],
+      "keywords": "phần phan-04 quản lý dự án project management kế hoạch vai trò báo cáo rủi ro",
+      "summary": "Phần phan-04 của Quy trình quản lý dự án (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "4f42eb594d2896a62fdeb01c573ef808a4f98b03831a4968fb9a1dd00b86e4a9",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quan-ly-du-an-phan-05",
+      "kind": "Design",
+      "title": "Phần phan-05 trong Quy trình quản lý dự án (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/phan-05.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        }
+      ],
+      "keywords": "phần phan-05 quản lý dự án project management kế hoạch vai trò báo cáo rủi ro",
+      "summary": "Phần phan-05 của Quy trình quản lý dự án (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "d73d22e776dfd3f2ddbef131f7f35fa803237d935745f53fb6947311c5325860",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quan-ly-du-an-phan-06",
+      "kind": "Design",
+      "title": "Phần phan-06 trong Quy trình quản lý dự án (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/phan-06.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quan-ly-du-an"
+        }
+      ],
+      "keywords": "phần phan-06 quản lý dự án project management kế hoạch vai trò báo cáo rủi ro",
+      "summary": "Phần phan-06 của Quy trình quản lý dự án (tài liệu công ty): quy tắc, biểu mẫu và ID, liên kết sang mục khác, chỗ chưa rõ.",
+      "content_sha256": "2462fd7ad269a5ad979058ce2a39eebce37b4b7f41f7a4a199c62312d840d607",
+      "provenance": []
+    },
+    {
+      "id": "Design:thuat-ngu-quan-ly-du-an",
+      "kind": "Design",
+      "title": "Thuật ngữ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/thuat-ngu-quan-ly-du-an.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "fec9567b46bc8634dacfc4d0e35c3ff461cb573b3d92b157485d5e31441d1906",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quan-ly-du-an",
+      "kind": "Design",
+      "title": "Quy trình quản lý dự án (tài liệu công ty)",
+      "state": "draft",
+      "version": 2,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        }
+      ],
+      "keywords": "quản lý dự án project management kế hoạch vai trò báo cáo rủi ro",
+      "summary": "Quy trình quản lý dự án của công ty: các bước, vai trò, biểu mẫu.",
+      "content_sha256": "b5dc74fd4d216643830e6cc6fd0e729ebbd9be95d45b87d9752ccaf00cdb58d6",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-release-train-sdlc",
+      "kind": "Design",
+      "title": "Release Train và vòng đời phát triển phần mềm (tài liệu công ty)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/release-train-sdlc.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Source:company-process"
+        }
+      ],
+      "keywords": "release train sdlc vòng đời phát triển giai đoạn phát hành",
+      "summary": "Quy trình Release Train và các giai đoạn SDLC theo tài liệu công ty.",
+      "content_sha256": "1494370be2c3709cc2eef1dd7380b18e5a4e326dd28ba97cad624e950ac95442",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-video-sdlc",
+      "kind": "Design",
+      "title": "Vòng đời phát triển phần mềm (SDLC), quy trình QA, Agile và ứng dụng AI (video đào tạo)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/sdlc-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-release-train-sdlc"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-ai-in-sdlc"
+        }
+      ],
+      "keywords": "sdlc agile scrum v-model dod dor tdd atdd rtm gantt ci-cd ai-in-sdlc raci prompt-registry code-review",
+      "summary": "Quy trình SDLC, quản lý mục tiêu dự án, Scrum 2 tuần, V-Model, TDD/ATDD, RTM, quy trình kiểm soát AI (RACI, 4 checklist, 3 mức AI, Golden Prompt) và mẫu Excel lập kế hoạch/đặc tả từ video đào tạo nội bộ.",
+      "content_sha256": "d9faafe08bde6dd270f6273478f2d847c154266036fd1cd1d0b20785afc91cf5",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-so-sanh-cong-cu-kiem-thu",
+      "kind": "Design",
+      "title": "So sánh công cụ quản lý kiểm thử và bảng chấm điểm",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/so-sanh-cong-cu-quan-ly-kiem-thu.md",
+      "owner_role": "qa",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        }
+      ],
+      "keywords": "so sánh công cụ quản lý kiểm thử jira xray testrail tfs azure devops redmine test management tool chấm điểm",
+      "summary": "Bảng so sánh định lượng 8 tiêu chí giữa Jira với Xray, TFS với Azure DevOps, TestRail và Redmine kèm plugin; khuyến nghị theo quy mô đội và năng lực vận hành; ghi chú quyền AWS SAM.",
+      "content_sha256": "e07e61cbc70c64b38849ba9f702fe0ac4f66b727e0889269f1e70b873131b100",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-video-tdd-atdd",
+      "kind": "Design",
+      "title": "Quy trình kiểm thử TDD và ATDD cho Dev (video đào tạo)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/tdd-atdd-video.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "keywords": "quy trinh kiem thu tdd va atdd happy path happy case testlink mantis backend test multi-agent mock data",
+      "summary": "Tổng hợp buổi đào tạo nội bộ về quy trình kiểm thử TDD/ATDD cho Dev, gồm kiểm thử hộp đen giao diện, thực hành TestLink/Mantis, kỹ thuật thiết kế ca test, và kiểm thử tự động backend đa Agent bằng mock data và Full Happy Path.",
+      "content_sha256": "c787b7d1639e8ed52f03d4d2678c6000c858c2dac12470cb297966caca07887b",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-testing-cop",
+      "kind": "Design",
+      "title": "Bi-weekly Testing CoP: ghi chú theo dõi (ảnh chụp)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/testing-cop-theo-doi.md",
+      "owner_role": "qa",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        }
+      ],
+      "keywords": "testing cop top-down bottom-up need want nhu cầu cốt lõi microservices",
+      "summary": "Ghi chú buổi sinh hoạt chuyên môn kiểm thử: tiếp cận Top-Down và Bottom-Up song song, phân biệt Need và Want, phân tách thành phần công nghệ nền tảng.",
+      "content_sha256": "a62095dbc0331e53ec9b131fdcd059702576b294c1fa895b10b5de765d9fab55",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-thuat-ngu-chuan",
+      "kind": "Design",
+      "title": "Thuật ngữ chuẩn hóa quy trình và kiểm thử phần mềm",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/thuat-ngu-chuan-cong-ty.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        }
+      ],
+      "keywords": "business flow happy path happy case rtm user story epic wbs gate 0 gate 1 release train test case test scenario uat quy trình kiểm thử thuật ngữ chuẩn",
+      "summary": "Bảng thuật ngữ chuẩn hóa quy trình phát triển và kiểm thử phần mềm từ tài liệu công ty, phân định cách gọi cần tránh; các điểm mâu thuẫn đã chốt nằm ở nút quy chuẩn đã chốt.",
+      "content_sha256": "308ab16e074ddef30b3fc254416f9e77e4ed61d579031497de951282f77e886b",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-user-story-viet-va-dem",
+      "kind": "Design",
+      "title": "Quy tắc viết và đếm User Story",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/user-story-viet-va-dem.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-kiem-thu-tdd-atdd"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-mau-srs-fdd-copilot"
+        }
+      ],
+      "keywords": "user story, đếm user story, INVEST, Given When Then, Definition of Ready, DoR, WBS, CRUD, Happy case, Happy path, SRS FDD Copilot",
+      "summary": "Quy tắc viết User Story kết hợp khung SRS_FDD Copilot công ty và chuẩn quốc tế (INVEST, Given/When/Then, DoR); công thức đếm Story từ WBS 6 tầng và ví dụ chi tiết.",
+      "content_sha256": "5396446046677010f53b10ac278867f8b76addd7db5777be94a87e616dcfa711",
+      "provenance": []
+    },
+    {
       "id": "Design:danh-gia-user-story",
       "kind": "Design",
       "title": "Đánh giá User Story theo 4 tiêu chí (Độ đủ & Khi nào tách)",
@@ -3780,6 +5491,29 @@
         }
       ],
       "content_sha256": "485dac3dd15bfc80b4bd3fe13959cab6aa94bbdcef4b95b935f28579da4e3e62",
+      "provenance": []
+    },
+    {
+      "id": "Design:to-chuc-doi-agent",
+      "kind": "Design",
+      "title": "Tổ chức đội agent: điều phối, giao tiếp giữa các vai, nạp tri thức",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/doi-agent/to-chuc-doi-agent.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:quy-chuan-da-chot"
+        }
+      ],
+      "keywords": "đội agent điều phối lead subagent sendmessage hỏi vai khác vùng tri thức quyền theo vai handoff note nạp tri thức đẩy con trỏ kéo khi cần dieu-phoi nhat-ky-doi",
+      "summary": "Cách tổ chức đội 21 vai chạy được: lead là phiên chính điều phối, luồng theo cỡ việc, chuyển giao bằng task card và handoff note, vai thiếu vùng tri thức thì hỏi vai chủ vùng qua SendMessage (tối đa 2 lượt), lời hỏi vai khác không thay được sự đồng ý của người dùng; nạp tri thức theo phương án lai.",
+      "content_sha256": "81e1031c6eee821457e08ba865102d36f6b9162128c852556aaaacfd137dcc33",
       "provenance": []
     },
     {
@@ -3857,10 +5591,6 @@
         {
           "type": "owned_by",
           "target": "Role:lead"
-        },
-        {
-          "type": "related_to",
-          "target": "Design:chuan-ve-so-do"
         }
       ],
       "content_sha256": "6715b75200c9b26c048e3f32cad530eab795e7b31692127819dc3939a74a3f12",
@@ -3899,10 +5629,6 @@
         {
           "type": "owned_by",
           "target": "Role:lead"
-        },
-        {
-          "type": "related_to",
-          "target": "Design:chuan-ve-so-do"
         }
       ],
       "content_sha256": "23ec9437b4328af5c42528b72c3a67de1c3af0f244111f411985618dbe43dd0f",
@@ -4085,7 +5811,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "15372138e059b5b3bf1ab5170d17c3158645793fb41ea59ad6f39104db0f9b6d",
+      "content_sha256": "732bfddad1862eea1fb5674066d031a0e34a7e4c82199ef056ee4be3f6b5f3fc",
       "provenance": []
     },
     {
@@ -4358,7 +6084,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "36c4c5f65d17f3e5a7ea02f2212d1c788bb324233ee608c655128726da29d2c4",
+      "content_sha256": "c84115cb0521a9559d88f69cc88cad4e2a10391254d5850e0c7241496bf90cb7",
       "provenance": []
     },
     {
@@ -4419,13 +6145,9 @@
         {
           "type": "owned_by",
           "target": "Role:lead"
-        },
-        {
-          "type": "related_to",
-          "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "7bd2f96be8a3ddce7d9d7e044275a8dc13533204589df91b6c2919a0af6b9454",
+      "content_sha256": "64b9a360c1c745bac59408dc313dab096655f5f9ae9cb9e29a6a5d598b51c6a3",
       "provenance": []
     },
     {
@@ -4446,7 +6168,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "6b02bd47ef71d753eddbda624e7608310cac80701a76474d0b1dfa997d1b18f0",
+      "content_sha256": "65138d8c9e568a514ad6cf1b70b929dc400a31a24e8dd9b15ae27e72b0dd5af0",
       "provenance": []
     },
     {
@@ -4611,7 +6333,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "e6966f6be67180c42152b1963bd299b2c64191ff806a8a0c6bcb0c8aeab37ce1",
+      "content_sha256": "6721a709b745df7f4bb2167949684e7dff8d37508b978d69d758a7323e7b6dd3",
       "provenance": []
     },
     {
@@ -6049,6 +7771,151 @@
         }
       ],
       "content_sha256": "2d9ee71bbf3c88066874272a3a2be13d6a7e97b8b2b20f7f0bac79327bf19421",
+      "provenance": []
+    },
+    {
+      "id": "Skill:accounting-service-gdt",
+      "kind": "Skill",
+      "title": "accounting-service-dự án: Làm việc với accounting-service của dự án-workspace: đơn hàng, OrderStage, trạng thái đơn, c",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "profiles/gdt/skills/accounting-service-gdt/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "630732c13c3bd280841ed760d01aefc67ac39741e130e4be78567eca540e1a9c",
+      "provenance": []
+    },
+    {
+      "id": "Skill:dien-dat-lai-gdt",
+      "kind": "Skill",
+      "title": "dien-dat-lai-dự án: Cổng diễn đạt lại hiểu biết bằng lời của mình cho nhiệm vụ phức tạp, mơ hồ hoặc đa thực th",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "profiles/gdt/skills/dien-dat-lai-gdt/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "4a9142d734037dd525d5fbc9845ae0f99d1577bdd746e4ee3a87cdc82e955511",
+      "provenance": []
+    },
+    {
+      "id": "Skill:liquibase-gdt",
+      "kind": "Skill",
+      "title": "liquibase-dự án: Viết changeset Liquibase, migration, thêm cột, đổi schema, file SQL và rollback cho các se",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "profiles/gdt/skills/liquibase-gdt/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "41b432f3d4ccc988a1029125880c5ccc8953ed28f7ff3eb697bd07dc3530611e",
+      "provenance": []
+    },
+    {
+      "id": "Skill:testlink-happycase-gdt",
+      "kind": "Skill",
+      "title": "testlink-happycase-dự án: Viết test case, happy case, happy path, business flow và file XML import TestLink cho test",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "profiles/gdt/skills/testlink-happycase-gdt/SKILL.md",
+      "owner_role": "qa",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "4ea6704e61fefe29074bf9d5814f72a12be8f262b0ba30bcfaea91c908e9f709",
+      "provenance": []
+    },
+    {
+      "id": "Skill:ve-so-do-gdt",
+      "kind": "Skill",
+      "title": "ve-so-do-dự án: Vẽ sơ đồ activity, use case, sequence, ERD, draw.io cho UC của dự án-workspace bằng ve-so-do",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "profiles/gdt/skills/ve-so-do-gdt/SKILL.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:designer"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "ee4b193117918743d0b87663351b1a631c6d49d1f7d320dfe6e616f93d0351f5",
       "provenance": []
     }
   ]

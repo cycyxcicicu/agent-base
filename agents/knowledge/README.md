@@ -122,6 +122,7 @@ Nguồn: dự án gdt-workspace, đã dùng thật. Còn nhắc Mantis, TestLink
 | Chuẩn thiết kế Happy Path, Happy Case & Test Plan Excel (SRS / FDD / UAT) từ mẫu thực chiến | `srs/chuan-form-happy-path-va-test-plan-excel.md` |
 | Chuyển đổi Markdown sang định dạng Office (Word, Excel) giữ nguyên độ nét | `srs/md-to-office-fidelity.md` |
 | Chuẩn viết tài liệu kỹ thuật: Google Style, Microsoft Guide và The Good Docs Project (Diátaxis) | `srs/technical-writing-and-doc-standards.md` |
+| Cập nhật tài liệu phân tích (SRS/UC) lên Google Docs bằng CLI gdocs (runbook thực chiến) | `srs/gdocs-publishing-runbook.md` |
 | Mẫu để viết (đặc tả, thiết kế kỹ thuật, Excel SRS_FDD, test report, TestLink) | thư mục `agents/templates/`, xem `agents/templates/README.md` |
 
 ## Sơ đồ (`diagrams/`)

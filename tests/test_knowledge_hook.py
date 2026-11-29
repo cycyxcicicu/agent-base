@@ -39,9 +39,14 @@ class TestKnowledgeHook(unittest.TestCase):
         r = run_hook({"prompt": "tối ưu câu sql chậm và lỗi jpa n+1 trên postgres"}, {"AGENT_BASE_NO_HOOK": "1"})
         self.assertEqual((r.returncode, r.stdout), (0, ""))
 
-    def test_hook_is_not_enabled_by_default(self):
+    def test_hook_is_enabled_with_the_expected_command(self):
+        # Đổi quyết định 29/11/2026: người dùng yêu cầu bật đẩy tri thức. Khi bật, hook PHẢI đúng một lệnh, đúng script,
+        # và hợp đồng "lời thường thì im lặng" (test_ordinary_prompts_stay_silent) vẫn giữ nguyên ở trên.
         settings = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
-        self.assertNotIn("hooks", settings)
+        cac_lenh = [h["command"] for g in settings["hooks"]["UserPromptSubmit"] for h in g["hooks"]]
+        self.assertEqual(len(cac_lenh), 1)
+        self.assertIn("scripts/knowledge-hook.py", cac_lenh[0])
+        self.assertNotIn("/Users/", cac_lenh[0])
 
 
 if __name__ == "__main__":

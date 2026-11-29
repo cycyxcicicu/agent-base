@@ -337,6 +337,29 @@ def run_check(root: Path, src: Path) -> int:
     return EXIT_OK
 
 
+def link_profile_skills(root: Path, profile_names: list[str], allow_copy: bool) -> int:
+    """Tạo cầu nối từng skill trong profiles/<tên>/skills/ vào <root>/.agents/skills/."""
+    target_skills = root / '.agents' / 'skills'
+    target_skills.mkdir(parents=True, exist_ok=True)
+    problems = 0
+    for pname in profile_names:
+        p_dir = ROOT / 'profiles' / pname / 'skills'
+        if not p_dir.is_dir():
+            print(f"[LỖI]   Không tìm thấy thư mục skill của profile '{pname}': {p_dir}")
+            problems += 1
+            continue
+        for s_dir in sorted(p_dir.iterdir()):
+            if not s_dir.is_dir() or s_dir.name.startswith('.'):
+                continue
+            dst = target_skills / s_dir.name
+            if dst.exists() or dst.is_symlink():
+                print(f"[BỎ QUA] {s_dir.name}: đã tồn tại tại {dst}")
+                continue
+            created = create_link(s_dir, dst)
+            print(f"[PROFILE:{pname}] {s_dir.name}: {created} -> {s_dir}")
+    return EXIT_PROBLEM if problems else EXIT_OK
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         description="Tạo/kiểm cầu nối .claude/skills và .qoder/skills trỏ tới bộ skill chuẩn.")
@@ -346,6 +369,8 @@ def main(argv=None) -> int:
                         help='Cho phép copy thư mục khi cả junction và symlink đều thất bại.')
     parser.add_argument('--relink', action='store_true',
                         help='Gỡ và tạo lại cầu nối nếu đích đang là symlink/junction trỏ sai hoặc đứt link.')
+    parser.add_argument('--profile', action='append', default=[],
+                        help='Nối thêm skill từ profiles/<tên>/skills vào <root>/.agents/skills.')
     parser.add_argument('--root', default='',
                         help=f'Thư mục gốc của repo (mặc định: {ROOT}).')
     parser.add_argument('--source', default='',
@@ -358,6 +383,10 @@ def main(argv=None) -> int:
     if not root.is_dir():
         print(f"LỖI: thư mục gốc không tồn tại: {root}")
         return EXIT_USAGE
+    if args.profile and not args.check:
+        rc_prof = link_profile_skills(root, args.profile, args.copy)
+        if rc_prof != EXIT_OK:
+            return rc_prof
     if not src.is_dir():
         print(f"LỖI: thư mục nguồn không tồn tại: {src}")
         return EXIT_USAGE

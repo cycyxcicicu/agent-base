@@ -86,6 +86,30 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _install_profile(profile_name: str, target: Path, dry_run: bool, hide: set, copied: list, skipped: list, record: dict) -> None:
+    """Cài bổ sung skill của một profile (vd: gdt) vào <target>/.agents/skills/."""
+    prof_dir = BASE / 'profiles' / profile_name
+    if not prof_dir.is_dir():
+        sys.exit(f'LỖI  không tìm thấy profile: {profile_name} ({prof_dir})')
+    skills_dir = prof_dir / 'skills'
+    if not skills_dir.is_dir():
+        return
+    for src in sorted(skills_dir.rglob('*')):
+        if not src.is_file() or (set(src.relative_to(skills_dir).parts) & SKIP_DIRS):
+            continue
+        rel = (Path('.agents') / 'skills' / src.relative_to(skills_dir)).as_posix()
+        hide.add(rel)
+        dst = target / rel
+        if dst.exists():
+            skipped.append(rel)
+            continue
+        if not dry_run:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+        copied.append(rel)
+        record[rel] = sha(src)
+
+
 def base_commit() -> str:
     try:
         return subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=BASE, capture_output=True,
@@ -99,6 +123,8 @@ def main():
     ap.add_argument('--target', required=True, help='thư mục gốc của dự án đích')
     ap.add_argument('--mode', choices=['git', 'hidden'], required=True,
                     help='git: agent-base lên git của dự án; hidden: chỉ nằm trên máy (.git/info/exclude)')
+    ap.add_argument('--profile', action='append', default=[],
+                    help='cài thêm profile nghiệp vụ (vd: --profile gdt)')
     ap.add_argument('--dry-run', action='store_true', help='chỉ in ra sẽ làm gì')
     args = ap.parse_args()
 
@@ -156,12 +182,16 @@ def main():
         else:
             sys.exit(f'LỖI  manifest có loại không hợp lệ: {kind} {path}')
 
+    for prof in args.profile:
+        _install_profile(prof, target, args.dry_run, hide, copied, skipped, record)
+
     if not args.dry_run:
         meta = {
             'source': str(BASE),
             'hub_path': str(BASE),
             'commit': base_commit(),
             'mode': args.mode,
+            'profiles': list(args.profile),
             'installed': datetime.date.today().isoformat(),
             'files': record,
         }

@@ -1102,15 +1102,18 @@ def _slug(name):
 
 
 def _registry_roles(root_dir):
-    """Đọc cột 'Vai được dùng' trong sổ agents/knowledge/skills.md."""
-    path = root_dir / "agents" / "knowledge" / "skills.md"
+    """Đọc cột 'Vai được dùng' trong agents/knowledge/skills.md và profiles/*/skills.md."""
+    paths = [root_dir / "agents" / "knowledge" / "skills.md"]
+    if (root_dir / "profiles").is_dir():
+        paths.extend(sorted((root_dir / "profiles").glob("*/skills.md")))
     out = {}
-    if not path.is_file():
-        return out
-    for line in path.read_text(encoding="utf-8").splitlines():
-        parts = [c.strip() for c in line.split("|")]
-        if len(parts) > 7 and parts[1] and not parts[1].startswith(("Skill", "---")):
-            out[parts[1]] = [r.strip() for r in parts[6].split(",") if r.strip()]
+    for path in paths:
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            parts = [c.strip() for c in line.split("|")]
+            if len(parts) > 7 and parts[1] and not parts[1].startswith(("Skill", "---")):
+                out[parts[1]] = [r.strip() for r in parts[6].split(",") if r.strip()]
     return out
 
 
@@ -1319,13 +1322,17 @@ def auto_nodes(root_dir):
             add(kind, _slug(path.stem), _h1(text, path.stem), rel, [owner])
 
     registry = _registry_roles(root_dir)
-    for path in sorted((root_dir / ".agents" / "skills").glob("*/SKILL.md")):
+    skill_files = list(sorted((root_dir / ".agents" / "skills").glob("*/SKILL.md")))
+    if (root_dir / "profiles").is_dir():
+        skill_files.extend(sorted((root_dir / "profiles").glob("*/skills/*/SKILL.md")))
+    for path in skill_files:
         name = path.parent.name
         text = path.read_text(encoding="utf-8", errors="replace")
         fm = re.search(r"^description:\s*(.+)$", text, re.M)
         desc = re.sub(r"\s+", " ", fm.group(1)).strip().strip("\"'")[:90] if fm else ""
         title = f"{name}: {desc}" if desc else name
-        add("Skill", _slug(name), title, f".agents/skills/{name}/SKILL.md", _owners(registry.get(name, [])))
+        rel = path.relative_to(root_dir).as_posix()
+        add("Skill", _slug(name), title, rel, _owners(registry.get(name, [])))
     return out
 
 
@@ -1421,83 +1428,131 @@ def apply_human_approvals(root_dir: Path, nodes: list, rel_path: str = "agents/k
     return count
 
 
+def _load_json_safe(path: Path) -> dict:
+    """Đọc JSON an toàn, trả về dict rỗng nếu thiếu hoặc lỗi."""
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _load_all_policy_roles(root_dir: Path) -> tuple[list[str], dict, dict]:
+    """Thu thập toàn bộ vai từ quyen-theo-vai.json và vung-tri-thuc.json."""
+    quyen_data = _load_json_safe(root_dir / "agents" / "quyen-theo-vai.json")
+    vung_data = _load_json_safe(root_dir / "agents" / "vung-tri-thuc.json")
+    roles = list(quyen_data.get("roles", {}).keys())
+    for vung in vung_data.get("vung_tri_thuc", []):
+        chu = str(vung.get("chu_vung", "") or "").strip()
+        if chu and chu not in roles:
+            roles.append(chu)
+    if not roles:
+        roles = ["dev", "qa", "reviewer", "ba", "architect", "ai-eng", "lead", "security", "designer"]
+    return sorted(roles), quyen_data, vung_data
+
+
+def _match_glob_simple(rel_path: str, pattern: str) -> bool:
+    """Khớp đường dẫn POSIX với glob hỗ trợ `**`."""
+    pat = re.sub(r"^(?:\./)+", "", pattern.replace("\\", "/").strip().lstrip("/"))
+    if pat == "*":
+        return True
+    parts = [re.escape(p).replace(r"\*", "[^/]*").replace(r"\?", "[^/]") for p in pat.split("**")]
+    regex_str = ("^" + ".*".join(parts) + "$").replace("/.*/", "/(?:.*/)?")
+    return bool(re.match(regex_str, rel_path))
+
+
+def _build_role_zone_scope(role: str, quyen_data: dict, vung_data: dict, catalog) -> dict:
+    """Tính phạm vi vùng tri thức và danh sách doc_refs được phép đọc cho một vai."""
+    role_cfg = quyen_data.get("roles", {}).get(role, {})
+    vung_doc = set(role_cfg.get("vung_doc", []))
+    vung_list = vung_data.get("vung_tri_thuc", [])
+    is_full = role == "lead" or "*" in vung_doc
+    allowed_zones = [
+        v["id"] for v in vung_list
+        if is_full or v.get("vung_chung", False) or v["id"] in vung_doc
+    ]
+    allowed_set = set(allowed_zones)
+    allowed_globs = [
+        g for v in vung_list if v["id"] in allowed_set for g in v.get("globs", [])
+    ]
+    scoped_refs = sorted({
+        n.content_ref for n in catalog.nodes.values()
+        if n.content_ref and (not n.content_ref.startswith("agents/knowledge/")
+                              or any(_match_glob_simple(n.content_ref, g) for g in allowed_globs))
+    })
+    return {
+        "allowed_zones": allowed_zones,
+        "allowed_globs": allowed_globs,
+        "co_the_hoi": list(role_cfg.get("co_the_hoi", [])),
+        "scoped_doc_refs": scoped_refs,
+    }
+
+
 def generate_role_contexts(root_dir: Path, manifest_path: Path):
-    """Trích xuất và xuất các file ngữ cảnh riêng cho từng role."""
+    """Trích xuất và xuất các file ngữ cảnh riêng cho toàn bộ vai trò."""
     catalog = load_catalog(str(root_dir), filename=str(manifest_path.relative_to(root_dir)))
     context_dir = root_dir / ".local" / "context"
     context_dir.mkdir(parents=True, exist_ok=True)
-
-    target_roles = ["dev", "qa", "reviewer", "ba", "architect", "ai-eng", "lead", "security", "designer"]
-    print(f"\n🎯 Đang phân vùng Scoped Context cho các vai trò vào: {context_dir.relative_to(root_dir)}/")
+    target_roles, quyen_data, vung_data = _load_all_policy_roles(root_dir)
+    print(f"\n🎯 Đang phân vùng Scoped Context cho {len(target_roles)} vai trò vào: {context_dir.relative_to(root_dir)}/")
 
     for role in target_roles:
-        req = ContextRequest(role=role, budget=30000, include_draft=True)
-        bundle = build_context(catalog, req)
+        bundle = build_context(catalog, ContextRequest(role=role, budget=30000, include_draft=True))
         out = bundle.to_dict()
-        # Phụ lục dự thảo chỉ giữ mục lục (đường dẫn, tiêu đề, ước lượng token), không chép nội dung:
-        # agent mở đúng file khi cần, tránh nạp lại toàn bộ tri thức vào ngữ cảnh.
         out["appendix"] = [
             {k: n.get(k) for k in ("id", "kind", "title", "state", "owner_role", "content_ref", "estimated_tokens")}
             for n in out.get("appendix", [])
         ]
+        out.update(_build_role_zone_scope(role, quyen_data, vung_data, catalog))
         role_file = context_dir / f"{role}.json"
-        with open(role_file, "w", encoding="utf-8") as f:
-            json.dump(out, f, indent=2, ensure_ascii=False)
+        role_file.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
         total_nodes = len(bundle.nodes) + len(bundle.appendix)
-        print(f"  ✅ [{role.upper()}]: {total_nodes} nodes ({bundle.estimated_tokens:,} tokens) -> {role_file.name}")
+        print(f"  ✅ [{role.upper()}]: {total_nodes} nodes, {len(out['allowed_zones'])} zones -> {role_file.name}")
+
+
+def _build_local_manifest(root_dir: Path, manifest_data: dict, manifest_path: Path) -> Path:
+    """Tạo bản manifest cục bộ đã duyệt nếu có .local/knowledge-approvals.json."""
+    import copy
+    local_nodes = copy.deepcopy(manifest_data["nodes"])
+    for n in local_nodes:
+        n["state"] = "draft"
+    if not apply_human_approvals(root_dir, local_nodes, ".local/knowledge-approvals.json"):
+        return manifest_path
+    local_manifest = root_dir / ".local" / "knowledge-manifest.json"
+    local_manifest.parent.mkdir(parents=True, exist_ok=True)
+    local_manifest.write_text(json.dumps({"schema_version": 1, "nodes": local_nodes}, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"💾 Đã lưu manifest cục bộ (đã duyệt): {local_manifest.relative_to(root_dir)}")
+    return local_manifest
 
 
 def main():
     root_dir = ROOT
     manifest_path = root_dir / "agents" / "knowledge" / "knowledge-manifest.json"
-
-    print("==================================================================")
+    print("=" * 66)
     print("🚀 BIÊN DỊCH KNOWLEDGE GRAPH CHO AGENT-BASE (2 NOTEBOOKS)")
-    print("==================================================================")
+    print("=" * 66)
 
-    # 1. Tính toán hash và lưu manifest
     manifest_data = build_catalog_manifest(root_dir)
-    with open(manifest_path, "w", encoding="utf-8") as f:
-        json.dump(manifest_data, f, indent=2, ensure_ascii=False)
+    manifest_path.write_text(json.dumps(manifest_data, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"💾 Đã lưu catalog manifest: {manifest_path.relative_to(root_dir)}")
+    context_manifest = _build_local_manifest(root_dir, manifest_data, manifest_path)
 
-    # 1b. Bản duyệt CỤC BỘ cho chính agent-base: manifest mẫu phải giữ toàn draft (tests/test_knowledge_seed.py),
-    # nên dấu duyệt riêng của người dùng nằm ở .local/ (đã .gitignore, không nằm trong agents/manifest.txt
-    # nên không mang sang dự án khác).
-    import copy
-    local_nodes = copy.deepcopy(manifest_data["nodes"])
-    for n in local_nodes:
-        n["state"] = "draft"
-    local_rel = ".local/knowledge-approvals.json"
-    if apply_human_approvals(root_dir, local_nodes, local_rel):
-        local_manifest = root_dir / ".local" / "knowledge-manifest.json"
-        local_manifest.parent.mkdir(parents=True, exist_ok=True)
-        local_manifest.write_text(json.dumps({"schema_version": 1, "nodes": local_nodes}, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"💾 Đã lưu manifest cục bộ (đã duyệt): {local_manifest.relative_to(root_dir)}")
-        context_manifest = local_manifest
-    else:
-        context_manifest = manifest_path
-
-    # 2. Chạy 11 Validators tĩnh (V00 - V10)
     print("\n🔍 Đang kích hoạt 11 Bộ kiểm tra CMMI L3 (Validators V00 - V10)...")
     catalog = load_catalog(str(root_dir), filename="agents/knowledge/knowledge-manifest.json")
     diagnostics = validate_catalog(catalog)
-
     if diagnostics:
         print(f"❌ Phát hiện {len(diagnostics)} lỗi trong catalog:")
         for d in diagnostics:
             print(f"  - [{d.code}] {d.message} ({d.node_id})")
         sys.exit(1)
-    else:
-        print(f"✅ Tuyệt đối hợp lệ! 0 lỗi ({len(catalog.nodes)} nodes đã kiểm định thành công).")
+    print(f"✅ Tuyệt đối hợp lệ! 0 lỗi ({len(catalog.nodes)} nodes đã kiểm định thành công).")
 
-    # 3. Phân vùng Scoped Context cho các Roles
-    catalog = load_catalog(str(root_dir), filename=str(context_manifest.relative_to(root_dir)))
     generate_role_contexts(root_dir, context_manifest)
-
-    print("\n==================================================================")
+    print("\n" + "=" * 66)
     print("🎉 HOÀN THÀNH TÍCH HỢP KNOWLEDGE GRAPH THÀNH CÔNG!")
-    print("==================================================================")
+    print("=" * 66)
 
 
 if __name__ == "__main__":

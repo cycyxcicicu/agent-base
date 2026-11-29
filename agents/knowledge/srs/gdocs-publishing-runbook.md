@@ -1,4 +1,4 @@
-> **Loại: tham khảo (Runbook).**
+> **Loại: tham khảo.** (Runbook)
 > Nguồn: Đúc kết thực chiến khi cập nhật tài liệu SRS/UC lên Google Docs qua CLI `gdocs` (19/11/2026).
 
 # Chuẩn cập nhật tài liệu phân tích (SRS / UC) lên Google Docs bằng `gdocs`
@@ -46,7 +46,7 @@
 3. **Không chèn Markdown thô qua API:** Cấm truyền chuỗi `##`, `*`, `|---|---|` vào `insertText`. Luôn dùng API native của Google Docs (`updateParagraphStyle`, `updateTextStyle`, `insertTable`, `insertInlineImage`) để đảm bảo thẩm mỹ và màu sắc chuẩn nhận diện tài liệu.
 
 ## 7. Cơ chế xử lý Token Google Drive / Docs API trên macOS (Python)
-1. **Đường dẫn token:** `/Users/ducnvh/.gemini/antigravity/plugin_data/gdrive/token.json` với cấu trúc `data['token']['access_token']`.
-2. **Làm mới token tự động:** Khi gặp lỗi HTTP 401 Unauthorized, gọi lệnh `/Users/ducnvh/.gemini/config/plugins/gdrive/skills/gdrive/scripts/gdrive readonly ls --max 1` để plugin tự động refresh token mới có hạn 1 giờ.
+1. **Đường dẫn token:** `$HOME/.gemini/antigravity/plugin_data/gdrive/token.json` với cấu trúc `data['token']['access_token']`.
+2. **Làm mới token tự động:** Khi gặp lỗi HTTP 401 Unauthorized, gọi lệnh `$HOME/.gemini/config/plugins/gdrive/skills/gdrive/scripts/gdrive readonly ls --max 1` để plugin tự động refresh token mới có hạn 1 giờ.
 3. **Bỏ qua xác thực SSL cục bộ:** Trên macOS với script Python độc lập, luôn khởi tạo `ssl._create_unverified_context()` khi mở URL qua `urllib.request.urlopen`.
 

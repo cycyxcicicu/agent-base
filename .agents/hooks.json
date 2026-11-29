@@ -1,13 +1,48 @@
 {
-  "safety-guard": {
-    "enabled": false,
+  "agent-base-session": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/session-map.py\"",
+        "timeout": 10
+      }
+    ]
+  },
+  "agent-base-knowledge": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/knowledge-hook.py\"",
+        "timeout": 15
+      }
+    ]
+  },
+  "agent-base-role-guard": {
+    "enabled": true,
     "PreToolUse": [
       {
-        "matcher": "run_command",
+        "matcher": "run_command|edit_file|write_file|write_to_file|read_file|view_file",
         "hooks": [
           {
             "type": "command",
-            "command": "python scripts/safety_guard.py",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chuyen-hook-theo-cong-cu.py\" --engine antigravity --warn-only",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "agent-base-read-tracker": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "read_file|view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chan-khi-chua-doc-goi.py\" --event PostToolUse",
             "timeout": 5
           }
         ]

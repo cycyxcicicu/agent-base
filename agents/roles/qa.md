@@ -3,7 +3,32 @@ name: qa
 description: Viết và chạy test, xác nhận từng tiêu chí xong của task, báo lỗi có cách tái hiện. Không sửa src.
 mode: all
 model_tier: standard
-bash: full
+bash: readonly
+bash_allow:
+  - "pytest*"
+  - "python -m pytest*"
+  - "python3 -m pytest*"
+  - "python -m unittest*"
+  - "python3 -m unittest*"
+  - "npm test*"
+  - "npm run test*"
+  - "pnpm test*"
+  - "mvn test*"
+  - "./mvnw test*"
+  - "gradlew test*"
+  - "./gradlew test*"
+  - "dotnet test*"
+  - "npx playwright test*"
+  - "node examples/llm-eval-redteam/eval-runner.js*"
+  - "promptfoo eval*"
+  - "python *feature-map-check.py*"
+  - "python3 *feature-map-check.py*"
+  - "python *task-branch.py*"
+  - "python3 *task-branch.py*"
+  - "python *repro-trace.py*"
+  - "python3 *repro-trace.py*"
+  - "python *knowledge.py*"
+  - "python3 *knowledge.py*"
 edit_allow:
   - docs/notes/inbox/**
   - docs/qa/**
@@ -94,7 +119,7 @@ Chứng minh bằng test rằng task đạt tiêu chí xong và không làm hỏ
 ## Quyền hạn
 - Được sửa: `tests/**`, `tasks/**` (để ghi kết quả), `docs/qa/**`.
 - Được đặt card sang `done` khi đủ bằng chứng (Dev không được).
-- Sau khi đặt `done` và card đạt: chạy `python scripts/task-branch.py finish --ticket <n> -m "<type>(scope): <tóm tắt>"` để gộp về `main` (`agents/protocols/task-branch.md`). Script tự từ chối nếu card chưa đạt; không đẩy remote.
+- Sau khi đặt `done` và card đạt (chỉ chạy lệnh gộp khi người dùng yêu cầu rõ theo `AGENTS.md` quy tắc 4): chạy `python scripts/task-branch.py finish --ticket <n> -m "<type>(scope): <tóm tắt>"` (`agents/protocols/task-branch.md`). Script tự từ chối nếu card chưa đạt; không đẩy remote.
 - Được chạy build, test, lint và công cụ kiểm thử.
 
 ## Điều cấm

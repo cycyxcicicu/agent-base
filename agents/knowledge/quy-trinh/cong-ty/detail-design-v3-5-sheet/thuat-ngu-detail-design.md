@@ -1,0 +1,309 @@
+> **Loại: tham khảo.** Thuật ngữ gom từ mọi phần của tài liệu; không vào catalog (quá nhiều từ khóa làm lệch xếp hạng).
+
+# Thuật ngữ
+
+- SDLC**: Software/System Development Life Cycle
+- Requirement Analysis**, **Design**, **Implementation**, **Testing**, **Evolution**
+- Business Requirement**, **Stakeholder Requirement**, **Solution Requirement**, **Transition Requirement**
+- Functional Requirement** (what the system do?), **Non-Functional Requirement** (how the system work?)
+- Project Management Process**: **Initiation**, **Planning**, **Execution**, **Mornitoring & Control**, **Close**
+- PM-Plan**
+- Project Lifecycle**, **Project Management Lifecycle**
+- Initiating**, **Planning**, **Executing**, **Monitoring & Controlling**, **Closing**
+- CMMI**
+- Scope**, **Quality**, **Cost**, **Time**, **Integration**, **Human Resource**, **Communication**, **Risk**, **Procurement**, **Stakeholders**
+- Stages**: Initiation, Definition, Solution, Construction, Transition, Termination
+- Iterations**: Start, Def, Sol1, Sol2, Con1, Con2, Con3, Tran1, Tran2, Close
+- Tailoring sheet**, **Project Charter**, **Estimation**, **Project Schedule**, **Issue list**, **Issue Log**
+- UC**, **SRS**, **RTM**, **Req DB**, **Q&A**
+- SAD**, **ADD**, **DDD**, **DBD**
+- Unit test plan**, **Unit test case**, **Software Package**, **Build Plan**, **PI**, **Installation**
+- UAT**, **Detect Leakage**
+- CM Plan**, **CM Report**, **MA Plan**, **MA Collection**, **QA Plan**, **Audit Report**, **DAR**
+- Predictive/Sequential**, **Overlap**, **Iterative**, **Adaptive/agile**
+- Predictive**, **Agile/adaptive**, **Hybrid lifecycles**
+- One Goal - Multiple Approach**
+- Organization Structure**: **Functional**, **Projectized**, **Matrix**, **Composite**
+- C-Level Execs**, **General Manager**, **Chief Executive**, **Project Manager**, **Functional Manager**, **Manager of Project Managers**
+- Project A Coordination**, **Project B Coordination**
+- Software Development Process**: **Analysis**, **Design**, **Develop**, **Test**, **Deploy**, **Maintain**
+- Project Definition**, **Design system**, **SDD/ FDD**, **Support Dev Team**, **Prepare Test Case**, **RTM (Requirement Traceability Matrix)**, **User Manual**, **Train user**, **Activity sheet**
+- Bug fixing**, **Upgrade**, **Enhancement**
+- Waterfall Model**, **Iterative / Incremental Model**
+- Scrum**: **Product Owner**, **Scrum Master**, **The Team**, **Product Backlog**, **Sprint Backlog**, **Sprint Planning Meeting**, **Daily Scrum**, **Sprint Review**, **Sprint Retrospective**, **Finished Work**, **"BA is team member"**
+- V-Model**: **Requirements Analysis**, **Functional Specifications**, **High Level Design**, **Detailed Level Design**, **Source Code**, **Unit Testing**, **Component Testing**, **Integration Testing**, **System Testing**, **UA Testing**, **UAT Plan**, **System Test Plan**, **Integration Test Plan**, **Unit Test Plan**
+- Step by Step**: **Business Analysis**, **Logic Analysis**, **System Analysis**, **UI/UX**
+- Business Architect**, **Business Systems Analyst**, **Data Analyst**, **Enterprise Analyst**, **Process Analyst**, **Product Owner**, **System Analyst**
+- BACCM**: **Business Analysis Core Concept Model**
+- BA CORE CONCEPT**: **Change**, **Need**, **Solution**, **Context**, **Stakeholder**, **Value**
+- Phân tích nghiệp vụ & Quản trị:** BA (Business Analyst), Lập kế hoạch phân tích nghiệp vụ, Lập kế hoạch cách tiếp cận phân tích nghiệp vụ, Lập kế hoạch gắn kết các bên liên quan, Lập kế hoạch quản trị phân tích nghiệp vụ, Lập kế hoạch quản lý thông tin phân tích nghiệp vụ, Cải tiến hiệu suất phân tích nghiệp vụ, Khơi gợi và hợp tác, Chuẩn bị khơi gợi, Tiến hành khơi gợi (Hợp tác, Nghiên cứu, Thử nghiệm), Xác nhận kết quả khơi gợi, Truyền đạt thông tin phân tích nghiệp vụ, Quản lý sự hợp tác của bên liên quan.
+- Nguồn yêu cầu:** Stakeholder Source, Document resources, System resources.
+- Mô hình ma trận:** RACI, Responsible, Accountable, Consulted, Informed, Mô hình Power Interest, Power, Interest, High Power, Low Power, High Interest, Low Interest.
+- Phạm vi & Rủi ro:** Project Scope, Phạm vi sản phẩm, Tiêu chuẩn về chất lượng sản phẩm, Đầu ra của dự án, Phần công việc không thuộc dự án, Ràng buộc của dự án, Giả định dự án, Scope Creep, Technical scope creep, Business scope creep, gold plating, The Snowball Effect.
+- User Story:** User story (bản mô tả ngắn gọn yêu cầu tính năng từ góc nhìn người dùng bằng ngôn ngữ đơn giản dễ hiểu), User Story Map.
+- Sơ đồ UML (Diagrams):** Diagrams, Business Process, Use Case Diagram, Sơ đồ lớp (Class Diagram), Sơ đồ đối tượng (Object Diagram), Sơ đồ tình huống sử dụng (Use Cases Diagram), Sơ đồ trình tự (Sequence Diagram), Sơ đồ trạng thái (State Machine Diagram), Sơ đồ thành phần (Component Diagram), Sơ đồ hoạt động (Activity Diagram), Sơ đồ triển khai (Deployment Diagram), Sơ đồ liên lạc (Communication Diagram), Structural Diagrams / Structure diagrams, Behavioral Diagrams / Behavioral diagrams, Composite Structure Diagram, Package Diagram, Profile Diagram, Timing Diagram, Interaction Overview Diagram.
+- Quy trình nghiệp vụ & Mô hình hóa:** Business Process, high level, lower level / Low level, Pool (Hồ bơi => thực thể), Lane (Làn bơi => bao gồm các Actor), Actor, Task, BPMN, process-oriented, UML, object-oriented, Business Process Diagram with Lanes, Start Event, End Event, Gateway, Condition.
+- Phân rã hệ thống & Quản lý dự án:** Chương trình, Dự án, Tác vụ, Tiểu tác vụ, Gói công việc, Mức độ nỗ lực, Packages, Sub packages, Modules, form/page, CRUD (C, R, U, D), WBS (Work breakdown structure), Phase or Deliverable, Work package, Activities.
+- Tiến trình phân tích kỹ thuật:** Business Analysis, Logic Analysis, System Analysis, UI/UX.
+- Yêu cầu hệ thống:** Non-functional requirement (NFR), yêu cầu phi chức năng, tính đáp ứng, tính dễ dùng, khả năng bảo mật hệ thống, tính di động, tính toàn vẹn dữ liệu, HTTT (Hệ thống thông tin).
+- Kỹ thuật khai thác yêu cầu:** Phương pháp khai thác yêu cầu, Phỏng vấn 1 - 1, Phỏng vấn nhóm, phân tích viên (ptv), Tự do, Có hướng dẫn, Biên bản phỏng vấn, Nghiên cứu tài liệu, Quan sát hiện trường, Phiếu khảo sát/ Survey.
+- Thiết kế giao diện UI/UX:** Sketch, Wireframe, Mockup, Prototype, Độ "vất vả" để làm, Độ chi tiết.
+- Nghiệp vụ thực tế (Hệ thống thi đua khen thưởng):** Cán bộ nghiệp vụ (đơn vị cấp dưới), Cán bộ nghiệp vụ (đơn vị cấp trên), Cán bộ có trách nhiệm phê duyệt (đơn vị cấp trên), Hồ sơ đề nghị xét danh hiệu thi đua, khen thưởng, Thông báo kết quả đề nghị, Tiếp nhận hồ sơ đề nghị, Kiểm tra các tiêu chuẩn, Kiểm tra tính hợp lệ, Xét duyệt danh hiệu, Phê duyệt đề xuất, Quyết định gửi đề xuất của đơn vị cấp dưới lên đơn vị quản lý cấp cao hơn, Phê duyệt hồ sơ đề nghị, cập nhật số quyết định khen thưởng, Đề xuất lên đơn vị cấp trên, Quyết định khen thưởng, CSDL Thi đua khen thưởng ngành Tài chính.
+- Business Process (tr.25, 26, 27, 28, 29)
+- Câu hỏi khảo sát: Câu hỏi đóng, Câu hỏi mở, Câu hỏi tìm hiểu, Câu hỏi định hướng, Câu hỏi giả định (tr.25)
+- Business Case, Reason, Business option, Expected Benefit, Expected Dis-Benefit, Timescale, Cost, Risk (tr.27)
+- Iceberg model (Ít kinh nghiệm / Nhiều kinh nghiệm) (tr.27)
+- Business Process Diagram Example (tr.28)
+- CSDL Thi đua khen thưởng ngành Tài chính (tr.28)
+- Pool, Lane, Start, End (tr.29)
+- User Story Map (tr.30)
+- Context, Stakeholder, Need, Solution, User story (tr.30)
+- Main US, Sub US (tr.30)
+- Backbone, Walking Skeleton, Release 1, Release 2, Release 3 (tr.30)
+- Product Backlog, Product Backlog items, Epic, User Stories for a Sprint, Set of Acceptance Criterion, Acceptance Criteria (tr.30)
+- User Story Map (tr.31)
+- Component Diagram, Big picture - Component Diagram (tr.32, 33)
+- Sơ đồ quy trình tin học hoá (tr.32)
+- WBS Detail, Dự toán chi phí theo UC (tr.32)
+- Use-Case diagram, Use Case diagram (tr.33, 34, 35)
+- Include, Extend, Generalization (tr.34)
+- Extension point (tr.34)
+- Actor: User, Admin, CXO, Khách hàng, Khách hàng mới, Khách hàng cũ, Người dùng (tr.33, 34, 35)
+- Chân dung người dung- Personas, Personas (tr.36)
+- Name, Age, Work, Location, Bio, Adjectives, Description, Quotes, Motivations, Goals, Frustrations, Interests (tr.36)
+- `User story` (Scenario) (tr.37)
+- `Use case` (tr.37, tr.39)
+- `As a <user>` (who) (tr.37)
+- `I want <something>` (what) (tr.37)
+- `So that <benefit>` (why) (tr.37)
+- `Máy ATM` (tr.37)
+- `Rút tiền` (tr.37)
+- `Xác thực tài khoản` (tr.37)
+- `agile requirement` (tr.38)
+- `hướng-người-dùng` (tr.38)
+- `INVEST` (tr.38):
+- `Independent` – Độc lập
+- `Negotiable` – Đàm phán được
+- `Valuable` – Đáng giá
+- `Estimatable` – Ước tính được
+- `Sized appropriately` – Kích thước phù hợp
+- `Testable` – Kiểm thử được
+- `Actor` (tr.39, tr.41, tr.42)
+- `Verb +Noun` (tr.39)
+- `Communication link` (tr.39)
+- `<<include>>` (tr.37, tr.39)
+- `<<extend>>` (tr.39)
+- `Generalization` (tr.39)
+- `Use-Case Description` (tr.40)
+- `Main Actor`, `Sub-Actors` (tr.40)
+- `Thao tác/ giao dịch/ Transaction` (tr.40)
+- `Phân loại`, `Độ phức tạp` (tr.40)
+- `Sequence Diagram` (tr.41, tr.42)
+- `View` (tr.41, tr.42)
+- `View Model` (tr.41, tr.42)
+- `Model` (tr.41, tr.42)
+- `DB` (tr.41)
+- `Boundary Object` (tr.42)
+- `Control Object` (tr.42)
+- `Entity Object` (tr.42)
+- `Application Server`, `Web Server` (tr.42)
+- `Web-Browser` (tr.42)
+- `Controller` (tr.42)
+- `dispatch`, `self call` (tr.42)
+- `Sequence Diagram` (tr.43-48)
+- `The notation` (tr.43)
+- `Diagram's Label`, `Diagram's Content Area` (tr.43)
+- `Lifelines` (tr.43)
+- `dashed line` (tr.43)
+- `Messages` (tr.43)
+- `synchronousMessage()` (tr.43)
+- `asynchronousMessage()` (tr.43)
+- `Combined fragments` (tr.44, tr.45, tr.46)
+- `Alternatives`, `alt` (tr.44)
+- `guard conditions`, `operands` (tr.44)
+- `if then else` (tr.44)
+- `Option`, `opt` (tr.45)
+- `if then` (tr.45)
+- `Loops`, `loop` (tr.46)
+- `Beyond the basics` (tr.47, tr.48)
+- `Referencing another sequence diagram` (tr.47)
+- `Interaction Occurrence` (tr.47)
+- `ref` (tr.47, tr.48)
+- `primitive sequence diagrams`, `complex sequence diagrams` (tr.47)
+- `Gates` (tr.48)
+- `frame's edge` (tr.48)
+- `entry gate` (tr.48)
+- `exit gate` (tr.48)
+- `Sequence Diagram`, `Combined fragments`, `Break`, `Parallel`, `namebox`, `enclosing interaction`, `par`, `cookFood ()`, `nukeFood ()`, `rotateFood ()`, `yummyFood`, `cashCheck (theCheck)`, `getAmount ()`, `getBalance ()`, `addInsufficientFundFee ()`, `noteReturnedCheck (theCheck)`, `returnCheck (theCheck)`, `addDebitTransaction`, `storePhotoOfCheck`.
+- `Activity Diagram`, `Start`, `Transition`, `Activity`, `Decision`, `Branch`, `Merge`, `Synchronization bar`, `Join`, `Fork`, `End`.
+- `Swimlane`, `Người dùng`, `System`, `Main Actor`, `Sub-Actors`, `Use-Case Description`, `Transaction`.
+- `User-story`, `Connect SNS`, `guest`, `login`, `bookmark`, `Menu`, `Trợ lý nấu ăn`, `Hôm nay ăn gì?`.
+- `Entity Relationship Diagram`, `Bài toán thực tế`, `Mô hình thực thể ER`, `Mô hình CSDL Quan hệ`, `Database`.
+- `Thuộc tính đơn trị`, `Thuộc tính đa trị`, `Thuộc tính dẫn xuất`, `Thuộc tính chứa`, `GIẢNG VIÊN`, `EMPLOYEE`, `Employee_ID`, `Employee_Name`, `Address`, `Skill`, `Date_Employed`, `Years_Employed`.
+- `Passpost`, `Phòng Ban`, `Dự án`, `Công ty`, `Bao gồm`, `Làm việc`.
+- `Table Relationship Diagram`, `TRD`, `Entity Relationship Diagram`, `ERD`, `Database`, `Physical Data Model`.
+- `PhanQuyenNhomNguoiDung`, `ChucNang`, `NhomNguoiDung`, `NguoiDungNhomNguoiDung`, `NguoiDung`, `PhanQuyenNguoiDung`, `Moduel`, `FunctionPath`.
+- `HopDongLaoDongNhanVien`, `CacKhoanThuNhap`, `LuongThuongTheoThang`, `ChamCongTheoThang`, `TaiSan`, `TaiSanPhongHoc`, `BaoTriTaiSan`, `PhongHoc`.
+- `LopHoc`, `LopHocHocVien`, `LopHocGiaoVien`, `KhoaHoc`, `ChuongTrinhHoc`, `ChuongTrinhMonHoc`, `DangKyThi`, `KetQuaThiHocVien`, `DotThiTuyenSinh`, `ChiTietThuHocPhi`, `PhieuMuonSach`, `PhieuTraSach`, `PhieuGiaHan`, `Sach/TaiLieu`.
+- `Mock Design`, `Danh sách Học Viên`, `TÌM KIẾM NHANH`, `TÌM KIẾM NÂNG CAO`, `Add new`, `Delete`, `Số dòng/ trang`.
+- `Deployment Diagram`, `Actor is other system`, `FireWall`, `Proxy Server (Loadbalancing)`, `Web Server`, `AD Server`, `Cache Server`, `FTP Server`, `DB Server`, `ECMS Web Server`, `REST & JSON`, `POST`, `GET`.
+- `Boundary`, `Control`, `DB`, `self call`.
+- `REQUEST PARAM`, `REQUEST SAMPLE`, `RESPONSE FIELD`, `RESPONSE SAMPLE`, `PATHNAME`, `Duplicate`, `Mandatory`, `Sample value`.
+- `RTM`, `REQUIREMENTS TRACEABILITY MATRIX`, `CM Code`, `Project Name`.
+- `BRD Reference`, `SRS Reference`, `UI Reference`, `SS Reference`, `PS Reference`, `Code Reference`, `Unit Test Reference`, `Integration Test Reference`, `System Test Reference`, `User Acceptance Test Reference`.
+- `SLCcomm.h`, `GinaWixFuncs.c`, `LoginAssistWnd.cpp`, `UserInfo.cpp`, `UserInfoPage.cpp`, `フロー一覧(4.1.1.1-Windowsログオン).xls`, `Screen Description_画面説明書.doc`, `ITS-13 (Windowsログオン)`, `ITS-16 (基本機能(Server-Client連携))`, `ITS-8 (Server_Client連携)`, `ITS-09 (認証)`, `ITS-10 (アプリ登録/変更)`, `ITS-11 (ユーザ情報設定)`, `ITS-14 (管理者モード)`.
+- Phương pháp luận & Tiếp cận**: Top Down, bottom up, CMMI-DEV LEVEL 3, Chu kỳ tuyến tính phát triển hệ thống, mẫu thử lặp (Prototyping), Mô hình hệ thống mức vật lý, Mô hình hệ thống mức Logic, HOW TO DO, WHAT TO DO.
+- Tài liệu & Kỹ thuật**: SRS, WBS, GUI, Change Request Form/ List, Q&A, RTM, Use-Case, Test Scenario, Test Case, Prototype, Model Demo, CI (Configuration Item), CCB (Change Control Board), UAT (User Acceptance Test).
+- Vùng quy trình CMMI (Process Areas)**:
+- Project Management*: REQM (Requirement Management), PMP (PP, IPM - Project Management Plan), PMC (Project Monitoring and Control), RSKM (Risk Management), SAM (Supplier Agreement Management).
+- Project and Organizational Support*: CM (Configuration Management), PPQA (Process and Product Quality Assurance), MA (Measurement and Analysis), DAR (Decision Analysis and Resolution).
+- Engineering Processes*: RD (Requirement Development), TS/ Design (Technical Solution/ Design), TS/ Coding (Technical Solution/ Coding), PI (Product Integration), VER/ Testing (Verification/ Testing), VAL/ UAT (Validation/ UserAcceptanceTest).
+- Process Management*: PMP (OPF, OPD - Process Management Process), OT (Organizational Training), Integrated Project Management.
+- Nghiệp vụ tài sản**: TSCĐ, Tài sản Cố định Hữu hình, Tài sản Cố định Vô hình, Tài sản Đặc thù, Tài sản Đặc biệt, Thẻ tài sản, Nguyên giá, Hao mòn, Khấu hao, Biên bản Thay đổi nguyên giá, NĐ 52, NĐ 151, TT 144, TT 89, QĐ 32, TT 162, TT 45, TT 203.
+- Cấu trúc tài liệu**: Thiết kế sơ bộ, Thuyết minh giải pháp, Căn cứ pháp lý, Nhiệm vụ thiết kế, Hiện trạng, Quy hoạch tổng thể, Khả năng kế thừa, Cân bằng tải, Danh mục đầu tư, Tổng mức đầu tư.
+- Hạ tầng & Kiến trúc mạng**: Main site, DR site, Phân vùng Internet (Publics, Proxy, VPN), Vùng External (Management, External, Development, Media, Out side), Vùng Internal (Internal, IBMS), Hạ tầng kỹ thuật, Sao lưu dữ liệu, Trao đổi dữ liệu, TTDL.
+- Phương pháp luận thiết kế**: Kỹ thuật thiết kế có cấu trúc (D. Marco), Phân tích hệ thống, Thiết kế hệ thống tổng quát, Mô hình vật lý hiện tại, Mô hình logic hiện tại, Mô hình logic mới, Mô hình vật lý, Như thế nào (HOW), Cái gì (WHAT).
+- Phân cấp dự án**: Chương trình, Dự án, Tác vụ, Tiểu tác vụ, Gói công việc, Mức độ nỗ lực, Packages, Modules.
+- Khung năng lực Software Architect**:
+- Architectural Pattern*: Microservice, Master Slave, Publisher Subscriber, Layered, Event Driven, Sharding/Caching.
+- Skills*: Decision (POC/POT), Leadership / Mentorship, Problem Solving / Critical Thinking, Estimate and Evaluation, Collaboration, Communication and Negotiation.
+- Operational*: Container / Orchestration, Cloud Provider, Infrastructure as a code, Distributed Systems, CI-CD, Cloud Design Principal, Serverless, LB/CDN/Gateway.
+- Design Principal*: Acid/cap Theorem, OOPS/GOF/Actors/MVCC, Domain Driven/TDD, Clean Code.
+- Tools*: GIT, Maven, SBT, Findbugs, Confluent (Jira, Wiki), Sonar, Jenkins, Jvisual VM, Jmeter, Postman, Splunk, Data Dog, ELK.
+- API & Integration*: REST, SOAP, GraphQL, Mule Soft, Run Scope, Messaging Queue.
+- Data & Analytics*: SQL Database, Nosql Database, Spark, Hadoop, Hive, Streaming (flink, Spark, akka), Data Science.
+- Security*: MFA/oAUTH/Open Connect, TLS (Trust Store, Key Store), JWT, Encryption, Credential Management.
+- `Danh mục quy chuẩn, tiêu chuẩn kỹ thuật áp dụng`
+- `Hạ tầng kỹ thuật của dự án`
+- `Mô hình kiến trúc tổng thể`
+- `Cân bằng tải`, `Proxy`, `FireWall`
+- `Máy chủ ứng dụng`, `App Server CSDLQG`
+- `Máy chủ csdl`, `CSDL QG`, `Hệ thống lưu trữ đĩa`, `SAN`, `SAN Switch`
+- `Integration Server`, `ETL Server`, `Staging Servers`, `Staging Area`
+- `LAN – WAN – INTERNET`, `Data Center`
+- `Mô hình phân lớp ứng dụng`
+- `Model`, `View`, `ViewModel`
+- `Data Biding`, `Binding`, `Commands`, `UserControl`, `Window`
+- `Messages To/From other ViewModels`
+- `Môi trường kỹ thuật cần đáp ứng`
+- `Java, PHP, Python, .NET core …`
+- `Web servers`, `Trình duyệt`, `Máy trạm`
+- `Mô hình sao lưu và phục hổi dữ liệu`
+- `Sao lưu thay đổi`, `Sao lưu đầy đủ`
+- `SIEM` (Quản lý nhật ký sự kiện an toàn thông tin)
+- `OEM` (Oracle Enterprise Manager), `RMAN Executable`, `Target Database`, `Control File`, `Duplicate or Standby Database`, `Auxiliary Instance`, `Recovery Catalog`, `Recovery Catalog Schema`, `Tape Drive`, `Media Management Subsystem`
+- `Cân bằng tải`, `concurrent users`, `sso`, `ESB/ETL`
+- `Cơ chế chia sẻ phiên làm việc`
+- `Chia sẻ file được import/ export`
+- `Chia sẻ thao tác giữa các máy chủ trong quá trình làm việc`
+- `Chia sẻ file giữa các phân vùng mạng`
+- `Mô hình đề xuất kết nối phân vùng dự phòng (DR site) và phân vùng chính (Main Site)`
+- `Site A`, `Site B`, `Third Site for Voting Disk (Mounted via NFS or iSCSI)`
+- `Redundant Public Network`, `Redundant Private Network`, `Redundant Storage Area Network (SAN)`
+- `OCR and Voting Disk`, `Mirroring by Oracle Clusterware`
+- `Oracle RAC Database`, `Database Files (ASM)`
+- `Phương án kỹ thuật & công nghệ, Kết nối với bên ngoài`
+- `Trục tích hợp`, `Kho cơ sở dữ liệu`, `Quản lý danh mục`
+- `Danh mục đầu tư và các yêu cầu kỹ thuật`
+- `Phần mềm nội bộ`, `Đào tạo, chuyển giao hệ thống`, `Tạo lập & chuyển đổi CSDL`, `Hỗ trợ vận hành sau triển khai`, `Tổng mức đầu tư`
+- `Các thông sốchủyếu`
+- `Quy trình nghiệp vụ cần được tin học hoá`
+- `Sơ đồ quy trình tin học hoá`
+- `Danh sách yêu cầu chức năng`, `Bảng sắp xếp thứ tự ưu tiên của các chức năng`
+- `Chuyển đổi yêu cầu chức năng sang trường hợp sử dụng`, `Biểu đồ tổng quát các trường hợp sử dụng`
+- `Kỹ thuật thiết kế hệ thống có cấu trúc hướng dòng dữ liệu`
+- `Nghiên cứu các thao tác vật lý`, `Mô hình logic`, `Mô hình dữ liệu logic hiện tại`, `Mô hình logic mới`, `Mô hình dữ liệu mới`, `Các mô hình vật lý`, `Thiết kế CSDL`, `Lựa chọn Mô hình vật lý`, `Thiết kế thủ tục người dùng`, `Thiết kế chương trình`, `Các giới hạn tự động hoá`
+- `Phần mềm QLTSC`, `Hệ thống SSO`, `PM Quản lý TS Kết cấu hạ tầng`, `PM Quản lý TS Công trình nước sạch nông thôn`
+- `Trục tích hợp ESB/ETL`, `Job/ Task làm sạch - Đồng bộ dữ liệu`, `Máy chủ web-service`, `Staging Area`, `Kho CSDLQGTSC`, `Kho CSDLQG về Tài sản công`, `Staging Data`
+- `Micro-services Servers`, `Staging Data`, `Data Ware-House`, `Data Warehouse`
+- `Job/ Task Làm sạch số liệu`, `Job/ Task làm sạch - Đồng bộ dữ liệu`
+- `ESB Đồng bộ dữ liệu`, `Trục tích hợp ESB/ETL`, `Trục đồng bộ dữ liệu`
+- `Log - Data`, `Log Analysis & System Monitoring`, `Logging Service`
+- `SSO`, `Phần mềm tác nghiệp trên kho`, `Máy chủ Chuyển đổi Số liệu`, `Quét hồ sơ`
+- `GateWay Zuui`, `Auth Service`, `Service Registry Eureka`, `Load Balancing`
+- `Phân vùng dữ liệu Staging-01`, `Phân vùng dữ liệu Staging-02`, `Phân vùng dữ liệu Staging-n`, `Staging Area`
+- `Tác vụ làm sạch dữ liệu`, `Process 01`..`Process 06`, `Process n1`..`Process n3`, `Stagging` (nguyên văn tr.88)
+- `ETL`, `ELT`, `Reverse ETL`, `EtLT`
+- `Health message`, `health-message`, `Visual-Line-Chart/ Report`, `Visual-line chart/ report`
+- `Kill/ Restart job/ task/ service`, `Restart micro-service`
+- `Analysis Real-time (Streaming Data)`, `Warning API/ Socket`, `Log Analysis/ Searching API`
+- `CSDL Tài sản Công trình nước sạch nông thôn`, `CSDL Tài sản Kết cấu hạ tầng`, `CSDL TSC`, `CSDLQGTSC`
+- `Layer G – SSO`, `Layer H - Phần mềm tác nghiệp trên Kho CSDLQG`, `Layer I – Chuyển đổi dữliệu`
+- `Single Sign-On (SSO)`, `HT SSO`, `Login Controller Trên các ứng dụng`, `Logout Controller Trên các ứng dụng`
+- `API xác thực phiên làm việc`, `API đăng xuất khỏi hệ thống SSO`
+- `OpenCV`, `OCR`, `Danh sách file scan`, `Tập dữ liệu huấn luyện`, `Dữ liệu sau bóc tách`
+- `Tài sản trên 500tr`, `Tăng mới TS`, `Biến động TT tài sản`, `Công cụ kiểm tra`
+- `Tài sản dưới 500tr`, `Nhóm tài sản dưới 500 tr`, `Nhóm CCDC`, `Công cụ dụng cụ`
+- `Quản lý Kế hoạch mua sắm tài sản`, `Kiểm kê tài sản`, `Khai thác tài sản dưới 500 triệu`
+- `Quản lý Danh mục`, `Danh mục Địa bàn`, `Danh mục đơn vị`, `Danh mục Phân loại đơn vị`, `Danh mục Quốc gia`, `Danh mục lý do tăng`, `Danh mục lý do giảm`, `Danh mục nhóm tài sản`, `Danh mục Mục đích sử dụng`
+- `ĐKTS - Tăng mới oto, nhà`, `ĐKTS - Tăng mới trụ sở làm việc`, `ĐKTS - Tăng mới TS khác trên 500 tr`
+- `ĐKTS - Tăng nguyên giá`, `ĐKTS - Giảm nguyên giá`, `ĐKTS - Thay đổi hiện trạng`, `ĐKTS - Giảm số lượng`
+- `ĐKTS - Kiểm tra Logic số liệu đầu kỳ`, `ĐKTS - Kiểm tra tiến độ đăng ký`, `ĐKTS - Kiểm tra tài sản đất, ô tô, loại hình đơn vị`
+- `form_trangchu`, `form_dangnhap`, `Controller_dangnhap`
+- `Yêu cầu phi chức năng`
+- `CSDL`
+- `Bảo mật hệ thống`, `Bảo mật đường truyền`, `Bảo mật ứng dụng`, `Bảo mật dữ liệu`
+- `Cứng hoá máy chủ`
+- `Tiêu chuẩn bảo mật (cấp 1 - 2 - 3)`
+- `Datawarehouse`
+- `TRUNG TÂM DỮ LIỆU`
+- `Ứng dụng chính của hệ thống`
+- `Client 1`, `Client 2`, `Máy trạm`
+- `Giám đốc dự án`, `Quản trị dự án`, `Đội/ Nhóm BA`, `Đội/ Nhóm SA`, `Đội/ Nhóm lập trình`, `Đội/ Nhóm kiểm thử`, `Đội/ Nhóm hỗ trợ`
+- `RUP` (Quy trình phát triển phần mềm theo mẫu RUP)
+- `Hướng đối tượng`
+- `Load balancing` (Cân bằng tải về ứng dụng)
+- `Clustering` (Phân cụm về dữ liệu)
+- `Đa tầng`
+- `Concurrent` (Sử dụng đồng thời)
+- `Thông lượng`
+- `Triển khai thí điểm`
+- `Chuyển giao công nghệ`
+- `Tạo lập, chuyển đổi csdl`
+- `ACID`: `Atomicity`, `Consistency`, `Isolation`, `Durability`
+- `Transaction`
+- `Hỗ trợ sau triển khai`
+- `Tổng mức đầu tư`: `Chi phí xây lắp`, `Chi phí thiết bị`, `Chi phí quản lý dự án`, `Chi phí tư vấn`, `Chi phí khác`, `Chi phí dự phòng`
+- `High Availability`: `4 nines (99.99%)`, `5 nines (99.999%)`, `Downtime`, `RTO`, `RPO`, `Redundancy`, `Single-point-of-failure`, `Hot-Hot`, `Hot-Warm`, `Single Leader`, `Leaderless`
+- `High Throughput`: `QPS`, `TPS`, `Caching`, `Async Processing`, `Message Queue`
+- `High Scalability`: `RT (Response Time)`, `Microservices`, `Load Balancing`, `Service Discovery`
+- `Layer A – Microservice`: `GateWay Zuul` (nguyên văn `GateWay Zuui`), `Auth Service`, `Load Balancing`, `Service Registry Eureka`, `Service 01`, `Service 02`, `Service n`
+- `Staging Data`, `Data Ware-House`, `Log - Data`, `Log Analysis & System Monitoring`
+- `ESB`, `SSO`, `F5`, `WAS`, `Brokers`, `Proxy Gateway Routing`, `Verify tokent`, `Authent`, `Account management`, `Logging`, `Action log analize`, `Jobs`, `Hot articles`, `CMS System`
+- `Push Notification`: `Sender ID`, `API Key`, `APP ID`, `Registration Token`, `Instance ID`, `FCM`, `Firebase Admin SDK`, `Firebase HTTP API`, `Message Store`, `Android Transport Layer`, `iOS/Apple Push Notification`, `Web Push`
+- `Kiến trúc Client App`: `MVC`, `MVP`, `MVVM`, `MVVM-C`, `VIPER`, `Model`, `View`, `Controller`, `Presenter`, `View Model`, `Coordinator`, `Interactor`, `Entity`, `Router`, `Data binding`, `Notify`
+- Tầng kiến trúc: `Technical for each layers`, `Load balancer`, `WebApps`, `Brokers`, `WAS` (Web As Service), `Message queue`, `Logging`, `Discovery & Monitoring`.
+- Công nghệ & Framework: `F5`, `Proxy server`, `Spring boot proxy and routing`, `NodeJS`, `ReactJS`, `VueJS`, `Angular`, `Jquery`, `JS MQTT`, `SocketJS`, `JavaScript Websockets client`, `MQTT`, `Spring`, `Spring boot`, `AOP`, `Log4j`, `Solr`, `Lucense Search`, `OAuth 2`, `JWT`, `JSON`, `SSL`, `HTTPS`.
+- Hạ tầng mạng & Điều phối: `Cloud Load Balancer CheatSheet`, `Traffic Routing In Kubernetes`, `ClusterIP`, `NodePort`, `Ingress`, `Route 53`, `Traffic Manager`, `Network Load Balancer`, `Application Load Balancer`, `Azure Load Balancer`, `Front Door`, `Application Gateway`, `GKE Backend`, `Internet Facing`, `SSL Offload`, `PaaS`, `IaaS`.
+- Phương thức & Kiểu API: `HTTP Methods`, `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`, `TRACE`, `CONNECT`, `API Architecture style`, `REST`, `GraphQL`, `WEBSOCKET`, `GRPC`, `MQTT`, `SERVERLESS`, `Stateless API communication`, `Protocol Buffers`, `Full-duplex`.
+- Chiến lược bộ nhớ đệm: `Cache`, `Cache - Aside (Read)`, `Read Through`, `Write Around`, `Write Back/Behind`, `Write Through`, `Cache Miss`, `Write to DB Asynchronously`, `Update DB Synchronously`.
+- Xác thực & Bảo mật: `Authen and Security`, `Account Manager`, `Oath 2` (OAuth 2), `JWT`, `Spring Security`, `Spring Oauth 2`, `AD` (Active Directory), `Salt password with spring security`, `Using public and private key to generate and verify Tokent`, `VerifyToken`.
+- Ghi log & Phân tích: `Logging`, `Log Analize`, `Log4j`, `AOP`, `FTP server`, `Elastic search`, `Kibana`, `ELK`.
+- Điều phối & Xử lý nền: `Message Queue`, `Jobs`, `Batch Job`, `Rabbit MQ`, `Exchange`, `Bindings`, `Direct`, `Topic`, `Fanout`, `Java Core`, `ShellScript`, `SchellScript`, `ESB/ ETL`, `Control-M`, `Spring batch`.
+- Công nghệ Streaming & Phân tán: `Kafka`, `Kafka Cluster`, `Broker`, `Partition`, `Topic`, `Pulsar`, `BookKeeper`, `Bookie`, `Ledger`, `Zero-Copy`, `Application Context`, `Kernel Context`, `OS Buffer`, `Socket Buffer`, `NIC Buffer`, `DMA`, `sendfile`.
+- Các ca sử dụng Kafka: `Log Analysis`, `Data Streaming in Recommendations`, `System Monitoring and Alerting`, `Change Data Capture` (CDC), `System Migration`, `Pre-Migration Reconciliation`.
+- Lưu trữ & Phân loại CSDL: `Database Types`, `Relational DB`, `OLAP DB`, `NoSQL DB`, `SQL Database`, `Columnar Database`, `NewSQL Database`, `Spatial Database`, `Graph Database`, `Object-Oriented Database`, `Document Database`, `Key-Value Database`, `Time-Series Database`, `Vector Database`, `In-Memory Database`, `Blockchain Database`, `ORM` (Object Relational Mapping).
+- GraphQL: `GraphQL`, `Meta`, `Data Fetching`, `Query Efficiency`, `Type System`, `Detailed Error Tracking`, `No Requirement Of Versioning`, `Auto-generating Documentation`, `Code Sharing`, `Define Data Shape`, `No Over Fetching And Under Fetching`.
+- Thuật ngữ kiến trúc dữ liệu**: Technical for each layers, Database Types, Data Warehouse, Data Mart, Data Lake, Data Pipeline, Data Quality, Data Mining, Staging Area, ETL, Data in Raw format, Data Transform, Cleansing Standards, DQ Mapping, Model Logic.
+- Thuật ngữ định cỡ hệ thống**: System sizing, Sizing, CCU (Concurrent Users), CPU Core, SAN (Storage Area Network), Redo logs, Temp files, Control files, Log Data, Backup & Recovery.
+- Thuật ngữ yếu tố tác động**: User Characterization (Type, Concurrency), Data Composition, Extensions, Reporting usage patterns, 3rd Party Solutions, Transaction Characterization.
+- Thuật ngữ thành phần hạ tầng**: Máy chủ CSDL, Máy chủ ứng dụng, SAN của CSDL, IP máy chủ, DNS, Tên miền, Chứng thư số (Certificate), Port kết nối, Backup dữ liệu.
+- Thuật ngữ sao lưu**: Media Management, Backup Server, Target Database, Auxiliary Database, Standby Database, Recovery Catalog, Catalog Schema, Tape Drive.
+- Thuật ngữ tích hợp và nghiệp vụ**: Trục tích hợp, Kho cơ sở dữ liệu, Danh mục dùng chung, Phần mềm nghiệp vụ, Đơn vị tham gia, Quy trình xét danh hiệu thi đua khen thưởng.
+- Thuật ngữ máy chủ & hạ tầng**: Host name, HĐH, Windows Server 2016, CPU, 8 Core, RAM, 16 GB, Hard Disk, SAN, ASM Disk Group, DATA, FRA, OCR, Database data files, Temp files, Redo logs, Undo, Archive logs, Cluster Voting Disk, Oracle RAC, RAC SCAN.
+- Thuật ngữ sao lưu**: Backup, Backup full (level 0), Backup thay đổi (level 1), Sao lưu định kỳ.
+- Thuật ngữ phân lớp kiến trúc**: Layer 01, Layer 02, Layer 03, Application Components, Service Structure, WAS, Proxy Gateway Routing, DMZ, HA.
+- Thuật ngữ bảo mật & xác thực**: Xác thực, Authentication, Authorization, OAuth2, WebSecurityConfig, AppPasswordEncoder, AppUserDetailsService, AuthorizationServerConfiguration, ResourceServerConfiguration, SimpleCORSFilter, Spring Security 5, AccessTokenValiditySeconds, AccessTokenConverter, UserDetails, UserAuthority, CallRestTemplate, Login request, Health Message.
+- Thuật ngữ 12 tips bảo mật API**: Use HTTPS, Use OAuth2, Use WebAuthn, Use Leveled API Keys, Authorization, Rate Limiting, API Versioning, Allowlist, OWASP API Security Risks, Use API Gateway, Error Handling, Input Validation, Descriptive helpful error messages, Internal stack trace, Incorrect error codes.
+- Thuật ngữ kỹ thuật API**: Token based authentication, HMAC authentication, Public app ID, Request URI, Request content, HTTP method, Request timestamp, Nonce, Private key, HMAC signature.
+- Thuật ngữ kiến trúc và dịch vụ**: Application Components, Service Structure, controller, service, dao, model, config, Log, DaoLoggingAspect, ServiceAndControllerLogging, HibernateConf, sessionFactory, AnnotationPointcut, PackagePointcut, controllerLogAround, ValidatingService, AppUserNotFoundException, AppUserExceptionController, ValidationExceptionHandler.
+- Thuật ngữ tối ưu hiệu năng API**: Improve API Performance, Pagination, Asynchronous Processing, Message Queue, Caching, Connection Pooling, Load Balancing.
+- Thuật ngữ Microservice**: Microservice Best Practices, Separate data store, level of maturity, Separate build, Single responsibility, Deploy into containers, Treat servers as stateless, Domain-driven design (DDD), Micro frontend, Orchestrating microservices, Kubernetes Master.
+- Thuật ngữ Design Patterns**: Essentials design patterns, Creational, Structural, Behavioral, Abstract Factory, Builder, Factory, Prototype, Singleton, Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy, Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor.
+- Thuật ngữ thiết kế hệ thống**: System design, Top 20 Core Concepts, Requirement Distinctions, Architectural Foundations, Data Schema Design, Business Domain Segmentation, Security Measures, Code Sustainability, Testing Standards, User Interface Focus, Expandability Strategies, System Reliability, Uptime Optimization, Performance Enhancements, Cost Management, Technical Documentation, Migration Preparedness, Cloud Service Utilization, Traffic Handling Planning, Legal Compliance Adherence, Disaster Risk Management, CI/CD Integration, TCO.
+- Từ viết tắt**: CAP (Consistency, Availability, Partition Tolerance), BASE (Basically Available, Soft State, Eventual Consistency), ACID (Atomicity, Consistency, Isolation, Durability), SOLID (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion), KISS (Keep It Simple, Stupid), DRY (Don't Repeat Yourself), YAGNI (You Aren't Gonna Need It).
+- Thuật ngữ nguyên lý phần mềm**: Law of Demeter, High Cohesion, Low Coupling, Composition over Inheritance, Principle of Least Astonishment, Separation of Concerns.
+- Thuật ngữ giao diện (Wireframe)**: Home Page, Article detail, Article Categories, Article Title, Article summary content, Article image, Article Full Title, Breadcrumb, Floating Action Bar, Reply, Nested reply, Like/dislike.
+- Thuật ngữ Sequence Diagram**: Like diagram, dislike diagram, User, HomePage View, Like Controller (nguyên văn `Like Contholler`), MesssageBroker Listener (nguyên văn `MesssageBroker Listérner`), Article Like, update, Update successfully, UpdateEvent, GetSuccessfully, Like Successfully, Dislike successfully, Update like info.
+- Thuật ngữ ERD**: ERD, Category, Source, Article, Comment, LikeArticle, LikeComment, User, Authorization, UserGroup, Crow's foot cardinality, self-referencing relationship.
+- Thuật ngữ ACID**: ACID, Atomicity, Consistency, Isolation, Durability, Transaction, database, All or nothing, Preserving database invariants, Concurrent transactions, isolated, commit, replicated, replica.
