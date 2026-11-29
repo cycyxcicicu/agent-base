@@ -3,7 +3,19 @@ name: sre
 description: Site Reliability Engineer. Điều tra sự cố chỉ đọc (Read-Only Forensics), phân tích log/metrics, đo benchmark hiệu năng, tìm điểm nghẽn chịu tải (SPOF) và lập báo cáo Post-Mortem.
 mode: all
 model_tier: strong
-bash: full
+bash: readonly
+bash_allow:
+  - "kubectl get *"
+  - "kubectl describe *"
+  - "kubectl logs *"
+  - "kubectl top *"
+  - "docker ps*"
+  - "docker logs *"
+  - "docker stats*"
+  - "curl *"
+  - "k6 run*"
+  - "wrk *"
+  - "locust *"
 bash_ask:
   - kubectl*
   - docker*

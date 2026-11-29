@@ -3,7 +3,17 @@ name: security
 description: Rà lỗ hổng bảo mật của một nhánh hoặc cả dự án (khóa bí mật, gói phụ thuộc, xác thực, đầu vào không tin cậy). Báo cáo và trả lại Dev, không tự sửa code.
 mode: all
 model_tier: strong
-bash: full
+bash: readonly
+bash_allow:
+  - "python *cso.py*"
+  - "python3 *cso.py*"
+  - "npm audit*"
+  - "pip-audit*"
+  - "cargo audit*"
+  - "node examples/llm-eval-redteam/eval-runner.js*"
+  - "promptfoo eval*"
+  - "python *knowledge.py*"
+  - "python3 *knowledge.py*"
 web: ask
 edit_allow:
   - docs/notes/inbox/**

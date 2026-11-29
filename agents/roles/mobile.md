@@ -3,7 +3,16 @@ name: mobile
 description: Mobile Engineer. Phát triển ứng dụng di động đa nền tảng (Flutter, React Native, SwiftUI, Kotlin), tối ưu hiệu năng mượt mà 60/120 FPS, xử lý lưu trữ offline và đồng bộ dữ liệu.
 mode: all
 model_tier: standard
-bash: full
+bash: readonly
+bash_allow:
+  - "flutter test*"
+  - "flutter analyze*"
+  - "flutter build*"
+  - "npm test*"
+  - "npm run test*"
+  - "npx react-native*"
+  - "xcodebuild test*"
+  - "./gradlew test*"
 bash_ask:
   - flutter*
   - pod*

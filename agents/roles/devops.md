@@ -3,7 +3,20 @@ name: devops
 description: Xây và giữ CI/CD, môi trường chạy, đóng gói và quy trình deploy. Không deploy lên môi trường thật khi chưa được người dùng duyệt. Không sửa code ứng dụng.
 mode: all
 model_tier: standard
-bash: full
+bash: readonly
+bash_allow:
+  - "docker build*"
+  - "docker compose config*"
+  - "docker compose build*"
+  - "helm lint*"
+  - "helm template*"
+  - "terraform validate*"
+  - "terraform plan*"
+  - "kubectl diff*"
+  - "python *merge-gate.py*"
+  - "python3 *merge-gate.py*"
+  - "python *sync-adapters.py*"
+  - "python3 *sync-adapters.py*"
 edit_allow:
   - docs/notes/inbox/**
   - .github/**

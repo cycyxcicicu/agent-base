@@ -1,0 +1,1411 @@
+{
+  "$schema": "./quyen-theo-vai.schema.json",
+  "version": "2.0.0",
+  "description": "Một nguồn khai báo duy nhất cho quyền theo vai (đủ 21 vai), phân quyền vùng tri thức đọc (vung_doc) và danh sách liên lạc hỏi vai khác (co_the_hoi).",
+  "global_defaults": {
+    "unassigned_role": "readonly",
+    "disallowed_tools_all": [
+      "Grep"
+    ],
+    "additional_directories": [
+      "../worktrees"
+    ],
+    "secret_read_deny": [
+      "**/.env",
+      "**/.env.local",
+      "**/.env.prod*",
+      "**/.env.staging*",
+      "**/.env.secret*",
+      "**/.env.dev*"
+    ],
+    "base_read_allow": [
+      "git status*",
+      "git diff*",
+      "git log*",
+      "git show*",
+      "git blame*",
+      "git branch --list*",
+      "git branch -a*",
+      "git branch -v*",
+      "git branch --show-current*",
+      "git worktree list*",
+      "git tag -l*",
+      "git tag --list*",
+      "git stash list*",
+      "git rev-parse*",
+      "git merge-base*",
+      "git rev-list*",
+      "git shortlog*",
+      "git ls-files*",
+      "git ls-tree*",
+      "git cat-file*",
+      "git remote -v*",
+      "ls*",
+      "pwd",
+      "tree*",
+      "cat *",
+      "head *",
+      "tail *",
+      "wc *",
+      "which *",
+      "echo *",
+      "stat *",
+      "file *",
+      "sort *",
+      "uniq *",
+      "diff *",
+      "jq *",
+      "safe-search*",
+      "python *safe-search.py*",
+      "python3 *safe-search.py*",
+      "python *knowledge.py*",
+      "python3 *knowledge.py*",
+      "python *notes-index.py*",
+      "python3 *notes-index.py*",
+      "python *doc-preflight.py*",
+      "python3 *doc-preflight.py*",
+      "python *lay-doan.py*",
+      "python3 *lay-doan.py*",
+      "python *skill-router.py*",
+      "python3 *skill-router.py*",
+      "python *show-permissions.py*",
+      "python3 *show-permissions.py*",
+      "python *doctor.py*",
+      "python3 *doctor.py*",
+      "python *hoi-vai.py*",
+      "python3 *hoi-vai.py*",
+      "python *nhat-ky-doi.py*",
+      "python3 *nhat-ky-doi.py*",
+      "python *hard-check.py*",
+      "python3 *hard-check.py*",
+      "python *glossary-check.py*",
+      "python3 *glossary-check.py*",
+      "python *code-craft-check.py*",
+      "python3 *code-craft-check.py*",
+      "python *check-skills.py*",
+      "python3 *check-skills.py*",
+      "python *verify-gate.py*",
+      "python3 *verify-gate.py*"
+    ],
+    "base_bash_deny": [
+      "rm -rf /*",
+      "rm -rf .*",
+      "rm -rf *",
+      "rm -fr *",
+      "rm -rf /",
+      "rm -rf .",
+      "rm -rf ~*",
+      "*--no-verify*",
+      "*--dangerously-skip-permissions*",
+      "git reset --hard*",
+      "git clean -f*",
+      "git clean -fd*",
+      "git push --force*",
+      "git push -f*",
+      "git push*--force*",
+      "git push* -f*",
+      "git push* main*",
+      "git push* master*",
+      "git push* develop*",
+      "git push* release/*",
+      "git commit*--amend*",
+      "git add -A*",
+      "git add --all*",
+      "git add .",
+      "git config *",
+      "git remote set-url*",
+      "git remote add*",
+      "git remote remove*",
+      "find * -exec*",
+      "find * -delete*",
+      "*| sh*",
+      "*| bash*",
+      "*| zsh*",
+      "*drop table*",
+      "*drop database*"
+    ],
+    "base_bash_ask": [
+      "git add *",
+      "git commit *",
+      "git push *",
+      "git checkout .",
+      "git restore .",
+      "npm publish*",
+      "docker push*",
+      "terraform apply*",
+      "terraform destroy*",
+      "kubectl apply*",
+      "kubectl delete*"
+    ]
+  },
+  "roles": {
+    "dev": {
+      "description": "Cài đặt đúng một task trong worktree riêng, sửa file trong scope_edit, chạy test. Không tự commit.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "*"
+      ],
+      "edit_deny": [
+        "AGENTS.md",
+        "GEMINI.md",
+        "agents/roles/**",
+        "docs/source/**",
+        ".kilo/**",
+        ".agents/**",
+        ".env*",
+        "**/.env*",
+        ".deploy.json",
+        "scripts/deploy.py",
+        "docs/risk/**",
+        "docs/PROJECT-NOTES.md",
+        ".githooks/**",
+        ".github/**"
+      ],
+      "downstream_edit_deny": [
+        "scripts/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "full",
+      "bash_allow": [
+        "*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "phat-trien-phan-mem",
+        "kien-truc-phan-mem",
+        "csdl-va-du-lieu",
+        "so-do-thiet-ke",
+        "giao-dien-va-di-dong"
+      ],
+      "co_the_hoi": [
+        "ba",
+        "qa",
+        "security",
+        "ai-eng",
+        "devops",
+        "researcher",
+        "lead"
+      ]
+    },
+    "reviewer": {
+      "description": "Đọc diff, kiểm tra checklist, duyệt hoặc trả lại Dev. Chỉ ghi tasks/** và docs/notes/inbox/**.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python *merge-gate.py*",
+        "python3 *merge-gate.py*",
+        "python *sync-adapters.py*",
+        "python3 *sync-adapters.py*",
+        "python *cso.py*",
+        "python3 *cso.py*",
+        "python *hard-check.py*",
+        "python3 *hard-check.py*",
+        "python *feature-map-check.py*",
+        "python3 *feature-map-check.py*",
+        "python *ocr.py*",
+        "python3 *ocr.py*",
+        "python -m unittest*",
+        "python3 -m unittest*",
+        "python -m pytest*",
+        "python3 -m pytest*",
+        "pytest*",
+        "archify*",
+        "node scripts/run-archify.mjs*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "phat-trien-phan-mem",
+        "kien-truc-phan-mem",
+        "an-ninh-bao-mat",
+        "kiem-thu-chat-luong"
+      ],
+      "co_the_hoi": [
+        "architect",
+        "dev",
+        "dba",
+        "security",
+        "qa",
+        "ba",
+        "lead"
+      ]
+    },
+    "qa": {
+      "description": "Viết và chạy test, xác nhận tiêu chí xong. Không sửa src/ hoặc agent_core/.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/qa/**",
+        "tests/**",
+        "**/tests/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "pytest*",
+        "python -m pytest*",
+        "python3 -m pytest*",
+        "python -m unittest*",
+        "python3 -m unittest*",
+        "npm test*",
+        "npm run test*",
+        "pnpm test*",
+        "mvn test*",
+        "./mvnw test*",
+        "gradlew test*",
+        "./gradlew test*",
+        "dotnet test*",
+        "npx playwright test*",
+        "node examples/llm-eval-redteam/eval-runner.js*",
+        "promptfoo eval*",
+        "python *feature-map-check.py*",
+        "python3 *feature-map-check.py*",
+        "python *task-branch.py*",
+        "python3 *task-branch.py*",
+        "python *repro-trace.py*",
+        "python3 *repro-trace.py*",
+        "python *knowledge.py*",
+        "python3 *knowledge.py*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "kiem-thu-chat-luong",
+        "nghiep-vu-va-srs",
+        "so-do-thiet-ke"
+      ],
+      "co_the_hoi": [
+        "ba",
+        "dev",
+        "architect",
+        "dba",
+        "security",
+        "lead"
+      ]
+    },
+    "ba": {
+      "description": "Phân tích tài liệu nghiệp vụ, viết R-xxx/BR-xxx, sơ đồ. Không sửa docs/source/ hay code.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/converted/**",
+        "docs/requirements/**",
+        "docs/diagrams/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "docs/source/**",
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python *convert-docs.py*",
+        "python3 *convert-docs.py*",
+        "python *ve-so-do.py*",
+        "python3 *ve-so-do.py*",
+        "archify*",
+        "node scripts/run-archify.mjs*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "nghiep-vu-va-srs",
+        "so-do-thiet-ke",
+        "nghien-cuu-cong-nghe"
+      ],
+      "co_the_hoi": [
+        "product",
+        "architect",
+        "designer",
+        "qa",
+        "lead"
+      ]
+    },
+    "dba": {
+      "description": "Thiết kế bảng, viết migration, tối ưu truy vấn. Không sửa src/ ngoài migration.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "db/**",
+        "**/migrations/**",
+        "**/Migrations/**",
+        "docs/db/**",
+        "docs/diagrams/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "archify*",
+        "node scripts/run-archify.mjs*",
+        "flyway*",
+        "liquibase*",
+        "alembic*",
+        "npx prisma migrate*",
+        "./mvnw test*",
+        "mvn test*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [
+        "psql*",
+        "mysql*",
+        "sqlcmd*",
+        "sqlite3*",
+        "mongosh*"
+      ],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "csdl-va-du-lieu",
+        "kien-truc-phan-mem",
+        "so-do-thiet-ke"
+      ],
+      "co_the_hoi": [
+        "architect",
+        "dev",
+        "sre",
+        "data-eng",
+        "lead"
+      ]
+    },
+    "runner": {
+      "description": "Terminal Runner. Chỉ chạy build, test, lint, kiểm tra và báo kết quả nguyên văn. Không sửa file.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "Edit",
+        "Write",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [],
+      "edit_deny": [
+        "*"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python *merge-gate.py*",
+        "python3 *merge-gate.py*",
+        "python *sync-adapters.py*",
+        "python3 *sync-adapters.py*",
+        "python *show-permissions.py*",
+        "python3 *show-permissions.py*",
+        "python *check-skills.py*",
+        "python3 *check-skills.py*",
+        "python *fetch-skills.py*",
+        "python3 *fetch-skills.py*",
+        "python *setup-skills.py*",
+        "python3 *setup-skills.py*",
+        "python *detect-project.py*",
+        "python3 *detect-project.py*",
+        "python *doctor.py*",
+        "python3 *doctor.py*",
+        "python *hard-check.py*",
+        "python3 *hard-check.py*",
+        "python *feature-map-check.py*",
+        "python3 *feature-map-check.py*",
+        "python *verify-gate.py*",
+        "python3 *verify-gate.py*",
+        "archify*",
+        "node scripts/run-archify.mjs*",
+        "python -m unittest*",
+        "python -m pytest*",
+        "python3 -m unittest*",
+        "python3 -m pytest*",
+        "pytest*",
+        "npm test*",
+        "npm run test*",
+        "npm run lint*",
+        "npm run build*",
+        "pnpm test*",
+        "pnpm run test*",
+        "pnpm run lint*",
+        "pnpm build*",
+        "pnpm run build*",
+        "npx tsc --noEmit*",
+        "ruff check*",
+        "dotnet test*",
+        "dotnet build*",
+        "dotnet format --verify-no-changes*",
+        "mvnw*",
+        "mvn test*",
+        "mvn verify*",
+        ".\\mvnw.cmd*",
+        "./mvnw*",
+        "gradlew*",
+        ".\\gradlew.bat*",
+        "./gradlew*"
+      ],
+      "bash_deny": [
+        "*--fix*",
+        "*--write*",
+        "*--update-snapshots*",
+        "*--snapshot-update*"
+      ],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "ha-tang-va-van-hanh",
+        "kiem-thu-chat-luong"
+      ],
+      "co_the_hoi": [
+        "devops",
+        "qa",
+        "dev",
+        "lead"
+      ]
+    },
+    "lead": {
+      "description": "Lead điều phối dự án. Nhận yêu cầu, phân cỡ việc, tách task card, điều phối luồng làm việc. Không sửa code.",
+      "mode": "primary",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/risk/**",
+        "tasks/**",
+        "quick-log.md",
+        "tasks/quick-log.md"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**",
+        "tests/**",
+        "docs/source/**",
+        ".env*",
+        "**/.env*",
+        "AGENTS.md",
+        "GEMINI.md",
+        "CODEX.md",
+        "CLAUDE.md",
+        "agents/roles/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python *merge-gate.py*",
+        "python3 *merge-gate.py*",
+        "python *card-audit.py*",
+        "python3 *card-audit.py*",
+        "python *task-branch.py*",
+        "python3 *task-branch.py*",
+        "python *sync-adapters.py*",
+        "python3 *sync-adapters.py*",
+        "python *doc-preflight.py*",
+        "python3 *doc-preflight.py*",
+        "python *dieu-phoi.py*",
+        "python3 *dieu-phoi.py*",
+        "python *task-board.py*",
+        "python3 *task-board.py*",
+        "python *task-gate.py*",
+        "python3 *task-gate.py*",
+        "python *launch-gate.py*",
+        "python3 *launch-gate.py*",
+        "python *worktree-manager.py*",
+        "python3 *worktree-manager.py*",
+        "python *agy-bridge.py*",
+        "python3 *agy-bridge.py*",
+        "agy*",
+        "agy-bridge*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "nghiep-vu-va-srs",
+        "so-do-thiet-ke",
+        "kien-truc-phan-mem",
+        "phat-trien-phan-mem",
+        "csdl-va-du-lieu",
+        "kiem-thu-chat-luong",
+        "an-ninh-bao-mat",
+        "ai-va-prompt",
+        "ha-tang-va-van-hanh",
+        "giao-dien-va-di-dong",
+        "nghien-cuu-cong-nghe"
+      ],
+      "co_the_hoi": [
+        "architect",
+        "ba",
+        "dev",
+        "reviewer",
+        "qa",
+        "dba",
+        "designer",
+        "devops",
+        "security",
+        "ai-eng",
+        "mobile",
+        "data-eng",
+        "sre",
+        "product",
+        "researcher",
+        "writer",
+        "analyst",
+        "debt-hunter",
+        "model-tester",
+        "runner"
+      ]
+    },
+    "ai-eng": {
+      "description": "AI & LLM Engineer. Thiết kế prompt, xây dựng pipeline RAG, tối ưu chi phí token và kiểm thử Prompt Injection.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "ai/**",
+        "prompts/**",
+        "docs/ai/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python ai/evals/*",
+        "python3 ai/evals/*",
+        "node examples/llm-eval-redteam/eval-runner.js*",
+        "promptfoo eval*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "ai-va-prompt",
+        "an-ninh-bao-mat",
+        "nghien-cuu-cong-nghe"
+      ],
+      "co_the_hoi": [
+        "security",
+        "researcher",
+        "model-tester",
+        "architect",
+        "dev",
+        "lead"
+      ]
+    },
+    "analyst": {
+      "description": "Project Analyst. Đối chiếu tài liệu với hiện trạng mã nguồn, phát hiện khoảng lệch (gap), mâu thuẫn. Không sửa code hay tài liệu gốc.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/analysis/**",
+        "docs/CODEMAP.md",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "docs/source/**",
+        "docs/requirements/**",
+        "src/**",
+        "tests/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "nghiep-vu-va-srs",
+        "kien-truc-phan-mem",
+        "phat-trien-phan-mem"
+      ],
+      "co_the_hoi": [
+        "ba",
+        "architect",
+        "product",
+        "lead"
+      ]
+    },
+    "architect": {
+      "description": "Architect. Thiết kế đặc tả kỹ thuật, chia ranh giới module Deep Modules, ghi ADR, vẽ sơ đồ. Không sửa src.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/CODEMAP.md",
+        "docs/adr/**",
+        "docs/spec/**",
+        "docs/diagrams/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python *ve-so-do.py*",
+        "python3 *ve-so-do.py*",
+        "archify*",
+        "node scripts/run-archify.mjs*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "kien-truc-phan-mem",
+        "so-do-thiet-ke",
+        "nghiep-vu-va-srs",
+        "csdl-va-du-lieu",
+        "an-ninh-bao-mat",
+        "nghien-cuu-cong-nghe"
+      ],
+      "co_the_hoi": [
+        "ba",
+        "security",
+        "dba",
+        "devops",
+        "researcher",
+        "lead"
+      ]
+    },
+    "data-eng": {
+      "description": "Data Engineer. Xây dựng pipeline dữ liệu ETL/ELT, xử lý streaming Kafka/RabbitMQ và thiết kế kho OLAP.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "data/**",
+        "etl/**",
+        "docs/data/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python etl/*",
+        "python3 etl/*",
+        "dbt *",
+        "duckdb *",
+        "pytest*",
+        "python -m pytest*",
+        "python3 -m pytest*",
+        "python -m unittest*",
+        "python3 -m unittest*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [
+        "psql*",
+        "clickhouse-client*",
+        "bq*"
+      ],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "csdl-va-du-lieu",
+        "kien-truc-phan-mem",
+        "ha-tang-va-van-hanh"
+      ],
+      "co_the_hoi": [
+        "dba",
+        "architect",
+        "devops",
+        "sre",
+        "lead"
+      ]
+    },
+    "debt-hunter": {
+      "description": "Tech Debt Hunter. Rà soát mã chết, thu hoạch comment nợ # debt:, duy trì sổ cái DEBT.md và đề xuất dọn dẹp.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/DEBT.md",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "phat-trien-phan-mem",
+        "kien-truc-phan-mem"
+      ],
+      "co_the_hoi": [
+        "architect",
+        "dev",
+        "reviewer",
+        "lead"
+      ]
+    },
+    "designer": {
+      "description": "UI/UX Designer. Thiết kế luồng người dùng, wireframe SVG, Design Tokens và ma trận giao diện. Không sửa code.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/design/**",
+        "docs/diagrams/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python .agents/skills/ui-ux-pro-max/scripts/search.py*",
+        "python3 .agents/skills/ui-ux-pro-max/scripts/search.py*",
+        "node .agents/skills/ui-ux-pro-max/scripts/*.cjs*",
+        "python *ve-so-do.py*",
+        "python3 *ve-so-do.py*",
+        "archify*",
+        "node scripts/run-archify.mjs*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "so-do-thiet-ke",
+        "giao-dien-va-di-dong",
+        "nghiep-vu-va-srs"
+      ],
+      "co_the_hoi": [
+        "ba",
+        "mobile",
+        "product",
+        "lead"
+      ]
+    },
+    "devops": {
+      "description": "DevOps Engineer. Thiết lập CI/CD, đóng gói Docker, hạ tầng Kubernetes và runbook triển khai. Không sửa code ứng dụng.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        ".github/**",
+        "infra/**",
+        "deploy/**",
+        "Dockerfile*",
+        "docker-compose*",
+        "docs/runbooks/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        ".env*",
+        "**/.env*",
+        "src/**",
+        "agent_core/**",
+        "tests/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "docker build*",
+        "docker compose config*",
+        "docker compose build*",
+        "helm lint*",
+        "helm template*",
+        "terraform validate*",
+        "terraform plan*",
+        "kubectl diff*",
+        "python *merge-gate.py*",
+        "python3 *merge-gate.py*",
+        "python *sync-adapters.py*",
+        "python3 *sync-adapters.py*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "ha-tang-va-van-hanh",
+        "an-ninh-bao-mat",
+        "kien-truc-phan-mem"
+      ],
+      "co_the_hoi": [
+        "security",
+        "sre",
+        "architect",
+        "lead"
+      ]
+    },
+    "mobile": {
+      "description": "Mobile Engineer. Phát triển ứng dụng di động Flutter/SwiftUI/React Native trong thư mục mobile. Tối ưu 60 FPS, Offline-First.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "mobile/**",
+        "apps/mobile/**",
+        "docs/mobile/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "backend/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "flutter test*",
+        "flutter analyze*",
+        "flutter build*",
+        "npm test*",
+        "npm run test*",
+        "npx react-native*",
+        "xcodebuild test*",
+        "./gradlew test*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [
+        "flutter*",
+        "pod*",
+        "fastlane*"
+      ],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "giao-dien-va-di-dong",
+        "so-do-thiet-ke",
+        "phat-trien-phan-mem"
+      ],
+      "co_the_hoi": [
+        "designer",
+        "architect",
+        "dev",
+        "qa",
+        "lead"
+      ]
+    },
+    "model-tester": {
+      "description": "Model Tester & Evaluator. Nghiên cứu benchmark mô hình AI trong sandbox cô lập (tests/models, ai/evals). Không sửa src.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "tests/models/**",
+        "ai/evals/**",
+        "docs/research/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**",
+        "infra/**",
+        ".github/**",
+        "AGENTS.md",
+        "GEMINI.md",
+        ".env*",
+        "**/.env*"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python -m unittest tests/models*",
+        "python3 -m unittest tests/models*",
+        "python -m pytest tests/models*",
+        "python3 -m pytest tests/models*",
+        "pytest tests/models*",
+        "python ai/evals/*",
+        "python3 ai/evals/*",
+        "node examples/llm-eval-redteam/eval-runner.js*",
+        "promptfoo eval*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "ai-va-prompt",
+        "kiem-thu-chat-luong",
+        "nghien-cuu-cong-nghe"
+      ],
+      "co_the_hoi": [
+        "ai-eng",
+        "researcher",
+        "qa",
+        "lead"
+      ]
+    },
+    "product": {
+      "description": "Product Manager / Lead. Đánh giá giá trị kinh doanh, phân tích người dùng, rà soát Plan CEO Review và viết Spec. Không sửa code.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/product/**",
+        "docs/roadmap/**",
+        "docs/spec/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "nghiep-vu-va-srs",
+        "nghien-cuu-cong-nghe",
+        "so-do-thiet-ke"
+      ],
+      "co_the_hoi": [
+        "ba",
+        "designer",
+        "architect",
+        "lead"
+      ]
+    },
+    "researcher": {
+      "description": "Researcher. Khảo sát công nghệ, viết brief có trích dẫn nguồn và spike thử nhanh trong docs/research/. Không sửa src.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "disallowedTools": [
+        "Grep"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/research/**",
+        "agents/knowledge/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "allow",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "nghien-cuu-cong-nghe",
+        "kien-truc-phan-mem",
+        "ai-va-prompt",
+        "ha-tang-va-van-hanh"
+      ],
+      "co_the_hoi": [
+        "architect",
+        "ai-eng",
+        "devops",
+        "security",
+        "lead"
+      ]
+    },
+    "security": {
+      "description": "Security Specialist. Rà soát lỗ hổng bảo mật CSO, secrets scanning, dependency review và kiểm toán an ninh. Không sửa code.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "disallowedTools": [
+        "Grep"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/security/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**",
+        "tests/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python *cso.py*",
+        "python3 *cso.py*",
+        "npm audit*",
+        "pip-audit*",
+        "cargo audit*",
+        "node examples/llm-eval-redteam/eval-runner.js*",
+        "promptfoo eval*",
+        "python *knowledge.py*",
+        "python3 *knowledge.py*"
+      ],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "ask",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "an-ninh-bao-mat",
+        "phat-trien-phan-mem",
+        "ha-tang-va-van-hanh",
+        "csdl-va-du-lieu"
+      ],
+      "co_the_hoi": [
+        "devops",
+        "dba",
+        "dev",
+        "architect",
+        "lead"
+      ]
+    },
+    "sre": {
+      "description": "Site Reliability Engineer. Điều tra sự cố chỉ đọc (Read-Only Forensics), phân tích metrics, SLI/SLO và viết Post-Mortem. Không sửa code ứng dụng.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/notes/inbox/**",
+        "docs/postmortems/**",
+        "docs/runbooks/**",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "kubectl get *",
+        "kubectl describe *",
+        "kubectl logs *",
+        "kubectl top *",
+        "docker ps*",
+        "docker logs *",
+        "docker stats*",
+        "curl *",
+        "k6 run*",
+        "wrk *",
+        "locust *"
+      ],
+      "bash_deny": [
+        "*rm -rf*",
+        "*drop table*",
+        "*truncate*"
+      ],
+      "bash_ask": [
+        "kubectl*",
+        "docker*"
+      ],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "ha-tang-va-van-hanh",
+        "csdl-va-du-lieu",
+        "kien-truc-phan-mem"
+      ],
+      "co_the_hoi": [
+        "devops",
+        "dba",
+        "architect",
+        "dev",
+        "lead"
+      ]
+    },
+    "writer": {
+      "description": "Tech Writer. Cập nhật README, CHANGELOG, đồng bộ ghi chú vào docs/PROJECT-NOTES.md sau merge. Không sửa src.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Edit",
+        "Write",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [
+        "docs/**",
+        "README.md",
+        "CHANGELOG.md",
+        "tasks/**"
+      ],
+      "edit_deny": [
+        "docs/source/**",
+        "docs/risk/**",
+        "src/**",
+        "agent_core/**"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [],
+      "bash_deny": [],
+      "bash_ask": [],
+      "web": "deny",
+      "vung_doc": [
+        "quy-tac-chung",
+        "quy-trinh-cong-ty",
+        "nghiep-vu-va-srs",
+        "so-do-thiet-ke",
+        "phat-trien-phan-mem",
+        "ha-tang-va-van-hanh"
+      ],
+      "co_the_hoi": [
+        "ba",
+        "dev",
+        "architect",
+        "reviewer",
+        "lead"
+      ]
+    }
+  }
+}
