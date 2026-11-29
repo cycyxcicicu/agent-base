@@ -1,0 +1,426 @@
+> **Loại: tham khảo.** Thuật ngữ gom từ mọi phần của tài liệu; không vào catalog (quá nhiều từ khóa làm lệch xếp hạng).
+
+# Thuật ngữ
+
+- GATE file-based, DoR (Definition of Ready), as-built, SDLC_WORKFLOW.md, RTM_SHEETS_GUIDE.md, Function_RTM, WBS, Component_Detail_Design, DauMucTaiLieuCanLam, TDD_TestCases, TDD-TestScenario, Test_Execution_Report, ADR_Log, Risk_Register.
+- Use-Case: `UC-01-PlaywrightCreateor` (Viết kịch bản tạo nội dung), Service 4 (Load (n) messages chung quanh message được người dùng click chọn).
+- Component / File: `WidgetShell`, `BaseComponent`, `EventBus`, `ChatClient`, `ChatEngine`, `MessageRenderer`, `CustomForm`, `CustomInputForm`, `CustomOutputForm`, `Loading`, `Toast`, `script-loader.js`, `storage.js`, `config.js`, `main.js`, `server.js`, `demoApp.html`.
+- Thuật ngữ kỹ thuật: Shadow DOM, EventBus, exponential backoff, infinite scroll 2 chiều, anchor `message_id`, `hasMoreOlder`, `hasMoreNewer`, evict cache, `dataset.autoScrolling`, marked, mermaid, XSS, sanitization, optimistic bubble, `input_type` (24 loại), Human-in-loop, JSON.stringify, lỗi 422, lỗi 500 ngẫu nhiên, Node v24 MODULE_NOT_FOUND, Playwright smoke-test, `@rtm-ref`, `UT_`, `EC_`.
+- Layer nghiệp vụ: `Sub-System`, `Package`, `Module/Task`, `Form-Page/Task an`.
+- File hướng dẫn quy trình: `SDLC_WORKFLOW.md` (mục 0.3, mục 5.4), `RTM_SHEETS_GUIDE.md` (mục 10), `PROJECT.md` (§5).
+- Khái niệm: `<WBS.STT>.<Sub-index>`, grandfather / grandfathering, first-pass, folder-tree, isTask, file-level rows, bookkeeping gap.
+- Nhóm chức năng: Package I.1 "Giao dien hien thi cua so Chat", Package I.2 "Tai du lieu len giao dien...", Package I.4.
+- Use-case & Task: `UC-01-PlaywrightCreateor`, WBS Task 7, Task 8 ("Danh gia cau tra loi AI - sao + like/dislike"), Task 8-14.
+- API & Hợp đồng: `POST /chat/interaction/feedback`, `API_SPEC.md §5`, `COMPONENT_CONTRACT.md` (mục 3.1, mục 3.5), `ARCHITECTURE.md §7`.
+- Code & Components: `sendFeedback()`, `metadata.feedback`, `resolveFeedback()`, `ratingfeedbackType`, `buildFeedbackHtml()`, `applyFeedbackUi()`, `buildBubbleHtml()`, `feedback control`, `chat:feedback-selected`, `chat:feedback-sent`, `toast--success`.
+- Files backup: `RTM_20260911_0958.xlsx`, `ARCHITECTURE_20260911_1148.md`.
+- Test: `UT_126-136`, `EC_54-58`.
+- Các vai trò quản trị & quy trình: `PM`, `QAO`, `EPIC Leader`, `SEPG Head`, `Claude Code`, `Con người (File-based)`.
+- Các cấp độ yêu cầu: `EPIC`, `USE-CASE`, `USER-STORY`, `PAGE`, `FUNCTION`, `SERVICE`.
+- Các sheet tài liệu: `Component_Detail_Design`, `Function_RTM`, `Functions_Services_Detail_Desig`.
+- Các loại hình sơ đồ & mô hình: `Business Flow Diagram`, `Wire Frame`, `User-Story Map`, `UseCase Diagram`, `Component Diagram`, `System/ Deployment Diagram`, `Sequence Diagram`, `ERD/ Biểu đồ lớp`.
+- Thuật ngữ quy trình: `GATE file-based`, `DoR mục 2` (Definition of Ready), `as-built`, `ma trận truy vế yêu cầu`.
+- Hệ thống mẫu: `News System`, `Content Provider`, `CMS system`, `Home page`, `Detail article page`, `Hottest articles`, `view ranking`, `Like/ Unlike`.
+- Chỉ số phi chức năng: `1000 requests/ second`, `high availability`, `scalable`, `failover`, `high security requirements`.
+- Tên tầng & công nghệ: `Load balancer`, `F5`, `WebApps`, `NodeJS`, `ReactJS`, `VueJS`, `Angular`, `Jquery`, `JS MQTT`, `SocketJS`, `JavaScript Websockets client`, `Brokers`, `MQTT`, `WAS`, `Micro service`, `Python`, `Flash` *(nguyên văn trong tài liệu)*, `FastAPI`, `Logger`, `Sorl` *(nguyên văn)*, `Lucense Search` *(nguyên văn)*, `OAuth 2`, `JWT`, `WebSocket`, `SSL`, `HTTPS`, `Authen and Security`, `Tokent` *(nguyên văn)*, `Salt password`, `Account Manager`, `Logging`, `FTP server`, `Elastic search`, `DataBases`, `Log Analize`, `attach` *(nguyên văn, ám chỉ attack)*, `crawling data`, `Message Queue`, `Rabbit MQ`, `Jobs`, `ShellScript`, `Spring batch`, `Hot Articles`, `Oracle`, `data warehouse`, `MongoDB`, `Redis`, `BigData`, `HDFS`, `Hbase`, `Hive`, `Spark`, `Discovery and monitoring`, `AgoCD` *(nguyên văn, ám chỉ ArgoCD)*, `CloudWatch`, `SchellScript` *(nguyên văn)*, `SSH`, `ELK`, `Logstash`, `Kibana`, `S3 Connection`.
+- Các loại sơ đồ: `Business Flow Diagram`, `Screen Design`, `ERD`, `Sequence diagram`, `User-Story Map`, `Use-Case Diagram`, `Component Diagram`, `System/ Deployment Diagram`, `System Architect Design`, `Software Architect`.
+- `BaseComponent`, `EventBus`, `Pub/Sub singleton`, `init`, `render`, `destroy`, `on()`
+- `Widget Shell`, `Shadow DOM`, `position: fixed`, `Collapsed ⇄ Expanded`, `animation (scale/fade, 200-300ms)`
+- `workingAreaWithChatIcon.png`, `chatWindow.png`, `demoApp.html`, `window.ChatWidget`
+- `BaseApiClient`, `ChatClient`, `MessageEntity`, `ChatEngine`, `storage.js`
+- `chatwidget_ui_state`, `chatapp_cache_{session_id}`
+- `user_id = nvphong.halo1262000@gmail.com`, `session_id = 20260311_nvphong.halo1262000@gmail.com_CreateAIStoryBoard_PJT00001`
+- `GET /chat/history`, `limit=20`, `offset=0`
+- `infinite scroll 2 chiều`, `throttle`, `hasMoreOlder`, `hasMoreNewer`
+- `POST /chat/send`, `Loading.show()`, `typing indicator`, `optimistic UI`, `marked`, `mermaid.js`, `CDN`, `Toast`, `app:error`
+- `CustomForm`, `CustomInputForm`, `CustomOutputForm`, `input_form`, `24 loại input_type`, `group_id`, `<fieldset>`, `actions`, `user_input`, `next_step: 'END'`
+- `Human Inloop`, `Service 4 - Load (n) messages chung quanh message được người dùng click chọn trên cửa sổ kết quả tìm kiếm`
+- `Use-Case01-PlaywrightCreateor`
+- `feedback`, `rating`, `feedback_type`, `like/dislike`, `POST /chat/interaction/feedback`, `Toast (type success)`
+- `SearchPanel`, `POST /chat/search`, `message_id`, `role`, `content`, `timestamp`
+- `GET /chat/interaction/context/{message_id}`, `get_before=4`, `get_after=15`, `include_current=true`
+- `search-panel__done`
+- `POST /files/upload`, `file_url`, `thumbnail`, `ImagesDisplay`, `VideoPlayer`
+- `Service 1 - Chat với AI-Agent`, `Case 2 - Hỏi & Đáp với Human Inloop với Customform`, `Service 2 - lấy Chat Historical - Lịch sử chat của user theo dự án đang làm việc`, `Service 4 - Load (n) messages chung quanh message được người dùng click chọn trên cửa sổ kết quả tìm kiếm`
+- `REQUIREMENTS TRACEABILITY MATRIX FOR DESINGED FUNCTION`
+- `Mã yêu cầu: P-06-002`, `EPIC Leader: XYZ`
+- `BaseComponent`, `EventBus`, `Storage`, `Config`, `main.js`, `server.js`, `WidgetShell`
+- `BaseApiClient`, `ChatClient`, `BaseEntity`, `MessageEntity`, `data-format.js`, `dom-helpers.js`, `ChatEngine`, `MessageRenderer`
+- `TDD_TestCases`, `TDD-TestScenario`, `Risk_Register#RISK-02`
+- `fe-web-security`, `escapeHtml()`, `formatTimestamp()`
+- `Đã đối soát git`, `File-based`
+- `ChatEngine.loadOlder()`, `loadNewer()`, `canFetch()`, `hasMoreOlder`, `hasMoreNewer`, `throttle`
+- `WidgetShell`, `isNearTop()`, `isNearBottom()`, `scroll listener`
+- `MessageRenderer`, `prependOlder()`, `appendNewer()`, `dataset.autoScrolling`, `Playwright`
+- `maxCacheMessages`, `scrollLoadCount`, `scrollEdgeThresholdPx`, `scrollThrottleMs`
+- `script-loader.js`, `loadScript()`, `idempotent`, `markedCdnUrl`, `mermaidCdnUrl`
+- `Loading`, `typing indicator`, `Toast`, `POST /chat/send`, `optimistic bubble`
+- `CustomFormEntity`, `withUserInput()`, `CustomInputForm`, `CustomOutputForm`, `read-only`
+- `ChatEngine.sendFeedback()`, `POST /chat/interaction/feedback`, `metadata.feedback`
+- `ADR_Log#ADR-02`, `Risk_Register#RISK-02`
+- `TDD_TestCases`, `TDD-TestScenario`
+- `Function_RTM`, `chat-ui`, `message-renderer.test.js`, `UT_126-131`, `EC_54b`, `EC_55`, `TDD_TestCases#80,81,82`, `TDD-TestScenario mục IX`, `Đã đối soát git`, `ChatEngine.sendFeedback()`, `chat:feedback-selected`, `chat:feedback-sent`, `app:error`, `chat-ui/js/core/chat-engine.js`, `chat-ui/js/core/chat-engine.test.js`, `UT_134`, `EC_56`, `TDD_TestCases#85`, `Toast`, `COMPONENT_CONTRACT.md mục 3.5`, `chat-ui/js/components/toast.js`, `chat-ui/js/components/toast.test.js`, `UT_135-136`, `EC_57-58`, `TDD_TestCases#86`, `Nhóm chức năng tìm kiếm tin nhắn`, `Media (Image, Audio, Video)`, `IO (Input - Output cho Upload - Download)`.
+- `Actors_Peronas`, `Avatar`, `Name`, `Description`, `User`, `AI-Agent-Service`, `AI-Generator-Services`, `Memory-Storage-System`, `Business-Services/ Functions`.
+- `UserStories`, `Link Use-Case`, `Use-Case01-PlaywrightCreateor`, `US/UC-1.1` đến `US/UC-5.3`, `The Brain`, `The Pilot`, `Grok/Gemini/OpenAI`, `toktak.ai`, `Thread ID`, `Workflow State`, `Script`, `Asset`, `AI Space`, `AI OneTake`, `Web/Mobile`, `Ambiguity Resolution`, `Cross-modal Synthesis`, `OCR`, `Voice-to-Text`, `Clarification & Reasoning multi-turn conversation`, `Brand Voice`, `State Schema`, `Repo 6`, `Shared State`, `Redis`, `quick-reply buttons`, `Constraint-Based Scripting`, `Business Rules`, `CTA`, `Storytelling`, `Interactive Storyboard Confirmation`, `Storyboard`, `BGM`, `Version Control`, `Schema Sync`, `Repo 3 - Workers`, `JSON`, `LangGraph graph`, `Dall-E/Stable Diffusion prompt`, `Internal Workers`, `Evaluator`, `Character & Style Consistency`, `Logic "Mỏ neo"`, `User Profile Store`, `Inject Metadata`, `Seed`, `Image Analysis`, `Repo 5 hoặc 9`, `Context Injection`, `voice-over`, `Tool Calling, Orchestration & Execution`, `Lambda/Workers`, `trigger_form(type="product_specs")`, `WebSocket`, `Repo 2 -> Repo 1`, `Modal (Form)`, `Form_Submitted`, `Confirmation Logic`, `Phê duyệt kịch bản`, `Preview`, `Refinement loop`, `AIDA`, `scrape_product_url`, `Playwright`, `Shopee/Lazada`, `Shared Prompts`, `consistency`.
+- `UserStories`, `US/UC-5.3` đến `US/UC-9.5`, `The Brain`, `The Pilot`, `Grok/Gemini/OpenAI`, `avatar_id`, `unified prompt template`, `Shared State`, `Shared User Profile`, `LLM critic`, `rule-based check`, `voiceover`, `accent`, `Lambda`, `TTS`, `similarity check`, `Personalization`, `User Profile Store`, `Repo 6`, `RAG-like`, `RAG component`, `Semantic Search`, `Repo 9`, `Vector DB`, `State Restoration`, `Knowledge Feeding`, `Observability, Security & Payment Routing`, `ELK`, `CloudWatch (AWS)`, `PII masking`, `Payment tier routing`, `Pre-process Filter`, `Post-process Evaluation`, `Guardrails`, `Repo 5`, `Trace ID`, `Fail-over`, `Gemini`, `OpenAI`, `Complexity Scoring`, `Budget Guardrail`, `Rate Limiting`, `Content moderation layer`, `Vercel AI SDK`, `Push Notification`, `Smart Link`, `Preview`, `Content Package`, `AI Space`, `Repo 1`, `Status Orchestration`, `Agent Activity Transparency`, `Short-term Working Memory`, `Context window`, `Snapshot Management`, `Window Sliding`, `Knowledge Graph/Table`, `Fact-checking & Entity Memory`, `Fact Verification`.
+- `UserStories`, `Selective Forgetting & Privacy`, `Memory Cleansing`, `Vector DB`, `TTL (Time-to-Live)`, `dự án X`, `Bảo mật trí nhớ`, `Link sang mục 7`.
+- `Use-Case01-PlaywrightCreateor`, `S.S.C.B` (`Subject`, `Style`, `Context`, `Background`), `is_enough`, `missing_info`, `Node-CheckContentType`, `Node-NeededForm`, `Node-ValidateDataFromForm`, `Node-BuildPlaywrightForming`, `AgentState`, `ChatBot AI-Agent`, `ChatAPI`, `Orchestrator 1`, `Orchestrator 2`, `Chat_bot_agent (Supervisor)`, `Router Node`, `User_manual_Agent`, `Create_content_agent`, `Analyze_Requirement`, `Generate_Form (Interrupt)`, `Generate_Script`, `Wait_Approval (Interrupt)`, `Finalize`, `Query_Refiner`, `Vector_Search`, `Formatter`, `LangGraph`, `Checkpointing`, `interrupt_before`, `Human-in-the-loop (HITL)`, `pre-empt`, `GPT-4o`, `Gemini 1.5 Pro`, `GPT-4o-mini`, `ChromaDB`, `FAISS`, `Qdrant`, `Semantic Router`, `Postgres`, `SQLite`, `Redis`, `US_01`, `AI-Guided Content Planning`, `Digital Content Creator`, `Story Points: 13`, `DoR`, `DoD`, `User Story Map`, `MVP`, `chat_sessions`, `chat_messages`.
+- `chat_messages`, `chat_topics`, `UserProfile`, `AggregatedContext`, `AgentState`, `ObjectId`, `ISODate`, `BaseMessage`, `add_messages`, `Annotated`, `Optional`, `Dict[str, Any]`, `reply_to_message_id`, `tool_calls`, `response_metadata`, `state_schema_version`, `state_fields`, `tier` (`free`, `pro`, `enterprise`), `preferred_tone`, `preferred_avatar_style`, `preferred_voice`, `brand_guidelines`, `scraped_data`, `target_audience`, `business_context`, `season_theme`, `Pydantic model`, `LangGraph`, `Redis`.
+- `AgentState`, `UserProfile`, `AggregatedContext`, `current_step`, `intent`, `intermediate_results`, `is_consistent`, `feedback_history`, `Node-NeededForm-001`, `form_content_video_event`, `routing_context`, `orchestrator_id`, `current_agent`, `target_agent`, `state_key`, `form_submit`, `session_id`, `project_id`, `user_id`, `general`, `Router Agent (RA)`, `Video Creator Agent (VCA)`, `User Guide Agent (UGA)`, `LLM Chat`, `Chat History`, `Chat Search`, `full text search`, `score`, `Human Inloop`, `Customform`, `input_name`, `input_type`, `input_example`, `is_required`, `role` (`ai`, `user`, `human`, `assistant`), `POST`, `http://localhost:8000/chat/send`.
+- `POST`, `http://localhost:8000/chat/send`, `user_id`, `session_id`, `project_id`, `message`, `llm_mode`, `status`, `reply`, `timestamp`, `role` (`ai`, `user`, `human`, `assistant`), `input_form`, `input_name`, `input_type`, `input_example`, `is_required`, `select`, `text`, `textarea`, `placeholder`, `required`, `group_id`, `readonly`, `user_input`, `options`, `label`, `value`, `rows`, `maxlength`, `actions`, `ContentCreatorOrchestrator`, `Dynamic_Form_Generator`, `Script_Drafting`, `Chat.CustomForm.RequiredFields.Title`, `Human Inloop`, `Custom-Form`.
+- `POST`, `http://localhost:8000/chat/send`, `user_id`, `session_id`, `project_id`, `message`, `llm_mode`, `inputForm_ContentCreatorOrchestrator_Requirement_Analyzer_Conditonal_Check_20260423035528`, `Chat.CustomForm.RequiredFields.Title`, `ContentCreatorOrchestrator`, `Dynamic_Form_Generator`, `Script_Drafting`, `field_mục_đích_1ba5e16e`, `field_định_dạng_cdee5439`, `field_phong_cách_b7bd5fc1`, `field_đối_tượng_a0234554`, `field_nền_tảng_7938b801`, `field_giọng_điệu_89ef4cb1`, `field_tư_liệu_(assets)_4164582c`, `user_input`, `select`, `text`, `textarea`, `placeholder`, `required`, `readonly`, `options`, `rows`, `maxlength`, `status`, `reply`, `timestamp`, `role` (`ai`, `user`, `human`, `assistant`), `input_form`.
+- `inputform_confirm_scenes_ContentCreatorOrchestrator_Confirm_Form_Generator_Final_Publisher_20260806080405`, `Confirm_Form_Generator`, `Final_Publisher`, `ScriptScarfting_Video_Info_1786003445_68a27cef`, `movie_title`, `description`, `total_duration`, `scene_id_1_68a27cef_1786003445`, `scene number`, `duration`, `visual`, `audio`, `tone`, `input_name`, `input_type`, `input_example`, `is_required`, `readonly`, `group_id`, `user_input`, `actions`, `RESPONSE SAMPLE`.
+- `customForm.confirmForm.message.confirmScript`, `POST`, `http://localhost:8000/chat/send`, `inputform_confirm_scenes_ContentCreatorOrchestrator_Confirm_Form_Generator_Final_Publisher_20260806080405`, `ContentCreatorOrchestrator`, `Confirm_Form_Generator`, `Final_Publisher`, `ScriptScarfting_Video_Info_1786003445_68a27cef`, `scene_id_1_68a27cef_1786003445` đến `scene_id_5_68a27cef_1786003445`, `prompts`, `prompt tạo ảnh`, `prompt tạo video theo ảnh`, `Human Inloop`, `custom-form`.
+- `No`, `Param`, `Type`, `Duplicate`, `Mandatory`, `Sample value`, `Description`, `Remark`, `user_id`, `session_id`, `project_id`, `message`, `llm_mode`, `string`, `chat`, `REQUEST SAMPLE`, `Email`, `AI-Agent`.
+- `user_id`, `session_id`, `project_id`, `message`, `llm_mode`, `ContentCreatorOrchestrator`, `Confirm_Form_Generator`, `Final_Publisher`, `movie_title`, `description`, `total_duration`, `scene number`, `duration`, `visual`, `audio`, `tone`, `readonly`, `required`, `ScriptScarfting_Video_Info_1777397462_4c5006cc`, `scene_id_1_4c5006cc_1777397462`, `Test với CURL:`, `RESPONSE FIELD`, `FORMAT`, `JSON`, `status`, `reply`.
+- `reply`, `session_id`, `user_id`, `project_id`, `id`, `timestamp`, `role`, `input_form`, `ai`, `user`, `human`, `assistant`, `Date Time`, `JSON`, `String`, `vote/ rate`, `like/ dislike`, `OpentAI`, `Gemini`, `Grok`, `OpenAI`, `AI-Agent`.
+- `inputForm_ContentCreatorOrchestrator_Final_Publisher_END_20260806080455`, `customForm.imgvideoprompts.title`, `customForm.imgvideoprompts.description`, `ContentCreatorOrchestrator`, `Final_Publisher`, `END`, `Prompts_For_IMG_Video_1786003495_5b5ba019`, `scene_number_1`, `img_prompt_1`, `video_prompt_1`, `Visual (V)`, `Audio (A)`, `Tone & Pacing (T)`, `Prompt`, `Negative Prompt`, `Sony A7R IV`, `8k`, `text, body deformities`, `readonly`, `actions`.
+- `Custorm form`, `input_name`, `input_type`, `Web Form`, `HTML`, `input_example`, `is_required`, `true/ false`, `True`, `UI`, `input`, `RESPONSE SAMPLE`.
+- `status`, `reply`, `customForm.confirmForm.message.confirmPrompt`, `session_id`, `user_id`, `project_id`, `id`, `timestamp`, `role`, `ai`, `input_form`, `inputForm_ContentCreatorOrchestrator_Final_Publisher_END_20260806080455`, `customForm.imgvideoprompts.title`, `customForm.imgvideoprompts.description`, `ContentCreatorOrchestrator`, `Final_Publisher`, `END`, `fields`, `Scene`, `scene_number_1`..`5`, `img_prompt_1`..`5`, `video_prompt_1`..`5`, `Visual (V)`, `Audio (A)`, `Tone & Pacing (T)`, `Sony A7R IV`, `8k`, `readonly`, `actions`.
+- `Case 2 - Bước 4`, `custom-form`, `prompts`, `UI`, `API`, `BE`, `AI-Agent`, `repsonse`, `FE`, `REQUEST PARAM`, `PATHNAME`, `http://localhost:8000/chat/send`, `POST`, `user_id`, `session_id`, `project_id`, `message`, `llm_mode`, `chat`, `REQUEST SAMPLE`, `inputForm_ContentCreatorOrchestrator_Final_Publisher_END_20260513064811`, `customForm.imgvideoprompts.title`, `customForm.imgvideoprompts.description`, `scene_number_1`, `img_prompt_1`, `video_prompt_1`, `img_prompt_user_input_1`, `video_prompt_user_input_1`, `Prompts_For_IMG_Video_1778654891_1e1ba481`, `RESPONSE FIELD`, `JSON`, `status`, `reply`, `id`, `timestamp`, `role`, `ai`, `user/ human`, `assistant`, `input_form`, `input_name`, `input_type`, `input_example`, `is_required`, `RESPONSE SAMPLE`.
+- `RESPONSE SAMPLE`, `customForm.confirmForm.message.confirmPrompt`, `Service 2 - lấy Chat Historical - Lịch sử chat của user theo dự án đang làm việc`, `cửa sổ chát`, `message`, `FE`, `REQUEST PARAM`, `PATHNAME`, `http://127.0.0.1:8000/chat/history`, `GET`, `user_id`, `session_id`, `linit`, `offset`, `Back-end`, `UI`, `REQUEST SAMPLE`, `CURL`, `RESPONSE FIELD`, `JSON`, `status`, `messages`, `_id`, `human`, `content`, `metadata`, `tokens`, `feedback`, `rating`, `like`, `dislike`, `comment`, `updated_at`, `structure_version`, `1.0`.
+- `status`, `success`, `user_id`, `session_id`, `messages`, `_id`, `role`, `human`, `tool`, `content`, `message`, `timestamp`, `metadata`, `tokens`, `feedback`, `structure_version`, `inputForm_ContentCreatorOrchestrator_Final_Publisher_END_20260513064811`, `customForm.imgvideoprompts.title`, `customForm.imgvideoprompts.description`, `ContentCreatorOrchestrator`, `Final_Publisher`, `END`, `prompt_video_img_1778654891_1e1ba481`, `scene_number_1`, `img_prompt_1778654891_1e1ba481`, `img_prompt_1`, `video_prompt_1778654891_1e1ba481`, `video_prompt_1`, `img_prompt_user_input_1`, `video_prompt_user_input_1`, `Prompts_For_IMG_Video_1778654891_1e1ba481`, `Visual (V)`, `Audio (A)`, `Tone & Pacing (T)`, `Role`, `Ngữ cảnh hệ thống`, `Toktak`, `Post SNS`, `Video Editor`, `AI Generator`, `StoryBoard`, `One-Take`, `AI-Space`, `Thanh toán`, `Credit`, `Ngữ cảnh người dùng`, `Long-term Context`, `Short-term Memory`, `Full Chat Messages`, `Quy tắc điều phối`, `general_chat`, `specific_action`, `user_tutorial_question`, `format_instructions`, `thought`, `intent`, `response`, `confidence_score`.
+- `Service 3 - Search nội dung trong các đoạn chat của user và AI`, `REQUEST PARAM`, `PATHNAME`, `POST`, `user_id`, `session_id`, `query`, `linit`, `offset`, `REQUEST SAMPLE`, `CURL`, `RESPONSE FIELD`, `FORMAT`, `JSON`, `message_id`, `role`, `ai`, `user`, `human`, `assistant`, `content`, `timestamp`, `score`, `Service 4 - Load (n) messages chung quanh message được người dùng click chọn trên cửa sổ kết quả tìm kiếm`, `GET`, `get_before`, `get_after`, `include_current`, `center_message_id`, `messages`, `id`, `_id`, `metadata`, `token`, `feedback`, `rating`, `structure_version`.
+- `Service 5 - Vote, Rate, Comment cho phản hồi của AI`, `http://127.0.0.1:8000/chat/interaction/feedback`, `POST`, `message_id`, `user_id`, `rating`, `feedback_type`, `like`, `dislike`, `comment`, `status`, `message`, `Yêu cầu phi chức năng`, `Hiệu năng (Performance)`, `Bảo mật (Security)`, `Khả năng sử dụng (Usability)`, `Mã hoá dữ liệu`, `Xác thực giao dịch`, `Ngăn chặn đánh lừa giao dịch`, `Lưu nhật ký hệ thống`, `SQL Injection`, `Brute-forc`, `Đánh giá tác động`, `Các cấu phần kích hoạt code`, `Source code`, `FE`, `BE`, `API mới`, `Đánh giá mức độ rủi ro`, `Library`, `Config/Environments`, `Assets`, `Infrastructure`, `Công nghệ sử dụng và yêu cầu cài đặt`, `Load balancer`, `F5`, `WebApps`, `NodeJS`, `ReactJS`, `VueJS`, `Angular`, `Jquery`, `JS MQTT`, `SocketJS`, `JavaScript Websockets client`, `Brokers`, `MQTT`, `WAS`, `Python`, `Flash`, `FastAPI`, `Rest API`, `JSON`, `SSL`, `HTTPS`, `Logger`, `Sorl`, `Lucense Search`, `OAuth 2`, `JWT`, `WebSocket`, `Authen and Security`, `Salt password`, `Account Manager`, `Logging`, `FTP server`, `Elastic search`, `DataBases`, `Log Analize`, `Message Queue`, `Rabbit MQ`, `Jobs`.
+- `Jobs`, `Batch Job servers`, `ShellScript`, `Spring batch`, `schedule`, `real time`, `event listening`, `Hot Articles`, `Oracle`, `data warehouse`, `MongoDB`, `Semi-structured data`, `document database`, `Redis`, `BigData`, `HDFS`, `Hbase`, `Hive`, `Spark`, `Discovery and monitoring`, `service alias`, `WAS`, `AgoCD`, `CloudWatch`, `SchellScript`, `SSH`, `Các gói cần cài đặt`, `Service/ Function - No`, `Gói gần cài đặt`, `Logger`, `ELK`, `Socket`, `S3 Connection`, `Logstash`, `Kibana`.
+- Thuật ngữ kiểm thử & vận hành**: `Test Scenario`, `Happy Path`, `UAT Tester`, `User Perspective`, `Test Case ID`, `Test planing and Assignment`, `Module`, `Estimate`, `Assign`, `Note`, `preconditioinal`.
+- Thuật ngữ đa ngôn ngữ & khu vực**: `Đa ngôn ngữ (i18n)`, `NodeVPN`, `K` (Korea), `G` (Global), `Korean`, `English`, `tiếng Việt`, `Ko`.
+- Cổng thanh toán & dịch vụ thứ ba**: `toss`, `Paypal`, `Shopee`.
+- Thành phần kiến trúc & AI**: `Supervisor`, `Node VerifyData`, `AI Generator`, `Generative AI`, `place-holder`, `prompting sample`, `Short-term state`, `Throttling`, `Retry`.
+- Quản trị hệ thống & Media**: `Admin Site`, `Logic Flow`, `Template media`, `Caption`, `Mesage/ notif`, `Prompting`, `Voice`, `Tone`, `intro/ Outtro`, `Background music`, `Captioon style`, `Clone Data`, `Script để Clone Data của Bảo`, `nợ kỹ thuật`.
+- Phân hệ chức năng UI**: `Create Content`, `Tạo nhanh dùng AI`, `Custom`, `Explore tab`, `AI Created Tab`, `My Content`, `My Content _ Posted`, `My Content Temporary Storage`, `My Content Content_AI Content`, `Multi Link`, `Multilink_Edit Content`, `MultilinkEdit Style`, `Multilink_Edit Product`, `Follow Us`, `Service Guide Book`, `Payment`, `Customer Service`, `Notification`, `My Page`, `My Page_My Iinformation`, `M y Page _ Rate Plan`, `MyPage _ Social Channel - M anagement`, `Upload SNS`, `U pload S N S _U pload M edia`.
+- Hạ tầng & Thành phần UI Widget**: `BaseComponent`, `EventBus`, `WidgetShell`, `Shadow DOM`, `animation`, `scale+fade`, `popupLocator`, `#chat-widget-root`, `.cwgt-icon`, `cwgt-popup--visible`, `cwgt-popup--hidden`, `GentAI Assistant`, `Luôn sẵn sàng hỗ trợ`, `chatwidget_ui_state`.
+- Lịch sử chat & Cuộn trang**: `GET /chat/history`, `data-role="chat-body"`, `data-message-id`, `chat__empty-state`, `data-role="chat-input-area"`, `infinite scroll 2 chiều`, `GET /chat/interaction/context/{message_id}`, `Service 4`, `get_before=20`, `get_after=20`, `scrollTop`, `loadOlder()`, `dataset.autoScrolling`, `message-renderer.js#animateScrollToBottom()`, `widget-shell.js`.
+- Tin nhắn, Markdown & Mermaid**: `optimistic UI`, `typing indicator`, `POST /chat/send`, `marked`, `mermaid`, `SVG`, `.chat__mermaid svg`, `code block ```mermaid`, `marked/mermaid`, `jsdelivr`.
+- Form động & Xử lý lỗi**: `CustomInputForm`, `custom-output-form`, `data-component="custom-input-form"`, `data-component="custom-output-form"`, `custom-form__error`, `data-action="submit"`, `data-action="toast-retry"`, `data-component="toast"`, `Toast`, `HTTP 422 "Input should be a valid string"`, `HTTP 500`, `ChatEngine`, `JSON.stringify()`.
+- Đánh giá & Phản hồi**: `POST /chat/interaction/feedback`, `rating`, `feedback_type=like`, `feedback_type=dislike`, `metadata.feedback`, `toast.js`.
+- Kiểm thử tự động & Quản lý dự án**: `Playwright`, `pierce shadow root`, `smoke-test`, `node server.js`, `localhost:8080`, `localhost:8000`, `CORS`, `route.abort`, `Risk_Register`, `RISK-02`, `PROJECT.md §5`, `COMPONENT_CONTRACT.md`, `API_SPEC.md`, `CUSTOM_VIEW_SPEC.md`, `Use-Case01-PlaywrightCreateor`.
+- Phân loại kiểm thử**: `Happy Path`, `Edge Cases`, `Unit Test Specs.`, `Frontend (Widget)`, `Task 1: BaseComponent + EventBus`.
+- Trạng thái & Chuẩn quy trình**: `Trạng thái test`, `Trạng thái dev xử lý`, `Pass`, `Fail`, `Not run`, `Done`, `DoD` (Definition of Done), `Acceptance Criteria Ref`, `Use-Case Reference (ID)`, `WBS Task 1/2 (Widget Shell)`.
+- LangGraph & Điều phối Agent**: `Node CheckContentType`, `Node NeededForm`, `Node ValidateData`, `Node VerifyData`, `Node ValidateDataFromAIForm`, `Node-CheckContentType`, `Node-NeededForm`, `Node-BuildPlaywright`, `Supervisor`, `Persistence`, `Checkpointing`, `Short-term memory`, `Long-term memory`, `AgentState`, `memory_handler`.
+- Cơ sở dữ liệu & Hạ tầng**: `MongoDB`, `Postgres`, `Redis/SQL`, `DB Adapter`, `Proxy Server`, `API Security Auth`, `SessionID`, `Token`, `401 Unauthorized`.
+- Lập trình hướng đối tượng & Sự kiện Frontend**: `BaseComponent`, `EventBus`, `new.target`, `TypeError`, `trừu tượng`, `init()`, `render()`, `destroy()`, `override`, `this._handlers`, `publish-subscribe`, `on()`, `emit()`, `off()`, `ARCHITECTURE.md §3.2`, `ARCHITECTURE.md §4`.
+- Ngoại lệ & Biên**: `LLM Parse JSON Fail`, `Missing Required Fields`, `LLM Timeout / Network Error`, `User Spam Loop`, `Session Timeout`, `Invalid Content Context`, `Retry`.
+- Sự kiện & Pub/Sub**: `EventBus`, `EventBus.off()`, `handlerLaHoan`, `publish-subscribe`, `FIFO`, `this._handlers`.
+- Lưu trữ cục bộ**: `storage.js`, `utils/storage.js`, `localStorage`, `storage.set()`, `storage.get()`, `storage.remove()`, `JSON.parse`, `SecurityError`, `QuotaExceededError`, `Safari private mode`.
+- Cấu hình nhúng Widget**: `config.js`, `resolveConfig()`, `windowConfig`, `datasetConfig`, `DEFAULTS`, `position='bottom-right'`, `position='bottom-left'`, `themeColor='#4F46E5'`, `zIndex=999999`, `siteKey`.
+- Giao diện & Trạng thái Widget**: `WidgetShell`, `resolveInitialState()`, `buildRootStyle()`, `buildMarkup()`, `expanded`, `collapsed`, `garbage`, `cwgt-popup--hidden`, `cwgt-popup--visible`, `title`, `subtitle`.
+- Tài liệu tham chiếu & Phân việc**: `ARCHITECTURE.md §4`, `ARCHITECTURE.md §6`, `WIDGET_EMBED.md mục 2`, `WIDGET_EMBED.md mục 3`, `WBS Task 1/2 (Widget Shell)`.
+- Trạng thái thực thi**: `Pass`, `Done`.
+- Hạ tầng mạng & API Client**: `BaseApiClient`, `_request()`, `ChatClient`, `getHistory()`, `getContext()`, `sendMessage()`, `retry`, `exponential backoff`, `HTTP 400`, `HTTP 500`, `Service 4`, `encodeURIComponent()`.
+- Thực thể Domain & Xử lý nghiệp vụ**: `BaseEntity`, `fromJSON()`, `toJSON()`, `MessageEntity`, `isFromAI`, `isValidRole()`, `displayContent`, `ChatEngine`, `loadHistory()`, `canFetch()`, `loadOlder()`, `loadNewer()`, `sendUserMessage()`, `#attemptSend()`, `#retryLastFailed()`, `scrollLoadCount`, `maxCacheMessages`, `hasMoreOlder`, `hasMoreNewer`, `throttleMs`.
+- Giao diện & Thành phần Presentation**: `MessageRenderer`, `buildBubbleModel()`, `buildListHtml()`, `buildBubbleHtml()`, `computeScrollDuration()`, `buildBubblesHtml()`, `isScrolledToBottom()`, `#prependOlder()`, `#appendNewer()`, `autoScrolling`, `WidgetShell`, `isNearTop()`, `isNearBottom()`, `data-role="chat-body"`, `data-role="chat-input-area"`, `data-role="chat-input"`, `data-role="chat-send"`, `data-role="toast-area"`.
+- Tiện ích & Bảo mật**: `data-format.js`, `formatTimestamp()`, `dom-helpers.js`, `escapeHtml()`, `fe-web-security`, `XSS`, `ISO`.
+- Hệ thống sự kiện (EventBus)**: `widget:opened`, `chat:history-loaded`, `chat:older-loaded`, `chat:newer-loaded`, `chat:sending`, `chat:message-received`, `chat:send`, `app:error`, `app:retry`.
+- Trạng thái kiểm thử**: `Pass`, `Done`.
+- Mã nguồn và Module Javascript**:
+- `message-renderer.js`
+- `loading.js`
+- `toast.js`
+- `utils/script-loader.js`
+- `custom-form-entity.js`
+- `custom-input-form.js`
+- `custom-output-form.js`
+- `chat-engine.js`
+- `message-entity.js`
+- `chat-client.js`
+- Hàm và Phương thức**:
+- `renderMarkdown()`
+- `#renderMermaidDiagrams()`
+- `buildBubbleHtml()`
+- `show()` / `hide()`
+- `buildMarkup()`
+- `loadScript()`
+- `fromJSON()` / `toJSON()`
+- `withUserInput()`
+- `isFinalStep`
+- `buildFormHtml()`
+- `buildActionsHtml()`
+- `buildFieldsHtml()`
+- `buildFieldInputHtml()`
+- `collectAndValidate()`
+- `applyErrors()`
+- `buildFieldValueHtml()`
+- `sendUserMessage()`
+- `resolveFeedback()`
+- `buildFeedbackHtml()`
+- `applyFeedbackUi()`
+- `sendFeedback()`
+- Hệ thống sự kiện (EventBus)**:
+- `chat:send`
+- `chat:message-received`
+- `app:error`
+- `app:retry`
+- `chat:form-required`
+- `form:submitted`
+- `chat:feedback-selected`
+- `chat:feedback-sent`
+- Thư viện bên thứ ba và Phân phối qua CDN**:
+- `marked`, `window.marked`, `marked.parse()`
+- `mermaid`, `window.mermaid`, `mermaid.render()`
+- `script tag`, `idempotent`, `onerror`, `onload`
+- Thuật ngữ kỹ thuật, Bảo mật & Giao diện**:
+- `XSS` (Cross-Site Scripting), `fe-web-security`, `escape HTML`
+- `optimistic UI`, `optimistic user bubble`
+- `typing indicator`, `3 chấm nhảy`
+- `toast-retry`, `data-component`, `locked`
+- `fieldset`, `group_id`, `dispatch 24 input_type`
+- `event delegation`, `role="alert"`, `aria-pressed`
+- `FEEDBACK_FAILED`, `HTTP 422 Unprocessable Entity`
+- `TDD_TestCases`
+- `Pass`
+- `Fail`
+- `Not run`
+- `Done`
+- `type`
+- `Thử lại`
+- `COMPONENT_CONTRACT.md mục 3.5`
+- `Task 5`
+- `WBS Task 8`
+- `error/retry`
+- `RISK REGISTER`
+- `QUẢN LÝ RỦI RO DỰ ÁN`
+- `PMP Risk Management`
+- `Risk ID`
+- `Liên kết WBS Task (STT)`
+- `Liên kết Use-Case/User-Story (ID)`
+- `Mô tả rủi ro`
+- `Mức độ ảnh hưởng`
+- `Xác suất xảy ra`
+- `Hướng xử lý (Mitigation)`
+- `Rủi ro đi kèm hướng xử lý`
+- `rủi ro thứ cấp`
+- `Trạng thái`
+- `Người phụ trách`
+- `Ngày cập nhật`
+- `Cao/TB/Thấp`
+- `Đang theo dõi/Đã xử lý/Đóng`
+- `input_form`
+- `flat array`
+- `object chi tiết`
+- `FormClient`
+- `adapter`
+- `UAT Task 5`
+- `Playwright`
+- `HTTP 500`
+- `GET /chat/interaction/context/{message_id}`
+- `Service 4`
+- `ChatEngine`
+- `get_after=20`
+- `retry 3 lần`
+- `publish app:error`
+- `1 task 1 thời điểm`
+- `Toast (Task 5)`
+- `ADR LOG`
+- `ARCHITECTURE DECISION RECORD`
+- `CMMI DAR`
+- `ADR ID`
+- `Function_RTM No.`
+- `Component_Detail_Design`
+- `Bối cảnh (Context)`
+- `Lựa chọn A`, `Điểm A`
+- `Lựa chọn B`, `Điểm B`
+- `Lựa chọn C`, `Điểm C`
+- `Tiêu chí đánh giá & trọng số`
+- `Giải pháp được chọn`
+- `Lý do chọn (Rationale)`
+- `Hệ quả (Consequences)`
+- `Xác nhận của con người`
+- `"ÁN TẠI HỒ SƠ" — Yes/No`
+- `Ngày xác nhận`
+- `ES Modules gốc trình duyệt`
+- `Bundler (Webpack/Vite)`
+- `IIFE + namespace toàn cục`
+- `dev-workflow`
+- `build step`
+- `dev-dependency`
+- `Chrome90+/FF90+/Safari15+`
+- `file://`
+- `marked`
+- `mermaid.js`
+- `CDN` (jsdelivr)
+- `bubble AI (role: ai)`
+- `WBS Task 5`
+- `SDLC_WORKFLOW.md bước 1`
+- `ARCHITECTURE.md §5`
+- `WIDGET_EMBED.md mục 5`
+- `<100KB gzip`
+- `chat-widget.min.js`
+- `escape HTML thô`
+- `sanitize`
+- `blockquote >`
+- `Ha Mai`
+- `TEST EXECUTION REPORT`
+- `ĐO LƯỜNG & PHÂN TÍCH`
+- `Measurement & Analysis`
+- `TỔNG HỢP`
+- `Tổng số test case/scenario đã chạy:`
+- `Số lượng Pass:`
+- `Số lượng Fail:`
+- `Tỷ lệ Pass (%):`
+- `STT`
+- `Ngày thực thi`
+- `Loại kiểm thử`
+- `Unit/Integration/System/UAT`
+- `Test Case ID / Scenario ID`
+- `Liên kết (Use-Case/User-Story ID)`
+- `Mock/Sample Data`
+- `link file JSON`
+- `Kết quả`
+- `Pass/Fail`
+- `Pass (smoke-test)`
+- `Log file (link, để đưa lên ELK)`
+- `Người/Hệ thống thực thi`
+- `Ghi chú lỗi (nếu Fail)`
+- `HP_01`
+- `UT_08` đến `UT_136`
+- `EC_07` đến `EC_58`
+- `Claude Code`
+- `node --test`
+- `npm test`
+- `smoke-test`
+- `WBS Task 1` đến `WBS Task 8`
+- `BaseComponent + EventBus`
+- `Widget Shell UI khung`
+- `Tải & hiển thị lịch sử chat`
+- `Cuộn để tải thêm lịch sử chat — infinite scroll 2 chiều`
+- `Gửi tin nhắn & hiển thị phản hồi AI`
+- `CustomForm khi AI yêu cầu thêm thông tin — Case 2`
+- `Đánh giá câu trả lời AI — sao + like/dislike`
+- `localhost:8000`
+- `ELK`
+- `TDD-TestScenario`
+- `NhatKyThayDoi`
+- `PROJECT.md §5`
+- `API_SPEC.md §2, §5`
+- `Screen ID`: Mã định danh màn hình (`SE2-2-1`).
+- `Screen Name`: Tên màn hình (`アカウントを招待`).
+- `Wireframe`: Bản thiết kế khung giao diện (Figma).
+- `Feature Requirements`: Yêu cầu tính năng.
+- `Related issues`: Các vấn đề / màn hình liên quan (`SE2-1_Quản lý account/ アカウント管理`).
+- `Screen Items`: Danh sách phần tử màn hình.
+- `Data Source`: Nguồn dữ liệu.
+- `Event`: Sự kiện người dùng.
+- `title dialog/ ダイアログタイトル`
+- `close_icon/ 閉じる_アイコン`
+- `mail address_box nhập/ メールアドレス_入力ボックス`
+- `quyền hạn_listbox/ 権限_リストボックス`
+- `cancel_link/ キャンセル_リンク`
+- `invite_button/ 招待_ボタン`
+- `IOE`: Input / Output / Event (`IE`, `OE`, `E`, `I`).
+- `Required`: Bắt buộc (`◯`).
+- `Data Type`: Kiểu dữ liệu (`メールアドレス`).
+- `Digits`: Giới hạn ký tự (`min: 1.0, max: 256.0`).
+- `Default`: Giá trị mặc định (`[Text from Figma]`, `người phụ trách tuyển dụng/ 採用担当者`).
+- `trạng thái/ 状態`: `Active`, `Inactive`, `Error`.
+- `Helper text`: `メールアドレス形式で入力してください`.
+- `Operation ID`: `[POST]/users`.
+- `Key Item`: `email`, `role`.
+- `Role Mapping`: `"manager": "企業管理者", "personnel": "採用担当者", "staff": "メンバー"`.
+- `API-CA-010_Đăng ký account doanh nghiệp` / `API-CA-010_企業アカウント登録`.
+- `Left side Snackbar`: Dạng thông báo góc trái màn hình (`Error`, `Success`).
+- `招待の送信に失敗しました。` / `đã gửi invite thất bại`.
+- `招待を送信しました。` / `đã gửi invite`.
+- `ユーザー登録状況種類(status)`: Loại tình trạng đăng ký user.
+- `送信失敗(not_invited)`: Trạng thái gửi thất bại / chưa mời.
+- `認証待ち(invited)`: Trạng thái chờ chứng thực / đã mời.
+- `CM-SR-010_đăng ký mới` / `CM-SR-010_新規登録`.
+- `4-2`: Mã định danh nhánh ngoại lệ gửi mail invite lỗi.
+- `Lỗi gửi mail invite/ 招待メール送信エラー`: Lỗi gửi email mời.
+- `Tạo account/ Accountを作成する`: Khởi tạo tài khoản người dùng trong hệ thống.
+- `loại tình trạng đăng ký user (Status)` / `ユーザー登録状況種類(status)`: Trường trạng thái đăng ký của người dùng.
+- `送信失敗(not_invited)`: Trạng thái gửi email thất bại / chưa mời thành công.
+- `CM-SR-010_đăng ký mới` / `CM-SR-010_新規登録`: Màn hình người dùng đăng ký mới tài khoản từ URL email.
+- `SE2-1_quản lý account` / `SE2-1_アカウント管理`: Màn hình quản lý danh sách tài khoản.
+- `Error message`: Thông điệp lỗi giao diện.
+- `招待の送信に失敗しました。` / `đã gửi invite thất bại`: Nội dung chuỗi thông báo lỗi.
+- `Left side Snackbar： Error`: Loại và kiểu dáng hiển thị thông báo lỗi bên cạnh trái giao diện.
+- `Notices`: Phần ghi chú / lưu ý đặc biệt của màn hình.
+- `No`: Số thứ tự trong bảng Notices.
+- `Contents`: Cột nội dung trong bảng Notices.
+- `Note`: Cột ghi chú trong bảng Notices.
+- `Users`
+- `Admin`
+- `Front-End Server`
+- `Back-End Server (web & jobs)`
+- `AI - Agent`
+- `node`
+- `ChatBot/ LLM`
+- `LLM Processing`
+- `Personal Infor`
+- `Cache/ memory/ Sort-term`
+- `Prompting Engineering Module`
+- `Role (Dev, System, User, Assistant) & Instruction`
+- `Dev`
+- `System`
+- `User`
+- `Assistant`
+- `Instruction`
+- `Planner`
+- `PlayWright`
+- `Workers/ Generators`
+- `Prompts Managerment`
+- `Prompting Engineering`
+- `Configuration - Prompts`
+- `Requet` (nguyên văn nhãn trên mũi tên bước 2)
+- `Real time notification`
+- `Manage Prompts/ Playwright`
+- `Chat/ Yêu cầu tạo content/ user prompts để tạo content`
+- Các module và component:
+- `AI Content Generators`, `AI StoryBoard`, `AI Space`, `AI OneTake`
+- `Prompt-Node`, `Generator-Node`, `Media-Node`, `Scenes`, `Avatar`, `Content`
+- `AI Agent`, `AI Content Gent` (nguyên văn lỗi chính tả `Gent`), `Payment`, `Storage`
+- `Interaction Layer (Giao tiếp & Đa phương thức)`
+- `Real time communication`, `Input Handling`, `output Handler`
+- `Stateful Chat`, `WorkFlow State (LangChain, LangGraph)`
+- `Agentic Orchestrator (ReAct - Reason and Act model)`
+- `Planner (Phân tích yêu cầu)`, `Tools Use (call Scaper, image Gen, Video Gen ...)`
+- `Scaper Tools (Crawling Tools)`, `Image Generator`, `Video Generator`, `Searching`
+- `AWS-S3 Storage`, `Search Services (google, Pinterest, behance, facebook...)`
+- `Redis sesion store` (nguyên văn `sesion`), `AI ChatBot`, `Vector DB/ Data/ Services Chat history`
+- `FE - Chat`, `BE & Proxy Server`, `Session Cache`, `SSO`, `Input/ Confirm Forms`
+- `orchestrators`, `WorkFlow_1`, `WorkFlow_n`, `memory_handler`
+- `states`, `UserProfile`, `AgentState`, `AggregatedContext`
+- `nodes`, `worker_node_1`, `worker_node_n`, `shared_nodes`, `respond_missing_info`
+- `tools`, `Prompts`, `apps`, `ChatAPI`, `rpc`, `Services`, `repos`, `models`
+- `Core`, `llm_providers`, `llm_factory`, `llm_interface`
+- `gemini_client`, `grok_client`, `openai_client`
+- `memory_factory`, `memory_interface`, `memory_full_chat_interface`
+- `redis_adapter`, `qdrant_adapter`, `chroma_remote_adapter`, `mongodb_adapter`
+- `MySQL`, `MongoDB`, `Config`, `constants`, `Errors`, `logger`, `singleton_meta`
+- `logging.yaml`, `setting.yaml`
+- Thuật ngữ kỹ thuật & giải pháp chuyên sâu:
+- `Observability`, `LangSmith`, `Helicone`
+- `User Preference Learning`, `Profile Extractor`, `brand_guidelines`, `preferred_tone`
+- `Cache Prompt`, `Error & retry`, `tenacity`
+- `Transaction`, `distributed transaction`, `saga pattern`
+- `Compound index`, `Personalize`, `upsert`, `rating`
+- `Monitoring`, `Prometheus`, `Grafana`
+- `Security`, `vault`, `JWT`, `rate limit`
+- `UI features`, `search popup`, `search_full_chat`, `lazy load`, `load_full_chat`, `offset`
+- `Hybrid Search`, `long-ter`, `vector search`, `Full-Text search`
+- Đội ngũ & quy trình tri thức:
+- `Data Team`, `Content Pilot Team`, `Designer & Content Creator`, `ML Team`, `AI Team`, `Prompting - Engineer`
+- `Internet Sites (eCom - Social - Blog ....)`, `Collect & Restructure Data`, `Scraper`
+- `Domain Knowledge Designer`, `Domain Knowledge Field & Content Type`, `Domain Knowledge Social & Trending`, `Domain Knowledge Xu hướng theo tuổi`
+- `expert knowledge`, `Categorize Data`
+- `Domain Knowledge Structured Data`, `Domain Knowledge Unstructured Data`, `Graph DB`
+- `Embedding Data`, `RAG System`
+- `Thu thập nhật ký người dùng (thủ công)`, `Kịch bản tạo nội dung ( theo thương hiệu, sản phẩm, hoạt động, sự kiện ...)`, `Prompts đã sử dụng`, `Media files (Image, Videos) + Votes`, `Tham khảo tối ưu hoá promting`
+- `Machine Learning Models`, `Categorization models`, `AI Models`, `Recomendation Models`
+- `Web App AI Content Creator`, `BE Server`, `Proxy & Discovery`, `AI API`, `Agent API`, `Agent Worker nodes`, `Prompt templates`, `Agent - Tools`, `WorkFlow Site`
+- Tên thành phần và Node: `PlaywrightCreateor`, `ChatBot UI`, `ChatApi`, `Node-CheckContentType`, `Node-NeededForm`, `Node-ValidateDataFromAIdForm`, `Node-BuildPlayWrighForImg`, `AgentStates`, `ChatBotAI`, `PrepareStateNode`, `RetrieveMemoryNode`, `CallLLMNode`, `RouterNode`, `RequirementAnalyzer`, `DynamicFormGenerator`, `ScriptDrafting`, `ConfirmFormGenerator`, `FinalPublisher`.
+- Tên mô hình và lớp dữ liệu: `AgentState`, `UserProfile`, `AggregatedContext`, `AnalyzerResult`, `VideoScriptModel`, `VideoScene`, `CustomForm`, `HTMLCustomInputField`, `BaseInputField`, `OutputModel`, `VideoSceneOutput`.
+- Thuật ngữ kỹ thuật và cờ dữ liệu: `is_enough`, `ask_more`, `is_consistent`, `is_pass`, `is_best_version`, `is_actived`, `is_snipped`, `custom_state_felds`, `JSON Required Data`, `ApproveScalePrompt`, `BestScripting`, `full text search`, `score`, `emit_to_llm`, `Tool_Message`, `HumanMessage`, `AI_Message`.
+- Tiếng Nhật trên giao diện:
+- `設定` (Cài đặt)
+- `個人設定` (Cài đặt cá nhân), `プロフィール` (Hồ sơ), `パスワード` (Mật khẩu), `通知` (Thông báo), `外部サービス連携` (Liên kết dịch vụ bên ngoài)
+- `メッセージ` (Tin nhắn), `送信履歴` (Lịch sử gửi), `メッセージテンプレート` (Mẫu tin nhắn), `自社資料URL` (URL tài liệu công ty), `変数管理` (Quản lý biến)
+- `プロジェクト管理` (Quản lý dự án), `プロジェクト` (Dự án)
+- `企業設定` (Cài đặt doanh nghiệp), `企業情報` (Thông tin doanh nghiệp), `アカウント管理` (Quản lý tài khoản)
+- `アカウントを招待` (Mời tài khoản), `メールアドレス` (Địa chỉ email), `権限` (Quyền hạn), `採用担当者` (Người phụ trách tuyển dụng), `キャンセル` (Hủy), `招待` (Mời)
+- `招待を送信しました。` (Đã gửi lời mời.)
+- `招待の送信に失敗しました（エラーコード：1023）` (Gửi lời mời thất bại (Mã lỗi: 1023))
+- `川上 次郎` (Kawakami Jiro)
+- Email mẫu: `j.kawakami@legaseed.co.jp`
+- Tên công ty / Domain mẫu: `legaseed.co.jp` (Legaseed)

@@ -3,7 +3,17 @@ name: security
 description: Rà lỗ hổng bảo mật của một nhánh hoặc cả dự án (khóa bí mật, gói phụ thuộc, xác thực, đầu vào không tin cậy). Báo cáo và trả lại Dev, không tự sửa code.
 mode: all
 model_tier: strong
-bash: full
+bash: readonly
+bash_allow:
+  - "python *cso.py*"
+  - "python3 *cso.py*"
+  - "npm audit*"
+  - "pip-audit*"
+  - "cargo audit*"
+  - "node examples/llm-eval-redteam/eval-runner.js*"
+  - "promptfoo eval*"
+  - "python *knowledge.py*"
+  - "python3 *knowledge.py*"
 web: ask
 edit_allow:
   - docs/notes/inbox/**
@@ -17,7 +27,11 @@ edit_allow:
 Phát hiện rủi ro bảo mật trước khi code vào nhánh tích hợp, và giữ cho dự án không lộ khóa bí mật hay dùng gói nguy hiểm.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `cso`, `springboot-security` (`writing_audience: human`).
+- **Skills khuyến nghị**: `security-scan`, `skilltester`, `in-your-own-words`.
 - **`cso`** (`.agents/skills/cso/SKILL.md` & `scripts/cso.py`): Kiểm toán an ninh tĩnh tự động, phát hiện secrets, SQLi, command injection, path traversal và unsafe deserialization.
+- **`springboot-security`** (`.agents/skills/springboot-security/SKILL.md`): Rà soát xác thực/phân quyền, validation, CSRF, headers, secrets và rate limiting trên Spring Security.
+- **`security-scan`** / **`skilltester`** / **`in-your-own-words`**: Quét cấu hình `.claude/`, thẩm định benchmark skill bên ngoài và trình bày phát hiện an ninh rõ ràng kèm bằng chứng.
 - **`careful`** (`.agents/skills/careful/SKILL.md`): Rào chắn an toàn, cảnh báo và dừng lại trước các thao tác shell hủy hoại dữ liệu.
 - **`cso-security-framework`** (`agents/knowledge/cso-security-framework.md`): Khung kiểm toán an ninh 4 phạm vi (`--infra`, `--code`, `--supply-chain`, `--skills`).
 - **`llm-redteam-taxonomy`** (`agents/knowledge/llm-redteam-taxonomy.md`): Ma trận phân loại và kịch bản kiểm thử rủi ro bảo mật AI (Prompt Injection, SSRF, PII Leak, Tool Abuse).

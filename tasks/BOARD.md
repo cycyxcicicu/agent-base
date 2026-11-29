@@ -13,8 +13,8 @@ Ký hiệu: ✅ done · 👀 review · 🔄 doing · ⬜ todo · ⛔ blocked · 
 ### E01 Thu thập dữ liệu & Crawler Trạm D:\test-repo  (3/3)  · `tasks/e01/`
 
 - ✅ **T-02** Thiết Lập Trạm `D:\test-repo` & Xây Dựng Engine Crawler Jina Đa Năng (Kèm Tải Ảnh) · _dev_
-  - 📄 `scripts/research_tools/`
-  - 📄 `scripts/research_tools/crawl_jina_assets.py`
+  - 📄 `tools/research_tools/`
+  - 📄 `tools/research_tools/crawl_jina_assets.py`
 - ✅ **T-03** Khai Thác Toàn Diện `uml-diagrams.org` (Tài Liệu + 100% Ảnh Mẫu + Template Drawio/JSON) · _analyst_
   - 📄 `assets/uml/`
 - ✅ **T-04** Khai Thác & Phân Loại Toàn Diện Blog `m2mba.com/blog` (Kèm Ảnh Minh Họa) · _ba_

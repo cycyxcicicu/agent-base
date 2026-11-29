@@ -560,12 +560,6 @@ permission:
     "*&&*del *": deny
     "*;*del *": deny
     "*--dangerously-skip-permissions*": deny
-    "git commit:*": deny
-    "git push:*": deny
-    "git add:*": deny
-    "git -C * commit:*": deny
-    "git -C * push:*": deny
-    "git -C * add:*": deny
     "*search_grant*": deny
     "*Start-Process*git*": deny
     "*saps *git*": deny
@@ -884,6 +878,11 @@ permission:
 Xây dựng, tối ưu và bảo vệ các tính năng ứng dụng trí tuệ nhân tạo (LLM, Vision OCR, Vector Search, Agentic Workflows), đảm bảo độ chính xác cao, chi phí token tối ưu và an toàn tuyệt đối trước các cuộc tấn công prompt.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `writing-for-agents`, `in-your-own-words` (`writing_audience: mixed`).
+- **Skills khuyến nghị**: `xerj-hub`, `deep-research`, `verification-loop`.
+- **`writing-for-agents`** (`.agents/skills/writing-for-agents/SKILL.md`): Thiết kế prompt, hướng dẫn hệ thống và tài liệu cho AI agent ngắn gọn, chuẩn cấu trúc.
+- **`in-your-own-words`** (`.agents/skills/in-your-own-words/SKILL.md`): Giải thích kiến trúc RAG, kết quả eval và chi phí token rõ ràng cho con người, kèm số đo kiểm chứng (Cite-or-Abstain).
+- **`xerj-hub`** / **`deep-research`** / **`verification-loop`**: Tra cứu thư viện LLM, tổng hợp nghiên cứu và xác minh cổng đánh giá trước khi bàn giao.
 - **`llm-redteam-taxonomy`** (`agents/knowledge/llm-redteam-taxonomy.md`): Cẩm nang bắt buộc kiểm thử bảo mật mô hình ngôn ngữ lớn (Direct/Indirect Prompt Injection, Jailbreak, Tool Call SSRF, rò rỉ dữ liệu nhạy cảm PII).
 - **`codebase-design`** (`.agents/skills/codebase-design/SKILL.md`): Phân tách các tầng trừu tượng LLM client, Semantic Cache, và Embeddings service thành các Deep Modules độc lập.
 

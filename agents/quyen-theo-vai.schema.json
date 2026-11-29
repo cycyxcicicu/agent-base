@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lược đồ phân quyền theo vai (quyen-theo-vai.json)",
+  "description": "Một nguồn khai báo duy nhất cho công cụ subagent, permissions chung và hook PreToolUse.",
+  "type": "object",
+  "required": ["version", "global_defaults", "roles"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "description": { "type": "string" },
+    "global_defaults": {
+      "type": "object",
+      "required": ["unassigned_role", "disallowed_tools_all", "base_read_allow", "base_bash_deny", "base_bash_ask"],
+      "additionalProperties": false,
+      "properties": {
+        "unassigned_role": {
+          "type": "string",
+          "description": "Vai mặc định khi chưa có .local/role (chỉ đọc)"
+        },
+        "disallowed_tools_all": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Các công cụ bị vô hiệu hóa ở mọi vai (ví dụ Grep nếu chặn tìm kiếm thô)"
+        },
+        "additional_directories": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "base_read_allow": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Danh sách lệnh Bash chỉ đọc an toàn cho mọi phiên"
+        },
+        "base_bash_deny": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Danh sách chặn ngắn gọn các lệnh phá hủy/nguy hiểm"
+        },
+        "base_bash_ask": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Danh sách lệnh nhạy cảm cần hỏi người dùng"
+        },
+        "secret_read_deny": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Mẫu đường dẫn bí mật cấm đọc/ghi"
+        },
+        "downstream_edit_deny": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Mẫu đường dẫn mặc định cấm sửa ở repo downstream"
+        },
+        "trunk_paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Đường dẫn lõi (Trunk) yêu cầu Deep Inspection khi sửa"
+        },
+        "file_knowledge_map": {
+          "type": "array",
+          "description": "Ánh xạ glob file sang gói tri thức và skill bắt buộc",
+          "items": {
+            "type": "object",
+            "required": ["globs", "knowledge_ids", "skills"],
+            "additionalProperties": false,
+            "properties": {
+              "globs": { "type": "array", "items": { "type": "string" } },
+              "knowledge_ids": { "type": "array", "items": { "type": "string" } },
+              "skills": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["mode", "tools", "disallowedTools", "edit_allow", "edit_deny", "bash_mode", "bash_allow", "bash_deny"],
+        "additionalProperties": false,
+        "properties": {
+          "description": { "type": "string" },
+          "mode": { "type": "string", "enum": ["primary", "all"] },
+          "tools": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách công cụ cho phép (allowlist) trong frontmatter subagent"
+          },
+          "disallowedTools": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách công cụ cấm (denylist) trong frontmatter subagent"
+          },
+          "edit_allow": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Mẫu glob đường dẫn được phép Edit/Write (tương đối theo gốc dự án)"
+          },
+          "edit_deny": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Mẫu glob đường dẫn cấm Edit/Write (ưu tiên cao hơn edit_allow)"
+          },
+          "bash_mode": {
+            "type": "string",
+            "enum": ["none", "readonly", "full"]
+          },
+          "bash_allow": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Mẫu lệnh Bash được phép (dùng glob; với bash_mode=full có thể chứa '*')"
+          },
+          "bash_deny": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Mẫu lệnh Bash bị cấm riêng cho vai này"
+          },
+          "bash_ask": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Mẫu lệnh Bash cần hỏi người dùng riêng cho vai này"
+          },
+          "web": {
+            "type": "string",
+            "enum": ["allow", "ask", "deny"]
+          },
+          "downstream_edit_deny": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Mẫu đường dẫn bổ sung cấm sửa khi áp dụng ở dự án downstream"
+          },
+          "vung_doc": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Các vùng tri thức được phép đọc"
+          },
+          "co_the_hoi": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách vai trò có thể hỏi khi gặp chặn hoặc cần tư vấn"
+          },
+          "skills_bat_buoc": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách skill bắt buộc vai trò phải nắm/áp dụng"
+          },
+          "skills_khuyen_nghi": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách skill khuyến nghị theo ngữ cảnh"
+          },
+          "writing_audience": {
+            "type": "string",
+            "enum": ["human", "agent", "mixed"],
+            "description": "Đối tượng đọc chính của tài liệu do vai trò tạo ra"
+          }
+        }
+      }
+    }
+  }
+}

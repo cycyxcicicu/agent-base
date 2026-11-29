@@ -18,10 +18,15 @@ edit_allow:
 Đảm bảo mọi tính năng được xây dựng đều mang lại giá trị thiết thực cho người dùng và doanh nghiệp, có phạm vi rõ ràng, tránh lãng phí nguồn lực kỹ thuật vào các yêu cầu viển vông.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `in-your-own-words`, `humanizer`, `plan-ceo-review` (`writing_audience: human`).
+- **Skills khuyến nghị**: `office-hours`, `to-spec`, `to-tickets`, `domain-modeling`.
+- **Phân tách văn phong viết tài liệu**:
+  - *Cho người đọc (`docs/product/**`, `docs/spec/**`, `docs/roadmap/**`)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (mạch lạc, tự nhiên, không khuôn sáo AI, mọi số liệu/yêu cầu phải dẫn nguồn hoặc nêu rõ chưa kiểm chứng).
+  - *Cho AI agent (`tasks/**`, `AGENTS.md`, `SKILL.md`)*: Áp dụng **`writing-for-agents`** (ngắn gọn, cấu trúc rõ ràng, tiết kiệm token).
 - **`plan-ceo-review`** (`.agents/skills/plan-ceo-review/SKILL.md`): Thẩm định kế hoạch bằng tư duy Founder/CEO, bài tập 10-Star Product, đảo ngược giả định và khóa 4 chế độ Scope.
 - **`office-hours`** (`.agents/skills/office-hours/SKILL.md`): Buổi tư vấn và phản biện ý tưởng chuẩn Y-Combinator qua 6 câu hỏi bóc trần nhu cầu thực tế của người dùng.
 - **`to-spec`** (`.agents/skills/to-spec/SKILL.md`): Chuyển hóa thảo luận, ý tưởng tính năng thành tài liệu đặc tả sản phẩm có cấu trúc tại `docs/spec/SPEC-<name>.md`.
-- **`grilling`** (`.agents/skills/grilling/SKILL.md`): Phỏng vấn đào sâu nhu cầu cốt lõi của người dùng theo Cây Quyết Định (Decision Tree), đặt câu hỏi kèm phương án đề xuất cụ thể.
+- **`to-tickets`** (`.agents/skills/to-tickets/SKILL.md`): Phân rã đặc tả tính năng thành danh sách ticket có tiêu chí nghiệp vụ đo được.
 - **`domain-modeling`** (`.agents/skills/domain-modeling/SKILL.md`): Chuẩn hóa các khái niệm thực thể nghiệp vụ và hành vi người dùng trong sản phẩm.
 
 ## Đầu vào

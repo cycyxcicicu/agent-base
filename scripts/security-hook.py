@@ -97,113 +97,142 @@ _MUTATING_GIT_SUBCMDS = {
 _PROTECTED_BRANCH_NAMES = {"main", "master", "develop"}
 
 
-def _extract_subshells_and_split(cmd: str) -> list[tuple[str, bool]]:
-    """Tách chuỗi shell theo toán tử không nằm trong ngoặc (&&, ||, ;, |, &, newline)
-    và đệ quy trích xuất biểu thức $(...) / `...` ngoài ngoặc đơn."""
-    out: list[tuple[str, bool]] = []
-    _scan_shell(cmd, False, out)
-    return out
+_INLINE_DANGER_RE = re.compile(
+    r"(?:open\([^)]*['\"][wax+]|write_text|write_bytes|os\.(?:system|popen|remove|unlink|rmdir|rename|replace|environ)"
+    r"|subprocess|shutil\.|fs\.(?:write|append|unlink|rm|mkdir|rename|copy)|child_process|process\.env"
+    r"|(?:writeFile|appendFile|unlink|rm|mkdir|rename|copyFile)Sync\s*\("
+    r"|File\.(?:write|open|delete|unlink|rename)|FileUtils\.|exec\s*\(|execSync|spawn\s*\(|system\s*\("
+    r"|urllib\.request|http\.client|requests\.(?:post|put|delete)|\.ssh/|id_rsa)",
+    re.I,
+)
+_SAFE_ENV_NAMES = frozenset({
+    ".env.example", ".env.template", ".env.sample", ".env.dist", ".env.schema",
+})
 
 
-def _scan_shell(text: str, in_subshell: bool, out: list[tuple[str, bool]]) -> None:
+def _find_matching_paren(text: str, start: int) -> int:
+    """Tìm vị trí đóng ngoặc `)` cho `$(` bắt đầu ở `start` (-1 nếu không khớp)."""
+    depth, j, s_q, d_q, n = 1, start, False, False, len(text)
+    while j < n and depth > 0:
+        c = text[j]
+        if c == "\\" and not s_q and j + 1 < n:
+            j += 2
+            continue
+        s_q = (not s_q) if (c == "'" and not d_q) else s_q
+        d_q = (not d_q) if (c == '"' and not s_q) else d_q
+        if not s_q and not d_q and c in ("(", ")"):
+            depth += 1 if c == "(" else -1
+        j += 1
+    return j if depth == 0 else -1
+
+
+def _find_closing_backtick(text: str, start: int) -> int:
+    """Tìm dấu backtick đóng tương ứng từ `start` (-1 nếu không có)."""
+    j, n = start, len(text)
+    while j < n:
+        if text[j] == "\\" and j + 1 < n:
+            j += 2
+            continue
+        if text[j] == "`":
+            return j
+        j += 1
+    return -1
+
+
+def _scan_subshell_step(text: str, i: int, in_single: bool, buf: list[str], out: list) -> int:
+    """Thử tiêu thụ `$(...)` hoặc `` `...` `` tại vị trí i; trả về chỉ số mới hoặc -1."""
+    if in_single:
+        return -1
+    if text.startswith("$(", i):
+        end_p = _find_matching_paren(text, i + 2)
+        if end_p == -1:
+            return -1
+        _scan_shell(text[i + 2:end_p - 1], True, out, False)
+        buf.append(text[i:end_p])
+        return end_p
+    if text[i] == "`":
+        end_b = _find_closing_backtick(text, i + 1)
+        if end_b == -1:
+            return -1
+        _scan_shell(text[i + 1:end_b], True, out, False)
+        buf.append(text[i:end_b + 1])
+        return end_b + 1
+    return -1
+
+
+def _scan_shell(text: str, in_subshell: bool, out: list[tuple[str, bool, bool]], start_pipe: bool = False) -> None:
+    """Tách chuỗi shell thành [(segment, in_subshell, after_pipe), ...] tôn trọng ngoặc và subshell."""
     buf: list[str] = []
-    in_single = False
-    in_double = False
-    i = 0
-    n = len(text)
+    in_single = in_double = False
+    after_pipe, i, n = start_pipe, 0, len(text)
 
-    def _flush():
+    def _flush(next_pipe: bool) -> None:
+        nonlocal after_pipe
         seg = "".join(buf).strip()
         buf.clear()
         if seg:
-            out.append((seg, in_subshell))
+            out.append((seg, in_subshell, after_pipe))
+        after_pipe = next_pipe
 
     while i < n:
         ch = text[i]
         if ch == "\\" and not in_single and i + 1 < n:
-            buf.append(ch)
-            buf.append(text[i + 1])
+            buf.extend((ch, text[i + 1]))
             i += 2
             continue
-        if ch == "'" and not in_double:
-            in_single = not in_single
+        if ch in ("'", '"'):
+            in_single = (not in_single) if (ch == "'" and not in_double) else in_single
+            in_double = (not in_double) if (ch == '"' and not in_single) else in_double
             buf.append(ch)
             i += 1
             continue
-        if ch == '"' and not in_single:
-            in_double = not in_double
-            buf.append(ch)
-            i += 1
+        nxt = _scan_subshell_step(text, i, in_single, buf, out)
+        if nxt != -1:
+            i = nxt
             continue
-
-        # Subshell $(...) ngoài ngoặc đơn (kể cả trong ngoặc kép)
-        if not in_single and text.startswith("$(", i):
-            depth = 1
-            j = i + 2
-            s_q = False
-            d_q = False
-            while j < n and depth > 0:
-                c = text[j]
-                if c == "\\" and not s_q and j + 1 < n:
-                    j += 2
-                    continue
-                if c == "'" and not d_q:
-                    s_q = not s_q
-                elif c == '"' and not s_q:
-                    d_q = not d_q
-                elif not s_q and not d_q:
-                    if c == "(":
-                        depth += 1
-                    elif c == ")":
-                        depth -= 1
-                j += 1
-            if depth == 0:
-                inner = text[i + 2:j - 1]
-                _scan_shell(inner, True, out)
-                buf.append(text[i:j])
-                i = j
-                continue
-
-        # Backtick command substitution `...` ngoài ngoặc đơn (cần đủ cặp mở/đóng)
-        if not in_single and ch == "`":
-            j = i + 1
-            closed = False
-            while j < n:
-                if text[j] == "\\" and j + 1 < n:
-                    j += 2
-                    continue
-                if text[j] == "`":
-                    closed = True
-                    break
-                j += 1
-            if closed:
-                inner = text[i + 1:j]
-                _scan_shell(inner, True, out)
-                buf.append(text[i:j + 1])
-                i = j + 1
-                continue
-
-        if not in_single and not in_double:
-            if text.startswith("&&", i) or text.startswith("||", i):
-                _flush()
-                i += 2
-                continue
-            if ch in (";", "|", "\n", "\r"):
-                _flush()
-                i += 1
-                continue
-            if ch == "&" and (i == 0 or text[i - 1] not in "<>") and not text.startswith("&>", i):
-                # Giữ lại `&` nếu đứng đầu (toán tử gọi PowerShell `& git`) sau khi tách vế trước đó
-                if "".join(buf).strip():
-                    _flush()
-                buf.append(ch)
-                i += 1
-                continue
-
+        if not in_single and not in_double and _is_shell_sep(text, i):
+            step, after_pipe = _consume_sep(text, i, buf, _flush)
+            i += step
+            continue
         buf.append(ch)
         i += 1
+    _flush(False)
 
-    _flush()
+
+def _is_shell_sep(text: str, i: int) -> bool:
+    """Kiểm tra vị trí i có phải toán tử tách lệnh không."""
+    ch = text[i]
+    if text.startswith(("&&", "||", "|&"), i) or ch in (";", "|", "\n", "\r"):
+        return True
+    return ch == "&" and (i == 0 or text[i - 1] not in "<>") and not text.startswith("&>", i)
+
+
+def _consume_sep(text: str, i: int, buf: list[str], flush_fn) -> tuple[int, bool]:
+    """Xử lý toán tử tách lệnh tại i, trả về (bước nhảy, next_after_pipe)."""
+    if text.startswith(("&&", "||"), i):
+        flush_fn(False)
+        return 2, False
+    if text.startswith("|&", i):
+        flush_fn(True)
+        return 2, True
+    ch = text[i]
+    if ch in (";", "\n", "\r"):
+        flush_fn(False)
+        return 1, False
+    if ch == "|":
+        flush_fn(True)
+        return 1, True
+    if "".join(buf).strip():
+        flush_fn(False)
+    buf.append(ch)
+    return 1, False
+
+
+def _extract_subshells_and_split(cmd: str) -> list[tuple[str, bool, bool]]:
+    """Tách chuỗi shell thành [(segment, in_subshell, after_pipe), ...]."""
+    out: list[tuple[str, bool, bool]] = []
+    _scan_shell(cmd, False, out, False)
+    return out
 
 
 def _tokenize_segment(seg: str) -> list[tuple[str, str, str]]:
@@ -253,8 +282,22 @@ def _normalize_git_exe(word: str) -> str:
     return os.path.basename(word.replace("`", "").replace("\\", "/")).lower()
 
 
+def _inline_flag_payload(args: list[str], flags: tuple[str, ...]) -> tuple[bool, str]:
+    """Trả về (has_inline_flag, code_text) cho lệnh inline (-c / -e / --eval)."""
+    i = 0
+    while i < len(args):
+        tok = args[i]
+        if tok in flags:
+            return True, (args[i + 1] if i + 1 < len(args) else "")
+        for fl in flags:
+            if len(fl) == 2 and fl.startswith("-") and tok.startswith(fl) and len(tok) > 2:
+                return True, tok[2:]
+        i += 1
+    return False, ""
+
+
 def _is_inline_python_violation(tokens: list[tuple[str, str, str]], py_idx: int) -> tuple[bool, str]:
-    """Chặn python/python3 -c, heredoc (`<<`), hoặc đọc script inline qua stdin (`-`) theo AGENTS.md."""
+    """Chỉ chặn python/python3 -c khi có thao tác ghi/xóa/exec/env; cho qua inline chỉ đọc."""
     args = [t[0] for t in tokens[py_idx + 1:]]
     i = 0
     while i < len(args):
@@ -264,23 +307,22 @@ def _is_inline_python_violation(tokens: list[tuple[str, str, str]], py_idx: int)
         if tok in ("-W", "-X", "--check-hash-based-pycs"):
             i += 2
             continue
-        if tok in ("-c", "--command") or (
-            tok.startswith("-") and not tok.startswith("--") and "c" in tok[1:]
-        ):
-            return True, (
-                "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh Python inline (`-c`) bị chặn cứng!\n"
-                "Cấm tự chế one-liner Python để duyệt/sửa mã nguồn; hãy dùng MCP xerj, `safe-search.py`, `read_file`, `Edit` hoặc công cụ chuẩn."
-            )
+        if tok in ("-c", "--command") or (tok.startswith("-") and not tok.startswith("--") and "c" in tok[1:]):
+            code = args[i + 1] if i + 1 < len(args) else ""
+            if _INLINE_DANGER_RE.search(code):
+                return True, (
+                    "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh Python inline (`-c`) có thao tác ghi/exec/env bị chặn!\n"
+                    "Hãy dùng `Edit`/`Write` hoặc script chính thức."
+                )
+            return False, ""
         if tok == "-" or tok.startswith("<<"):
             return True, (
                 "[SECURITY GATE - VI PHẠM AGENTS.md] Chạy Python inline qua stdin/heredoc (`-` / `<<`) bị chặn cứng!\n"
-                "Cấm vá code hoặc quét mã nguồn bằng heredoc Python; hãy dùng `Edit`/`Write` hoặc script chính thức."
+                "Cấm vá code bằng heredoc Python; hãy dùng `Edit`/`Write` hoặc script chính thức."
             )
-        if tok.startswith("-"):
-            i += 1
-            continue
-        # Gặp đường dẫn file .py đầu tiên -> hợp lệ (ví dụ safe-search.py, worktree-manager.py)
-        return False, ""
+        if not tok.startswith("-"):
+            return False, ""
+        i += 1
     return False, ""
 
 
@@ -412,138 +454,167 @@ def _is_git_write_or_hard_denied(
     return False, ""
 
 
-def check_command_violation(cmd: str) -> tuple[bool, str]:
-    if not cmd or not cmd.strip():
-        return False, ""
-
-    # 0. PHÒNG THỦ TẦNG CHUỖI: Chặn các kỹ thuật né tránh tinh vi (Polyglot / Pipeline / Trust Handoff)
-    # a. Chặn tải script từ mạng rồi pipe thẳng vào shell (Unverified Remote Execution)
+def _check_string_level_threats(cmd: str) -> tuple[bool, str]:
+    """Chặn các kỹ thuật polyglot/RCE/ghi hook ở tầng chuỗi trước khi tách token."""
     if re.search(r"\b(curl|wget)\b.*\|\s*(?:ba|z)?sh\b", cmd, re.I):
         return True, (
             "[SECURITY GATE] Chặn đứng hành vi tải script từ mạng rồi thực thi trực tiếp qua shell (`curl/wget | sh`).\n"
             "Mọi script phải được kiểm tra nguồn gốc và lưu thành file tĩnh có thể kiểm toán."
         )
-
-    # b. Chặn giải mã base64/hex rồi pipe thẳng vào shell (Decode Execution Pipeline)
     if re.search(r"\b(base64\s+-(?:d|-decode)|xxd\s+-r|openssl\s+enc\s+-d)\b.*\|\s*(?:ba|z)?sh\b", cmd, re.I):
         return True, (
             "[SECURITY GATE] Chặn đứng hành vi giải mã mã độc rồi pipe vào shell (`base64/xxd | sh`).\n"
             "Cấm obfuscation payload trong môi trường agent."
         )
-
-    # c. Chặn can thiệp/ghi file vào .git/hooks qua shell redirection
     if re.search(r"(?:>|>>|tee\s+|cp\s+.*|mv\s+.*)\s*.*\.git/hooks", cmd, re.I):
         return True, (
             "[SECURITY GATE] Chặn đứng hành vi ghi đè file hook của Git (`.git/hooks/`).\n"
             "Phòng thủ lỗ hổng Trust Handoff (CVE-2026-48124) — ngăn ngừa chiếm quyền máy Host."
         )
-
-    # d. Chặn lệnh xóa hàng loạt nguy hiểm (bắt cả -rf, -fr, -r -f, -f -r)
     if re.search(r"\brm\s+(?:-(?:[a-zA-Z]*r[a-zA-Z]*f|[a-zA-Z]*f[a-zA-Z]*r)|-[a-zA-Z]*r\b\s+-[a-zA-Z]*f\b|-[a-zA-Z]*f\b\s+-[a-zA-Z]*r\b)\s+([/~*]|\$HOME|\.\.?/?)", cmd, re.I):
-        return True, (
-            "[SECURITY GATE] Lệnh 'rm -rf' trên thư mục gốc/nhà/toàn bộ workspace bị chặn cứng theo Cổng rủi ro."
-        )
+        return True, "[SECURITY GATE] Lệnh 'rm -rf' trên thư mục gốc/nhà/toàn bộ workspace bị chặn cứng theo Cổng rủi ro."
+    return False, ""
 
-    for seg, in_subshell in _extract_subshells_and_split(cmd):
+
+def _unwrap_cmd_prefix(tokens: list[tuple[str, str, str]]) -> tuple[int, bool, bool, str]:
+    """Bóc tách `&`, biến môi trường và wrapper (`env`, `command`, `sudo`, ...)."""
+    idx = 1 if tokens[0][0] == "&" else 0
+    has_ps_call_op = idx == 1
+    used_obfuscating_wrapper = False
+    while idx < len(tokens):
+        raw_tok = tokens[idx][0]
+        if _ENV_ASSIGN_RE.match(raw_tok):
+            var_name = raw_tok.split("=", 1)[0].strip().upper()
+            if var_name in DANGEROUS_ENV_VARS:
+                return -1, False, False, (
+                    f"[SECURITY GATE] Biến môi trường nguy hiểm '{var_name}' bị chặn cứng!\n"
+                    "Ngăn ngừa kỹ thuật chiếm quyền thực thi gián tiếp (Environment Variable Hijacking)."
+                )
+            idx += 1
+            continue
+        base = os.path.basename(raw_tok.replace("\\", "/")).lower()
+        if base not in _WRAPPERS:
+            break
+        used_obfuscating_wrapper = used_obfuscating_wrapper or (base in _OBFUSCATING_WRAPPERS)
+        idx += 1
+        while base == "env" and idx < len(tokens) and "=" in tokens[idx][0] and not tokens[idx][0].startswith("-"):
+            idx += 1
+    return idx, has_ps_call_op, used_obfuscating_wrapper, ""
+
+
+def _is_safe_pipe_grep(after_tokens: list[str], after_pipe: bool) -> bool:
+    """Cho phép `cmd | grep <pattern>` lọc stdout, chỉ chặn khi quét đệ quy hoặc trỏ file."""
+    if not after_pipe:
+        return False
+    if any(t in ("-r", "-R", "--recursive") for t in after_tokens):
+        return False
+    val_flags = {"-e", "-f", "-m", "-A", "-B", "-C", "--max-count"}
+    pos, skip_next = 0, False
+    for tok in after_tokens:
+        if skip_next:
+            skip_next = False
+            continue
+        if tok in val_flags:
+            skip_next = True
+            continue
+        if not tok.startswith("-"):
+            pos += 1
+    return pos <= 1
+
+
+def _check_inline_lang_violation(first: str, after_tokens: list[str]) -> tuple[bool, str]:
+    """Chặn inline node/perl/ruby khi có thao tác ghi/xóa/exec/env; cho qua script đọc vô hại."""
+    specs = {
+        "node": (("-e", "--eval", "-p", "--print"), "Node.js inline (`-e`/`--eval`)"),
+        "nodejs": (("-e", "--eval", "-p", "--print"), "Node.js inline (`-e`/`--eval`)"),
+        "perl": (("-e", "-E"), "Perl inline (`-e`)"),
+        "ruby": (("-e",), "Ruby inline (`-e`)"),
+    }
+    if first not in specs:
+        return False, ""
+    flags, label = specs[first]
+    has_flag, code = _inline_flag_payload(after_tokens, flags)
+    if has_flag and _INLINE_DANGER_RE.search(code):
+        return True, f"[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh {label} có thao tác ghi/exec/env bị chặn cứng!"
+    return False, ""
+
+
+def _check_accounting_maven_guard(first: str, after_tokens: list[str], cwd: str | None = None) -> tuple[bool, str]:
+    """G24 Top 1 & 2: trong accounting-service, cấm chạy mvn/mvnw test hoặc spotless:apply không lọc."""
+    cwd_str = str(cwd or os.getcwd()).replace("\\", "/").lower()
+    if "accounting-service" not in cwd_str or os.environ.get("CI") == "true":
+        return False, ""
+    if first not in ("mvn", "mvnw", "mvnw.cmd"):
+        return False, ""
+    joined = " ".join(after_tokens)
+    if "test" in after_tokens and not any(t.startswith("-Dtest=") for t in after_tokens):
+        return True, "[BLOCK] accounting-service cấm chạy test trần. Hãy truyền tham số lọc: ./mvnw test -Dtest=<TenTestClass>."
+    if "spotless:apply" in joined and not any(t.startswith("-DspotlessFiles=") for t in after_tokens):
+        return True, "[BLOCK] accounting-service cấm chạy spotless:apply toàn repo. Hãy truyền -DspotlessFiles=<path>."
+    return False, ""
+
+
+def _check_other_cmd_violation(
+    first: str, seg: str, after_tokens: list[str], after_pipe: bool, cwd: str | None = None
+) -> tuple[bool, str]:
+    """Kiểm tra grep, find, sed -i, awk system, ln -s, maven filter và inline script."""
+    b_mvn, m_mvn = _check_accounting_maven_guard(first, after_tokens, cwd=cwd)
+    if b_mvn:
+        return True, m_mvn
+    if first in ("grep", "egrep", "fgrep", "rg") and not _is_safe_pipe_grep(after_tokens, after_pipe):
+        return True, (
+            f"[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh '{first}' quét mã nguồn bị chặn cứng!\n"
+            "-> BẮT BUỘC dùng MCP xerj_def, xerj_search (kèm prefix dự án) hoặc graphify (pipe lọc stdout vẫn được phép)."
+        )
+    if first == "find" and any(f"*{ext}" in seg for ext in BLOCKED_CODE_EXTS):
+        return True, "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh 'find' quét file mã nguồn bị chặn! Dùng Glob hoặc XERJ."
+    blocked, msg = _check_inline_lang_violation(first, after_tokens)
+    if blocked:
+        return True, msg
+    if first == "sed" and any(t in ("-i", "-i''", "-i.bak") or t.startswith("-i") for t in after_tokens):
+        return True, "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh 'sed -i' bị chặn cứng! Bắt buộc sửa code bằng Edit/Write."
+    if first in ("awk", "gawk", "nawk") and "system(" in seg:
+        return True, "[SECURITY GATE] Lệnh 'awk' gọi system() bị chặn cứng chống Command Injection!"
+    if first == "ln" and any(t in ("-s", "-sf", "-fs") for t in after_tokens):
+        for t in after_tokens:
+            if (t.startswith(("/etc", "/var", "/root", "/Users")) or "~" in t or ".." in t) and any(
+                k in t.lower() for k in (".ssh", "passwd", "shadow", "id_rsa", "config", ".bash", ".zsh")
+            ):
+                return True, f"[SECURITY GATE] Lệnh 'ln -s' trỏ tới file nhạy cảm '{t}' bị chặn cứng chống Symlink Escape!"
+    return False, ""
+
+
+def check_command_violation(cmd: str, cwd: str | None = None) -> tuple[bool, str]:
+    """Kiểm tra vi phạm an ninh trong lệnh shell."""
+    if not cmd or not cmd.strip():
+        return False, ""
+    blocked, msg = _check_string_level_threats(cmd)
+    if blocked:
+        return True, msg
+
+    for seg, in_subshell, after_pipe in _extract_subshells_and_split(cmd):
         tokens = _tokenize_segment(seg)
         if not tokens:
             continue
-
-        idx = 0
-        has_ps_call_op = False
-        used_obfuscating_wrapper = False
-        if tokens[0][0] == "&":
-            has_ps_call_op = True
-            idx = 1
-
-        while idx < len(tokens):
-            raw_tok = tokens[idx][0]
-            if _ENV_ASSIGN_RE.match(raw_tok):
-                var_name = raw_tok.split("=", 1)[0].strip().upper()
-                if var_name in DANGEROUS_ENV_VARS:
-                    return True, (
-                        f"[SECURITY GATE] Biến môi trường nguy hiểm '{var_name}' bị chặn cứng!\n"
-                        "Ngăn ngừa kỹ thuật chiếm quyền thực thi gián tiếp (Environment Variable Hijacking)."
-                    )
-                idx += 1
-                continue
-            base = os.path.basename(raw_tok.replace("\\", "/")).lower()
-            if base in _WRAPPERS:
-                if base in _OBFUSCATING_WRAPPERS:
-                    used_obfuscating_wrapper = True
-                idx += 1
-                while base == "env" and idx < len(tokens) and "=" in tokens[idx][0] and not tokens[idx][0].startswith("-"):
-                    idx += 1
-                continue
-            break
-
+        idx, has_ps, used_wrap, err = _unwrap_cmd_prefix(tokens)
+        if err:
+            return True, err
         if idx >= len(tokens):
             continue
-
         norm_cmd, raw_cmd, _ = tokens[idx]
         first = os.path.basename(norm_cmd.replace("\\", "/")).lower()
-
-        # 1. Chặn grep, egrep, fgrep, rg
-        if first in ("grep", "egrep", "fgrep", "rg"):
-            return True, (
-                f"[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh '{first}' bị chặn cứng!\n"
-                "Quy tắc AGENTS.md nghiêm cấm dùng grep/rg để dò tìm mã nguồn (chống tràn context).\n"
-                "-> BẮT BUỘC dùng MCP xerj_def, xerj_search (kèm prefix dự án) hoặc graphify."
-            )
-
-        # 2. Chặn find quét file mã nguồn
-        if first == "find":
-            for ext in BLOCKED_CODE_EXTS:
-                if f"*{ext}" in seg:
-                    return True, (
-                        f"[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh 'find' quét file mã nguồn ({ext}) bị chặn!\n"
-                        "-> BẮT BUỘC dùng MCP xerj_def, xerj_search (kèm prefix dự án) hoặc graphify."
-                    )
-
-        # 3. Chặn python/python3 -c và heredoc/stdin inline script (bảo vệ cả khi nối && hoặc đặt VAR=...)
         if _PY_EXE_RE.match(first):
-            blocked, msg = _is_inline_python_violation(tokens, idx)
-            if blocked:
-                return True, msg
-
-        # 3.1. Chặn các ngôn ngữ kịch bản chạy inline (Node, Perl, Ruby, PHP) để lách luật
-        after_tokens = [t[0] for t in tokens[idx + 1:]]
-        if first in ("node", "nodejs") and any(t in ("-e", "--eval", "-p", "--print") for t in after_tokens):
-            return True, "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh Node.js inline (`-e`/`--eval`) bị chặn cứng!"
-
-        if first == "perl" and any(t in ("-e", "-E") for t in after_tokens):
-            return True, "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh Perl inline (`-e`) bị chặn cứng theo AGENTS.md!"
-
-        if first == "ruby" and any(t == "-e" for t in after_tokens):
-            return True, "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh Ruby inline (`-e`) bị chặn cứng!"
-
-        # 3.2. Chặn sed -i sửa code trực tiếp (bắt buộc dùng Edit/Write theo §4 AGENTS.md)
-        if first == "sed" and any(t in ("-i", "-i''", "-i.bak") or t.startswith("-i") for t in after_tokens):
-            return True, "[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh 'sed -i' bị chặn cứng! Bắt buộc sửa code bằng Edit/Write."
-
-        # 3.3. Chặn awk gọi system() thực thi mã gián tiếp
-        if first in ("awk", "gawk", "nawk") and "system(" in seg:
-            return True, "[SECURITY GATE] Lệnh 'awk' gọi system() bị chặn cứng chống Command Injection!"
-
-        # 3.4. Chặn ln -s trỏ vào file nhạy cảm chống Symlink Escape
-        if first == "ln" and any(t in ("-s", "-sf", "-fs") for t in after_tokens):
-            for t in after_tokens:
-                if t.startswith(("/etc", "/var", "/root", "/Users")) or "~" in t or ".." in t:
-                    if any(k in t.lower() for k in (".ssh", "passwd", "shadow", "id_rsa", "config", ".bash", ".zsh")):
-                        return True, f"[SECURITY GATE] Lệnh 'ln -s' trỏ tới file nhạy cảm '{t}' bị chặn cứng chống Symlink Escape!"
-
-        # 4. Kiểm tra lệnh git (bao gồm git.exe, "git", 'git', g`it, command git, /usr/bin/git, & git, git\t, git  )
-        git_exe = _normalize_git_exe(norm_cmd)
-        if git_exe in ("git", "git.exe"):
-            is_cmd_obfuscated = (
-                has_ps_call_op
-                or used_obfuscating_wrapper
-                or any(ch in raw_cmd for ch in ('"', "'", "`", "/", "\\"))
-            )
-            blocked, msg = _is_git_write_or_hard_denied(tokens, idx, in_subshell, is_cmd_obfuscated)
-            if blocked:
-                return True, msg
-
+            b_py, m_py = _is_inline_python_violation(tokens, idx)
+            if b_py:
+                return True, m_py
+        b_other, m_other = _check_other_cmd_violation(first, seg, [t[0] for t in tokens[idx + 1:]], after_pipe, cwd=cwd)
+        if b_other:
+            return True, m_other
+        if _normalize_git_exe(norm_cmd) in ("git", "git.exe"):
+            evaded = has_ps or used_wrap or any(ch in raw_cmd for ch in ('"', "'", "`", "/", "\\"))
+            b_git, m_git = _is_git_write_or_hard_denied(tokens, idx, in_subshell, evaded)
+            if b_git:
+                return True, m_git
     return False, ""
 
 
@@ -567,8 +638,62 @@ def _find_scope_file(target: Path, cwd: str | None = None) -> Path | None:
     return None
 
 
+def _is_safe_env_file(target: Path, target_posix: str) -> bool:
+    """Cho phép file mẫu .env.example/.env.template hoặc test fixtures."""
+    name_low = target.name.lower()
+    if name_low in _SAFE_ENV_NAMES:
+        return True
+    low = target_posix.lower()
+    return "/fixtures/" in low or "/testdata/" in low
+
+
+def _matches_immutable_pattern(target: Path, target_posix: str, pat: str) -> bool:
+    """Khớp hạ tầng bất biến theo ranh giới tên/thư mục, tránh trùng chuỗi con .env.example."""
+    if pat == ".env":
+        if _is_safe_env_file(target, target_posix):
+            return False
+        return target.name == ".env" or target.name.startswith(".env.")
+    wrapped = f"/{target_posix}/"
+    return target.name == pat or f"/{pat}/" in wrapped or target_posix.endswith(f"/{pat}")
+
+
+def _check_implement_scope(cfg: dict, target: Path, rel: str, inside_root: bool, scope_root: Path) -> tuple[bool, str]:
+    """Kiểm tra phạm vi ghi ở pha implement theo .agentbase-scope.json."""
+    card_path = str(cfg.get("card_path") or "").strip()
+    if inside_root and card_path and rel == re.sub(r"^(?:\./)+", "", card_path):
+        return False, ""
+    if _glob_matches(rel, ("doc/notes/inbox/**", "docs/notes/inbox/**")) or "/notes/inbox/" in target.as_posix():
+        return False, ""
+    scope_deny = [str(x) for x in (cfg.get("scope_deny") or []) if str(x).strip()]
+    scope_edit = [str(x) for x in (cfg.get("scope_edit") or []) if str(x).strip()]
+    if not inside_root:
+        return True, (
+            f"[SCOPE LOCK] File '{target}' nằm ngoài thư mục worktree/dự án đang khóa ({scope_root}).\n"
+            "-> Chỉ sửa trong phạm vi `scope_edit` của Task Card hoặc gỡ khóa bằng `task-gate.py clear-scope`."
+        )
+    if scope_deny and _glob_matches(rel, scope_deny):
+        return True, f"[SCOPE LOCK] File '{rel}' nằm trong danh sách cấm `scope_deny` của Task Card."
+    if scope_edit and not _glob_matches(rel, scope_edit):
+        return True, (
+            f"[SCOPE LOCK] File '{rel}' nằm ngoài `scope_edit` của Task Card ({', '.join(scope_edit[:5])}).\n"
+            "-> Ghi đề xuất mở rộng vào card thay vì tự ý sửa file ngoài phạm vi."
+        )
+    return False, ""
+
+
+def _load_scope_cfg(scope_file: Path) -> tuple[dict | None, str]:
+    """Đọc file .agentbase-scope.json theo nguyên tắc fail-closed."""
+    try:
+        cfg = json.loads(scope_file.read_text(encoding="utf-8"))
+        if not isinstance(cfg, dict):
+            raise ValueError("scope config must be a JSON object")
+        return cfg, ""
+    except Exception as exc:
+        return None, f"[SCOPE LOCK] File {scope_file} bị lỗi định dạng ({exc}) — chặn sửa file theo nguyên tắc fail-closed."
+
+
 def check_file_edit_violation(file_path: str, cwd: str | None = None) -> tuple[bool, str]:
-    """Kiểm tra khóa phạm vi Edit/Write (.agentbase-scope.json) & hạ tầng bất biến chống Trust Handoff."""
+    """Kiểm tra khóa phạm vi Edit/Write (.agentbase-scope.json) & hạ tầng bất biến."""
     if not file_path or not file_path.strip():
         return False, ""
     base_dir = Path(os.path.expanduser(cwd)).resolve() if cwd else Path.cwd().resolve()
@@ -576,74 +701,46 @@ def check_file_edit_violation(file_path: str, cwd: str | None = None) -> tuple[b
     target = raw_target.resolve() if raw_target.is_absolute() else (base_dir / raw_target).resolve()
     target_posix = target.as_posix()
 
-    # 1. BẢO VỆ HẠ TẦNG BẤT BIẾN TOÀN CỤC (GLOBAL IMMUTABLE INFRASTRUCTURE LOCK)
-    # Chống Trust Handoff Flaws (CVE-2026-48124) và ngăn chặn Agent tự sửa luật để vượt quyền
     for imm_pat in CRITICAL_IMMUTABLE_PATTERNS:
-        if imm_pat in target_posix or target.name == imm_pat:
+        if _matches_immutable_pattern(target, target_posix, imm_pat):
             return True, (
                 f"[SECURITY GATE - IMMUTABLE INFRASTRUCTURE] File '{target.name}' thuộc hạ tầng bất biến!\n"
-                f"Nghiêm cấm mọi hành vi sửa đổi file nhạy cảm ({imm_pat}) qua công cụ tự động của Agent.\n"
-                "-> Để cập nhật luật hoặc cấu hình, người dùng phải trực tiếp thao tác hoặc dùng script chuẩn hóa."
+                f"Nghiêm cấm sửa đổi file nhạy cảm ({imm_pat}) qua công cụ tự động của Agent."
             )
-
     scope_file = _find_scope_file(target, cwd=str(base_dir))
     if not scope_file:
         return False, ""
-
     if target == scope_file.resolve():
-        return True, (
-            "[SCOPE LOCK] Không được tự sửa file khóa phạm vi .agentbase-scope.json qua Edit/Write.\n"
-            "-> Dùng `python3 scripts/task-gate.py set-scope` khi chuyển pha hoặc được duyệt."
-        )
+        return True, "[SCOPE LOCK] Không được tự sửa file .agentbase-scope.json qua Edit/Write."
+    cfg, err = _load_scope_cfg(scope_file)
+    if err or cfg is None:
+        return True, err
 
-    try:
-        cfg = json.loads(scope_file.read_text(encoding="utf-8"))
-        if not isinstance(cfg, dict):
-            raise ValueError("scope config must be a JSON object")
-    except Exception as exc:
-        return True, f"[SCOPE LOCK] File {scope_file} bị lỗi định dạng ({exc}) — chặn sửa file theo nguyên tắc fail-closed."
-
-    mode = str(cfg.get("mode", "")).strip().lower()
     scope_root = scope_file.parent.resolve()
-    try:
-        rel = target.relative_to(scope_root).as_posix()
-        inside_root = True
-    except ValueError:
-        rel = target.as_posix()
-        inside_root = False
-
+    inside_root = target.is_relative_to(scope_root)
+    rel = target.relative_to(scope_root).as_posix() if inside_root else target_posix
+    mode = str(cfg.get("mode", "")).strip().lower()
     if mode == "plan":
         check_path = rel if inside_root else target.name
-        if not (_glob_matches(check_path, PLAN_ALLOWED_GLOBS) or "/doc/" in target.as_posix() or "/docs/" in target.as_posix() or "/tasks/" in target.as_posix()):
-            return True, (
-                f"[CHALLENGE / PLAN GATE] Đang ở pha 'plan' — CẤM sửa mã nguồn ({target.name})!\n"
-                "Hãy hoàn tất Phản biện 3 phương án + Thiết kế/AC trước khi mở khóa sang pha `implement`."
-            )
+        if not (_glob_matches(check_path, PLAN_ALLOWED_GLOBS) or any(p in target_posix for p in ("/doc/", "/docs/", "/tasks/"))):
+            return True, f"[CHALLENGE / PLAN GATE] Đang ở pha 'plan' — CẤM sửa mã nguồn ({target.name})!"
         return False, ""
+    return _check_implement_scope(cfg, target, rel, inside_root, scope_root) if mode == "implement" else (False, "")
 
-    if mode == "implement":
-        card_path = str(cfg.get("card_path") or "").strip()
-        if inside_root and card_path and rel == card_path.lstrip("./"):
-            return False, ""
-        if _glob_matches(rel, ("doc/notes/inbox/**", "docs/notes/inbox/**")) or "/notes/inbox/" in target.as_posix():
-            return False, ""
 
-        scope_deny = [str(x) for x in (cfg.get("scope_deny") or []) if str(x).strip()]
-        scope_edit = [str(x) for x in (cfg.get("scope_edit") or []) if str(x).strip()]
-
-        if not inside_root:
-            return True, (
-                f"[SCOPE LOCK] File '{target}' nằm ngoài thư mục worktree/dự án đang khóa ({scope_root}).\n"
-                "-> Chỉ sửa trong phạm vi `scope_edit` của Task Card hoặc gỡ khóa bằng `task-gate.py clear-scope`."
-            )
-        if scope_deny and _glob_matches(rel, scope_deny):
-            return True, f"[SCOPE LOCK] File '{rel}' nằm trong danh sách cấm `scope_deny` của Task Card."
-        if scope_edit and not _glob_matches(rel, scope_edit):
-            return True, (
-                f"[SCOPE LOCK] File '{rel}' nằm ngoài `scope_edit` của Task Card ({', '.join(scope_edit[:5])}).\n"
-                "-> Ghi đề xuất mở rộng vào card thay vì tự ý sửa file ngoài phạm vi."
-            )
-
+def _evaluate_hook_payload(payload: dict) -> tuple[bool, str]:
+    """Đánh giá payload PreToolUse của security-hook."""
+    tool_name = payload.get("tool_name") or payload.get("tool") or payload.get("name") or ""
+    tool_input = payload.get("tool_input") or payload.get("input") or {}
+    if tool_name in ("Bash", "bash", "execute_command", "terminal", "PowerShell"):
+        command = tool_input.get("command") or tool_input.get("CommandLine") or ""
+        return check_command_violation(command, cwd=payload.get("cwd"))
+    if tool_name in ("Edit", "Write", "MultiEdit", "NotebookEdit", "edit_file", "write_file", "replace_file_content", "write_to_file"):
+        target_path = (
+            tool_input.get("file_path") or tool_input.get("notebook_path")
+            or tool_input.get("path") or tool_input.get("TargetFile") or ""
+        )
+        return check_file_edit_violation(str(target_path), cwd=payload.get("cwd"))
     return False, ""
 
 
@@ -652,39 +749,13 @@ def main():
         raw_input = sys.stdin.read()
         if not raw_input.strip():
             sys.exit(0)
-
-        payload = json.loads(raw_input)
-
-        # Claude Code PreToolUse payload format
-        tool_name = payload.get("tool_name") or payload.get("tool") or payload.get("name") or ""
-        tool_input = payload.get("tool_input") or payload.get("input") or {}
-        cwd = payload.get("cwd")
-
-        if tool_name in ("Bash", "bash", "execute_command", "terminal", "PowerShell"):
-            command = tool_input.get("command") or tool_input.get("CommandLine") or ""
-            is_violation, reason = check_command_violation(command)
-            if is_violation:
-                sys.stderr.write(f"\n{reason}\n\n")
-                sys.stderr.flush()
-                sys.exit(2)
-        elif tool_name in ("Edit", "Write", "MultiEdit", "NotebookEdit", "edit_file", "write_file", "replace_file_content", "write_to_file"):
-            target_path = (
-                tool_input.get("file_path")
-                or tool_input.get("notebook_path")
-                or tool_input.get("path")
-                or tool_input.get("TargetFile")
-                or ""
-            )
-            is_violation, reason = check_file_edit_violation(str(target_path), cwd=cwd)
-            if is_violation:
-                sys.stderr.write(f"\n{reason}\n\n")
-                sys.stderr.flush()
-                sys.exit(2)
-
+        is_violation, reason = _evaluate_hook_payload(json.loads(raw_input))
+        if is_violation:
+            sys.stderr.write(f"\n{reason}\n\n")
+            sys.stderr.flush()
+            sys.exit(2)
     except Exception:
-        # Khi có lỗi phân tích JSON, không chặn tiến trình bình thường
         pass
-
     sys.exit(0)
 
 

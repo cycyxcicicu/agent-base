@@ -21,8 +21,10 @@ import hashlib
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -139,6 +141,35 @@ def _build_all_gate_steps(
     return steps
 
 
+def _run_toolify_hint(root: Path) -> None:
+    """Gọi nhẹ auto-learn-detect --toolify --quiet sau khi toàn bộ cổng PASS; không bao giờ làm fail gate."""
+    script = SCRIPTS_DIR / "auto-learn-detect.py"
+    if not script.is_file():
+        return
+    try:
+        proc = subprocess.run(
+            [sys.executable, str(script), "--toolify", "--quiet", "--root", str(root)],
+            cwd=str(root),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=5,
+        )
+        if proc.returncode != 0 or not proc.stdout.strip():
+            return
+        candidates = json.loads(proc.stdout).get("candidates") or []
+        if not candidates:
+            return
+        top = candidates[0]
+        print(
+            f"[toolify] Phát hiện {len(candidates)} thao tác lặp >= 2 lần "
+            f"(vd: {top.get('suggested_tool')}, {top.get('count')}x) — "
+            "chạy `python3 scripts/auto-learn-detect.py --toolify --write-drafts` để đóng gói CLI."
+        )
+    except Exception:
+        return
+
+
 def run_bundle(
     root: Path,
     changed_against: str | None = None,
@@ -146,6 +177,7 @@ def run_bundle(
     strict_ac: bool = False,
     require_challenge: bool = False,
     fast_path: bool = False,
+    test_cmd: str = "",
 ) -> int:
     steps = _build_all_gate_steps(root, changed_against, card, strict_ac, require_challenge, fast_path)
     overall_rc = 0
@@ -154,7 +186,35 @@ def run_bundle(
         res = subprocess.run(cmd, cwd=str(root), text=True, encoding="utf-8")
         if res.returncode != 0 and overall_rc == 0:
             overall_rc = res.returncode
+    if test_cmd:
+        test_rc = run_tests_and_record(root, test_cmd)
+        if test_rc != 0 and overall_rc == 0:
+            overall_rc = test_rc
+    if overall_rc == 0:
+        _run_toolify_hint(root)
     return overall_rc
+
+
+def run_tests_and_record(root: Path, test_cmd: str) -> int:
+    """Chính cổng chạy test (không tin lời agent báo) và ghi kết quả thật: lệnh, mã thoát, băm đầu ra.
+
+    Kết quả ở `<root>/.local/verify-test-run.json`; handoff note phải trích đúng băm này mới coi là bằng chứng."""
+    print("=== [test-run] ===")
+    proc = subprocess.run(shlex.split(test_cmd), cwd=str(root), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")
+    output = proc.stdout or ""
+    print(output[-2000:])
+    record = {
+        "cmd": test_cmd,
+        "exit_code": proc.returncode,
+        "finished_at": datetime.now().isoformat(timespec="seconds"),
+        "output_sha256": hashlib.sha256(output.encode("utf-8")).hexdigest(),
+        "output_tail": output[-800:],
+    }
+    target = root / ".local" / "verify-test-run.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[test-run] exit {proc.returncode}, băm đầu ra {record['output_sha256'][:12]}, ghi {target}")
+    return proc.returncode
 
 
 def run_stop_hook(project_root: Path, trust_file: Path = DEFAULT_TRUST_FILE) -> int:
@@ -190,7 +250,8 @@ def run_stop_hook(project_root: Path, trust_file: Path = DEFAULT_TRUST_FILE) -> 
     return 0
 
 
-def main() -> int:
+def _build_cli_parser() -> argparse.ArgumentParser:
+    """Xây dựng bộ phân tích tham số dòng lệnh cho verify-gate."""
     ap = argparse.ArgumentParser(description="Cổng kiểm tổng hợp & Stop Hook tin cậy.")
     sub = ap.add_subparsers(dest="subcmd")
 
@@ -201,6 +262,7 @@ def main() -> int:
     p_run.add_argument("--strict-ac", action="store_true")
     p_run.add_argument("--require-challenge", action="store_true")
     p_run.add_argument("--fast-path", action="store_true", help="Bỏ qua task-gate, chỉ chạy hard-check và glossary-check trên diff nhỏ")
+    p_run.add_argument("--test-cmd", default="", help="Lệnh chạy test do chính cổng thực hiện (vd: './mvnw test -Dtest=FooTest'); ghi .local/verify-test-run.json")
 
     p_hook = sub.add_parser("hook", help="Chạy chế độ Claude Stop hook")
     p_hook.add_argument("--root", default=".")
@@ -209,7 +271,11 @@ def main() -> int:
     ap.add_argument("--trust", action="store_true", help="Ghi dấu tin cậy lệnh `agentbase:verify:` trong CLAUDE.md của --root")
     ap.add_argument("--root", default=".", help="Thư mục gốc dự án khi chạy --trust")
     ap.add_argument("--trust-file", default=str(DEFAULT_TRUST_FILE))
+    return ap
 
+
+def main() -> int:
+    ap = _build_cli_parser()
     args = ap.parse_args()
     if args.trust:
         ws = Path(args.root).resolve()
@@ -232,6 +298,7 @@ def main() -> int:
             strict_ac=args.strict_ac,
             require_challenge=args.require_challenge,
             fast_path=args.fast_path,
+            test_cmd=args.test_cmd,
         )
 
     ap.print_help()

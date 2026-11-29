@@ -1,0 +1,226 @@
+{
+  "$schema": "./vung-tri-thuc.schema.json",
+  "version": "1.0.0",
+  "description": "Bản đồ phân chia các vùng tri thức theo nội dung nghiệp vụ và phân định vai chủ vùng sở hữu (đủ 13 vùng bao phủ 285 tệp).",
+  "vung_tri_thuc": [
+    {
+      "id": "quy-tac-chung",
+      "ten": "Quy tắc cứng chung & Siêu dữ liệu tri thức",
+      "mo_ta": "Luật cứng, glossary thuật ngữ, từ điển đồng nghĩa và siêu dữ liệu danh mục tri thức dùng chung cho toàn bộ dự án.",
+      "chu_vung": "lead",
+      "vung_chung": true,
+      "globs": [
+        "agents/knowledge/*.json",
+        "agents/knowledge/README.md",
+        "agents/knowledge/glossary.md",
+        "agents/knowledge/skills.md",
+        "agents/knowledge/quy-trinh/cong-ty/thuat-ngu-chuan-cong-ty.md",
+        "agents/knowledge/quy-trinh/cong-ty/quy-chuan-da-chot.md",
+        "agents/knowledge/quy-trinh/cong-ty/quy-tac-phan-doan-agent.md",
+        "agents/knowledge/quy-trinh/doi-agent/to-chuc-doi-agent.md",
+        "agents/knowledge/quy-trinh/human-technical-writing.md",
+        "agents/knowledge/quy-trinh/knowledge-lifecycle-and-self-learning.md"
+      ]
+    },
+    {
+      "id": "quy-trinh-cong-ty",
+      "ten": "Quy trình công ty & Quản lý dự án",
+      "mo_ta": "Quy trình SDLC, Agile Scrum, CMMI, quản lý dự án, release train và chuẩn mực phối hợp nhóm theo chuẩn công ty.",
+      "chu_vung": "lead",
+      "vung_chung": true,
+      "globs": [
+        "agents/knowledge/quy-trinh/cong-ty/agile-scrum-video.md",
+        "agents/knowledge/quy-trinh/cong-ty/ai-in-sdlc-lam-viec-voi-ai.md",
+        "agents/knowledge/quy-trinh/cong-ty/ai-trong-du-an-xay-dung-phan-mem.md",
+        "agents/knowledge/quy-trinh/cong-ty/ground-rules-agile-team-va-epic-owner.md",
+        "agents/knowledge/quy-trinh/cong-ty/lay-tai-lieu-ngoai.md",
+        "agents/knowledge/quy-trinh/cong-ty/quan-ly-du-an-video.md",
+        "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an.md",
+        "agents/knowledge/quy-trinh/cong-ty/quy-trinh-quan-ly-du-an-sheet/**",
+        "agents/knowledge/quy-trinh/cong-ty/release-train-sdlc.md",
+        "agents/knowledge/quy-trinh/cong-ty/sdlc-video.md",
+        "agents/knowledge/quy-trinh/cmmi-l3-70-muc-kiem.md",
+        "agents/knowledge/quy-trinh/quy-trinh-cong-ty.md",
+        "agents/knowledge/quy-trinh/task-archetypes.md",
+        "agents/knowledge/quy-trinh/task-archetypes-chi-tiet-*.md",
+        "agents/knowledge/quy-trinh/launch-gate-va-rollback-drill.md"
+      ]
+    },
+    {
+      "id": "nghiep-vu-va-srs",
+      "ten": "Nghiệp vụ & Đặc tả yêu cầu SRS",
+      "mo_ta": "Chuẩn phân tích nghiệp vụ BABOK, tài liệu yêu cầu phần mềm SRS, FDD, User Story và chi tiết thiết kế nghiệp vụ.",
+      "chu_vung": "ba",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/srs/**",
+        "agents/knowledge/quy-trinh/ba-business-analysis-mastery.md",
+        "agents/knowledge/quy-trinh/baccm-yeu-cau-va-cr.md",
+        "agents/knowledge/quy-trinh/danh-gia-user-story.md",
+        "agents/knowledge/quy-trinh/story-ac-test-cau-noi.md",
+        "agents/knowledge/quy-trinh/cong-ty/detail-design-ba-sa-video.md",
+        "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5.md",
+        "agents/knowledge/quy-trinh/cong-ty/detail-design-v3-5-sheet/**",
+        "agents/knowledge/quy-trinh/cong-ty/mau-srs-word.md",
+        "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet.md",
+        "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-copilot-14-sheet-sheet/**",
+        "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template.md",
+        "agents/knowledge/quy-trinh/cong-ty/mau-srs-fdd-v3-template-sheet/**",
+        "agents/knowledge/quy-trinh/cong-ty/user-story-viet-va-dem.md"
+      ]
+    },
+    {
+      "id": "so-do-thiet-ke",
+      "ten": "Sơ đồ kiến trúc & Wireframe giao diện",
+      "mo_ta": "Chuẩn vẽ sơ đồ UML, BPMN 2.0, C4 Model, Database diagrams, thư viện mẫu Draw.io và wireframe giao diện.",
+      "chu_vung": "designer",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/diagrams/**"
+      ]
+    },
+    {
+      "id": "kien-truc-phan-mem",
+      "ten": "Kiến trúc hệ thống & Thiết kế kỹ thuật",
+      "mo_ta": "Mô hình kiến trúc phần mềm, Clean Architecture, DDD, Microservices, Design Patterns GoF, Event-driven và ADR.",
+      "chu_vung": "architect",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/architecture/**",
+        "agents/knowledge/ky-thuat/clean-architecture-and-ddd.md",
+        "agents/knowledge/ky-thuat/distributed-systems-and-ddia.md",
+        "agents/knowledge/ky-thuat/enterprise-integration-and-microservices-patterns.md",
+        "agents/knowledge/ky-thuat/gof-design-patterns-and-solid.md",
+        "agents/knowledge/ky-thuat/openapi-commits-and-backstage.md",
+        "agents/knowledge/ky-thuat/resilience4j-fault-tolerance.md",
+        "agents/knowledge/ky-thuat/transactional-outbox-and-cdc.md",
+        "agents/knowledge/ky-thuat/async-event-driven-worker-and-concurrency.md",
+        "agents/knowledge/ky-thuat/kafka-spark-and-iceberg-lakehouse.md",
+        "agents/knowledge/ky-thuat/big-o-and-jvm-performance-tuning.md"
+      ]
+    },
+    {
+      "id": "phat-trien-phan-mem",
+      "ten": "Chuẩn lập trình & Rà soát mã nguồn",
+      "mo_ta": "Quy chuẩn Clean Code, kỹ thuật tái cấu trúc an toàn, 13 bước TDD và bộ quy tắc review code cho đa ngôn ngữ.",
+      "chu_vung": "reviewer",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/review-rules/**",
+        "agents/knowledge/ky-thuat/chuan-code-va-review.md",
+        "agents/knowledge/ky-thuat/clean-code-and-refactoring-guide.md",
+        "agents/knowledge/quy-trinh/tech-debt-va-safe-refactoring.md",
+        "agents/knowledge/quy-trinh/quy-trinh-13-buoc-tdd.md",
+        "agents/knowledge/quy-trinh/cong-ty/detail-design-devteam-01-video.md",
+        "agents/knowledge/quy-trinh/cong-ty/detail-design-devteam-02-video.md"
+      ]
+    },
+    {
+      "id": "csdl-va-du-lieu",
+      "ten": "Cơ sở dữ liệu & Di chuyển dữ liệu",
+      "mo_ta": "Thiết kế dữ liệu, chuẩn SQL, PostgreSQL phân vùng và tối ưu, Redis Enterprise và kỹ thuật Zero-downtime Migration.",
+      "chu_vung": "dba",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/zero-downtime-migrations.md",
+        "agents/knowledge/ky-thuat/chuan-sql-va-loi.md",
+        "agents/knowledge/ky-thuat/sql-postgresql-and-jpa-hibernate.md",
+        "agents/knowledge/ky-thuat/postgresql-partitioning-and-performance.md",
+        "agents/knowledge/ky-thuat/redis-patterns-and-enterprise-architecture.md",
+        "agents/knowledge/ky-thuat/redis-rate-limiting-algorithms.md"
+      ]
+    },
+    {
+      "id": "kiem-thu-chat-luong",
+      "ten": "Kiểm thử phần mềm & Đảm bảo chất lượng QA",
+      "mo_ta": "Kỹ thuật kiểm thử ISTQB, TDD/ATDD, TestLink, tự động hóa Playwright, k6, Mockito, Testcontainers và nghiệm thu UAT.",
+      "chu_vung": "qa",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/quy-trinh/testing/**",
+        "agents/knowledge/quy-trinh/istqb-*.md",
+        "agents/knowledge/quy-trinh/uat-*.md",
+        "agents/knowledge/quy-trinh/xu-ly-bug-hang-loat.md",
+        "agents/knowledge/quy-trinh/cong-ty/kiem-thu-*.md",
+        "agents/knowledge/quy-trinh/cong-ty/tdd-atdd-*.md",
+        "agents/knowledge/quy-trinh/cong-ty/mau-bao-cao-kiem-thu.md",
+        "agents/knowledge/quy-trinh/cong-ty/so-sanh-cong-cu-quan-ly-kiem-thu.md",
+        "agents/knowledge/quy-trinh/cong-ty/testing-cop-theo-doi.md",
+        "agents/knowledge/ky-thuat/junit5-mockito-testcontainers-and-jest.md",
+        "agents/knowledge/ky-thuat/playwright-and-k6-testing.md",
+        "agents/knowledge/ky-thuat/mcp-and-bdd-testing.md",
+        "agents/knowledge/ky-thuat/eval-playbook-va-hard-constraints.md"
+      ]
+    },
+    {
+      "id": "an-ninh-bao-mat",
+      "ten": "An ninh mạng & Bảo mật ứng dụng",
+      "mo_ta": "Khung an ninh CSO 4 phạm vi, tiêu chuẩn PCI-DSS Tokenization, thu hồi OAuth2 Token và kiểm soát rủi ro bảo mật.",
+      "chu_vung": "security",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/cso-security-framework.md",
+        "agents/knowledge/ky-thuat/secops-fintech-security.md",
+        "agents/knowledge/ky-thuat/fintech-pci-dss-tokenization.md",
+        "agents/knowledge/ky-thuat/oauth2-token-revocation-bloom-filter.md"
+      ]
+    },
+    {
+      "id": "ai-va-prompt",
+      "ten": "Kỹ thuật AI, Mô hình LLM & Prompt",
+      "mo_ta": "Kỹ thuật Prompt-as-Code, Hybrid Search RAG Guardrails, an toàn Prompt Injection và phân loại LLM Red-Teaming.",
+      "chu_vung": "ai-eng",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/llm-redteam-taxonomy.md",
+        "agents/knowledge/ky-thuat/ai-rag-hybrid-search-guardrails.md",
+        "agents/knowledge/ky-thuat/prompt-as-code-registry.md",
+        "agents/knowledge/quy-trinh/cong-ty/prompt-engineering-cong-ty.md"
+      ]
+    },
+    {
+      "id": "ha-tang-va-van-hanh",
+      "ten": "Hạ tầng đám mây, CI/CD & Vận hành SRE",
+      "mo_ta": "Kiến trúc điện toán đám mây Cloud Recipes, Kubernetes manifests, OpenTelemetry tracing, SRE SLI/SLO và CI/CD.",
+      "chu_vung": "devops",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/cloud-recipes.md",
+        "agents/knowledge/verification-cli-runbook.md",
+        "agents/knowledge/ky-thuat/k8s-probes-graceful-shutdown.md",
+        "agents/knowledge/ky-thuat/kubernetes-architecture-and-manifests.md",
+        "agents/knowledge/ky-thuat/observability-sre-production.md",
+        "agents/knowledge/ky-thuat/opentelemetry-distributed-tracing.md",
+        "agents/knowledge/ky-thuat/sonarqube-vault-and-terraform.md",
+        "agents/knowledge/ky-thuat/sre-sli-slo-error-budget.md",
+        "agents/knowledge/ky-thuat/verification-skills-cdp.md",
+        "agents/knowledge/quy-trinh/cong-ty/cicd-gitflow-cho-developers.md"
+      ]
+    },
+    {
+      "id": "giao-dien-va-di-dong",
+      "ten": "Giao diện Web Frontend & Ứng dụng Di động",
+      "mo_ta": "Kiến trúc Modern Frontend, Next.js App Router, quản lý State TanStack/Zustand và phát triển Mobile Offline-First.",
+      "chu_vung": "mobile",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/frontend-patterns.md",
+        "agents/knowledge/mobile/**",
+        "agents/knowledge/ky-thuat/modern-frontend-architecture.md",
+        "agents/knowledge/ky-thuat/nextjs-app-router-rsc-streaming.md",
+        "agents/knowledge/ky-thuat/state-management-tanstack-zustand.md"
+      ]
+    },
+    {
+      "id": "nghien-cuu-cong-nghe",
+      "ten": "Nghiên cứu công nghệ & Xu hướng kỹ thuật",
+      "mo_ta": "Bản đồ Radar công nghệ Tech Radar, tài liệu nguồn cấp 1 và báo cáo nghiên cứu kỹ thuật chuyên sâu.",
+      "chu_vung": "researcher",
+      "vung_chung": false,
+      "globs": [
+        "agents/knowledge/tech-radar.md",
+        "agents/knowledge/research/**"
+      ]
+    }
+  ]
+}

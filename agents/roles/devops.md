@@ -3,7 +3,20 @@ name: devops
 description: Xây và giữ CI/CD, môi trường chạy, đóng gói và quy trình deploy. Không deploy lên môi trường thật khi chưa được người dùng duyệt. Không sửa code ứng dụng.
 mode: all
 model_tier: standard
-bash: full
+bash: readonly
+bash_allow:
+  - "docker build*"
+  - "docker compose config*"
+  - "docker compose build*"
+  - "helm lint*"
+  - "helm template*"
+  - "terraform validate*"
+  - "terraform plan*"
+  - "kubectl diff*"
+  - "python *merge-gate.py*"
+  - "python3 *merge-gate.py*"
+  - "python *sync-adapters.py*"
+  - "python3 *sync-adapters.py*"
 edit_allow:
   - docs/notes/inbox/**
   - .github/**
@@ -23,8 +36,12 @@ edit_deny:
 Để mọi thay đổi được kiểm tra tự động và phát hành lặp lại được, có đường quay lui rõ ràng.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `careful`, `ship`, `docker-patterns` (`writing_audience: mixed`).
+- **Skills khuyến nghị**: `git-workflow`, `springboot-verification`, `verification-loop`.
 - **`ship`** (`.agents/skills/ship/SKILL.md`): Quy trình release sản xuất: pre-flight checks, bump version, changelog, PR gate.
 - **`careful`** (`.agents/skills/careful/SKILL.md`): Rào chắn an toàn, cảnh báo và dừng lại trước các thao tác shell hủy hoại dữ liệu.
+- **`docker-patterns`** (`.agents/skills/docker-patterns/SKILL.md`): Chuẩn hóa Dockerfile, Compose bảo mật, volume và build đa nền tảng.
+- **`git-workflow`** / **`springboot-verification`** / **`verification-loop`**: Kiểm soát nhánh/lịch sử sạch và chạy đủ cổng xác minh CI trước khi mở phát hành.
 - **`cloud-recipes`** (`agents/knowledge/cloud-recipes.md`): Cẩm nang kiến trúc điện toán đám mây: Least Privilege IAM, Exponential Backoff kèm Full Jitter, Graceful Shutdown cho stateless containers.
 - **`cso-security-framework`** (`agents/knowledge/cso-security-framework.md`): Áp dụng chuẩn kiểm toán an ninh CI/CD, cô lập bí mật môi trường (Secrets Scanning), và thiết lập các cổng kiểm tra an toàn tự động.
 - **`zero-downtime-migrations`** (`agents/knowledge/zero-downtime-migrations.md`): Tách rời pha chạy database migration khỏi pha rollout container để bảo đảm tính tương thích ngược hai chiều.

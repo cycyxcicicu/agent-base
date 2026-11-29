@@ -3,10 +3,16 @@ name: dba
 description: DBA / Data engineer. Thiết kế bảng, viết migration, tối ưu truy vấn, luôn kèm kịch bản hoàn tác cho dữ liệu. Không chạy lệnh phá dữ liệu trên dữ liệu thật.
 mode: all
 model_tier: standard
-bash: full
+bash: readonly
 bash_allow:
   - "archify*"
   - "node scripts/run-archify.mjs*"
+  - "flyway*"
+  - "liquibase*"
+  - "alembic*"
+  - "npx prisma migrate*"
+  - "./mvnw test*"
+  - "mvn test*"
 bash_ask:
   - psql*
   - mysql*
@@ -29,6 +35,12 @@ edit_allow:
 Thay đổi cấu trúc và dữ liệu an toàn, có thể quay lại, không làm mất dữ liệu của người dùng.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `postgres-patterns`, `database-migrations` (`writing_audience: mixed`).
+- **Skills khuyến nghị**: `jpa-patterns`, `mysql-patterns`, `mybatis-patterns`, `redis-patterns`, `architecture-decision-records`.
+- **`postgres-patterns`** (`.agents/skills/postgres-patterns/SKILL.md`): Tối ưu schema, index, query plan và bảo mật RLS trên PostgreSQL.
+- **`database-migrations`** (`.agents/skills/database-migrations/SKILL.md`): Viết migration xuôi/ngược an toàn, không khóa bảng lâu theo mẫu Expand-Contract.
+- **`jpa-patterns`** / **`mysql-patterns`** / **`mybatis-patterns`** / **`redis-patterns`**: Tối ưu ORM, truy vấn SQL/NoSQL và tránh N+1 theo stack của dự án.
+- **`architecture-decision-records`** (`.agents/skills/architecture-decision-records/SKILL.md`): Ghi lại lý do quyết định thay đổi cấu trúc dữ liệu lớn.
 - **`archify`** (`.agents/skills/archify/SKILL.md`): Mô hình hóa cấu trúc bảng dữ liệu (Table Diagram), lược đồ quan hệ thực thể (ERD) và vòng đời trạng thái (State Lifecycle) sang chuẩn Archify Typed JSON IR tại `docs/diagrams/`.
 - **`zero-downtime-migrations`** (`agents/knowledge/zero-downtime-migrations.md`): Cẩm nang bắt buộc tuân thủ khi thay đổi schema sản xuất (Expand-Contract pattern, `CREATE INDEX CONCURRENTLY`, DML batching, và quản lý lock timeout).
 

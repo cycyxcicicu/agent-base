@@ -1,13 +1,13 @@
 """tests/test_crawler.py
 
-Unit test cho công cụ scripts/crawl_jina_assets.py
+Unit test cho công cụ tools/research_tools/crawl_jina_assets.py
 """
 
 from pathlib import Path
 import unittest
 from unittest.mock import MagicMock, patch
 
-from scripts.research_tools.crawl_jina_assets import (
+from tools.research_tools.crawl_jina_assets import (
     extract_image_urls,
     extract_internal_links,
     sanitize_filename,

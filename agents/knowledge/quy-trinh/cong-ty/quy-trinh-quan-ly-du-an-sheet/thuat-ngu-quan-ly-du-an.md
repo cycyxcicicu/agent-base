@@ -1,0 +1,341 @@
+> **Loại: tham khảo.** Thuật ngữ gom từ mọi phần của tài liệu; không vào catalog (quá nhiều từ khóa làm lệch xếp hạng).
+
+# Thuật ngữ
+
+- Định nghĩa & Khái niệm: `Dự án`, `một nỗ lực có thời hạn`, `sản phẩm`, `dịch vụ`, `kết quả duy nhất`, `PMI`, `Project Management Process`, `RnD Center` (tr.1, tr.4).
+- Ràng buộc quản trị: `Chất lượng`, `Chi phí`, `Thời gian`, `Phạm vi/ Quy mô`, `Scope`, `Quality`, `Cost`, `Time` (tr.4).
+- Thống kê & Phân tích thất bại: `Standish Group`, `dự án phần mềm`, `đáp ứng mục tiêu`, `thay đổi mục tiêu`, `hủy bỏ`, `chi phí dùng để sửa sai`, `khâu lập dự án`, `READY... FIRE! Aim...` (tr.5).
+- Vấn đề chu kỳ dự án: `Vòng đời của một dự án có vấn đề`, `Khởi động dự án`, `Nhiệt tình cao độ`, `Vỡ mộng`, `Hỗn loạn`, `Tìm lỗi`, `Trừng phạt người vô tội`, `Bổ nhiệm người không tham gia`, `Định nghĩa về các yêu cầu của dự án`, `"I HAVE NO IDEA WHAT'S GOING TO HAPPEN. AND I LOVE IT."` (tr.6).
+- Vòng đời dự án: `Vòng đời phù hợp của dự án`, `KHÁI NIỆM`, `ĐỊNH NGHĨA`, `LẬP KẾ HOẠCH`, `THỰC THI`, `KẾT THÚC`, `Tiếp thị`, `Đầu vào`, `Nghiên cứu tính cạnh tranh`, `Xác định vấn đề`, `Phát triển tầm nhìn`, `Soạn thảo bẳng liệt kê nhiệm vụ`, `Phát triển chiến lược`, `Thực hiện kế hoạch`, `Quản lý rủi ro`, `Triển khai mọi tác vụ`, `Giám sát tiến độ`, `Sửa sai`, `Báo cáo kết quả thực hiện`, `Rút ra bài học kinh nghiệm`, `TĂNG CƯỜNG NỖ LỰC LẬP KẾ HOẠCH DỰ ÁN` (tr.7).
+- 4 giai đoạn hành động: `Xác định nhiệm vụ`, `Lập kế hoạch`, `Thực thi và kiểm soát`, `Kết thúc dự án`, `Chiến lược`, `Chiến thuật`, `Hậu cần`, `cách tiếp cận chung`, `nguyên liệu, hàng hóa cần thiết`, `giám sát chặt`, `dấu hiệu chệch hướng`, `hoạt động sửa sai`, `thay đổi kế hoạch`, `Chúng ta đã làm tốt những việc gì?`, `Chúng ta muốn cải thiện điều gì trong lần tới?` (tr.8, tr.9).
+- Quản lý dự án & Quy trình: `Quản lý dự án là gì`, `Kiến thức`, `Kỹ năng`, `Công cụ`, `Kỹ thuật`, `kế hoạch hành động`, `yêu cầu của dự án`, `42 quy trình`, `5 nhóm`, `Initiation Processes`, `Planning Processes`, `Control Processes`, `Execution Processes`, `Closing Processes`, `What is PROJECT MANAGEMENT`, `"5. THINGS NEVER HAPPEN THE SAME WAY TWICE - PRINCE CASPIAN"` (tr.10).
+- Lãnh đạo & Ràng buộc: `Tại sao lại cần quản lý dự án?`, `Nguyên tắc đầu tiên`, `những người thực thi dự án`, `tha gia`, `vai trò tác nhân`, `khuyến khích đội dự án`, `giải quyết khó khăn`, `đáp ứng nguồn lực`, `che chắn khỏi sự cản trở của các thế lực bên ngoài`, `nghệ thuật sai khiến`, `Stakeholder Satisfaction`, `Scope`, `Schedule`, `Budget`, `Quality`, `Resource`, `Risk`, `RULES` (tr.11).
+- Cạm bẫy quản lý: `Cạm bẫy lớn – Working Project Managers`, `thực hiện một phần công việc`, `tiến độ dự án`, `ưu tiên phần việc trực tiếp`, `nhiệm vụ quản lý không hoàn thành`, `Đội dự án từ 3 – 4 người`, `Manager`, `đảm nhiềm`, `Đội dự án có quy mô lớn`, `vừa làm việc vừa quản lý` (tr.12).
+- Quản lý dự án: `Cost`, `Quality`, `Time`, `Scope`, `Integration`, `Human Resource`, `Communication`, `Risk`, `Procurement`, `Stakeholders` (tr.13).
+- Phong cách quản lý: `Project Management Styles`, `Predictive/Sequential`, `Overlap`, `Iterative`, `Adaptive/agile` (tr.14).
+- Nhóm quy trình: `Project Management Process`, `Initiation`, `Planning`, `Execution`, `Mornitoring & Control`, `Close`, `Conception & Initiation`, `Definition & Planning`, `Launch or Execution`, `Performance & Control`, `Project Close`, `PM-Plan` (tr.15).
+- Tương tác quy trình: `Project Management Process Interactions`, `Enter Phase/ Start Project`, `Initiating Processes`, `Planning Processes`, `Executing Processes`, `Monitoring & Controlling Processes`, `Closing Processes`, `Exit Phase/ End Project`, `Level of Process Interaction`, `Time span`, `End-to-End`, `Short`, `Long` (tr.16).
+- Vòng đời dự án: `Project Life Cycle`, `Small Project`, `Large Project`, `ANALYSIS`, `SPECIFICATION`, `DESIGN`, `DEVELOP`, `TESTING`, `IMPLEMENT` (tr.17).
+- Đặc điểm vòng đời: `Starting the Project`, `Organizing & Preparing`, `Carrying Out the Work`, `Closing the Project`, `Project Management Outputs`, `Project Charter`, `Project Mgmt Plan (PMP)`, `Accepted Deliverables`, `Archived Documents`, `Cost of Changes`, `Stakeholder Influence, Risk & Uncertainty`, `Cost & Staffing Level`, `Degree`, `Project Time` (tr.18).
+- Các bước quản lý dự án: `Lập kế hoạch dự án`, `Triển khai thực hiện kế hoạch`, `Giám sát và kiểm soát tiến độ`, `Kết thúc dự án` (tr.19).
+- Vòng đời: `Software development project`, `Project lifecycle`, `Project Management Lifecyle`, `Project life cycle`, `Project management life cycle`, `Design`, `Code`, `Test`, `Train`, `Implement` (tr.20).
+- Triết lý và vấn đề: `Before you start anything, learn how to finish it`, `Đóng dự án` (tr.21).
+- Quy trình dự án thực tế: `Project Initiation`, `Business Case`, `Project Brief`, `Project Proposal`, `ISSC`, `Project Charter`, `Project Planning`, `Project Scrop Baseline`, `WBS`, `Procument Plan`, `Communication plan`, `Training Plan`, `Risk Plan`, `Resource/ Roles Plan`, `Quality plan`, `Architectural Review`, `Change management plan`, `Project Plan`, `Planning Completion`, `Project Execution`, `Direct & Manage Project Execution`, `Conduct Procurement`, `Perform QA`, `Distribute Project Information`, `Manage StakeHolders`, `Executing & Directing`, `Project Monitoring & Controlling`, `Status Report`, `Administer Procurement`, `Report Performance`, `Monitor & Control risk`, `Quality Control`, `Change Control`, `Production Readiness`, `Project Closure`, `Project Closure Documents`, `Close Procurement`, `Production Deployment`, `Project Closure meeting` (tr.22).
+- Chuẩn PMBOK 4th Edition & 5th Edition: `PMBOK® 4th Ed`, `PMBOK Guide 5th Edition`, `Knowledge Area Color Legend`, `Integration`, `Scope`, `Time`, `Cost`, `Quality`, `Human Resources`, `Communications` / `Communicaton`, `Risk`, `Procurement`, `Stakeholder`, `Initiating Processes`, `Planning Processes`, `Executing Processes`, `Monitoring and Controlling Processes`, `Closing Processes`, `Final Product, Service, or Result` (tr.23, tr.24).
+- CMMI
+- Software Development Life Cycle (SDLC)
+- Stages: Initiation, Definition, Solution, Construction, Transition, Termination
+- Iterations: Start, Def, Sol1, Sol2, Con1, Con2, Con3, Tran1, Tran2, Close
+- Nhóm quy trình: MANAGEMENT, ENGINEERING, SUPPORT
+- Tailoring, Tailoring sheet, Tailoring Result Template
+- Project Management Plan, PM Plan, Project Charter, Project Schedule, Project Control Document
+- Estimation, Estimate UCP, Estimate WBS (không bắt buộc), Estimate WBS (bắt buộc)
+- Project Proposal, Proposal Prisentation
+- Issues List, Issues Log
+- Risk Management, Risk Mgnt, Risk Plan, Risk Log
+- Supplier Agreement Management, Purchase Request, Delivery Note
+- Requirement Development, Q&A, Req DB, Requirement DB (chưa có), Non Functional Requirement
+- UC, Sheet UC, file Tổng dự toán
+- SRS, RTM (Requirements Traceability Matrix)
+- Design, SAD, Solution Architec Design, DDD, Detail design Document (DDD), DBD, DataBase Design
+- Coding, Unit test plan, Unit test case, Software Package
+- Product Integration, Build Plan, PI, Installation, installation Guide Line, Build Request, Build Notes, Release Notes
+- Testing, Test Plan, Test cases, Execute, Test Reports, Test Report
+- User Acceptance Test, UAT plan & Test Scenarios, UAT Plan, UAT Test Scearios, UAT Protocal, VAL UAT Report, User Manual, Test result, Execute UAT & Detect Leakage!
+- Review, Review Plan, Review Report, Review Logs, Test Plan review, Design Review, Code Review, Test case review, Integration plan review, Code review font end
+- Configuration Management, CM Plan, CM Report, CM report
+- Measurement And Analysis, MA Plan, Sheet MA Plan, MA Collection, MA Form
+- Quality Assurance, QA Plan, Audit Report, Project Audit checklist, PPQA Summary Audti report, NCTracking Log
+- Decision Analysis And Resolution, DAR
+- Lesson Learned!, BEST PRACTICE
+- TimeSheet, Nhật ký thi công
+- Check list for Closing Phase, F. Termination
+- Project Schedule, Project Control Document
+- CI Report, Internal Weekly Report, External Weekly Report, Test Report, Training Report summary
+- Issues Log, Risk Log
+- installation Guide Line, Release Notes
+- Test Cases, Review Logs, Test Plan review, Design Review
+- Code Review, Test case review, Integration plan review, Code review font end
+- CM report, MA Collection (MA Form)
+- Project Audit checklist, PPQA Summary Audti report, NCTracking Log, DAR
+- Nhà quản lý dự án, PM
+- Hoàn thành đúng thời gian, Ngân sách được cấp, Quy mô xác định, Yêu cầu chất lượng
+- Là một nghề, Công việc
+- Manager, Leader, PUSH, PULL
+- Tin thần đóng góp cho tổ chức *(nguyên văn)*
+- Tìm hiểu xung quan *(nguyên văn)*
+- Tinh thần tiên phong, Tư tưởng đối phó
+- Nhiệm vụ và tầm nhìn của tổ chức, Vị trí của dự án, Lèo lái dự án, Lợi ích cho tổ chức
+- Vấn đề con người, Công việc kỹ thuật
+- Các kỹ năng nhân văn, Điều khiển, Mức tối thiểu chấp nhận được
+- Căn nguyên của mọi rắc rối lớn, Định hướng vật chất, Định hướng con người, `$$$ > [người]`
+- Thẩm quyền, Thự tế *(nguyên văn)*, Trách nhiệm, Quyền hành, NO POWER!!, Nhận bao nhiêu thẩm quyền, Tin tưởng vào thẩm quyền
+- Thay vì xin ý kiến sếp, Tự đưa ra quyết định, Triển khai các hành động phù hợp, Không vi phạm chính sách, Thông báo với sếp việc đã làm
+- PM (Project Manager)
+- FM (Functional Manager)
+- Tác nhân tạo khả năng
+- Nô bộc
+- Kỹ năng “nhân văn”
+- Project Management Organizational Structure
+- Functional (Functional Organization / Cấu trúc tổ chức dạng phòng ban chức năng)
+- Matrix
+- Projectized
+- C-Level Execs
+- Staff
+- Project Coordinator
+- Expedier (nguyên văn tài liệu viết "Expedier", thuật ngữ chuẩn PMI thường là "Project Expediter")
+- Ongoing Operation
+- Thắt cổ chai
+- Projectized Organization Structure (Cấu trúc tổ chức ưu tiên dự án)
+- Functional Organization Structure (Cấu trúc tổ chức theo phòng ban chức năng)
+- Matrix Organization Structure (Cấu trúc tổ chức dạng ma trận)
+- Program, Portfolios, Projects
+- Full power và authority
+- Control budget, resource, work assignments
+- Fulltime team member
+- Release (giải phóng nguồn lực)
+- Top management
+- Stakeholders
+- Dynamic Environment
+- Stagnant
+- Efficiency
+- Readiness
+- Strong Matrix Structure
+- Balanced Matrix Structure
+- Weak Matrix Structure
+- PC (Project Coordinator)
+- Expediter
+- General Manager
+- Production Manager, Finance Manager, Marketing Manager, Sales Manager, Development Manager, Research Manager
+- Production Team, Finance Team, Marketing Team, Sales Team, Development Team, Research Team
+- Matrix Organization Structure
+- Balanced Matrix, Weak Matrix, Strong Matrix
+- Functional, Projectized, Dedicated Project Team (trên slide viết: "Delicated Project Team")
+- Boss
+- Power, Authority
+- Resource Availability
+- Project Manager's Authority
+- Project Manager's Role
+- Project Management Administrative Staff
+- Communication
+- Private
+- Controlling Cost, Meeting Schedule, Technical Performance
+- Successful, Marginally Successful, Unsuccessful
+- A. LẬP KẾ HOẠCH DỰ ÁN
+- PLAN
+- Quản lý dự án
+- Kế hoạch dự án khả thi
+- Thế giới quan cứng nhắc
+- Bản chất tính cách của con người
+- Hoạt động sáng tạo
+- Tiến độ chặt chẽ
+- Độ khó
+- Thời gian
+- Tổng khó khăn
+- Kiểm soát
+- Nguồn lực khan hiếm
+- Quyền lực và thống trị
+- Chỉ huy-và-kiểm soát
+- Kết quả đạt được trên thực tế
+- Kết quả cần phải đạt được theo kế hoạch đề ra
+- Chệch hướng so với kế hoạch
+- Hành động phù hợp
+- Hai yêu cầu của công tác kiểm soát
+- Yêu cầu bắt buộc (REQUIRED)
+- Cái bẫy lập kế hoạch
+- 6 câu hỏi lập kế hoạch: Phải làm gì, Làm thế nào, Ai sẽ làm, Khi nào hoàn thành, Chi phí bao nhiêu, Chât lượng phải đạt đến mức nào
+- RnD Center
+- Mai Văn Hà
+- Chiến lược (định hướng hoạt động)**: Biện pháp tổng thể được sử dụng để thực hiện công việc; giải quyết "Ai, Cái gì, Khi nào và Ở đâu".
+- Chiến thuật**, **Hậu cần** *(nguyên văn tiêu đề tr.61 ghi: "Chiến lượng, chiến thuật và hậu cần")*.
+- Issues List** / **Issues list của dự án**: Danh sách vấn đề dự án.
+- Bảng kê nhiệm vụ của dự án**, **Tasks & MileStones**.
+- Mục tiêu của dự án**, **Yêu cầu công việc của dự án**.
+- Tiêu chí đầu ra tại mỗi cột mốc** (Exit criteria).
+- Thông số sản phẩm cuối cùng** *(nguyên văn tr.62 ghi "thông tố kỹ thuật")*.
+- WBS** (Work Breakdown Structure).
+- Tiến độ**, **Mốc tiến độ**, **Dead Line**.
+- Nguồn lực**, **Chi phí** *(nguyên văn tr.66 ghi "Rescource và Cost")*.
+- Hệ thống kiểm soát**.
+- Các bên liên quan** / **Stakeholders** *(nguyên văn tr.63 minh họa chơi chữ "STEAKHOLDER")*.
+- Rủi ro**, **Kế hoạch B**.
+- Hệ thống chuyển công văn nội bộ**.
+- Thay đổi kế hoạch** *(nguyên văn tr.64 ghi "thay đội")*.
+- Scope Sceep** *(nguyên văn tr.64, tức Scope Creep: mất kiểm soát quy mô dự án)*.
+- Scope $\rightarrow$ Dead Line (những gì sẽ/không làm)**.
+- Master Plan**, **Ngân sách của dự án**.
+- Project Structure**: **Ma trận hay thức bậc** *(nguyên văn tr.66 ghi "thức bậc", tức thứ bậc / ma trận)*.
+- Project Plan**.
+- Nhiệm vụ** (Mission).
+- Tầm nhìn** (Vision).
+- Mục đích** (Purpose / Goal).
+- Mục tiêu** (Objective / Target).
+- Vấn đề**: Khoảng cách giữa kết quả thực tế và kết quả mong đợi, kèm chướng ngại vật.
+- Kết quả thực tế**, **Kết quả mong đợi**.
+- Chướng ngại vật**.
+- Khoảng cách**.
+- Vấn đề cơ bản, cốt lõi**.
+- Định nghĩa sự “hoàn tất”**: Chức năng cốt lõi của Tầm nhìn.
+- “Cán” đích**: Điểm đạt được tương ứng với bức tranh tầm nhìn trong trí não.
+- Biểu đồ xác định**.
+- PHẢI** (nhóm yêu cầu bắt buộc).
+- MUỐN** (nhóm yêu cầu mong muốn).
+- VUI LÒNG** (nhóm yêu cầu mong đợi phụ/tùy chọn làm hài lòng thêm).
+- `Nhà tài trợ` (tr.73)
+- `giải pháp đúng cho một vấn đề sai` (tr.73)
+- `What you are allowed to see...` (tr.73)
+- `Nhiệm vụ thực sự của mọi dự án` (tr.74)
+- `bảng kê nhiệm vụ` (tr.75)
+- `bảng kê mục tiêu` (tr.75)
+- `kết quả mong muốn cuối cùng` (tr.75)
+- `SMART` (tr.75)
+- `Specific: Cụ thể` (tr.75)
+- `Measurable: Có khả năng định lượng` (tr.75)
+- `Attainable: Có thể đạt được` (tr.75)
+- `Realistic: Thực tế` (tr.75)
+- `Time limited: có hạn định về thời gian` (tr.75)
+- `Mục tiêu` (tr.75, tr.76, tr.77)
+- `Nhiệm vụ` (tr.74, tr.75, tr.76)
+- `THE SAME OLD THINKING`, `THE SAME OLD RESULTS` (tr.76)
+- `danh từ`, `động từ` (tr.76)
+- `RESULTS`, `HOW I KNOW` (tr.77)
+- `Đánh giá rủi ro của dự án` (tr.78)
+- `Tiến độ`, `Ngân sách`, `Chất lượng dự án`, `Sự thỏa mãn của khách hàng` (tr.78)
+- `Tránh hội chứng tê liệt do phân tích quá mức` (tr.78)
+- `LẬP KẾ HOẠCH ỨNG PHÓ RỦI RO DỰ ÁN` (tr.79)
+- `RISK MANAGEMENT` (tr.79)
+- `IDENTIFY`, `ANALYZE`, `ACTION`, `MONITOR`, `CONTROL` (tr.79)
+- `Quản lý rủi ro dự án` (tr.80)
+- `Quy trình 06 bước` (tr.81)
+- `H – M – L` (High – Medium – Low) (tr.81)
+- `Ngăn chặn hoặc giảm nhẹ rủi ro` (tr.81)
+- `Biện pháp ứng phó` (tr.81)
+- `Điểm kích hoạt biện pháp ứng phó` (tr.81)
+- `ngày dự phòng cho đường Gantt` (tr.81)
+- `Dự phòng cho các biện pháp ứng phó` (tr.82)
+- `Dự phòng quản trị (management reserves)` (tr.82)
+- `Rủi ro đa dự án – điểm giao thoa` (tr.83)
+- `chương trình` (tr.83)
+- `điểm trùng khớp hoặc chồng lấn` (tr.83)
+- `điểm giao thoa` (tr.83)
+- `OVERLAP` (tr.83)
+- `Biểu mẫu Risk Management – CMMi 3` (tr.84)
+- `Project Risk Log` (tr.84)
+- `Code & Unit Test` (tr.84)
+- `Requirement` (tr.84)
+- `Technical` (tr.84)
+- `Customer` (tr.84)
+- `Theo Sprint` (tr.84)
+- `UAT` (tr.84)
+- `SỬ DỤNG WBS ĐỂ LẬP KẾ HOẠCH DỰ ÁN` (tr.85)
+- `PROJECT PLANNING` (tr.85)
+- `INVESTMENT PROJECT` (tr.85)
+- `FILES EXCHANGE` (tr.85)
+- `BUSINESS CASE` (tr.85)
+- `BUSINESS DIALOG` (tr.85)
+- `PROJECT DEVELOPMENT` (tr.85)
+- `BUDGET SPENDING` (tr.85)
+- `LEGAL DOCUMENTS` (tr.85)
+- `FINANCIAL DATA` (tr.85)
+- `Cấu trúc phân rã công việc` (tr.86)
+- `Work Brackdown Structure – WBS` (nguyên văn tài liệu viết: "Brackdown") (tr.86)
+- `EVIL COACH` (tr.86)
+- `ASTEROID DRILLING CORP.` (tr.86)
+- `Chương trình` (tr.87, tr.88, tr.90)
+- `Dự án` (tr.87, tr.88, tr.90)
+- `Tác vụ` (tr.87)
+- `Tiểu tác vụ` (tr.87)
+- `Gói công việc` (tr.87)
+- `Mức độ nỗ lực` (tr.87)
+- `Packages/ Packages lớn`, `luồng qua lại giữa chúng` (tr.87)
+- `Package nhỏ`, `Modules` (tr.87)
+- `form/page`, `CRUD (C, R, U, D)` (tr.88, tr.89)
+- `BA`, `SA`, `TA` (tr.89)
+- `DDD` (tr.89)
+- `MicroService`, `MVVM/MVC`, `Authent 2` (tr.89)
+- `Component Diagram`, `deployment diagram` (tr.89)
+- `Sequence diagram`, `transaction`, `Activity diagram`, `class diagram` (tr.89)
+- `Important` (tr.90)
+- `tích hợp hệ thống` (tr.90)
+- `Ngừng chia nhỏ công việc khi các task đạt tới mức đủ nhỏ để có thể đưa ra một estimation có độ chính xác mong muốn` (tr.90)
+- `Ước định thời gian, chi phí và nguồn lực` (tr.91)
+- `estimate` (tr.91)
+- `thời gian, chi phí mà không xem xét ai sẽ là người thực hiện nó` (tr.91)
+- `dữ liệu lịch sử` (tr.91)
+- `quá trình tư duy` (tr.91)
+- `Các dữ liệu lịch sử là quan trọng nhất` (tr.91)
+- `DID YOU KNOW (?)` (tr.92)
+- `Parkinson's Law` (tr.92)
+- `"Work expands to fill the time available for its completion."` (tr.92)
+- `Không nên phạt những người làm việc tốt hơn mong đợi bằng cách giao thêm việc cho họ !!!` (tr.92)
+- `IT'S A PENALTY` (tr.92)
+- `Một ước định chính xác là một phép nghịch hợp` (tr.92)
+- `ước định tương đối` (tr.92)
+- `mục tiêu phải đạt được` (tr.92)
+- `Cách giải trình ước lượng của bạn` (tr.93)
+- `Tutorial` (tr.93)
+- `Phần trăm dung sai có thể chấp nhận được` (tr.93)
+- `METHODS` (tr.93)
+- `giả định sử dụng để đưa ra ước lượng` (tr.93)
+- `Các yếu tố có thể tác động đến giá trị của ước định` (tr.93)
+- `Ướng định đồng thuận` (nguyên văn lỗi chính tả thừa chữ "n" của tài liệu gốc) (tr.93)
+- `CONSENSUS` (tr.93)
+- `Theo dõi tiến độ dự án bằng việc ghi thời gian hàng ngày` (tr.93)
+- `XÂY DỰNG TIẾN ĐỘ DỰ ÁN` (tr.94)
+- `Activity`, `Predecessor`, `Duration` (tr.94)
+- `FS`, `SS`, `FF`, `SF` (tr.94)
+- `FS2`, `SS1`, `SF3`, `FF3`, `SF2` (tr.94)
+- `ES`, `Act`, `EF`, `LS`, `Dur`, `LF` (tr.94)
+- `Important Notice` (tr.95)
+- `Quản lý dự án không chỉ là xây dựng bảng tiến độ` (tr.95)
+- `CPM: Phương pháp đường gantt` (tr.95)
+- `PERT: Kỹ thuật ước lượng và đánh giá chương trình` (tr.95)
+- `Network diagram` (tr.96)
+- `Precedence Diagramming Method (PDM)` (tr.96)
+- `8 Activities with 13 dependencies` (tr.96)
+- `Đường Gantt: là đường dài nhất xuyên xuốt sơ đồ mạng dự án` (tr.96)
+- `xuyên xuốt` (nguyên văn tài liệu viết sai chính tả) (tr.96)
+- `thười gian trễ cho phép` (nguyên văn tài liệu viết sai chính tả) (tr.96)
+- `đường Gantt` (tr.97, tr.98, tr.102)
+- `Gantt` (tr.98, tr.102)
+- `Network-Diagram`, `NetWork-Diagram` (tr.98)
+- `Hoạt động` (tr.98)
+- `Mốc sự kiện` (tr.98)
+- `Mốc dự án` (tr.98)
+- `Sơ đồ mạng` (tr.98)
+- `biểu đồ mũi tên` (tr.98, tr.99, tr.100)
+- `Bảng tiến độ` (tr.99)
+- `cấp 05`, `cấp 06` (tr.99)
+- `estimated time` (tr.99)
+- `hội trứng tê liệt do phân tích quá mức` (nguyên văn: "hội trứng") (tr.100)
+- `Estimation` (tr.100)
+- `Precedence Diagramming Method (PDM)` (tr.100)
+- `8 Activities with 13 dependencies` (tr.100)
+- `ES = Early Start`, `Bắt đầu sớm` (tr.102)
+- `LS = Late Start`, `Bắt đầu trễ` (tr.102)
+- `EF = Early Finish`, `Kết thúc sớm` (tr.102)
+- `LF = Late Finish`, `Kết thúc trễ` (tr.102)
+- `DU = Duration`, `Thời lượng thực hiện tác vụ` (tr.102)
+- `TF` (Total Float) (tr.102)
+- `FF` (Free Float) (tr.102)
+- `Project task` (tr.98)
+- `Regular tasks` (tr.98)
+- `Milestone` (tr.98)
+- `Làm thêm giờ` (tr.103)
+- `Làm OT`, `OT` (tr.103)
+- `Performance` (tr.103)
+- `thời gian trễ cho phép của 01 task` (tr.103)
+- `đường Gantt` (tr.103)
+- `Luật 80 – 20` (tr.103)
+- `THE 80 20 RULE` (tr.103)
+- `Kiểm soát` (tr.104)
+- `báo cáo thời gian làm việc theo tuần` (tr.104)
+- `những việc đã làm hàng ngày` (tr.104)
+- `hư cấu` (tr.104)
+- `dữ liệu tưởng tượng` (tr.104)
+- `nguyên tắc KISS: Keep it Simple, Stupid` (tr.104)
+- `K·I·S keep it simple` (tr.104)
+- `G. THỰC HÀNH TRÊN DỰ ÁN` (tr.105)
+- `Quy trình Kiểm soát thay đổi` (tr.105)
+- `Phân tích giá trị thu được để quản lý dự án` (tr.105)
+- `Quản lý đội dự án` (tr.105)

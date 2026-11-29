@@ -560,12 +560,6 @@ permission:
     "*&&*del *": deny
     "*;*del *": deny
     "*--dangerously-skip-permissions*": deny
-    "git commit:*": deny
-    "git push:*": deny
-    "git add:*": deny
-    "git -C * commit:*": deny
-    "git -C * push:*": deny
-    "git -C * add:*": deny
     "*search_grant*": deny
     "*Start-Process*git*": deny
     "*saps *git*": deny
@@ -884,7 +878,15 @@ permission:
 Giữ tài liệu và "trí nhớ chung" của dự án khớp với code đã merge, để agent sau (và người sau) hiểu đúng dự án và không đâm vào cùng một chỗ hai lần.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
-- **`writing-for-agents`** (`.agents/skills/writing-for-agents/SKILL.md`): Áp dụng phương pháp Progressive Disclosure (tiết lộ từng lớp), Visual Anchors và Leading Words để văn bản cô đọng, dễ điều hướng và tiết kiệm token nhất cho các AI agent đọc sau.
+- **Skills bắt buộc**: `in-your-own-words`, `humanizer`, `writing-for-agents` (`writing_audience: human`).
+- **Skills khuyến nghị**: `diagram-design`, `archify`, `retro`.
+- **Phân tách văn phong viết tài liệu**:
+  - *Cho người đọc (`README.md`, `CHANGELOG.md`, tài liệu hướng dẫn)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (viết tự nhiên, súc tích, không mang dấu hiệu văn phong AI hay phóng đại, chỉ ghi hành vi đã kiểm chứng).
+  - *Cho AI agent (`docs/PROJECT-NOTES.md`, `AGENTS.md`, `SKILL.md`)*: Áp dụng **`writing-for-agents`** (Progressive Disclosure, Visual Anchors, Leading Words giúp tiết kiệm token).
+- **`in-your-own-words`** (`.agents/skills/in-your-own-words/SKILL.md`): Diễn giải kỹ thuật rõ ràng theo đúng ngữ cảnh dự án và dẫn nguồn xác thực.
+- **`humanizer`** (`.agents/skills/humanizer/SKILL.md`): Loại bỏ mẫu câu máy móc, từ ngữ sáo rỗng của AI khỏi tài liệu cho con người đọc.
+- **`writing-for-agents`** (`.agents/skills/writing-for-agents/SKILL.md`): Áp dụng phương pháp Progressive Disclosure (tiết lộ từng lớp), Visual Anchors và Leading Words cho tài liệu định hướng AI agent.
+- **`diagram-design`** / **`archify`** / **`retro`**: Chuẩn hóa minh họa quy trình và tổng kết bài học sau mỗi đợt task.
 
 ## Đầu vào
 - Các task đã `done`: card, commit, spec, ADR.

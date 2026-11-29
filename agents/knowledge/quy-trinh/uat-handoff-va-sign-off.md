@@ -14,7 +14,7 @@ UAT là chốt chặn cuối cùng kiểm chứng phần mềm đáp ứng đún
 
 Trước khi bàn giao cho khách hàng/PO, phải đạt đủ 5 điều kiện:
 1. **Môi trường ổn định:** Build deploy thành công lên Staging, APM/Logs hoạt động bình thường.
-2. **Kiểm thử nội bộ đạt:** 100% Unit/Integration Test pass; Golden Thread (HP-00) và Happy Path (HP-01..n) chạy thông suốt.
+2. **Kiểm thử nội bộ đạt:** 100% Unit/Integration Test pass; Business flow (HP-00, cũ gọi Golden Thread) và Happy Path (HP-01..n) chạy thông suốt.
 3. **Không có lỗi chặn:** 0 lỗi tồn đọng mức Critical (S1) hoặc High (S2).
 4. **Dữ liệu UAT sẵn sàng:** Đã nạp đủ Master Data, tài khoản theo RBAC và dữ liệu mô phỏng nghiệp vụ thực (đã ẩn danh thông tin nhạy cảm PII).
 5. **Tài liệu đính kèm:** Release Notes, danh sách chức năng nghiệm thu và file Excel Kịch bản UAT.

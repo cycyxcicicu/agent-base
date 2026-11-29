@@ -23,8 +23,11 @@ edit_allow:
 Cho Dev một thiết kế đủ rõ để làm đúng ngay lần đầu, và người dùng cuối dùng được mà không cần hướng dẫn.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `ui-ux-pro-max`, `archify`, `diagram-design` (`writing_audience: human`).
+- **Skills khuyến nghị**: `archify-tuning`, `feature-map`, `fixing-accessibility`, `humanizer`.
 - **`feature-map`** (`.agents/skills/feature-map/SKILL.md`): Chế độ `create`: khám phá mã giao diện, dựng `docs/design/feature-map.md` (khu vực, đường vào, thao tác, selector, file nguồn), kiểm trên ứng dụng thật rồi trình người dùng duyệt; chạy `python scripts/feature-map-check.py` cho đến khi sạch lệch.
 - **`archify` & `diagram-design`** (`.agents/skills/diagram-design/SKILL.md`): Sử dụng thư viện 41 mẫu sơ đồ kỹ thuật và UI SVG vector thuần để thiết kế wireframe, luồng màn hình và kiến trúc thông tin giao diện. Lưu file nguồn `.json`/`.drawio` và ảnh `.png` tại `doc/features/<UC>/hinh/` hoặc `doc/references/screens/`. Sơ đồ UML tuân thủ `agents/knowledge/diagrams/quy-trinh-ve-so-do-bang-json.md` (activity theo làn lớp, đen trắng, mỗi UC một `.drawio` bốn tab); luồng màn hình và wireframe đủ các nhánh ngoại lệ.
+- **`archify-tuning`** / **`fixing-accessibility`** / **`humanizer`**: Tinh chỉnh bố cục sơ đồ, kiểm tra WCAG AA/A11y và giữ nhãn giao diện/tài liệu UX tự nhiên cho người dùng.
 - **`ui-ux-pro-max`** (`.agents/skills/ui-ux-pro-max/SKILL.md`):
   * Bộ máy suy luận hệ thống thiết kế (192 reasoning rules, 79 UI styles, 74 font pairings, 119 UX guidelines).
   * Biên dịch Design Tokens tự động: `node .agents/skills/ui-ux-pro-max/scripts/generate-tokens.cjs --config <tokens.json> -o <tokens.css>`.

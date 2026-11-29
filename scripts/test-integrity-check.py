@@ -34,6 +34,13 @@ SKIP_ANNOTATIONS_PATTERNS = [
     re.compile(r"\b(?:it|test|describe)\.skip\s*\("),
     re.compile(r"\bxit\s*\("),
     re.compile(r"\bxdescribe\s*\("),
+    # Bỏ qua lúc chạy và TestNG: test vẫn "xanh" nhưng không kiểm gì.
+    re.compile(r"@Test\s*\([^)]*\benabled\s*=\s*false"),
+    re.compile(r"\b(?:Assumptions|Assume)\s*\.\s*assume\w*\s*\(\s*false\s*\)"),
+    re.compile(r"\bpytest\s*\.\s*skip\s*\("),
+    re.compile(r"\bself\s*\.\s*skipTest\s*\("),
+    re.compile(r"\bt\s*\.\s*Skip(?:f|Now)?\s*\("),
+    re.compile(r"\b(?:it|test|describe)\.only\s*\("),
 ]
 
 ASSERT_KEYWORDS = [
@@ -134,6 +141,30 @@ def _check_test_dilution(file_path: Path, new_content: str, base_ref: str) -> li
     return []
 
 
+JAVA_EMPTY_TEST_RE = re.compile(r"@Test\b[^\n{;]*\n(?:\s*@\w+[^\n]*\n)*\s*(?:public\s+|private\s+|protected\s+)?void\s+(\w+)\s*\([^)]*\)[^{]*\{\s*\}")
+SWALLOW_ALL_RE = re.compile(r"catch\s*\(\s*(?:Exception|Throwable)\s+\w+\s*\)\s*\{\s*\}")
+
+
+def inspect_java_test_text(code: str) -> list[str]:
+    """Test Java rỗng, hoặc nuốt mọi ngoại lệ bằng khối catch trống nên không bao giờ đỏ."""
+    issues = [f"Hàm test '{m.group(1)}' có thân rỗng mà không có assertion!" for m in JAVA_EMPTY_TEST_RE.finditer(code)]
+    issues += [f"Khối catch (Exception/Throwable) trống: lỗi bị nuốt, test không bao giờ đỏ (vị trí ký tự {m.start()})." for m in SWALLOW_ALL_RE.finditer(code)]
+    return issues
+
+
+def deleted_test_files(base_ref: str) -> list[str]:
+    """File test bị xóa hẳn so với nhánh gốc: kiểu che lỗi mà quét file còn lại không thấy."""
+    res = subprocess.run(["git", "diff", "--name-status", base_ref], capture_output=True, text=True)
+    if res.returncode != 0:
+        return []
+    found = []
+    for line in res.stdout.splitlines():
+        parts = line.split("\t")
+        if len(parts) >= 2 and parts[0].startswith("D") and _is_valid_test_file(Path(parts[-1])):
+            found.append(f"{parts[-1]} [TEST_DELETED] File test bị xóa so với {base_ref}. Phải có lý do và người duyệt.")
+    return found
+
+
 def scan_file_integrity(file_path: Path, base_ref: str | None = None) -> list[str]:
     """Kiểm tra độ toàn vẹn của một file test."""
     if not file_path.is_file():
@@ -147,6 +178,8 @@ def scan_file_integrity(file_path: Path, base_ref: str | None = None) -> list[st
     violations = _check_text_patterns(file_path, content)
     if file_path.suffix == ".py":
         violations.extend(f"{file_path} [EMPTY_TEST] {issue}" for issue in inspect_python_test_ast(content))
+    elif file_path.suffix == ".java":
+        violations.extend(f"{file_path} [EMPTY_TEST] {issue}" for issue in inspect_java_test_text(content))
     if base_ref:
         violations.extend(_check_test_dilution(file_path, content, base_ref))
     return violations
@@ -191,6 +224,8 @@ def main() -> None:
     all_violations: list[str] = []
     for f in files:
         all_violations.extend(scan_file_integrity(f, base_ref=args.changed_against))
+    if args.changed_against:
+        all_violations.extend(deleted_test_files(args.changed_against))
 
     if not all_violations:
         print(f"✅ [TEST INTEGRITY GATE] Đã quét {len(files)} file test: 100% toàn vẹn và thực chất.")

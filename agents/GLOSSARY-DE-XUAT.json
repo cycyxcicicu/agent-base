@@ -1,0 +1,241 @@
+{
+  "_comment": "Đề xuất bổ sung khối thuật ngữ quy chuẩn cho doc/architecture/GLOSSARY.json (Nhiệm vụ G15)",
+  "huong_dan_ghep": {
+    "muc_dich": "Bổ sung các thuật ngữ quy trình và kiểm thử đã chốt (Business flow, Happy path, Happy case, cấm Golden Thread tầng 1)",
+    "file_dich": "doc/architecture/GLOSSARY.json",
+    "cach_ghep": "Mở file doc/architecture/GLOSSARY.json, sao chép toàn bộ các object bên trong mảng 'terms' dưới đây và dán nối tiếp vào mảng 'terms' của file đích. Giữ nguyên các mục hiện có, không ghi đè.",
+    "ngoai_le_hop_le": "Khi trích dẫn lịch sử, tài liệu đối chiếu cũ hoặc trích dẫn nguyên văn, thêm comment 'glossary-ignore: <id> <lý do>' (ví dụ: '<!-- glossary-ignore: term-golden-thread trích dẫn lịch sử R5 -->' hoặc '// glossary-ignore: term-golden-thread tài liệu cũ') ở dòng vi phạm hoặc dòng ngay phía trước."
+  },
+  "version": "1.0.0",
+  "exclude": [
+    "**/archive/**",
+    "**/CHANGELOG.md",
+    "**/GLOSSARY.json",
+    "doc/references/**",
+    "doc/governance/standards/**"
+  ],
+  "terms": [
+    {
+      "id": "term-business-flow",
+      "preferred": "Business flow",
+      "forbidden": [
+        "Luồng nghiệp vụ",
+        "Business Process",
+        "Sơ đồ quy trình",
+        "User flow"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md",
+        "business/**/docs/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "Quy chuẩn công ty (thuat-ngu-chuan-cong-ty.md): Dùng thống nhất 'Business flow' cho toàn bộ luồng tiến trình nghiệp vụ hoàn chỉnh (bao gồm mọi điểm quyết định và đầy đủ các nhánh thành công lẫn lỗi/ngoại lệ)."
+    },
+    {
+      "id": "term-happy-path",
+      "preferred": "Happy path",
+      "forbidden": [
+        "Luồng chính",
+        "Main flow",
+        "Basic flow",
+        "Đường đi thuận lợi",
+        "Case dễ nhất"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md",
+        "business/**/docs/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "Quy chuẩn công ty (thuat-ngu-chuan-cong-ty.md): Dùng 'Happy path' cho một đường đi duy nhất thuận lợi nhất xuyên qua Business flow khi không gặp lỗi hay ngoại lệ. Cấm đồng nhất làm một với Happy case hoặc gọi là Luồng chính."
+    },
+    {
+      "id": "term-happy-case",
+      "preferred": "Happy case",
+      "forbidden": [
+        "Positive test case",
+        "Smoke test case",
+        "Ca kiểm thử luồng chính",
+        "Test case thành công"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md",
+        "business/**/docs/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "Quy chuẩn công ty (thuat-ngu-chuan-cong-ty.md): Dùng 'Happy case' cho kịch bản kiểm thử cụ thể hóa từ Happy path có thể thực thi và chạy lại độc lập (bắt buộc có đủ 4 thành phần: Tiền điều kiện, Dữ liệu, Các bước tuần tự, Kết quả mong đợi)."
+    },
+    {
+      "id": "term-golden-thread",
+      "preferred": "Business flow",
+      "forbidden": [
+        "Golden Thread"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md",
+        "business/**/docs/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "'Golden Thread' là khái niệm ngoại lai du nhập vào agent-base, không có trong 10 bộ tài liệu gốc của công ty. Khi dùng như tầng đầu của kịch bản kiểm thử (tầng 1) hoặc luồng xuyên suốt, bắt buộc quy đổi về 'Business flow' (hoặc 'End-to-End Happy Path'). Ngoại lệ hợp lệ: dùng comment `glossary-ignore: term-golden-thread <lý do>` cho trích dẫn lịch sử."
+    },
+    {
+      "id": "term-wbs-structure",
+      "preferred": "WBS 6 tầng",
+      "forbidden": [
+        "WBS 4 tầng",
+        "WBS 4 cấp",
+        "WBS 4-level"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "Quyết định ngày 28/11/2026 (quy-chuan-da-chot.md): Chuẩn WBS là 6 tầng (Russian Doll: Chương trình, Dự án, Tác vụ, Tiểu tác vụ, Gói công việc, Mức độ nỗ lực; tầng 7 mở rộng là CRUD). WBS 4 tầng của Wrike chỉ là tài liệu tham khảo cũ."
+    },
+    {
+      "id": "term-gate-0",
+      "preferred": "GATE 0",
+      "forbidden": [
+        "Cổng 0",
+        "Cổng phê duyệt yêu cầu",
+        "DoR của Sprint"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "Quy chuẩn công ty: Dùng 'GATE 0' cho cổng kiểm soát đầu vào bắt buộc trước mọi hoạt động trong Sprint (kiểm tra trạng thái Approved trong RTM.xlsx)."
+    },
+    {
+      "id": "term-gate-1",
+      "preferred": "GATE 1",
+      "forbidden": [
+        "Cổng 1",
+        "Duyệt WBS",
+        "Approval of breakdown CDD"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "Quy chuẩn công ty: Dùng 'GATE 1' cho cổng phê duyệt phân rã kỹ thuật và WBS trong file RTM.xlsx."
+    },
+    {
+      "id": "term-release-train",
+      "preferred": "Release Train",
+      "forbidden": [
+        "Đoàn tàu phát hành",
+        "Lịch release",
+        "Release Cycle"
+      ],
+      "include": [
+        "doc/**/*.md",
+        "agents/**/*.md",
+        ".ai-rules/**/*.md",
+        "tasks/**/*.md"
+      ],
+      "exclude": [
+        "**/archive/**",
+        "**/CHANGELOG.md",
+        "**/GLOSSARY.json",
+        "doc/references/**",
+        "doc/governance/standards/**",
+        "**/thuat-ngu-chuan-cong-ty.md",
+        "**/quy-chuan-da-chot.md"
+      ],
+      "case_sensitive": false,
+      "whole_word": true,
+      "reason": "Quy chuẩn công ty: Dùng 'Release Train' cho cơ chế điều phối phát hành liên tục theo nhịp điệu cố định (cadence-based)."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "KB-19",
+    "mo_ta_task": "thực hiện đi agy có mà ô hay",
+    "loai": "loi-thuong",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "hook_im_lang": true,
+    "ghi_chu": "Câu giao tiếp thật từng bị hook đẩy nhầm 3 nút bug."
+  },
+  {
+    "id": "KB-20",
+    "mo_ta_task": "làm tiếp đi bạn ơi xong rồi báo tôi nhé",
+    "loai": "loi-thuong",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "hook_im_lang": true,
+    "ghi_chu": "Lời nhắc giao tiếp thường ngày, không chứa tác vụ kỹ thuật."
+  },
+  {
+    "id": "KB-21",
+    "mo_ta_task": "ok cứ thế mà triển khai tiếp đi agy",
+    "loai": "loi-thuong",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "hook_im_lang": true,
+    "ghi_chu": "Lời đồng ý tiếp tục gọi tên agy, không phải yêu cầu đọc giao thức agy-delegation."
+  },
+  {
+    "id": "KB-22",
+    "mo_ta_task": "hôm nay trời mát quá pha ấm trà uống đã",
+    "loai": "viec-khac",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "hook_im_lang": true,
+    "ghi_chu": "Câu chuyện ngoài lề, router và hook đều phải im lặng."
+  },
+  {
+    "id": "KB-23",
+    "mo_ta_task": "kiểm tra lại chính tả và dấu câu trong đoạn văn này giúp tôi",
+    "loai": "loi-thuong",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "hook_im_lang": true,
+    "ghi_chu": "Yêu cầu soát chính tả thông thường, không kích hoạt skill dự án hay bug."
+  },
+  {
+    "id": "KB-24",
+    "mo_ta_task": "chưa xong đâu nhé chờ một chút rồi làm nốt việc này",
+    "loai": "loi-thuong",
+    "skill_ky_vong": "",
+    "nut_ky_vong": [],
+    "hook_im_lang": true,
+    "ghi_chu": "Câu trao đổi tiến độ thường ngày, không đẩy tri thức."
+  },
+  {
+    "id": "KB-25",
+    "mo_ta_task": "tối ưu câu sql chậm và lỗi jpa n+1 trên postgres",
+    "loai": "toi-uu-sql",
+    "skill_ky_vong": "jpa-patterns",
+    "nut_ky_vong": [
+      "Design:sql-postgresql-and-jpa-hibernate"
+    ],
+    "ghi_chu": "Tối ưu truy vấn JPA N+1 trên PostgreSQL."
+  },
+  {
+    "id": "KB-26",
+    "mo_ta_task": "tìm hàm tinhThueThuNhap trong accounting-service bằng ast",
+    "loai": "tra-cuu-ma-nguon",
+    "skill_ky_vong": "xerj",
+    "nut_ky_vong": [
+      "Skill:xerj"
+    ],
+    "ghi_chu": "Tra cứu hàm bằng AST phải ưu tiên xerj."
+  },
+  {
+    "id": "KB-27",
+    "mo_ta_task": "viết endpoint REST API tạo mới tờ khai thuế GTGT kèm validation và status code",
+    "loai": "viet-api",
+    "skill_ky_vong": "api-design",
+    "nut_ky_vong": [
+      "Skill:api-design"
+    ],
+    "ghi_chu": "Thiết kế endpoint REST API chuẩn."
+  },
+  {
+    "id": "KB-28",
+    "mo_ta_task": "viết unit test JUnit 5 và Mockito cho service quyết toán thuế trong Spring Boot",
+    "loai": "kiem-thu-tdd",
+    "skill_ky_vong": "springboot-tdd",
+    "nut_ky_vong": [
+      "Design:junit5-mockito-testcontainers-and-jest"
+    ],
+    "ghi_chu": "Unit test Spring Boot với JUnit 5 và Mockito."
+  },
+  {
+    "id": "KB-29",
+    "mo_ta_task": "vẽ sơ đồ lớp class diagram cho phân hệ quản lý hóa đơn điện tử",
+    "loai": "ve-so-do",
+    "skill_ky_vong": "ve-so-do-gdt",
+    "nut_ky_vong": [
+      "Skill:ve-so-do-gdt",
+      "Design:class"
+    ],
+    "ghi_chu": "Vẽ sơ đồ lớp cho dự án gdt."
+  },
+  {
+    "id": "KB-30",
+    "mo_ta_task": "tạo changeset Liquibase tạo index concurrent cho bảng but_toan_ke_toan",
+    "loai": "liquibase",
+    "skill_ky_vong": "liquibase-gdt",
+    "nut_ky_vong": [
+      "Skill:liquibase-gdt"
+    ],
+    "ghi_chu": "Tạo changeset Liquibase mới."
+  },
+  {
+    "id": "KB-31",
+    "mo_ta_task": "viết test case happy case xuất XML import TestLink cho chức năng lập phiếu thu",
+    "loai": "test-case-testlink",
+    "skill_ky_vong": "testlink-happycase-gdt",
+    "nut_ky_vong": [
+      "Skill:testlink-happycase-gdt"
+    ],
+    "ghi_chu": "Xuất XML import TestLink theo chuẩn happy case."
+  },
+  {
+    "id": "KB-32",
+    "mo_ta_task": "viết lại đoạn văn báo cáo tiến độ cho tự nhiên như người viết",
+    "loai": "viet-van",
+    "skill_ky_vong": "humanizer",
+    "nut_ky_vong": [
+      "Skill:humanizer"
+    ],
+    "ghi_chu": "Biên tập văn bản tự nhiên."
+  }
+]

@@ -122,6 +122,7 @@ Nguồn: dự án gdt-workspace, đã dùng thật. Còn nhắc Mantis, TestLink
 | Chuẩn thiết kế Happy Path, Happy Case & Test Plan Excel (SRS / FDD / UAT) từ mẫu thực chiến | `srs/chuan-form-happy-path-va-test-plan-excel.md` |
 | Chuyển đổi Markdown sang định dạng Office (Word, Excel) giữ nguyên độ nét | `srs/md-to-office-fidelity.md` |
 | Chuẩn viết tài liệu kỹ thuật: Google Style, Microsoft Guide và The Good Docs Project (Diátaxis) | `srs/technical-writing-and-doc-standards.md` |
+| Cập nhật tài liệu phân tích (SRS/UC) lên Google Docs bằng CLI gdocs (runbook thực chiến) | `srs/gdocs-publishing-runbook.md` |
 | Mẫu để viết (đặc tả, thiết kế kỹ thuật, Excel SRS_FDD, test report, TestLink) | thư mục `agents/templates/`, xem `agents/templates/README.md` |
 
 ## Sơ đồ (`diagrams/`)
@@ -188,6 +189,8 @@ Bắt đầu từ ba file đầu: chuẩn dự án đi trước, công cụ bổ
 | Hạ tầng đám mây | `cloud-recipes.md` |
 | Kiểm toán bảo mật, lệnh nguy hiểm | `cso-security-framework.md` |
 | Kiểm thử ứng dụng AI/LLM | `llm-redteam-taxonomy.md` |
+| Viết tài liệu kỹ thuật cho con người (Diátaxis, Grounding, `humanizer`, `Cite-or-Abstain`) | `quy-trinh/human-technical-writing.md` |
+| Vòng đời tri thức & tự học 2 tầng chống rác (Inbox → Project Memory → Core/PRP → Superseded) | `quy-trinh/knowledge-lifecycle-and-self-learning.md` |
 | Luật review theo ngôn ngữ hoặc loại file | `review-rules/` (`default.md` nếu không có file khớp) |
 
 ## Tham chiếu
