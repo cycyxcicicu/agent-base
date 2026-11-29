@@ -1,5 +1,7 @@
 {
   "_ghi_chu": "Đồng nghĩa Việt-Anh cho tra cứu. Khóa là cụm từ trong câu hỏi, giá trị là các từ thêm vào (trọng số thấp hơn). Sửa bằng tay được.",
+  "kiểm thử giao diện web": "playwright k6 e2e qa web",
+  "idempotent": "eip microservices saga outbox",
   "sửa bug": "bug repro systematic debugging archetype-bug defect lỗi mantis",
   "fix bug": "bug repro systematic debugging archetype-bug defect lỗi mantis",
   "sửa lỗi": "bug repro systematic debugging archetype-bug defect lỗi mantis",
@@ -117,10 +119,19 @@
   "gemini vẽ không được": "gemini vẽ sơ đồ không được công cụ vẽ chung ve-so-do-lop spec json không xem được ảnh kiểm bằng chữ tọa độ drawio cli",
   "vẽ sơ đồ json": "vẽ sơ đồ json trước draw.io spec ve-so-do 8 bước bắt buộc lưu đồ tuần tự erd sơ đồ lớp check-only mọi agent",
   "ve-so-do": "ve-so-do spec json vẽ sơ đồ json trước draw.io 8 bước bắt buộc lưu đồ tuần tự erd sơ đồ lớp check-only mọi agent",
-  "ve-so-do-lop":"ve-so-do-lop spec json sơ đồ lớp công cụ vẽ chung mọi agent kiểm bằng chữ drawio cli",
-  "cookbook mở rộng":"cookbook hướng dẫn mở rộng thêm cột thêm màn bảng nói thường nghĩa tên trong code danh sách kiểm",
+  "ve-so-do-lop": "ve-so-do-lop spec json sơ đồ lớp công cụ vẽ chung mọi agent kiểm bằng chữ drawio cli",
+  "cookbook mở rộng": "cookbook hướng dẫn mở rộng thêm cột thêm màn bảng nói thường nghĩa tên trong code danh sách kiểm",
   "safe-search": "xerj ast symbol prefix gdt agentbase text literal safe search chong grep",
   "xerj": "xerj ast symbol prefix gdt agentbase def search safe-search",
   "git bị chặn": "git rules claude settings deny security hook subcommandresults",
-  "chống grep": "xerj prefix safe-search security-hook hard shim"
+  "chống grep": "xerj prefix safe-search security-hook hard shim",
+  "rest api": "api design rest endpoint endpoints pagination status dto",
+  "thiết kế api": "api design rest endpoint",
+  "đặc tả yêu cầu": "srs writing standard workflow fdd specification",
+  "tài liệu đặc tả": "srs writing standard workflow fdd specification",
+  "soạn thảo": "writing standard workflow",
+  "định nghĩa class": "xerj ast symbol def definition search prefix gdt",
+  "tìm kiếm định nghĩa": "xerj ast symbol def definition search prefix gdt",
+  "tìm hàm": "xerj ast symbol def search prefix gdt",
+  "tra cứu mã nguồn": "xerj ast symbol def search prefix gdt"
 }

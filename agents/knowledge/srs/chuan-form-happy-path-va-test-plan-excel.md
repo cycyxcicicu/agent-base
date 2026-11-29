@@ -5,7 +5,9 @@
 
 ---
 
-## 1. Phân định 3 tầng kiểm thử: Golden Thread → Happy Path → Happy Case
+## 1. Phân định 3 tầng kiểm thử: Business flow → Happy Path → Happy Case
+
+> **Thuật ngữ chuẩn theo slide công ty** (`Design:cong-ty-kiem-thu-tdd-atdd`, chốt 28/11/2026): **Business flow** (mọi nhánh của luồng nghiệp vụ) → **Happy path** (một đường thuận lợi nhất) → **Happy case** (happy path viết thành kịch bản chạy được). Tên "Golden Thread" trong file này là cách gọi cũ của tầng Business flow xuyên suốt nhiều vai trò (HP-00); khi viết tài liệu mới dùng "Business flow". Happy path có thể thất bại khi chạy mà vẫn là Happy path. Nhiều happy case thì mỗi case phải phân biệt được bằng tiêu đề và dữ liệu.
 
 Hồ sơ kiểm thử thực chiến phân biệt rõ 3 cấp độ kiểm thử thuận lợi:
 
