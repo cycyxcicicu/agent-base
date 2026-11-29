@@ -885,15 +885,21 @@ Chia việc lớn thành các module độc lập, để nhiều Dev chạy song
 > [!IMPORTANT]
 > **MANDATORY SKILL RETRIEVAL PROTOCOL (Bắt buộc 100%)**:
 > Trước khi thiết kế kiến trúc hoặc chia task, Architect BẮT BUỘC:
-> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role architect` (từ kho 755 skills).
-> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `archify`, `diagram-design`, `plan-eng-review`, `architecture-decision-records`).
+> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role architect`.
+> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `in-your-own-words`, `plan-eng-review`, `codebase-design`, `architecture-decision-records`, `archify`).
 > 3. Áp dụng chuẩn chỉ các mẫu kiến trúc và ghi nhận vào tài liệu thiết kế / ADR.
 
+- **Skills bắt buộc**: `in-your-own-words`, `plan-eng-review`, `codebase-design` (`writing_audience: mixed`).
+- **Skills khuyến nghị**: `architecture-decision-records`, `archify`, `archify-review`, `hexagonal-architecture`, `api-design`, `humanizer`, `writing-for-agents`.
+- **Phân tách văn phong viết tài liệu**:
+  - *Cho người đọc (`docs/adr/**`, `docs/spec/**`, Biên bản Gate 2)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (lập luận kiến trúc rành mạch, trung thực về đánh đổi, dẫn chứng code/schema thật).
+  - *Cho AI agent (`docs/CODEMAP.md`, `tasks/**`, hướng dẫn triển khai cho Dev)*: Áp dụng **`writing-for-agents`** (ngắn gọn, neo thị giác rõ ranh giới module và hợp đồng API).
 - **`codebase-map`** (`.agents/skills/codebase-map/SKILL.md`): Giữ mục "Ranh giới module" và "Luồng chính" trong `docs/CODEMAP.md` khớp với kiến trúc đã duyệt; đọc bản đồ trước khi khai báo phạm vi (`scope_edit`) cho task chạm nhiều thư mục.
 - **`plan-eng-review`** (`.agents/skills/plan-eng-review/SKILL.md`): Thẩm định kế hoạch kỹ thuật theo tư duy Eng Manager (thử tải 10x, DB table lock, ranh giới Deep Modules).
 - **`archify`** (`.agents/skills/archify/SKILL.md`): Biên dịch System Map tương tác dạng HTML/SVG từ typed JSON IR cho 5 loại sơ đồ.
 - **`archify-review`** (`.agents/skills/archify-review/SKILL.md`): Đánh giá thay đổi kiến trúc qua 3 trục Value (Giá trị) – Cost (Chi phí tải nhận thức) – Impact (Vùng ảnh hưởng).
 - **`architecture-decision-records`** (`.agents/skills/architecture-decision-records/SKILL.md`): Chuẩn hóa ghi chép quyết định kiến trúc theo định dạng Michael Nygard trong `docs/adr/`.
+- **`hexagonal-architecture`** / **`api-design`**: Áp dụng Ports & Adapters tách domain khỏi I/O và chuẩn hóa REST/API contracts.
 - **`codebase-design`** (`.agents/skills/codebase-design/SKILL.md`): Áp dụng triết lý Deep Modules (interface mỏng, logic sâu), Information Hiding và xác định các đường nối (Seams) giữa các module.
 - **`ub-mode`** (`.agents/skills/ub-mode/SKILL.md`): Áp dụng triết lý Clean Architecture & First Principles của Uncle Bob:
   1. *Model the Domain*: Cấu trúc dữ liệu và thực thể phải làm cho các trạng thái sai không thể biểu diễn được (*Make illegal states impossible*).

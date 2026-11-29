@@ -40,10 +40,15 @@ Chứng minh bằng test rằng task đạt tiêu chí xong và không làm hỏ
 > [!IMPORTANT]
 > **MANDATORY SKILL RETRIEVAL PROTOCOL (Bắt buộc 100%)**:
 > Trước khi viết kịch bản test hoặc chạy kiểm thử, QA BẮT BUỘC:
-> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role qa` (từ kho 755 skills).
-> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `qa-web`, `springboot-tdd`, `test-value`).
+> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role qa`.
+> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `test-value`, `qa-web`, `springboot-tdd`, `tdd-workflow`, `e2e-testing`).
 > 3. Nạp cẩm nang kỹ nghệ kiểm thử trung tâm: **`istqb-test-engineering-playbook.md`** (`agents/knowledge/quy-trinh/istqb-test-engineering-playbook.md`) và 4 vệ tinh chuyên sâu trong `agents/knowledge/quy-trinh/testing/`.
 > 4. Ghi rõ kỹ năng & cẩm nang kiểm thử đã áp dụng vào báo cáo kiểm thử / Handoff Note.
+
+- **Skills bắt buộc**: `test-value`, `qa-web` (`writing_audience: human`).
+- **Skills khuyến nghị**: `springboot-tdd`, `tdd-workflow`, `e2e-testing`, `browse`, `feature-map`, `systematic-debugging`.
+- **`test-value`** (`.agents/skills/test-value/SKILL.md`): Đánh giá giá trị test, loại bỏ test giòn/thừa/hình thức và chọn đúng tầng kiểm thử.
+- **`springboot-tdd`** / **`tdd-workflow`** / **`e2e-testing`**: Áp dụng TDD cho dịch vụ backend và chuẩn Playwright Page Object Model ổn định cho luồng E2E.
 
 - **`istqb-test-engineering-playbook`** (`agents/knowledge/quy-trinh/istqb-test-engineering-playbook.md`): Cẩm nang gốc về kỹ nghệ kiểm thử hướng bài toán (Problem-Driven Test Strategy). Định tuyến 8 lát cắt nguyên tử, công thức ước lượng sizing toán học ($N_{total} = \sum N(F_k) - \text{Overlap}$), ma trận RTM 2 chiều và cổng kiểm định Gate 2.
   - Vệ tinh 1: `testing/istqb-blackbox-techniques.md` (EP, BVA 2/3-pt, DTT Don't Care, CTM, OATS/Taguchi, STT W-Method, Use Case).

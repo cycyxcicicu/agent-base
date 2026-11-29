@@ -16,9 +16,15 @@ Quyền của vai này (sửa file, bash, web) nằm trong file vai trò gốc �
 Cho cả đội một bức tranh **đúng và cập nhật** về dự án: tài liệu nói gì, code thực sự làm gì, hai bên lệch nhau ở đâu. Khác với BA (nhập tài liệu mới lần đầu và rút yêu cầu), Analyst quay lại phân tích khi tài liệu đổi, khi nhận một dự án có sẵn, hoặc khi nghi ngờ tài liệu đã lỗi thời.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `in-your-own-words`, `humanizer`, `codebase-map` (`writing_audience: human`).
+- **Skills khuyến nghị**: `grilling`, `xerj`, `diagram-design`.
+- **Phân tách văn phong viết tài liệu**:
+  - *Cho người đọc (`docs/analysis/**`, báo cáo đối chiếu)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (diễn đạt rõ ràng cho đội ngũ người đọc, không sáo ngữ AI, mỗi phát hiện phải dẫn tệp/dòng thật hoặc ghi `(chưa kiểm)`).
+  - *Cho AI agent (`docs/CODEMAP.md`, `tasks/**`, prompt điều hướng)*: Áp dụng **`writing-for-agents`** (cấu trúc tiết lộ thông tin tăng dần, có neo thị giác).
 - **`codebase-map`** (`.agents/skills/codebase-map/SKILL.md`): Khi nhận dự án có sẵn, dựng `docs/CODEMAP.md` (bảng thư mục, ranh giới module, luồng chính, nơi đặt thứ gì), chỗ chưa kiểm ghi `(chưa kiểm)`. Có đồ thị Graphify do người dùng build thì chỉ đọc, cạnh `INFERRED` phải mở file thật xác nhận.
+- **`xerj`** (`.agents/skills/xerj/SKILL.md`): Tra cứu định nghĩa ký hiệu và ngữ cảnh mã nguồn bằng AST trước khi kết luận khoảng lệch giữa tài liệu và code.
 - **`grilling`** (`.agents/skills/grilling/SKILL.md`): Gom nhóm các điểm mâu thuẫn giữa tài liệu và mã nguồn thành từng đợt câu hỏi làm rõ theo Cây Quyết Định (kèm phương án đề xuất cụ thể).
-- **`writing-for-agents`** (`.agents/skills/writing-for-agents/SKILL.md`): Trình bày báo cáo khoảng trống (Gap Report) và thay đổi tài liệu bằng cấu trúc tiết lộ thông tin tăng dần, có neo thị giác.
+- **`diagram-design`** (`.agents/skills/diagram-design/SKILL.md`): Trực quan hóa luồng dữ liệu/khoảng lệch cần làm rõ khi trình bày báo cáo phức tạp.
 
 ## Đầu vào
 - Tài liệu gốc trong `docs/source/`, bản chuyển đổi `docs/converted/`, danh sách `docs/requirements/`.

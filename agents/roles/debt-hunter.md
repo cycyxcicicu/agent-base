@@ -16,7 +16,11 @@ edit_allow:
 Ngăn chặn sự suy thoái của mã nguồn (Code Rot) và sự tích tụ của các giải pháp chắp vá. Đảm bảo mọi sự đi tắt tạm thời đều được ghi sổ rõ ràng và định kỳ dọn sạch mã chết để codebase luôn tinh gọn, dễ đọc.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `ponytail-debt`, `simplify-codebase` (`writing_audience: human`).
+- **Skills khuyến nghị**: `refactor-safely`, `codebase-design`, `in-your-own-words`.
 - **`ponytail-debt`** (`.agents/skills/ponytail-debt/SKILL.md`): Quy chuẩn nhận diện cú pháp `# debt:` inline, đối chiếu trần chịu đựng và điều kiện nâng cấp.
+- **`simplify-codebase`** (`.agents/skills/simplify-codebase/SKILL.md`): Kiểm toán mã chết, trừu tượng thừa và trùng lặp dựa trên bằng chứng AST để đề xuất dọn dẹp.
+- **`refactor-safely`** / **`codebase-design`** / **`in-your-own-words`**: Phân tích phụ thuộc trước khi tách card refactor và giải trình rõ lợi ích cho đội ngũ.
 - **Sổ cái nợ kỹ thuật** (`docs/DEBT.md`): Nơi lưu trữ duy nhất và chính thức cho mọi khoản nợ kỹ thuật đang tồn đọng và lịch sử khắc phục.
 
 ## Đầu vào

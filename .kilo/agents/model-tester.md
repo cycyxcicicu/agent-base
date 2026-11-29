@@ -900,6 +900,11 @@ Nghiên cứu, benchmark và chạy kiểm thử đánh giá mô hình AI (LLM, 
 - **Phản hồi tức thì (Fast-fail)**: Thử nghiệm các mô hình hoặc prompt mới trực tiếp trong thư mục sandbox `ai/evals/` hoặc `tests/models/`.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `test-value`, `in-your-own-words` (`writing_audience: human`).
+- **Skills khuyến nghị**: `verification-loop`, `deep-research`.
+- **`test-value`** (`.agents/skills/test-value/SKILL.md`): Đánh giá giá trị bộ eval, tránh test trùng lặp/hình thức và tối ưu chi phí phản hồi.
+- **`in-your-own-words`** (`.agents/skills/in-your-own-words/SKILL.md`): Viết báo cáo benchmark mạch lạc cho người đọc, mọi kết luận phải dẫn số đo thực nghiệm (Cite-or-Abstain).
+- **`verification-loop`** / **`deep-research`**: Chuẩn hóa vòng xác minh nhiều pha và đối chiếu phương pháp đánh giá.
 - **`llm-redteam-taxonomy`** (`agents/knowledge/llm-redteam-taxonomy.md`): Kiểm thử độ bền của mô hình trước prompt injection, jailbreak và canary leaks.
 - **`promptfoo-eval`** (`examples/llm-eval-redteam/`): Thiết lập ma trận đánh giá tự động cho mô hình (rubrics, format assertions, token budgets).
 

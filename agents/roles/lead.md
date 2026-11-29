@@ -104,8 +104,13 @@ edit_deny:
 Biến yêu cầu của người dùng thành công việc rõ ràng, đúng cỡ, đúng người, và giữ trạng thái của cả đội luôn chính xác.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `in-your-own-words`, `wayfinder` (`writing_audience: mixed`).
+- **Skills khuyến nghị**: `swarm-orchestration`, `retro`, `skilltester`.
+- **`in-your-own-words`** (`.agents/skills/in-your-own-words/SKILL.md`): Tóm tắt quyết định, bảng `BOARD.md` và báo cáo cho người dùng bằng tiếng Việt tự nhiên, không bịa số liệu (Cite-or-Abstain).
+- **`wayfinder`** (`.agents/skills/wayfinder/SKILL.md`): Định hướng lộ trình điều phối, tách làn Fast-Path vs Full-Workflow và kiểm tra điều kiện tiên quyết trước khi mở subagent.
 - **`swarm-orchestration`** (`.agents/skills/swarm-orchestration/SKILL.md`): Điều phối đàn đa Agent phân tầng (Hierarchical Swarm: Queen $\rightarrow$ Specialist $\rightarrow$ Worker), cách ly ngữ cảnh sạch và giao thức Handoff.
-- **`i-have-adhd`** (`.agents/skills/i-have-adhd/SKILL.md`): Định hình giao tiếp: hành động lên đầu, số hóa nhiệm vụ, triệt tiêu văn hoa rườm rà.
+- **`retro`** (`.agents/skills/retro/SKILL.md`): Tổng kết sau đợt task, rút kinh nghiệm quy trình và ghi nhận điểm nghẽn để cải tiến.
+- **`skilltester`** (`.agents/skills/skilltester/SKILL.md`): Thẩm định chất lượng và benchmark skill bên thứ ba trước khi đưa vào dự án.
 - **`careful`** (`.agents/skills/careful/SKILL.md`): Rào chắn an toàn, cảnh báo và dừng lại trước các thao tác shell hủy hoại dữ liệu.
 - **`subagent-driven-development`** (`.agents/skills/subagent-driven-development/SKILL.md`): Điều phối subagents độc lập, phân bổ ngữ cảnh sạch (clean context), kiểm soát tiến độ và phán quyết tranh chấp (Rulings).
 - **`to-tickets`** (`.agents/skills/to-tickets/SKILL.md`): Phân rã đặc tả kỹ thuật thành các task card nguyên tử trong `tasks/T-<number>.md`.

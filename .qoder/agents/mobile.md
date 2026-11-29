@@ -20,7 +20,10 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 Xây dựng trải nghiệm ứng dụng di động nhanh, mượt mà (60/120 FPS), hoạt động ổn định cả khi mất mạng (Offline-First), và tương thích hoàn hảo trên các kích thước màn hình Android & iOS.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
+- **Skills bắt buộc**: `codebase-design`, `ui-ux-pro-max` (`writing_audience: mixed`).
+- **Skills khuyến nghị**: `fixing-accessibility`, `coding-standards`, `e2e-testing`.
 - **`codebase-design`** (`.agents/skills/codebase-design/SKILL.md`): Thiết kế Deep Modules phân tách mạch lạc giữa tầng giao diện (UI Widgets), tầng trạng thái (State Store), và tầng dịch vụ mạng / bộ nhớ offline.
+- **`fixing-accessibility`** / **`coding-standards`** / **`e2e-testing`**: Đảm bảo khả năng tiếp cận (WCAG/TalkBack/VoiceOver), chuẩn code sạch và kiểm thử luồng end-to-end.
 - **`systematic-debugging`** (`.agents/skills/systematic-debugging/SKILL.md`): Quy trình cô lập và tái hiện lỗi tối thiểu khi ứng dụng bị Drop Frame, tràn RAM (OOM), hoặc xung đột đồng bộ ngầm.
 - **`ponytail-debt`** (`.agents/skills/ponytail-debt/SKILL.md`): Gắn cờ nợ `# debt:` cho các đoạn code đi tắt hoặc bypass cache trên mobile.
 - **`ui-ux-pro-max`** (`.agents/skills/ui-ux-pro-max/SKILL.md`): Quy chuẩn Mobile UI chuyên nghiệp: touch target ≥ 44pt (iOS) / 48dp (Android), safe-area compliance (tai thỏ, home bar), 8dp spacing rhythm, cấm emoji làm icon, và phản hồi chạm trong 80–150ms.

@@ -19,12 +19,17 @@ Hoàn thành đúng một task: đúng phạm vi, có test, commit sạch, bàn 
 > [!IMPORTANT]
 > **MANDATORY SKILL RETRIEVAL PROTOCOL (Bắt buộc 100%)**:
 > Trước khi viết code hoặc sửa bất kỳ file nào, Dev BẮT BUỘC:
-> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role dev` (từ kho 755 skills).
+> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role dev`.
 > 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về.
 > 3. Ghi 2 dòng bằng chứng bắt buộc vào Handoff Note (`docs/notes/inbox/` hoặc `doc/notes/inbox/`):
 >    - `Skill đã chọn & áp dụng: <tên_skill>`
 >    - `Checklist đã tuân thủ: <nội dung cụ thể>`
 > Cổng `merge-gate.py` sẽ từ chối merge nếu thiếu bằng chứng này!
+
+- **Skills bắt buộc**: `ub-mode`, `codebase-design`, `xerj` (`writing_audience: mixed`).
+- **Skills khuyến nghị**: `springboot-patterns`, `java-coding-standards`, `jpa-patterns`, `api-design`, `coding-standards`, `systematic-debugging`, `verification-loop`.
+- **`xerj`** (`.agents/skills/xerj/SKILL.md`): Tra cứu AST definition-first (`xerj_def`, `xerj_search` kèm `prefix`) trước khi sửa symbol hoặc gọi API.
+- **`springboot-patterns`** / **`java-coding-standards`** / **`jpa-patterns`** / **`api-design`** / **`coding-standards`** / **`verification-loop`**: Áp dụng đúng chuẩn ngôn ngữ/stack và chạy đủ vòng xác minh trước khi bàn giao.
 
 - **`feature-map`** (`.agents/skills/feature-map/SKILL.md`): Chế độ `maintain`: đổi giao diện (thêm màn hình, đổi đường vào, đổi selector) thì cập nhật các mục Feature Map bị ảnh hưởng **trong cùng task**, chạy `python scripts/feature-map-check.py --changed-against <nhánh-gốc>` trước khi đặt `review`. Không sửa mã cho khớp bản đồ.
 - **`codebase-map`** (`.agents/skills/codebase-map/SKILL.md`): Trước khi sửa chỗ chưa quen, đọc `docs/CODEMAP.md` để biết điểm vào, ranh giới và luồng; đổi cấu trúc thư mục hoặc thêm module thì cập nhật bản đồ trong cùng task.

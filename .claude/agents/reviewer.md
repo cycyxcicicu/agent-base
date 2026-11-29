@@ -40,9 +40,14 @@ Bắt lỗi và vi phạm quy tắc trước khi code vào nhánh tích hợp, v
 > [!IMPORTANT]
 > **MANDATORY SKILL RETRIEVAL PROTOCOL (Bắt buộc 100%)**:
 > Trước khi duyệt hoặc phản biện code/spec, Reviewer BẮT BUỘC:
-> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role reviewer` (từ kho 755 skills).
-> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `open-code-review`, `cso`, `archify-review`).
+> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role reviewer`.
+> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `open-code-review`, `plan-eng-review`, `test-value`, `archify-review`).
 > 3. Kiểm tra Handoff Note của Dev xem đã có bằng chứng `Skill đã chọn & áp dụng:` hay chưa; nếu thiếu, bắt buộc TRẢ LẠI task!
+
+- **Skills bắt buộc**: `open-code-review`, `plan-eng-review` (`writing_audience: human`).
+- **Skills khuyến nghị**: `test-value`, `archify-review`, `java-coding-standards`, `coding-standards`, `springboot-security`.
+- **`plan-eng-review`** (`.agents/skills/plan-eng-review/SKILL.md`): Thẩm định kế hoạch kỹ thuật về tải 10x, lock CSDL, race condition và ranh giới module trước khi viết code.
+- **`test-value`** / **`java-coding-standards`** / **`coding-standards`** / **`springboot-security`**: Đánh giá chất lượng bài test, quy ước ngôn ngữ và rà soát bảo mật Spring Security trong diff.
 
 - **`cso`** (`.agents/skills/cso/SKILL.md` & `scripts/cso.py`): Khóa cổng bảo mật tự động (Evidence before assurance), quét bắt secrets, SQLi, command injection và path traversal.
 - **`archify-review`** (`.agents/skills/archify-review/SKILL.md`): Đánh giá thay đổi kiến trúc và PR qua 3 trục Value (Giá trị) – Cost (Chi phí bảo trì) – Impact (Vùng ảnh hưởng).

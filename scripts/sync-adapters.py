@@ -967,14 +967,20 @@ def _build_claude_settings(root: Path, include_powershell: bool = False) -> dict
     }
 
 
-def _build_antigravity_orchestration_rule(role_metas: list[dict]) -> str:
+def _build_antigravity_orchestration_rule(role_metas: list[dict], root: Path | None = None) -> str:
     """Sinh 1 file điều phối gọn cho Antigravity (.agents/rules/01-orchestration.md) thay vì 21 file trộn context."""
+    policy_path = (root / 'agents' / 'quyen-theo-vai.json') if root else ROLE_POLICY_PATH
+    try:
+        roles_cfg = json.loads(policy_path.read_text(encoding='utf-8')).get('roles', {})
+    except (OSError, ValueError):
+        roles_cfg = {}
     rows = []
     for meta in role_metas:
         name = meta['name']
         write_flag = "true" if get_list(meta, 'edit_allow') else "false"
         allow_str = ", ".join(get_list(meta, 'edit_allow')) or "read-only"
-        rows.append(f"| `{name}` | `{write_flag}` | `{allow_str}` | {meta.get('description', '')} |")
+        req_skills = ", ".join(roles_cfg.get(name, {}).get('skills_bat_buoc', [])) or "-"
+        rows.append(f"| `{name}` | `{write_flag}` | `{allow_str}` | `{req_skills}` | {meta.get('description', '')} |")
     table = "\n".join(rows)
     return (
         "---\ntrigger: model_decision\n"
@@ -984,8 +990,8 @@ def _build_antigravity_orchestration_rule(role_metas: list[dict]) -> str:
         "- Phiên chính mặc định đóng vai **`lead`** (chỉ điều phối, sửa `tasks/**`, `docs/notes/inbox/**`, `docs/risk/**`, `quick-log.md`).\n"
         "- Không tự làm thay việc chuyên môn: dùng `define_subagent` (`EnableWriteTools=true/false`) + `invoke_subagent` (`Workspace=\"share\"` khi sửa song song), trỏ tới `agents/roles/<vai>.md`.\n"
         "- Chạy `python3 scripts/dieu-phoi.py -t \"<mô tả>\"` để nhận blueprint phân vai + gói tri thức; dùng `python3 scripts/hoi-vai.py` khi cần hỏi liên vai.\n\n"
-        "| Vai trò | EnableWriteTools | Phạm vi sửa (`edit_allow`) | Mô tả |\n"
-        "|---|---|---|---|\n"
+        "| Vai trò | EnableWriteTools | Phạm vi sửa (`edit_allow`) | Skills bắt buộc | Mô tả |\n"
+        "|---|---|---|---|---|\n"
         f"{table}\n"
     )
 
@@ -1033,7 +1039,7 @@ def _process_role_outputs(root: Path, outputs: dict) -> int:
         if meta['mode'] != 'primary':
             outputs[f".claude/agents/{meta['name']}.md"] = build_claude(meta, body, src_rel)
             outputs[f".codex/agents/{meta['name']}.toml"] = build_codex(meta, body, src_rel)
-    outputs['.agents/rules/01-orchestration.md'] = _build_antigravity_orchestration_rule(role_metas)
+    outputs['.agents/rules/01-orchestration.md'] = _build_antigravity_orchestration_rule(role_metas, root)
     return check_role_policy_parity(root, role_metas)
 
 

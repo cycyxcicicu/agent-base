@@ -46,6 +46,30 @@
           "type": "array",
           "items": { "type": "string" },
           "description": "Mẫu đường dẫn bí mật cấm đọc/ghi"
+        },
+        "downstream_edit_deny": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Mẫu đường dẫn mặc định cấm sửa ở repo downstream"
+        },
+        "trunk_paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Đường dẫn lõi (Trunk) yêu cầu Deep Inspection khi sửa"
+        },
+        "file_knowledge_map": {
+          "type": "array",
+          "description": "Ánh xạ glob file sang gói tri thức và skill bắt buộc",
+          "items": {
+            "type": "object",
+            "required": ["globs", "knowledge_ids", "skills"],
+            "additionalProperties": false,
+            "properties": {
+              "globs": { "type": "array", "items": { "type": "string" } },
+              "knowledge_ids": { "type": "array", "items": { "type": "string" } },
+              "skills": { "type": "array", "items": { "type": "string" } }
+            }
+          }
         }
       }
     },
@@ -101,6 +125,36 @@
           "web": {
             "type": "string",
             "enum": ["allow", "ask", "deny"]
+          },
+          "downstream_edit_deny": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Mẫu đường dẫn bổ sung cấm sửa khi áp dụng ở dự án downstream"
+          },
+          "vung_doc": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Các vùng tri thức được phép đọc"
+          },
+          "co_the_hoi": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách vai trò có thể hỏi khi gặp chặn hoặc cần tư vấn"
+          },
+          "skills_bat_buoc": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách skill bắt buộc vai trò phải nắm/áp dụng"
+          },
+          "skills_khuyen_nghi": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Danh sách skill khuyến nghị theo ngữ cảnh"
+          },
+          "writing_audience": {
+            "type": "string",
+            "enum": ["human", "agent", "mixed"],
+            "description": "Đối tượng đọc chính của tài liệu do vai trò tạo ra"
           }
         }
       }

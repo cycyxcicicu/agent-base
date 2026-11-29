@@ -884,14 +884,20 @@ Phân tích sâu sắc tài liệu nghiệp vụ, chuyển hóa thông tin thô 
 > [!IMPORTANT]
 > **MANDATORY SKILL RETRIEVAL PROTOCOL (Bắt buộc 100%)**:
 > Trước khi bóc tách yêu cầu hoặc viết spec, BA BẮT BUỘC:
-> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role ba` (từ kho 755 skills).
-> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `domain-modeling`, `to-spec`, `archify`, `diagram-design`).
+> 1. Tra cứu kỹ năng: `python scripts/knowledge.py query-skill -q "<chủ đề>" --role ba`.
+> 2. Đọc file `SKILL.md` tương ứng từ đường dẫn trả về (đặc biệt: `in-your-own-words`, `humanizer`, `domain-modeling`, `to-spec`, `archify`, `diagram-design`).
 > 3. Áp dụng chuẩn mẫu đặc tả và mô hình hóa luồng nghiệp vụ.
 
+- **Skills bắt buộc**: `in-your-own-words`, `humanizer`, `domain-modeling` (`writing_audience: human`).
+- **Skills khuyến nghị**: `grilling`, `to-spec`, `to-tickets`, `diagram-design`, `archify`.
+- **Phân tách văn phong viết tài liệu**:
+  - *Cho người đọc (`docs/requirements/**`, hồ sơ UC, mô tả nghiệp vụ)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (viết rõ bằng ngôn ngữ nghiệp vụ tự nhiên, không sao chép nguyên văn máy móc hoặc lạm dụng mẫu câu AI, mọi quy tắc R-xxx/BR-xxx phải dẫn nguồn).
+  - *Cho AI agent (`tasks/**`, bảng tra cứu kỹ thuật nội bộ)*: Áp dụng **`writing-for-agents`** (cô đọng, cấu trúc theo lát cắt tăng dần).
 - **`archify`** (`.agents/skills/archify/SKILL.md`): Chuẩn hóa và biên dịch sơ đồ quy trình nghiệp vụ (Workflow Diagram), trình tự tương tác (Sequence Diagram) sang HTML/SVG tương tác. Lưu trữ toàn bộ file `.json` nguồn và file `.html` kết xuất tại `docs/diagrams/`, đồng thời gắn liên kết vào `docs/diagrams/index.html`.
 - **`domain-modeling`** (`.agents/skills/domain-modeling/SKILL.md`): Phân tích khái niệm nghiệp vụ, định nghĩa thực thể, quan hệ và xây dựng từ điển nghiệp vụ chuẩn (Domain Glossary / Data Dictionary) tại `docs/requirements/glossary.md`.
 - **`diagram-design`** (`.agents/skills/diagram-design/SKILL.md`): Mô hình hóa trực quan luồng nghiệp vụ (Business Process Flow), sơ đồ chuyển trạng thái (State Diagram) bằng SVG vector thuần.
 - **`grilling`** (`.agents/skills/grilling/SKILL.md`): Kỹ thuật phỏng vấn đào sâu ranh giới, gom các điểm mâu thuẫn, thiếu sót hoặc lỗ hổng logic trong tài liệu thành từng đợt câu hỏi kèm phương án lựa chọn cụ thể (`➡️ Đề xuất: ...`).
+- **`to-spec`** / **`to-tickets`**: Chuyển hóa yêu cầu đã duyệt thành đặc tả cấu trúc và ticket nghiệp vụ đo kiểm được.
 - **`challenger`** (`agents/protocols/challenger.md`): Giao thức phản biện đề bài, bóc tách XY Problem, thách thức các giả định nghiệp vụ ngầm và xuất trình ma trận 3 phương án đối trọng.
 
 ## Đầu vào

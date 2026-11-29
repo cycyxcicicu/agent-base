@@ -136,6 +136,45 @@
       "terraform destroy*",
       "kubectl apply*",
       "kubectl delete*"
+    ],
+    "trunk_paths": [
+      "AGENTS.md",
+      "agents/**",
+      "scripts/**",
+      "agent_core/**",
+      ".agents/**",
+      ".githooks/**",
+      "**/migrations/**",
+      "**/auth/**",
+      "**/security/**",
+      "**/core/**"
+    ],
+    "file_knowledge_map": [
+      {
+        "globs": ["**/migrations/**", "**/*.sql"],
+        "knowledge_ids": ["zero-downtime-migrations", "chuan-sql-va-loi"],
+        "skills": ["database-migrations", "postgres-patterns"]
+      },
+      {
+        "globs": ["**/*.java"],
+        "knowledge_ids": ["chuan-code-va-review"],
+        "skills": ["springboot-patterns"]
+      },
+      {
+        "globs": ["**/*.tsx", "**/*.jsx"],
+        "knowledge_ids": ["frontend-patterns"],
+        "skills": ["ui-ux-pro-max"]
+      },
+      {
+        "globs": ["**/*.spec.json", "**/*.drawio"],
+        "knowledge_ids": ["quy-trinh-ve-so-do-bang-json", "quy-uoc-draw-io-va-archify"],
+        "skills": ["archify", "diagram-design"]
+      },
+      {
+        "globs": ["README.md", "docs/spec/**", "docs/requirements/**", "docs/product/**"],
+        "knowledge_ids": ["human-technical-writing"],
+        "skills": ["in-your-own-words", "humanizer"]
+      }
     ]
   },
   "roles": {
@@ -201,7 +240,22 @@
         "devops",
         "researcher",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "ub-mode",
+        "codebase-design",
+        "xerj"
+      ],
+      "skills_khuyen_nghi": [
+        "springboot-patterns",
+        "java-coding-standards",
+        "jpa-patterns",
+        "api-design",
+        "coding-standards",
+        "systematic-debugging",
+        "verification-loop"
+      ],
+      "writing_audience": "mixed"
     },
     "reviewer": {
       "description": "Đọc diff, kiểm tra checklist, duyệt hoặc trả lại Dev. Chỉ ghi tasks/** và docs/notes/inbox/**.",
@@ -267,7 +321,19 @@
         "qa",
         "ba",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "open-code-review",
+        "plan-eng-review"
+      ],
+      "skills_khuyen_nghi": [
+        "test-value",
+        "archify-review",
+        "java-coding-standards",
+        "coding-standards",
+        "springboot-security"
+      ],
+      "writing_audience": "human"
     },
     "qa": {
       "description": "Viết và chạy test, xác nhận tiêu chí xong. Không sửa src/ hoặc agent_core/.",
@@ -339,7 +405,20 @@
         "dba",
         "security",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "test-value",
+        "qa-web"
+      ],
+      "skills_khuyen_nghi": [
+        "springboot-tdd",
+        "tdd-workflow",
+        "e2e-testing",
+        "browse",
+        "feature-map",
+        "systematic-debugging"
+      ],
+      "writing_audience": "human"
     },
     "ba": {
       "description": "Phân tích tài liệu nghiệp vụ, viết R-xxx/BR-xxx, sơ đồ. Không sửa docs/source/ hay code.",
@@ -393,7 +472,20 @@
         "designer",
         "qa",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "in-your-own-words",
+        "humanizer",
+        "domain-modeling"
+      ],
+      "skills_khuyen_nghi": [
+        "grilling",
+        "to-spec",
+        "to-tickets",
+        "diagram-design",
+        "archify"
+      ],
+      "writing_audience": "human"
     },
     "dba": {
       "description": "Thiết kế bảng, viết migration, tối ưu truy vấn. Không sửa src/ ngoài migration.",
@@ -455,7 +547,19 @@
         "sre",
         "data-eng",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "postgres-patterns",
+        "database-migrations"
+      ],
+      "skills_khuyen_nghi": [
+        "jpa-patterns",
+        "mysql-patterns",
+        "mybatis-patterns",
+        "redis-patterns",
+        "architecture-decision-records"
+      ],
+      "writing_audience": "mixed"
     },
     "runner": {
       "description": "Terminal Runner. Chỉ chạy build, test, lint, kiểm tra và báo kết quả nguyên văn. Không sửa file.",
@@ -549,7 +653,15 @@
         "qa",
         "dev",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "verification-loop"
+      ],
+      "skills_khuyen_nghi": [
+        "springboot-verification",
+        "careful"
+      ],
+      "writing_audience": "agent"
     },
     "lead": {
       "description": "Lead điều phối dự án. Nhận yêu cầu, phân cỡ việc, tách task card, điều phối luồng làm việc. Không sửa code.",
@@ -652,7 +764,17 @@
         "debt-hunter",
         "model-tester",
         "runner"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "in-your-own-words",
+        "wayfinder"
+      ],
+      "skills_khuyen_nghi": [
+        "swarm-orchestration",
+        "retro",
+        "skilltester"
+      ],
+      "writing_audience": "mixed"
     },
     "ai-eng": {
       "description": "AI & LLM Engineer. Thiết kế prompt, xây dựng pipeline RAG, tối ưu chi phí token và kiểm thử Prompt Injection.",
@@ -704,7 +826,17 @@
         "architect",
         "dev",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "writing-for-agents",
+        "in-your-own-words"
+      ],
+      "skills_khuyen_nghi": [
+        "xerj-hub",
+        "deep-research",
+        "verification-loop"
+      ],
+      "writing_audience": "mixed"
     },
     "analyst": {
       "description": "Project Analyst. Đối chiếu tài liệu với hiện trạng mã nguồn, phát hiện khoảng lệch (gap), mâu thuẫn. Không sửa code hay tài liệu gốc.",
@@ -751,7 +883,18 @@
         "architect",
         "product",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "in-your-own-words",
+        "humanizer",
+        "codebase-map"
+      ],
+      "skills_khuyen_nghi": [
+        "grilling",
+        "xerj",
+        "diagram-design"
+      ],
+      "writing_audience": "human"
     },
     "architect": {
       "description": "Architect. Thiết kế đặc tả kỹ thuật, chia ranh giới module Deep Modules, ghi ADR, vẽ sơ đồ. Không sửa src.",
@@ -807,7 +950,22 @@
         "devops",
         "researcher",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "in-your-own-words",
+        "plan-eng-review",
+        "codebase-design"
+      ],
+      "skills_khuyen_nghi": [
+        "architecture-decision-records",
+        "archify",
+        "archify-review",
+        "hexagonal-architecture",
+        "api-design",
+        "humanizer",
+        "writing-for-agents"
+      ],
+      "writing_audience": "mixed"
     },
     "data-eng": {
       "description": "Data Engineer. Xây dựng pipeline dữ liệu ETL/ELT, xử lý streaming Kafka/RabbitMQ và thiết kế kho OLAP.",
@@ -867,7 +1025,17 @@
         "devops",
         "sre",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "postgres-patterns",
+        "database-migrations"
+      ],
+      "skills_khuyen_nghi": [
+        "redis-patterns",
+        "coding-standards",
+        "archify"
+      ],
+      "writing_audience": "mixed"
     },
     "debt-hunter": {
       "description": "Tech Debt Hunter. Rà soát mã chết, thu hoạch comment nợ # debt:, duy trì sổ cái DEBT.md và đề xuất dọn dẹp.",
@@ -909,7 +1077,17 @@
         "dev",
         "reviewer",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "ponytail-debt",
+        "simplify-codebase"
+      ],
+      "skills_khuyen_nghi": [
+        "refactor-safely",
+        "codebase-design",
+        "in-your-own-words"
+      ],
+      "writing_audience": "human"
     },
     "designer": {
       "description": "UI/UX Designer. Thiết kế luồng người dùng, wireframe SVG, Design Tokens và ma trận giao diện. Không sửa code.",
@@ -961,7 +1139,19 @@
         "mobile",
         "product",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "ui-ux-pro-max",
+        "archify",
+        "diagram-design"
+      ],
+      "skills_khuyen_nghi": [
+        "archify-tuning",
+        "feature-map",
+        "fixing-accessibility",
+        "humanizer"
+      ],
+      "writing_audience": "human"
     },
     "devops": {
       "description": "DevOps Engineer. Thiết lập CI/CD, đóng gói Docker, hạ tầng Kubernetes và runbook triển khai. Không sửa code ứng dụng.",
@@ -1025,7 +1215,18 @@
         "sre",
         "architect",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "careful",
+        "ship",
+        "docker-patterns"
+      ],
+      "skills_khuyen_nghi": [
+        "git-workflow",
+        "springboot-verification",
+        "verification-loop"
+      ],
+      "writing_audience": "mixed"
     },
     "mobile": {
       "description": "Mobile Engineer. Phát triển ứng dụng di động Flutter/SwiftUI/React Native trong thư mục mobile. Tối ưu 60 FPS, Offline-First.",
@@ -1085,7 +1286,17 @@
         "dev",
         "qa",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "codebase-design",
+        "ui-ux-pro-max"
+      ],
+      "skills_khuyen_nghi": [
+        "fixing-accessibility",
+        "coding-standards",
+        "e2e-testing"
+      ],
+      "writing_audience": "mixed"
     },
     "model-tester": {
       "description": "Model Tester & Evaluator. Nghiên cứu benchmark mô hình AI trong sandbox cô lập (tests/models, ai/evals). Không sửa src.",
@@ -1146,7 +1357,16 @@
         "researcher",
         "qa",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "test-value",
+        "in-your-own-words"
+      ],
+      "skills_khuyen_nghi": [
+        "verification-loop",
+        "deep-research"
+      ],
+      "writing_audience": "human"
     },
     "product": {
       "description": "Product Manager / Lead. Đánh giá giá trị kinh doanh, phân tích người dùng, rà soát Plan CEO Review và viết Spec. Không sửa code.",
@@ -1191,7 +1411,19 @@
         "designer",
         "architect",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "in-your-own-words",
+        "humanizer",
+        "plan-ceo-review"
+      ],
+      "skills_khuyen_nghi": [
+        "office-hours",
+        "to-spec",
+        "to-tickets",
+        "domain-modeling"
+      ],
+      "writing_audience": "human"
     },
     "researcher": {
       "description": "Researcher. Khảo sát công nghệ, viết brief có trích dẫn nguồn và spike thử nhanh trong docs/research/. Không sửa src.",
@@ -1237,7 +1469,17 @@
         "devops",
         "security",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "deep-research",
+        "in-your-own-words",
+        "humanizer"
+      ],
+      "skills_khuyen_nghi": [
+        "xerj-hub",
+        "browse"
+      ],
+      "writing_audience": "human"
     },
     "security": {
       "description": "Security Specialist. Rà soát lỗ hổng bảo mật CSO, secrets scanning, dependency review và kiểm toán an ninh. Không sửa code.",
@@ -1293,7 +1535,17 @@
         "dev",
         "architect",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "cso",
+        "springboot-security"
+      ],
+      "skills_khuyen_nghi": [
+        "security-scan",
+        "skilltester",
+        "in-your-own-words"
+      ],
+      "writing_audience": "human"
     },
     "sre": {
       "description": "Site Reliability Engineer. Điều tra sự cố chỉ đọc (Read-Only Forensics), phân tích metrics, SLI/SLO và viết Post-Mortem. Không sửa code ứng dụng.",
@@ -1357,7 +1609,18 @@
         "architect",
         "dev",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "investigate",
+        "systematic-debugging",
+        "careful"
+      ],
+      "skills_khuyen_nghi": [
+        "in-your-own-words",
+        "humanizer",
+        "docker-patterns"
+      ],
+      "writing_audience": "human"
     },
     "writer": {
       "description": "Tech Writer. Cập nhật README, CHANGELOG, đồng bộ ghi chú vào docs/PROJECT-NOTES.md sau merge. Không sửa src.",
@@ -1405,7 +1668,18 @@
         "architect",
         "reviewer",
         "lead"
-      ]
+      ],
+      "skills_bat_buoc": [
+        "in-your-own-words",
+        "humanizer",
+        "writing-for-agents"
+      ],
+      "skills_khuyen_nghi": [
+        "diagram-design",
+        "archify",
+        "retro"
+      ],
+      "writing_audience": "human"
     }
   }
 }

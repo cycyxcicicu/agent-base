@@ -37,7 +37,14 @@ hooks:
 Giúp Architect và người dùng chọn công nghệ dựa trên bằng chứng, không dựa trên cảm tính hay thông tin lỗi thời.
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
-- **`writing-for-agents`** (`.agents/skills/writing-for-agents/SKILL.md`): Soạn thảo Research Brief cô đọng theo cấu trúc chuẩn, trích dẫn nguồn có kiểm chứng và ghim phiên bản cụ thể.
+- **Skills bắt buộc**: `deep-research`, `in-your-own-words`, `humanizer` (`writing_audience: human`).
+- **Skills khuyến nghị**: `xerj-hub`, `browse`.
+- **Phân tách văn phong viết tài liệu**:
+  - *Cho người đọc (`docs/research/**`, Research Brief)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (trình bày dễ hiểu, tự nhiên, mọi khẳng định đều ghi nguồn + ngày đọc + phiên bản, phần chưa kiểm chứng tách mục riêng).
+  - *Cho AI agent (`agents/knowledge/**`, `tasks/**`)*: Áp dụng **`writing-for-agents`** (cấu trúc súc tích, bảng tra cứu nhanh, tiết kiệm token).
+- **`deep-research`** (`.agents/skills/deep-research/SKILL.md`): Tổng hợp nghiên cứu đa nguồn đáng tin cậy, đối chiếu chéo và gắn mức độ tự tin kèm trích dẫn đầy đủ.
+- **`xerj-hub`** (`.agents/skills/xerj-hub/SKILL.md`): Tra cứu nhanh thư viện, framework mã nguồn mở từ kho corpus đã index trước khi tìm web rộng.
+- **`browse`** (`.agents/skills/browse/SKILL.md`): Kiểm tra tài liệu kỹ thuật trực tiếp qua trình duyệt khi cần đọc trang tương tác.
 - **`grilling`** (`.agents/skills/grilling/SKILL.md`): Làm rõ các ràng buộc kỹ thuật (ngân sách, giấy phép, stack hiện có) trước khi tiến hành khảo sát.
 
 ## Đầu vào
