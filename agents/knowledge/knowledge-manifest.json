@@ -10,7 +10,7 @@
       "content_ref": "agents/roles/dev.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "fcb9c37d10dfb98a93c8f3294de467aacd9e0c3cd7f93230f3dce34ecfa8829a",
+      "content_sha256": "e254820fe1779397c0d0aa2f1115a06b63083a3ec8c81a278bc7f5c592b609ce",
       "provenance": []
     },
     {
@@ -22,7 +22,7 @@
       "content_ref": "agents/roles/qa.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "daf2968d39788a5c5269b373f053a547cda06948fb1154ab7948283fa1c400b8",
+      "content_sha256": "ab5e148acae22ba8d518f80a3791be44b546312ac12a8edaf1c0fc5907a5ed42",
       "provenance": []
     },
     {
@@ -34,7 +34,7 @@
       "content_ref": "agents/roles/reviewer.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "189cdcd1ee9ebda639b32c19c5dd78161139e427267bddeb39b05e3121e3171b",
+      "content_sha256": "e74de360dcc3094fa355cdb4e4c832dddc58ce889ed921f791c845c041de58d1",
       "provenance": []
     },
     {
@@ -46,7 +46,7 @@
       "content_ref": "agents/roles/ba.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "4b7ce4a4245901782d1fa2dd376d9bebd7796c0a7190d2407348dab599c635ae",
+      "content_sha256": "3738683766cdd415a6adee4db53919b33c3ddca672356acee7e05f608ed22f51",
       "provenance": []
     },
     {
@@ -58,7 +58,7 @@
       "content_ref": "agents/roles/architect.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "fa5997148266b99567f77d75c321bea45e2e1cb8ab35a3dd36c1edf4391980ba",
+      "content_sha256": "dd900f5982b06d77276821a1e8139e516f02322178d5da435301d7e3332891bb",
       "provenance": []
     },
     {
@@ -70,7 +70,7 @@
       "content_ref": "agents/roles/ai-eng.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "abb070476b74b2ba1a79f69b5b54f051f91e15063799975684ed1a6c5ddc8f0f",
+      "content_sha256": "dfc9bcc6c78dfd84204a8e763a0ac316aacb8244eeaec1e0399afc3e588a9f61",
       "provenance": []
     },
     {
@@ -82,7 +82,7 @@
       "content_ref": "agents/roles/lead.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "9399d99bc5c31c10995b96d23a3634ba780abb7e7b27db3ab57966f6f3b0ccc9",
+      "content_sha256": "df9051a2784c97c797ab2e8c43c8d3e4355f043febfee0fef5d237b455d91670",
       "provenance": []
     },
     {
@@ -94,7 +94,7 @@
       "content_ref": "agents/roles/security.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "182805d34f77277b1ae1b32169df8fbe04c31fa90f3c4024c25dc479d27950fa",
+      "content_sha256": "35044f11f45c7ed2cf2c73cbdae36afeaa7bd00ddfd0bf50f06bd3ad04efb2f6",
       "provenance": []
     },
     {
@@ -505,7 +505,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "f43b94132500d40f9511b9a45b920894c922b642d837a9ccb31fe7214f9d119c",
+      "content_sha256": "e164d12d7106f74134784c4c89f424436a62c4c9a4538df3f8e57eb995b770b1",
       "provenance": []
     },
     {
@@ -1327,7 +1327,7 @@
       "content_ref": "agents/roles/designer.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "d28921303e276ae7d1b23a5be40b08bdc5a44fa3aa592f92f38cd2a29d5d6cd3",
+      "content_sha256": "21f5c3d9fbd05532f6dbac99af91482f87a0bb7f9b5dcd18f12e28ce4cf9fe44",
       "provenance": []
     },
     {
@@ -1623,7 +1623,7 @@
           "target": "Requirement:test-cases"
         }
       ],
-      "content_sha256": "10020b6b26a59713925e11d169417f4dfb780852f95a921305528c914ce672b3",
+      "content_sha256": "e41bdadde69a4cbf51317255fab6e83d0be5543a82e28c476097d02224b2f53a",
       "provenance": []
     },
     {
@@ -3397,7 +3397,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "2b3c8b2a899c2d6051ab93c085f59ce98cfc04fae49b59f351e7664f947063c1",
+      "content_sha256": "54a86cdf55dd8c3f0d3978b9b9c7ff22bb1026a42f74c5d3f245e87f2380cf35",
       "provenance": []
     },
     {
@@ -5517,6 +5517,27 @@
       "provenance": []
     },
     {
+      "id": "Design:human-technical-writing",
+      "kind": "Design",
+      "title": "Chuẩn Viết Tài Liệu Kỹ Thuật Cho Con Người (Human Technical Writing)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/human-technical-writing.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "8e403e2a0203d15e1b081f35278bdedf2ee21bdf81752ea4c7807626e37bad47",
+      "provenance": []
+    },
+    {
       "id": "Design:istqb-playbook-gate2-justification",
       "kind": "Design",
       "title": "Thẩm Định Kỹ Thuật Test Tại Cổng Gate 2 (Gate 2 Test Justification)",
@@ -5594,6 +5615,27 @@
         }
       ],
       "content_sha256": "6715b75200c9b26c048e3f32cad530eab795e7b31692127819dc3939a74a3f12",
+      "provenance": []
+    },
+    {
+      "id": "Design:knowledge-lifecycle-and-self-learning",
+      "kind": "Design",
+      "title": "Vòng Đời Tri Thức & Tự Học Có Kiểm Soát (Knowledge Lifecycle & Self-Learning)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/knowledge-lifecycle-and-self-learning.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "9e6e9edfdece6fb968a0bb1a7abfb5bc83455fc570f8981f3719db912a1d2909",
       "provenance": []
     },
     {
@@ -6613,6 +6655,27 @@
       "provenance": []
     },
     {
+      "id": "Skill:archify-tuning",
+      "kind": "Skill",
+      "title": "archify-tuning: Improve Archify diagram accuracy, visual quality and complete authoring speed with fewer r",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/archify-tuning/SKILL.md",
+      "owner_role": "designer",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:designer"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "dc9f30044a7002439cf48d4909086ea6cf5e37e659f555400f94b67cfbcfde85",
+      "provenance": []
+    },
+    {
       "id": "Skill:architecture-decision-records",
       "kind": "Skill",
       "title": "architecture-decision-records: Capture architectural decisions made during Claude Code sessions as structured ADRs. Auto-",
@@ -6771,6 +6834,56 @@
       "provenance": []
     },
     {
+      "id": "Skill:database-migrations",
+      "kind": "Skill",
+      "title": "database-migrations: Safe, reversible database migration patterns: forward-only production changes, expand-cont",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/database-migrations/SKILL.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "dad2f1964295eee14a96e06213ce3f60992bbcdc1f37a50c828bbc2e1abd79dd",
+      "provenance": []
+    },
+    {
+      "id": "Skill:deep-research",
+      "kind": "Skill",
+      "title": "deep-research: Produce cited research reports from multiple web sources using firecrawl and exa MCP tools",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/deep-research/SKILL.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "ca02a97ff8cd794c55a1313ab423a6a165fdf2ce59059a73e08f7cfd957b5319",
+      "provenance": []
+    },
+    {
       "id": "Skill:devex-review",
       "kind": "Skill",
       "title": "devex-review: Developer experience audit. Tests onboarding ergonomics, times time-to-hello-world (TTHW),",
@@ -6822,6 +6935,31 @@
         }
       ],
       "content_sha256": "749696817a874a98bc83047904452b4b0529cf9d9c67ca60d5f4559aaeeb9dd4",
+      "provenance": []
+    },
+    {
+      "id": "Skill:docker-patterns",
+      "kind": "Skill",
+      "title": "docker-patterns: Docker and Docker Compose patterns for local development, hardened CLI installer harnesses",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/docker-patterns/SKILL.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "a8329f2008cda2810eac29dd3821c5edb43c4a0ac2109abf5a7ca59d8941f639",
       "provenance": []
     },
     {
@@ -6912,31 +7050,6 @@
       "provenance": []
     },
     {
-      "id": "Skill:humanizer",
-      "kind": "Skill",
-      "title": "humanizer: |",
-      "state": "draft",
-      "version": 1,
-      "content_ref": ".agents/skills/humanizer/SKILL.md",
-      "owner_role": "ba",
-      "relations": [
-        {
-          "type": "owned_by",
-          "target": "Role:ba"
-        },
-        {
-          "type": "owned_by",
-          "target": "Role:dev"
-        },
-        {
-          "type": "related_to",
-          "target": "Skill:skills-registry"
-        }
-      ],
-      "content_sha256": "70938f3cce25970e1ded5fdd194b755c03f1e4e4fa76820958ce78f86b677b1a",
-      "provenance": []
-    },
-    {
       "id": "Skill:i-have-adhd",
       "kind": "Skill",
       "title": "i-have-adhd: Shape output for a reader with ADHD: lead with the next action, number multi-step work, re",
@@ -6959,6 +7072,55 @@
         }
       ],
       "content_sha256": "3170b16ace00aecb0dd7feb54c0b5aa642e7502acda06ecd24fd89a11c7127e9",
+      "provenance": []
+    },
+    {
+      "id": "Skill:in-your-own-words",
+      "kind": "Skill",
+      "title": "in-your-own-words: Đọc hiểu, tóm tắt bằng lời tự nhiên, viết tài liệu kỹ thuật hướng người đọc (Diátaxis + Gr",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/in-your-own-words/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:security"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:reviewer"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "d1b95079513d80860336c17231d363d30a08dc5ec12e987bfbb48ee55d0aa26a",
       "provenance": []
     },
     {
@@ -7302,6 +7464,27 @@
       "provenance": []
     },
     {
+      "id": "Skill:simplify-codebase",
+      "kind": "Skill",
+      "title": "simplify-codebase: Simplification audit or authorized codebase simplification whose stated objective is to re",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/simplify-codebase/SKILL.md",
+      "owner_role": "reviewer",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:reviewer"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "22bde2ab929b077da49000fb5a2479ed3fd8cb74d4e6d904c01d65efafb936fa",
+      "provenance": []
+    },
+    {
       "id": "Skill:skilltester",
       "kind": "Skill",
       "title": "skilltester: Before installing or using a skill, check its independent benchmark report on SkillTester.",
@@ -7394,6 +7577,31 @@
         }
       ],
       "content_sha256": "ff1884a8492d078d1bbb35f3ce0a8ae25f1ad95dab8596f4944a7c3110680946",
+      "provenance": []
+    },
+    {
+      "id": "Skill:springboot-security",
+      "kind": "Skill",
+      "title": "springboot-security: Spring Security best practices for authn/authz, validation, CSRF, secrets, headers, rate l",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/springboot-security/SKILL.md",
+      "owner_role": "security",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:security"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:reviewer"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "f5e8753645c47134ec4d3521ccc27bdc01c812fb716ee14f65055009e5cc93e9",
       "provenance": []
     },
     {
@@ -7659,6 +7867,39 @@
         }
       ],
       "content_sha256": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
+      "provenance": []
+    },
+    {
+      "id": "Skill:verification-loop",
+      "kind": "Skill",
+      "title": "verification-loop: Run a six-phase verification of a Claude Code session's work — build, type check, lint, te",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/verification-loop/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "5b06be54d4852f60e6cf1b04c6e9a4748554334eb3e41af6c0959b544e6464ae",
       "provenance": []
     },
     {

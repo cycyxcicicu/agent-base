@@ -123,3 +123,23 @@ Agent **không xem được ảnh**: bỏ bước 3, dựa vào bước 5 và b�
   - Hoạt động: `doc/features/TMP-dong-bo-user/hinh/TMP-dong-bo-user-hoat-dong-ghi-nhan-ke-toan.activity.json` (làn, nút `start`/`action`/`decision`/`end` gán `lane` và `row`, cạnh có nhãn).
   - Sequence: `.../TMP-dong-bo-user-sequence-ghi-nhan-ke-toan.json` (`participants`, `messages` có `y` cách nhau 44).
   - Use case: `.../TMP-dong-bo-user-use-case.usecase.json` (`usecases`, `actors` có `side` và `near`, `links`, `relations`).
+
+## 8. Chuẩn Tuning & Nghiệm Thu Hình Ảnh (Từ `archify-tuning` & `diagram-design`)
+
+1. **Thứ tự ưu tiên bất biến: `Accurate -> Readable & Balanced -> Efficient`:**
+   - **Accurate (Chính xác trước hết):** Không bao giờ đánh đổi hoặc xóa bớt thành phần, luồng dữ liệu, ranh giới hay quan hệ thật trong code/spec chỉ để vượt bộ kiểm hoặc làm sơ đồ trống hơn giả tạo.
+   - **Readable & Balanced:** Nhãn không đè nhau/đè đường, mật độ mục tiêu ~4/10 (tối đa 1 ý mỗi khối), khoảng trống thoáng, đường đi gọn gàng.
+   - **Efficient:** Giữ số vòng chỉnh sửa ít nhất có thể; chỉ ghi đè định tuyến tay khi bộ định tuyến tự động thật sự bó tay sau khi đã chỉnh bố cục.
+2. **Tách biệt `Machine Pass` vs `Visual Acceptance`:**
+   - `Machine Pass` (`ve-so-do.py --check-only`, `diagram-describe.py --check`, `archify finalize`) chỉ là cổng hình thức đảm bảo không đè hộp, không đứt link, không sai schema.
+   - `Visual Acceptance` bắt buộc **nhìn trực tiếp ảnh PNG/screenshot trên toàn bố cục** (nơi hai nhánh nhập nhau, góc cua, nhãn gần lề, độ cân đối giữa các cụm). Script báo xanh không có nghĩa là sơ đồ đã dùng được.
+3. **6 nhóm nguyên nhân lỗi sơ đồ & Nguyên tắc Placement-before-Router:**
+   - Mọi lỗi hình ảnh quy về 6 nhóm: *(1) Hiểu sai nguồn/spec -> (2) Placement (đặt vị trí cột/làn/thứ tự sai) -> (3) Routing (định tuyến đường nối/channel) -> (4) Diagnostics (thông báo lỗi thiếu tọa độ sửa) -> (5) Instruction usability (tài liệu hướng dẫn mâu thuẫn) -> (6) Acceptance rule quá cứng*.
+   - **Chỉnh Placement trước Router:** Khi đường chéo cắt hộp hoặc bó chật, sửa thứ tự làn/cột/hàng của hộp trước; chỉ dùng `via`/`fromSide`/`toSide` khi vị trí đã hợp lý mà đường vẫn đụng.
+   - **Dám chỉnh Rule khi Rule làm xấu tổng thể:** Nếu một quy tắc cứng (ví dụ ép đúng 1 nút kết thúc hay ép mọi nhánh đi cùng một chiều) làm sơ đồ rối hoặc méo, đề xuất sửa rule/công cụ chứ không bẻ cong sơ đồ bằng mẹo xấu.
+4. **Quy tắc tương phản Sáng/Tối (`Polarity`) & Giữ bản nháp tốt gần nhất:**
+   - Nền sáng dùng màu nhạt độ bão hòa thấp, viền đậm vừa phải, chữ tối; nền tối (`template-dark` hoặc slide tối) phải đảo toàn bộ bảng màu (nền hộp tối hơn/nổi hơn nền chính, chữ sáng tương phản cao) — **cấm** trộn hộp pastel nền trắng chữ nhạt lên giao diện tối hoặc ngược lại.
+   - Luôn giữ lại bản `.spec.json`/`.png` **tốt gần nhất đã đạt Machine Pass** (`keep-best-draft`) trước khi thử nghiệm thay đổi lớn để lùi lại ngay nếu vòng mới bị hồi quy.
+5. **Tiêu chí dừng vòng lặp sửa (`Stopping Criteria`):**
+   - Dừng khi đạt đủ **Accurate** + **Machine Pass** + **Visual Acceptance** (hết lỗi cắt hộp, đè nhãn, tràn chữ); hoặc dừng ngay khi chạm trần 3–4 vòng chỉnh cục bộ mà không giảm thêm lỗi hình học (lúc đó phải tách sơ đồ thay vì nhồi tiếp).
+

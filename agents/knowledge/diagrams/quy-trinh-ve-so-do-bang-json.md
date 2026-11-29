@@ -281,8 +281,12 @@ JSON và `.drawio` phải luôn khớp nhau. Công cụ bảo vệ như sau:
 7. **Công cụ có lỗi riêng, không chỉ agent có lỗi.** Lần Gemini vẽ thử lộ ra: ERD cho hai quan hệ khác nhau dùng chung một đoạn đường (đã sửa: mỗi quan hệ một đường dọc riêng, quan hệ có khóa chính ở bên trái lấy đường bên trái) và công cụ không bắt nhãn chồng nhau (đã thêm kiểm nhãn, kiểm đoạn chung). Mỗi lần có agent khác vẽ thử, đối chiếu ảnh với danh sách mục 4.9 rồi vá cả công cụ lẫn tri thức.
 8. **Xem ảnh sau mỗi lần sinh.** Lần đầu cạnh [Có] đi xuyên qua hộp lỗi và nhãn dồn giữa đường dài; chỉ thấy khi xem ảnh.
 
-## 9. Giới hạn đã biết
+## 9. Giới hạn đã biết & Nguyên tắc Tuning/Nghiệm thu
 
-- Kiểm bằng chữ phát hiện hộp chồng nhau, đường cắt hộp, thiếu nhãn và lỗi cấu trúc; **không phát hiện** nhãn đè nhãn hay chữ tràn do phông. Nó không thay việc xem ảnh.
+- Kiểm bằng chữ phát hiện hộp chồng nhau, đường cắt hộp, thiếu nhãn và lỗi cấu trúc; **không phát hiện** nhãn đè nhãn hay chữ tràn do phông. Vì vậy luôn tách biệt **Machine Pass** (script `--check-only` / `diagram-describe.py --check` xanh) khỏi **Visual Acceptance** (mở xem ảnh PNG toàn bố cục bằng mắt).
 - Chưa kiểm chứng bằng agent Gemini; quy trình viết để agent không xem được ảnh vẫn làm được và báo trung thực.
 - Bố trí theo cột đơn giản; sơ đồ rất dày cần chỉnh `col`, `via`, `w` vài lượt.
+- **Thứ tự ưu tiên khi chỉnh sơ đồ:** `Accurate` (đúng thành phần, ranh giới, quan hệ thực; cấm xóa bớt nội dung thật chỉ để đẹp/xanh check) → `Readable & Balanced` (dễ đọc, cân đối, ~4/10 mật độ, giữ tương phản `polarity` chuẩn giữa giao diện sáng và tối) → `Efficient` (ít vòng lặp thừa).
+- **Quy luật 6 nhóm lỗi & Placement-before-Router:** Khi ảnh xấu, phân loại đúng nguyên nhân theo 6 nhóm (`hiểu sai nguồn`, `placement`, `routing`, `diagnostics`, `hướng dẫn`, `rule kiểm lỗi quá cứng`). Luôn chỉnh vị trí `row`/`col`/`lane` (**placement**) trước khi ép `via`/`fromSide`/`toSide` (**router**); nếu chính luật kiểm lỗi ép sơ đồ bị méo, sửa rule thay vì lách bằng mẹo.
+- **Bảo toàn bản tốt nhất & Tiêu chí dừng:** Giữ bản `.spec.json`/`.png` đạt `Machine Pass` gần nhất trước khi thử biến thể mới; dừng ngay khi đạt cả `Machine Pass` + `Visual Acceptance`, hoặc dừng sau tối đa 3–4 vòng chỉnh nếu mật độ vượt ngưỡng và tách sơ đồ thành 2 hình nhỏ hơn.
+

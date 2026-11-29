@@ -189,6 +189,8 @@ Bắt đầu từ ba file đầu: chuẩn dự án đi trước, công cụ bổ
 | Hạ tầng đám mây | `cloud-recipes.md` |
 | Kiểm toán bảo mật, lệnh nguy hiểm | `cso-security-framework.md` |
 | Kiểm thử ứng dụng AI/LLM | `llm-redteam-taxonomy.md` |
+| Viết tài liệu kỹ thuật cho con người (Diátaxis, Grounding, `humanizer`, `Cite-or-Abstain`) | `quy-trinh/human-technical-writing.md` |
+| Vòng đời tri thức & tự học 2 tầng chống rác (Inbox → Project Memory → Core/PRP → Superseded) | `quy-trinh/knowledge-lifecycle-and-self-learning.md` |
 | Luật review theo ngôn ngữ hoặc loại file | `review-rules/` (`default.md` nếu không có file khớp) |
 
 ## Tham chiếu
