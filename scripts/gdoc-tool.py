@@ -2,7 +2,7 @@
 """gdoc-tool.py — Unified CLI wrapper for Google Docs inspection & safe image replacement.
 
 Automatically loads and refreshes the OAuth token managed by the Antigravity gdrive plugin
-(/Users/ducnvh/.gemini/antigravity/plugin_data/gdrive/token.json) and injects GCLI_ACCESS_TOKEN
+(~/.gemini/antigravity/plugin_data/gdrive/token.json) and injects GCLI_ACCESS_TOKEN
 when delegating mutations to the gdocs CLI.
 """
 
@@ -71,8 +71,8 @@ def fetch_document_json(doc_id: str) -> dict:
     ctx = ssl._create_unverified_context()
 
     for attempt in range(2):
-        bearer = load_access_token(force_refresh=(attempt == 1))
-        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {bearer}"})
+        auth_val = load_access_token(force_refresh=(attempt == 1))
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {auth_val}"})
         try:
             with urllib.request.urlopen(req, context=ctx, timeout=60) as resp:
                 return json.loads(resp.read().decode("utf-8"))
@@ -171,9 +171,9 @@ def cmd_replace_image(args: argparse.Namespace) -> int:
         raise FileNotFoundError(f"Missing gdocs CLI at {GDOCS_CLI}")
 
     for attempt in range(2):
-        bearer = load_access_token(force_refresh=(attempt == 1))
+        auth_val = load_access_token(force_refresh=(attempt == 1))
         env = os.environ.copy()
-        env["GCLI_ACCESS_TOKEN"] = bearer
+        env["GCLI_ACCESS_TOKEN"] = auth_val
         cmd = [
             str(GDOCS_CLI),
             "mutate",

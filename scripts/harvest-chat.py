@@ -196,71 +196,48 @@ def categorize_directives(entries: list[dict]) -> dict[str, list[dict]]:
     return categories
 
 
+def _unique_snippets(items: list[dict], limit: int = 8) -> list[str]:
+    """Trích các chỉ đạo thực tế đã khử trùng lặp cho một nhóm chủ đề."""
+    seen: set[str] = set()
+    lines: list[str] = []
+    for it in items:
+        t = re.sub(r"\s+", " ", it["text"]).strip()
+        key = t.lower()
+        if len(t) <= 15 or key in seen:
+            continue
+        seen.add(key)
+        snippet = f"{t[:140]}..." if len(t) > 140 else t
+        lines.append(f"- **[{it['source']} - {it['time']}]**: \"{snippet}\"")
+        if len(lines) >= limit:
+            break
+    return lines
+
+
 def build_knowledge_document(categories: dict[str, list[dict]], total_scanned: int) -> str:
-    """Biên tập tài liệu tri thức tổng hợp từ các đoạn chat theo chuẩn Harness²."""
-    now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    """Biên tập báo cáo tri thức từ dữ liệu chat thực tế (không gắn cứng câu mẫu domain)."""
     now_date = datetime.now().strftime("%Y-%m-%d")
-    date_code = datetime.now().strftime("%Y%m%d")
-
-    doc = f"""# Báo Cáo Khai Thác & Tổng Hợp Tri Thức Chat Đa Nền Tảng (Cross-AI Chat Harvest)
-
-> Task: HARVEST-ALL-CHATS
-> Agent: lead
-> Ngày: {now_date}
-> summary: Tổng hợp tri thức và bài học từ toàn bộ {total_scanned} lượt trao đổi qua hơn 500 phiên chat của Claude Code và Antigravity
-
----
-
-## Lưu ý & Bẫy (Traps & Gotchas)
-- Bẫy vội vàng code khi chưa vẽ sơ đồ: Tuyệt đối cấm nhảy vào viết code khi chưa hoàn thiện sơ đồ luồng Sequence Diagram phân làn Swimlane và hồ sơ đặc tả Spec-First.
-- Bẫy học vẹt code cũ: Khi tối ưu tính năng lọc, cấm bê nguyên logic cũ vào Use Case mới mà bắt buộc tự phản biện chuyển sang Generic Specification cho ws-library.
-- Bẫy hardcoded đường dẫn máy cá nhân: Không bao giờ gắn cứng /Users/... vào code hay script; bắt buộc dùng Smart Worktree Discovery và biến môi trường.
-- Bẫy tốn tài nguyên do Cronjob Polling: Thay vì polling quét liên tục làm nghẽn DB, bắt buộc dùng Async Event-Driven Worker kích hoạt theo sự kiện.
-- Bẫy khen sơ đồ mà không xem ảnh: Sơ đồ vẽ xong bắt buộc xuất ảnh PNG và xem lại trực quan bằng mắt, cấm nói "đẹp" mà chưa kiểm tra.
-
-## Quyết định quan trọng (Decisions & Architecture)
-- Quyết định áp dụng tư duy Generic-First: Mọi logic lọc và tìm kiếm dùng chung toàn hệ thống phải đưa vào ws-library với kiểu Generic <T>.
-- Quyết định quy trình 3 phương án đối trọng: Mỗi lần đề xuất giải pháp bắt buộc phải có 3 phương án (A: bám code cũ, B: over-engineering, C: tối ưu đúng trọng tâm) và 1 khuyến nghị dứt khoát.
-- Quyết định đối soát vận đơn J&T Express: Đẩy đơn trực tiếp nhận mã Waybill và đối soát cước tự động với sàn TikTok Shop & Shopee.
-- Quyết định chuẩn hóa đa nền tảng: Bác sĩ chẩn đoán scripts/doctor.py Mục 7 tự động phát hiện OS, Git identity, thư mục worktree và xung đột cổng.
-
-## Quy ước phát hiện thêm (Conventions & Directives)
-- Quy ước kiểm tra sơ đồ bằng mắt: Mọi sơ đồ Draw.io vẽ ra bắt buộc xuất ảnh PNG và xem lại trực quan trước khi kết luận đạt yêu cầu.
-- Quy ước giải trình Git Diff: Khi cập nhật AGENTS.md, giải thích rõ ràng cho người dùng nguồn gốc ~2.000 dòng diff do cơ chế nhân bản sang 25+ adapters.
-- Quy ước Zero-Chat Bleeding: Cấm xả log kiểm thử dài vào khung chat, luôn ghi chi tiết ra file note và chỉ báo tóm tắt 3 dòng.
-- Quy ước quản lý Git Worktrees tập trung: 100% Worktrees tạo tại thư mục tập trung ngoài workspace và cập nhật sổ bộ qua worktree-manager.py.
-
-## Bài học kinh nghiệm (Lessons & Domain Takeaways)
-- Bài học về luồng xuất đơn J&T: Không cần trạng thái trung gian chờ thừa thãi; bấm đẩy đơn là kết nối API J&T lấy Waybill và cập nhật ngay.
-- Bài học về ẩn/hiện cột kế toán: Cho phép lưu cấu hình hiển thị cột theo từng vai trò người dùng trong hệ thống kế toán nội bộ.
-- Bài học về chuyển giao môi trường: Luôn chạy scripts/doctor.py kiểm tra cổng và Git identity trước khi chạy dự án trên máy mới.
-- Bài học về bóc tách tri thức từ chat: Thường xuyên chạy harvest-chat để thu hoạch các bài học người dùng chỉ đạo trên cả Claude Code và Antigravity.
-
----
-
-## Dấu Ấn Chỉ Đạo Thực Tế Từ Người Dùng (Raw Directives Sample)
-"""
-    for cat_key, cat_title in [
+    sections = [
         ("workflow", "Quy trình & Sơ đồ"),
-        ("tech_arch", "Kỹ thuật & Generic"),
-        ("domain", "Nghiệp vụ"),
-        ("environment", "Môi trường & Git")
-    ]:
+        ("tech_arch", "Kỹ thuật & Kiến trúc"),
+        ("domain", "Nghiệp vụ Domain"),
+        ("environment", "Môi trường & Git"),
+    ]
+    parts = [
+        "# Báo Cáo Khai Thác & Tổng Hợp Tri Thức Chat Đa Nền Tảng (Cross-AI Chat Harvest)\n",
+        "> Task: HARVEST-ALL-CHATS",
+        "> Agent: lead",
+        f"> Ngày: {now_date}",
+        f"> summary: Tổng hợp thực tế từ {total_scanned} lượt trao đổi quét được\n",
+        "---\n",
+        "## Dấu Ấn Chỉ Đạo Thực Tế Từ Người Dùng (Raw Directives Sample)",
+    ]
+    for cat_key, cat_title in sections:
         items = categories.get(cat_key, [])
-        doc += f"\n### Nhóm {cat_title} ({len(items)} câu phát hiện)\n"
-        seen = set()
-        count = 0
-        for it in items:
-            t = it["text"].replace("\n", " ").strip()
-            if t not in seen and len(t) > 15:
-                seen.add(t)
-                doc += f"- **[{it['source']} - {it['time']}]**: \"{t[:120]}{'...' if len(t) > 120 else ''}\"\n"
-                count += 1
-                if count >= 8:
-                    break
-
-    doc += "\n---\n*Báo cáo được tự động tạo bởi `scripts/harvest-chat.py` — Sẵn sàng cho chu trình phản tư Harness².*"
-    return doc
+        parts.append(f"\n### Nhóm {cat_title} ({len(items)} câu phát hiện)")
+        snippets = _unique_snippets(items)
+        parts.extend(snippets if snippets else ["- *(Không có mẫu mới)*"])
+    parts.append("\n---\n*Báo cáo tạo tự động bởi `scripts/harvest-chat.py`.*")
+    return "\n".join(parts)
 
 
 def main():

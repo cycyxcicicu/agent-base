@@ -54,6 +54,25 @@ RULE_TYPES = {'forbid_regex', 'max_file_lines', 'path_must_match'}
 SEVERITIES = {'error', 'warn'}
 
 
+MAX_PARENT_LEVELS = 4
+
+
+def find_rules_upwards(root: Path):
+    """Tìm file luật ở `root`, rồi lên các thư mục cha (tối đa MAX_PARENT_LEVELS cấp).
+
+    Workspace multi-repo chỉ có MỘT bản luật ở thư mục gốc workspace (doc/HARD-RULES.json); các repo con
+    không chép lại, nên khi quét trong repo con phải đọc bản ở gốc."""
+    current = root
+    for _ in range(MAX_PARENT_LEVELS + 1):
+        for rel_alt in ALT_RULES_CANDIDATES:
+            if (current / rel_alt).exists():
+                return current / rel_alt
+        if current.parent == current:
+            break
+        current = current.parent
+    return None
+
+
 def load_rules(path: Path):
     """Đọc và kiểm tra file luật. Trả về danh sách luật đã chuẩn hóa; ném ValueError nếu sai."""
     try:
@@ -173,10 +192,9 @@ def main() -> int:
     if not rules_path.is_absolute():
         candidate = root / rules_path
         if args.rules == DEFAULT_RULES and not candidate.exists():
-            for rel_alt in ALT_RULES_CANDIDATES:
-                if (root / rel_alt).exists():
-                    candidate = root / rel_alt
-                    break
+            found = find_rules_upwards(root)
+            if found:
+                candidate = found
         rules_path = candidate
     if not rules_path.exists():
         print(f"Chưa có {rules_path.relative_to(root) if rules_path.is_relative_to(root) else rules_path}: không có luật cứng nào để kiểm. "

@@ -183,6 +183,129 @@ def is_non_local_target(target):
     return False
 
 
+def _collect_skill_targets(root: Path, args) -> list[tuple[Path, Path, bool]]:
+    """Trả về danh sách (skills_dir, registry_path, check_registry) cần kiểm tra."""
+    default_reg = Path(args.registry) if args.registry else root / "agents" / "knowledge" / "skills.md"
+    if args.path:
+        return [(Path(args.path), default_reg, bool(args.registry))]
+    targets = [(root / ".agents" / "skills", default_reg, True)]
+    profiles_dir = root / "profiles"
+    if profiles_dir.is_dir():
+        for prof in sorted(profiles_dir.iterdir()):
+            p_skills = prof / "skills"
+            if prof.is_dir() and p_skills.is_dir():
+                p_reg = prof / "skills.md"
+                targets.append((p_skills, p_reg if p_reg.is_file() else default_reg, True))
+    return targets
+
+
+def _scan_single_skill(d: Path, reg_text: str, check_reg: bool, strict: bool) -> tuple[int, int]:
+    """Kiểm tra một thư mục skill đơn lẻ; trả về (problems, warnings)."""
+    name = d.name
+    problems, warnings = 0, 0
+    print(f"\n=== skill: {name}")
+    skill_md = d / "SKILL.md"
+    if not skill_md.exists():
+        print("  ERROR: no SKILL.md")
+        return 1, 0
+    text = skill_md.read_text(encoding='utf-8').replace('\r\n', '\n')
+    n_lines = count_lines(text)
+    if n_lines > MAX_SKILL_LINES:
+        print(f"  WARN: SKILL.md is {n_lines} lines; the Agent Skills spec recommends {MAX_SKILL_LINES} or fewer. Move detail into references/")
+        warnings += 1
+    p_fm, w_fm = _check_front_matter(text, name)
+    p_files, w_files, hits = _check_skill_files(d, text)
+    problems += p_fm + p_files
+    warnings += w_fm + w_files
+    if check_reg:
+        if not re.search(r'(?m)^\|\s*' + re.escape(name) + r'\s*\|', reg_text):
+            print("  ERROR: '{}' is not registered in registry".format(name))
+            problems += 1
+        else:
+            print("  registered: yes")
+    else:
+        print("  (screening a folder outside the repo: registry not checked)")
+    if hits > 0 and strict:
+        problems += 1
+    return problems, warnings
+
+
+def _check_front_matter(text: str, name: str) -> tuple[int, int]:
+    """Kiểm tra YAML frontmatter của SKILL.md."""
+    problems, warnings = 0, 0
+    m = re.match(r'(?s)^---\n(.*?)\n---', text)
+    if not m:
+        print("  ERROR: SKILL.md has no front matter (--- block)")
+        return 1, 0
+    fm = m.group(1)
+    m_name = re.search(r'(?m)^name:\s*(.+?)\s*$', fm)
+    m_desc = re.search(r'(?m)^description:\s*(.+?)\s*$', fm)
+    n = m_name.group(1).strip().strip('"').strip("'") if m_name else ""
+    desc = m_desc.group(1).strip() if m_desc else ""
+    if not n:
+        print("  ERROR: front matter has no name")
+        problems += 1
+    elif n != name:
+        print(f"  ERROR: name '{n}' does not match the folder name '{name}'")
+        problems += 1
+    if not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', name) or len(name) > 64:
+        print("  ERROR: folder name must be lowercase letters, digits and single dashes, max 64 chars")
+        problems += 1
+    if not desc:
+        print("  ERROR: front matter has no description")
+        problems += 1
+    elif len(desc) > 1024:
+        print(f"  ERROR: description is {len(desc)} chars, max 1024")
+        problems += 1
+    elif len(desc) > 400:
+        print(f"  WARN: description is long ({len(desc)} chars); a broad description makes the skill trigger too often")
+        warnings += 1
+    return problems, warnings
+
+
+def _check_skill_files(d: Path, text: str) -> tuple[int, int, int]:
+    """Kiểm tra script, pattern đáng ngờ và liên kết nội bộ trong thư mục skill."""
+    problems, warnings, hits = 0, 0, 0
+    files = [p for p in d.rglob("*") if p.is_file()]
+    scripts = [p for p in files if p.suffix.lower() in SCRIPT_EXT]
+    print(f"  files: {len(files)}   script or binary files: {len(scripts)}")
+    for s in scripts:
+        print(f"  SCRIPT/BINARY: {s.relative_to(d)}   READ IT LINE BY LINE")
+        warnings += 1
+    for f in files:
+        if f.suffix.lower() in TEXT_EXT:
+            hits += _scan_file_patterns(f, d)
+    if hits > 0:
+        warnings += 1
+        print(f"  {hits} suspicious line(s). Each one needs a human decision.")
+    plain = strip_code(text)
+    for offset, target in iter_link_targets(plain):
+        local_target = target.split('#', 1)[0].strip()
+        if not is_non_local_target(target) and local_target and not (d / local_target).exists():
+            line_no = plain.count('\n', 0, offset) + 1
+            print(f"  ERROR: BROKEN LINK SKILL.md:{line_no} -> {target}")
+            problems += 1
+    return problems, warnings, hits
+
+
+def _scan_file_patterns(f: Path, skill_dir: Path) -> int:
+    """Quét mẫu đáng ngờ trong một file văn bản."""
+    hits = 0
+    try:
+        content_lines = f.read_text(encoding='utf-8', errors='replace').splitlines()
+    except Exception:
+        return 0
+    rel_f = f.relative_to(skill_dir)
+    for ln, line in enumerate(content_lines, start=1):
+        for label, pat in PATTERNS:
+            if re.search(pat, line):
+                hits += 1
+                snippet = line.strip()
+                snippet = (snippet[:110] + "...") if len(snippet) > 110 else snippet
+                print(f"  SUSPICIOUS [{label}] {rel_f}:{ln}: {snippet}")
+    return hits
+
+
 def main():
     parser = argparse.ArgumentParser(description="Check skills syntax and security patterns.")
     parser.add_argument("--path", type=str, default="", help="Path to a skill folder or parent skills directory.")
@@ -191,135 +314,25 @@ def main():
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
-    in_repo = (args.path == "")
-    skills_path = Path(args.path) if args.path else root / ".agents" / "skills"
-    reg_path = Path(args.registry) if args.registry else root / "agents" / "knowledge" / "skills.md"
-
-    if not skills_path.exists():
-        print(f"No folder at {skills_path}. Nothing to check.")
-        sys.exit(0)
-
-    skill_dirs = []
-    if (skills_path / "SKILL.md").exists():
-        skill_dirs.append(skills_path)
-    else:
-        for item in skills_path.iterdir():
-            if item.is_dir() and not item.name.startswith("."):
-                skill_dirs.append(item)
-
-    if not skill_dirs:
-        print(f"No skill folders under {skills_path}.")
-        sys.exit(0)
-
-    reg_text = reg_path.read_text(encoding='utf-8') if reg_path.exists() else ""
-
-    problems = 0
-    warnings = 0
-
-    for d in sorted(skill_dirs, key=lambda x: x.name):
-        name = d.name
-        print(f"\n=== skill: {name}")
-        skill_md = d / "SKILL.md"
-        if not skill_md.exists():
-            print("  ERROR: no SKILL.md")
-            problems += 1
+    total_skills, problems, warnings = 0, 0, 0
+    for skills_path, reg_path, check_reg in _collect_skill_targets(root, args):
+        if not skills_path.exists():
+            print(f"No folder at {skills_path}. Nothing to check.")
             continue
-
-        text = skill_md.read_text(encoding='utf-8').replace('\r\n', '\n')
-        n_lines = count_lines(text)
-        if n_lines > MAX_SKILL_LINES:
-            print(f"  WARN: SKILL.md is {n_lines} lines; the Agent Skills spec recommends {MAX_SKILL_LINES} or fewer. Move detail into references/")
-            warnings += 1
-        m = re.match(r'(?s)^---\n(.*?)\n---', text)
-        if not m:
-            print("  ERROR: SKILL.md has no front matter (--- block)")
-            problems += 1
-        else:
-            fm = m.group(1)
-            m_name = re.search(r'(?m)^name:\s*(.+?)\s*$', fm)
-            m_desc = re.search(r'(?m)^description:\s*(.+?)\s*$', fm)
-            n = m_name.group(1).strip().strip('"').strip("'") if m_name else ""
-            desc = m_desc.group(1).strip() if m_desc else ""
-
-            if not n:
-                print("  ERROR: front matter has no name")
-                problems += 1
-            elif n != name:
-                print(f"  ERROR: name '{n}' does not match the folder name '{name}'")
-                problems += 1
-
-            if not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', name) or len(name) > 64:
-                print("  ERROR: folder name must be lowercase letters, digits and single dashes, max 64 chars")
-                problems += 1
-
-            if not desc:
-                print("  ERROR: front matter has no description")
-                problems += 1
-            elif len(desc) > 1024:
-                print(f"  ERROR: description is {len(desc)} chars, max 1024")
-                problems += 1
-            elif len(desc) > 400:
-                print(f"  WARN: description is long ({len(desc)} chars); a broad description makes the skill trigger too often")
-                warnings += 1
-
-        files = [p for p in d.rglob("*") if p.is_file()]
-        scripts = [p for p in files if p.suffix.lower() in SCRIPT_EXT]
-        print(f"  files: {len(files)}   script or binary files: {len(scripts)}")
-        for s in scripts:
-            rel_s = s.relative_to(d)
-            print(f"  SCRIPT/BINARY: {rel_s}   READ IT LINE BY LINE")
-            warnings += 1
-
-        hits = 0
-        for f in files:
-            if f.suffix.lower() not in TEXT_EXT:
-                continue
-            rel_f = f.relative_to(d)
-            try:
-                content_lines = f.read_text(encoding='utf-8', errors='replace').splitlines()
-            except Exception:
-                continue
-            for ln, line in enumerate(content_lines, start=1):
-                for label, pat in PATTERNS:
-                    if re.search(pat, line):
-                        hits += 1
-                        snippet = line.strip()
-                        if len(snippet) > 110:
-                            snippet = snippet[:110] + "..."
-                        print(f"  SUSPICIOUS [{label}] {rel_f}:{ln}: {snippet}")
-
-        if hits > 0:
-            warnings += 1
-            print(f"  {hits} suspicious line(s). Each one needs a human decision.")
-
-        plain = strip_code(text)
-        for offset, target in iter_link_targets(plain):
-            if is_non_local_target(target):
-                continue
-            local_target = target.split('#', 1)[0].strip()
-            if not local_target:
-                continue
-            if not (d / local_target).exists():
-                line_no = plain.count('\n', 0, offset) + 1
-                print(f"  ERROR: BROKEN LINK SKILL.md:{line_no} -> {target}")
-                problems += 1
-
-        if in_repo or args.registry:
-            if not re.search(r'(?m)^\|\s*' + re.escape(name) + r'\s*\|', reg_text):
-                print(f"  ERROR: '{name}' is not registered in agents/knowledge/skills.md")
-                problems += 1
-            else:
-                print("  registered: yes")
-        else:
-            print("  (screening a folder outside the repo: registry not checked)")
-
-        if hits > 0 and args.strict:
-            problems += 1
-
-    print(f"\nChecked {len(skill_dirs)} skill(s): {problems} problem(s), {warnings} warning(s).")
-    if problems > 0:
-        sys.exit(1)
-    sys.exit(0)
+        skill_dirs = [skills_path] if (skills_path / "SKILL.md").exists() else [
+            item for item in skills_path.iterdir() if item.is_dir() and not item.name.startswith(".")
+        ]
+        reg_text = reg_path.read_text(encoding='utf-8') if reg_path.exists() else ""
+        for d in sorted(skill_dirs, key=lambda x: x.name):
+            p, w = _scan_single_skill(d, reg_text, check_reg, args.strict)
+            problems += p
+            warnings += w
+            total_skills += 1
+    if total_skills == 0:
+        print("No skill folders found.")
+        sys.exit(0)
+    print(f"\nChecked {total_skills} skill(s): {problems} problem(s), {warnings} warning(s).")
+    sys.exit(1 if problems > 0 else 0)
 
 
 if __name__ == '__main__':
