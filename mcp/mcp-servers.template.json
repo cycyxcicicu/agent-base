@@ -57,6 +57,18 @@
       "env": {},
       "disabled": false,
       "description": "Graphify: Máy chủ đồ thị tri thức mã nguồn (Knowledge Graph & Call-flow extraction qua tree-sitter)."
+    },
+    "testlink": {
+      "command": "testlink-mcp",
+      "args": [],
+      "env": {
+        "TESTLINK_URL": "https://testlink.gdttech.net/lib/api/xmlrpc/v1/xmlrpc.php",
+        "TESTLINK_API_KEY": "${TESTLINK_API_KEY}",
+        "TESTLINK_READ_ONLY": "true",
+        "TESTLINK_TIMEOUT": "15"
+      },
+      "disabled": true,
+      "description": "TestLink 1.9.20 MCP Server (Khai báo TESTLINK_API_KEY thật và đổi disabled: false trong mcp-servers.local.json)."
     }
   }
 }
