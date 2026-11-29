@@ -226,6 +226,7 @@ def find_config_file(project_root: Path, given_path: str, filename: str) -> Opti
     candidates.extend([
         project_root / filename,
         project_root / "agents" / filename,
+        script_dir.parent / "agents" / filename,
         project_root / "ra-soat" / "de-xuat" / "G31" / filename,
         script_dir / filename,
         script_dir.parent / "G31" / filename,
@@ -524,6 +525,19 @@ def format_engine_response(
 # HÀM ĐIỀU PHỐI CHÍNH (MAIN ENTRYPOINT)
 # ==============================================================================
 
+def _resolve_hook_root(cli_root: str, payload: dict) -> Path:
+    """Ưu tiên cwd hoặc workspacePaths[0] từ payload khi hook AGY chạy trong .agents/."""
+    if cli_root and cli_root != ".":
+        return Path(cli_root).expanduser().resolve()
+    ws_paths = payload.get("workspacePaths") if isinstance(payload.get("workspacePaths"), list) else []
+    for cand in (payload.get("cwd"), ws_paths[0] if ws_paths else None):
+        if isinstance(cand, str) and cand.strip():
+            resolved = Path(cand).expanduser().resolve()
+            if resolved.is_dir():
+                return resolved
+    return Path(cli_root or ".").resolve()
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(
         description="Bộ chuyển đổi hook đa nền tảng: Claude Code, OpenAI Codex, Antigravity."
@@ -553,7 +567,7 @@ def main() -> int:
         print("[chuyen-hook] Lỗi: Dữ liệu stdin không phải JSON hợp lệ.", file=sys.stderr)
         return 0
 
-    project_root = Path(args.root).resolve()
+    project_root = _resolve_hook_root(args.root, payload)
 
     # 1. Phát hiện công cụ và chuẩn hóa payload
     engine = detect_tool_engine(payload, args.engine)
@@ -578,12 +592,16 @@ def main() -> int:
     cfg_file = find_config_file(project_root, args.config, "quyen-theo-vai.json")
     if not cfg_file:
         print("[chuyen-hook] Cảnh báo: Không tìm thấy quyen-theo-vai.json, cho qua.", file=sys.stderr)
+        if engine == "antigravity":
+            print(json.dumps({"decision": "allow"}, ensure_ascii=False))
         return 0
 
     try:
         policy_quyen = json.loads(cfg_file.read_text(encoding="utf-8"))
     except Exception as e:
         print(f"[chuyen-hook] Lỗi đọc quyen-theo-vai.json: {e}", file=sys.stderr)
+        if engine == "antigravity":
+            print(json.dumps({"decision": "allow"}, ensure_ascii=False))
         return 0
 
     # 3. Tải chính sách vùng tri thức

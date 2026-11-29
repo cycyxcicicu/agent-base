@@ -663,18 +663,28 @@ def update_task_card(card_path: Path, root: Optional[Path] = None) -> bool:
     return True
 
 
-def _read_hook_stdin(args_prompt: Optional[str], session_id: Optional[str], cwd: str) -> Tuple[str, Optional[str], str]:
-    """Đọc prompt, session_id và cwd từ CLI hoặc JSON stdin."""
+def _extract_hook_context(payload: dict, session_id: Optional[str], cwd: str) -> Tuple[str, Optional[str], str, bool]:
+    """Trích xuất (prompt, session_id, cwd, is_agy) từ payload Claude Code hoặc Antigravity."""
+    ws_paths = payload.get("workspacePaths") if isinstance(payload.get("workspacePaths"), list) else []
+    hook_cwd = payload.get("cwd") or (ws_paths[0] if ws_paths else None) or cwd
+    is_agy = ("lastUserInput" in payload) or ("conversationId" in payload)
+    prompt = str(payload.get("prompt") or payload.get("lastUserInput") or "")
+    sid = session_id or payload.get("session_id") or payload.get("conversationId")
+    return prompt, sid, str(hook_cwd), is_agy
+
+
+def _read_hook_stdin(args_prompt: Optional[str], session_id: Optional[str], cwd: str) -> Tuple[str, Optional[str], str, bool]:
+    """Đọc prompt, session_id, cwd và nhận diện định dạng AGY từ CLI hoặc JSON stdin."""
     if args_prompt is not None:
-        return args_prompt, session_id, cwd
+        return args_prompt, session_id, cwd, False
     try:
         raw = sys.stdin.read()
         payload = json.loads(raw) if raw and raw.strip() else None
     except Exception:
-        return "", session_id, cwd
+        return "", session_id, cwd, False
     if not isinstance(payload, dict):
-        return "", session_id, cwd
-    return str(payload.get("prompt") or ""), session_id or payload.get("session_id"), payload.get("cwd") or cwd
+        return "", session_id, cwd, False
+    return _extract_hook_context(payload, session_id, cwd)
 
 
 def _parse_cli_args() -> argparse.Namespace:
@@ -692,10 +702,14 @@ def _parse_cli_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def _emit_suggest_result(res: Dict[str, Any], as_json: bool, as_text: bool) -> None:
-    """In kết quả suggest theo định dạng JSON đầy đủ, text thuần hoặc UserPromptSubmit JSON."""
+def _emit_suggest_result(res: Dict[str, Any], as_json: bool, as_text: bool, is_agy: bool = False) -> None:
+    """In kết quả suggest theo định dạng JSON đầy đủ, text thuần, Antigravity PreInvocation hoặc UserPromptSubmit JSON."""
     if as_json:
         print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    if is_agy and not as_text:
+        steps = [{"systemMessage": {"systemMessage": res["output"]}}] if res["output"] else []
+        print(json.dumps({"injectSteps": steps}, ensure_ascii=False))
         return
     if not res["output"]:
         return
@@ -708,9 +722,11 @@ def _emit_suggest_result(res: Dict[str, Any], as_json: bool, as_text: bool) -> N
 
 def main() -> int:
     args = _parse_cli_args()
-    root_path = resolve_root(args.root)
     state_path = Path(args.state_file).resolve() if args.state_file else None
     log_path = Path(args.log_file).resolve() if args.log_file else None
+
+    prompt, session_id, cwd, is_agy = _read_hook_stdin(args.prompt, args.session_id or os.environ.get("CLAUDE_SESSION_ID"), os.getcwd())
+    root_path = resolve_root(args.root or (cwd if is_agy and cwd else None))
 
     if args.reset_session:
         target_state = state_path or (resolve_state_dir(root_path) / "knowledge-session-state.json")
@@ -721,13 +737,16 @@ def main() -> int:
     if args.task_card:
         return 0 if update_task_card(Path(args.task_card), root=root_path) else 1
 
-    prompt, session_id, cwd = _read_hook_stdin(args.prompt, args.session_id or os.environ.get("CLAUDE_SESSION_ID"), os.getcwd())
     if not prompt:
+        if is_agy and not args.json and not args.text:
+            print(json.dumps({"injectSteps": []}))
         return 0
     try:
         res = suggest(prompt, root=root_path, session_id=session_id, cwd=cwd, bypass_dedup=args.bypass_dedup, state_file=state_path, log_file=log_path)
-        _emit_suggest_result(res, args.json, args.text)
+        _emit_suggest_result(res, args.json, args.text, is_agy=is_agy)
     except Exception:
+        if is_agy and not args.json and not args.text:
+            print(json.dumps({"injectSteps": []}))
         return 0
     return 0
 

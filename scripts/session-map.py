@@ -198,6 +198,7 @@ def main() -> int:
     )
     parser.add_argument("--root", type=str, default=None, help="Thư mục gốc làm việc.")
     parser.add_argument("--plain", action="store_true", help="Xuất dạng text thuần thay vì JSON hook.")
+    parser.add_argument("--engine", default="auto", choices=("auto", "claude", "antigravity"), help="Định dạng đầu ra hook.")
 
     args = parser.parse_args()
 
@@ -211,7 +212,8 @@ def main() -> int:
         except Exception:
             pass
 
-    hook_cwd = hook_input.get("cwd")
+    ws_paths = hook_input.get("workspacePaths") if isinstance(hook_input.get("workspacePaths"), list) else []
+    hook_cwd = hook_input.get("cwd") or (ws_paths[0] if ws_paths else None)
     root_dir = resolve_project_root(args.root, hook_cwd)
 
     session_map_text = generate_session_map(root_dir)
@@ -220,10 +222,16 @@ def main() -> int:
     if len(session_map_text) > MAX_OUTPUT_CHARS:
         session_map_text = session_map_text[:MAX_OUTPUT_CHARS] + "\n\n...(Bản đồ đã được rút gọn để đảm bảo ngân sách)."
 
-    tokens_est = estimate_tokens(session_map_text)
-
     if args.plain:
         print(session_map_text)
+        return 0
+
+    is_agy = (args.engine == "antigravity") or (
+        args.engine == "auto" and ("conversationId" in hook_input or "workspacePaths" in hook_input)
+    )
+    if is_agy:
+        agy_payload = {"injectSteps": [{"systemMessage": {"systemMessage": session_map_text}}]}
+        print(json.dumps(agy_payload, ensure_ascii=False))
         return 0
 
     # Xuất định dạng JSON chuẩn Claude Code hook SessionStart

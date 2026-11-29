@@ -547,15 +547,22 @@ def main() -> int:
     args = parser.parse_args()
 
     hook_input = _read_stdin_payload()
-    tool_name = args.tool or hook_input.get("tool_name", "")
+    tool_call = hook_input.get("toolCall") if isinstance(hook_input.get("toolCall"), dict) else {}
+    tool_name = args.tool or hook_input.get("tool_name", "") or tool_call.get("name", "")
     if not tool_name:
         return 0
-    tool_input = hook_input.get("tool_input", {}) if isinstance(hook_input.get("tool_input"), dict) else {}
-    file_path = args.file or tool_input.get("file_path", "") or tool_input.get("path", "") or tool_input.get("TargetFile", "")
-    root_dir = resolve_project_root(args.root, hook_input.get("cwd"))
+    tool_input = hook_input.get("tool_input") if isinstance(hook_input.get("tool_input"), dict) else (
+        tool_call.get("args") if isinstance(tool_call.get("args"), dict) else {}
+    )
+    file_path = args.file or tool_input.get("file_path", "") or tool_input.get("path", "") or tool_input.get("Path", "") or tool_input.get("TargetFile", "")
+    ws_paths = hook_input.get("workspacePaths") if isinstance(hook_input.get("workspacePaths"), list) else []
+    hook_cwd = hook_input.get("cwd") or (ws_paths[0] if ws_paths else None)
+    root_dir = resolve_project_root(args.root, hook_cwd)
     event_name = args.event or str(hook_input.get("hook_event_name") or hook_input.get("hookEventName") or "PreToolUse")
     if event_name == "PostToolUse":
         record_read_usage(str(file_path), root_dir)
+        if "toolCall" in hook_input or "conversationId" in hook_input:
+            print("{}")
         return 0
     enforce_mode = args.enforce and (not args.warn_only)
     res = check_knowledge_gate(file_path, tool_name, root_dir, cli_card=args.card, enforce=enforce_mode, bypass=args.bypass)
