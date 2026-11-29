@@ -111,6 +111,7 @@
   [
     "ảo giác của AI",
     [
+      "Design:cong-ty-ai-in-sdlc",
       "Requirement:ai-provenance",
       "Design:prompt-as-code-registry",
       "EvalSuite:eval-playbook-and-constraints",
