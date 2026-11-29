@@ -78,6 +78,19 @@ Tự nâng lên từ "vừa" khi đụng file chung, đổi API/DB, liên quan b
 22. **Verify Gate (`scripts/verify-gate.py run`)**: Trước khi báo xong/tạo MR chạy sạch cổng hợp nhất: `hard-check.py`, `glossary-check.py`, `trojan-check.py`, `test-integrity-check.py`, `dependency-guard.py`, `markdown-leak-guard.py`, `code-craft-check.py`, `liquibase-guard.py`, `skill-adherence-check.py`, `task-gate.py`.
 23. **Launch Readiness 80/20 (`agents/protocols/launch-readiness.md`)**: Card/PR bắt buộc có thẻ `AGENTIC VALIDATION PROOF` (Trunk/Leaf, Blast Radius, Kill-Switch, Unit tests, Runtime logs, Visual CDP proof); trước khi bật traffic thật chạy `python3 scripts/launch-gate.py --card <card>`.
 
+## 24. Vừa Làm Vừa Học Chuẩn (`F.A.C.T + 1` — Mặc định Git: `OFF`, Bật = Rule Cứng)
+
+- **Công tắc Bật/Tắt (`python3 scripts/learning-mode.py on|off|status [--global]`)**: Mặc định trên Git là **OFF** để không ép người dùng khác khi clone repo. Chỉ bật khi có `.local/learning-mode.json` (`"enabled": true`, gitignored) **hoặc** người dùng đã bật Global Rule (`vua-lam-vua-hoc.md` / mục `F.A.C.T + 1`). Khi cả hai đều tắt, bỏ qua hoàn toàn mục này.
+- **KHI ĐÃ BẬT (`ON`) — RULE CỨNG BẮT BUỘC**: Với mọi tác vụ kỹ thuật (fix bug, tính năng mới, refactor, SQL/DB, system design, test case, review, đặc tả) — trừ khi người dùng nói `"bỏ qua góc học"` hoặc hỏi tra cứu hành chính/lệnh đơn giản — agent **BẮT BUỘC** thực hiện:
+  - **Nhịp thực thi**: Fix bug/việc nhỏ tìm/sửa/test trước rồi gắn hộp ở cuối báo cáo; thiết kế/task vừa & lớn nêu tên Pattern/kỹ thuật ngay trong Plan rồi chốt hộp khi xong. Chỉ hiện ở phản hồi cuối gửi người dùng, gọn **8–12 dòng**, dựa hoàn toàn vào code/dữ liệu/tài liệu thật vừa xử lý.
+  - **Định dạng `F.A.C.T + 1`**:
+    - **F (Điểm gãy / Nỗi đau gốc)**: Cơ chế gây lỗi hoặc chỗ code ngây thơ sẽ gãy khi mở rộng/tăng tải.
+    - **A (Kiến thức / Pattern áp dụng)**: Tên khái niệm chuẩn và file liên quan trong `agents/knowledge/` hoặc `skills/`.
+    - **C (Bản chất + Dịch ngược số thật)**: Giải thích cơ chế tầng dưới hoặc công thức gắn **con số, file hoặc dòng code thật** theo loại việc (*Fix bug*: giả định sai vs máy/DB/mạng chạy thật; *Code/Refactor*: code thường vs Pattern; *DB/System Design*: lock, transaction, I/O, tải 10x; *Test/Spec*: lý do ra đúng số case theo biên, phân vùng, trạng thái).
+    - **T (Bẫy & Phòng ngừa)**: 1 sai lầm hay mắc + 1 cách test/review chặn từ sớm.
+    - **+1 (Active Recall)**: 1 câu hỏi ngắn (30 giây) gắn với bài vừa làm để người dùng tự chốt trí nhớ.
+  - **Kiểm chứng & Lưu sổ tay**: Khi người dùng trả lời `+1` hoặc tự tóm tắt, nhận xét thẳng **2–3 dòng** (đúng/hổng). Khi người dùng nói `"lưu bài học"`, ghi nối tiếp thẻ 4 dòng (`Ngày · Khái niệm · Bẫy hay dính · File mẫu`) vào `~/Documents/hoc-tap/nhat-ky-hoc-tap.md`.
+
 # Ghi chú riêng cho Claude Code
 
 Mọi quy tắc cốt lõi nằm trong `AGENTS.md` ở trên. Dưới đây là hướng dẫn và cơ chế kích hoạt subagents dành riêng cho Claude Code:
