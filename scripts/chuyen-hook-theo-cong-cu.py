@@ -16,7 +16,9 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import os
 from pathlib import Path
+import posixpath
 import re
 import sys
 from typing import Any, Dict, Optional, Tuple
@@ -458,6 +460,84 @@ def _handle_subagent_start_codex(payload: dict, project_root: Path) -> int:
     return 0
 
 
+def _load_ep_quyen() -> Any:
+    """Nạp ep-quyen-theo-vai.py để dùng chung luật khóa file chính sách; None nếu không nạp được."""
+    import importlib.util
+    try:
+        spec = importlib.util.spec_from_file_location("ep_quyen_lock", Path(__file__).resolve().parent / "ep-quyen-theo-vai.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception:
+        return None
+
+
+# Bản sao CỐ Ý của _DEFAULT_POLICY_PROTECTED trong ep-quyen-theo-vai.py, chỉ dùng khi KHÔNG nạp được module đó
+# hoặc policy JSON hỏng (fail-closed cho Edit/Write). chinh-sach-check.py đối chiếu hai danh sách này.
+_LOCK_FALLBACK_PATHS = (
+    "AGENTS.md", "CLAUDE.md", "CODEX.md", "GEMINI.md",
+    "agents/quyen-theo-vai.json", "agents/vung-tri-thuc.json",
+    ".claude/settings.json", ".agents/hooks.json",
+    "scripts/ep-quyen-theo-vai.py", "scripts/kiem-vung-tri-thuc.py",
+    "scripts/chan-khi-chua-doc-goi.py", "scripts/security-hook.py",
+    ".claude/settings.local.json", "scripts/bash_ghi_file.py", "scripts/nhat_ky_vai.py",
+    "scripts/kiem-giao-viec.py",
+)
+_LOCK_HINT = (
+    "Chỉ người dùng (đặt AGENT_BASE_POLICY_EDIT=1 cho phiên) hoặc vai trong policy_edit_roles mới sửa được; "
+    "hãy báo '@lead' để xin người dùng duyệt."
+)
+_LOCK_TOOLS = ("Edit", "Write", "Bash", "PowerShell")
+
+
+def _lock_targets(ep: Any, tool_name: str, tool_input: dict) -> Tuple[list, list, str]:
+    """(đích ghi, nhãn đích chưa chắc, lệnh). Bash cần ep-quyen để phân tích; thiếu thì không có đích."""
+    if tool_name in ("Edit", "Write"):
+        return [str(tool_input.get("file_path", "") or "")], [], ""
+    command = str(tool_input.get("command", "") or "")
+    if ep is None or ep.phan_tich_lenh_bash is None:
+        return [], [], command
+    kq = ep.phan_tich_lenh_bash(command)
+    return list(kq.duong_dan_ghi), list(kq.khong_chac), command
+
+
+def _fallback_lock_hit(rel: str) -> str:
+    if os.environ.get("AGENT_BASE_POLICY_EDIT") == "1":
+        return ""
+    low = posixpath.normpath(rel.casefold())
+    return next((p for p in _LOCK_FALLBACK_PATHS if _match_path_glob(low, p.casefold())), "")
+
+
+def _locked_target(ep: Any, raw: str, role: str, gd: dict, project_root: Path) -> Tuple[str, str]:
+    """(đường dẫn tương đối, mẫu chính sách khớp); mẫu rỗng nếu được phép."""
+    if ep is None:
+        rel, inside = _norm_path(raw, project_root)
+        return rel, (_fallback_lock_hit(rel) if inside else "")
+    rel, inside = ep._norm_path(raw, project_root, gd.get("additional_directories"))
+    return rel, (ep._policy_protected_match(rel, role, gd) if inside else "")
+
+
+def evaluate_policy_lock(tool_name: str, tool_input: dict, role: str, policy: dict, project_root: Path) -> Tuple[bool, str]:
+    """Khóa file chính sách (policy_protected_paths) cho mọi vai; cùng luật với ep-quyen-theo-vai.py.
+
+    Khi không nạp được ep-quyen-theo-vai.py thì dùng danh sách cứng (fail-closed cho Edit/Write; Bash không phân tích được).
+    """
+    if tool_name not in _LOCK_TOOLS:
+        return True, ""
+    ep = _load_ep_quyen()
+    gd = policy.get("global_defaults", {})
+    targets, unsure, command = _lock_targets(ep, tool_name, tool_input)
+    if unsure and ep is not None and not ep._policy_override(role, gd):
+        mentioned = ep._command_mentions_policy_file(command, unsure, gd)
+        if mentioned:
+            return False, f"Vai '{role}' ghi file chính sách '{mentioned}' qua đích chưa xác định. " + _LOCK_HINT
+    for raw in targets:
+        rel, hit = _locked_target(ep, raw, role, gd, project_root)
+        if hit:
+            return False, f"Vai '{role}' không được sửa file chính sách '{rel}' (khớp '{hit}'). " + _LOCK_HINT
+    return True, ""
+
+
 def _evaluate_with_mode(
     mode: str,
     tool_name: str,
@@ -466,21 +546,24 @@ def _evaluate_with_mode(
     policy_quyen: dict,
     policy_vung: Optional[dict],
     project_root: Path,
+    lock_policy: bool = False,
 ) -> Tuple[bool, str, bool]:
     """Đánh giá quyền kèm quyết định warn_only hiệu lực theo mode (warn-only / enforce / tiered)."""
     if mode == "tiered":
         safe_ok, safe_msg = evaluate_hard_safety_floor(tool_name, tool_input, policy_quyen, project_root)
         if not safe_ok:
             return False, safe_msg, False
-        allowed, reason = run_permission_checks(tool_name, tool_input, role, policy_quyen, policy_vung, project_root)
-        if allowed:
-            return True, "", False
-        tier2 = is_tier2_context(project_root, tool_input, policy_quyen)
-        if tier2 and "chon-vai.py" not in reason and "[TOOL REDIRECT]" not in reason:
-            reason += "\n-> Gợi ý: Chuyển sang vai phù hợp bằng `python3 scripts/chon-vai.py <vai>` hoặc giao cho subagent."
-        return False, reason, (not tier2)
+    if lock_policy:
+        lock_ok, lock_msg = evaluate_policy_lock(tool_name, tool_input, role, policy_quyen, project_root)
+        if not lock_ok:
+            return False, lock_msg, False
     allowed, reason = run_permission_checks(tool_name, tool_input, role, policy_quyen, policy_vung, project_root)
-    return allowed, reason, (mode == "warn-only")
+    if allowed or mode != "tiered":
+        return allowed, reason, (False if allowed else mode == "warn-only")
+    tier2 = is_tier2_context(project_root, tool_input, policy_quyen)
+    if tier2 and "chon-vai.py" not in reason and "[TOOL REDIRECT]" not in reason:
+        reason += "\n-> Gợi ý: Chuyển sang vai phù hợp bằng `python3 scripts/chon-vai.py <vai>` hoặc giao cho subagent."
+    return False, reason, (not tier2)
 
 
 def _parse_args() -> argparse.Namespace:
@@ -492,6 +575,8 @@ def _parse_args() -> argparse.Namespace:
     ap.add_argument("--role-file", default=".local/role")
     ap.add_argument("--root", default=".")
     ap.add_argument("--mode", default="", choices=["", "warn-only", "enforce", "tiered"])
+    ap.add_argument("--lock-policy", action="store_true",
+                    help="Chặn thật mọi vai sửa file chính sách (policy_protected_paths) ở mọi mode (tiered/enforce/warn-only)")
     mode_group = ap.add_mutually_exclusive_group()
     mode_group.add_argument("--warn-only", dest="warn_only", action="store_true", default=True)
     mode_group.add_argument("--enforce", "--no-warn-only", dest="warn_only", action="store_false")
@@ -517,6 +602,24 @@ def _load_policies(project_root: Path, cfg_arg: str, vung_arg: str) -> Tuple[Opt
     return policy_quyen, policy_vung
 
 
+def _no_policy_response(args: argparse.Namespace, payload: dict, engine: str, project_root: Path) -> int:
+    """Không có/hỏng policy JSON: fail-open như cũ, trừ khi bật --lock-policy thì vẫn khóa file chính sách."""
+    allowed, reason = True, ""
+    if args.lock_policy:
+        t_name, t_in, role, _ = normalize_payload(payload, engine, project_root, override_role=args.role)
+        allowed, reason = evaluate_policy_lock(t_name, t_in, role or "readonly", {}, project_root)
+    if allowed:
+        if engine == "antigravity":
+            print(json.dumps({"decision": "allow"}, ensure_ascii=False))
+        return 0
+    exit_code, out_str, err_str = format_engine_response(engine, False, reason, False)
+    if err_str:
+        print(err_str, file=sys.stderr)
+    if out_str:
+        print(out_str, file=sys.stdout)
+    return exit_code
+
+
 def main() -> int:
     args = _parse_args()
     raw_stdin = sys.stdin.read().strip()
@@ -535,9 +638,7 @@ def main() -> int:
 
     policy_quyen, policy_vung = _load_policies(project_root, args.config, args.vung)
     if not policy_quyen:
-        if engine == "antigravity":
-            print(json.dumps({"decision": "allow"}, ensure_ascii=False))
-        return 0
+        return _no_policy_response(args, payload, engine, project_root)
 
     tool_name, tool_input, payload_role, _ = normalize_payload(payload, engine, project_root, override_role=args.role)
     role_file = Path(args.role_file) if Path(args.role_file).is_absolute() else (project_root / args.role_file)
@@ -546,7 +647,8 @@ def main() -> int:
 
     effective_mode = args.mode or ("warn-only" if args.warn_only else "enforce")
     allowed, reason, eff_warn_only = _evaluate_with_mode(
-        effective_mode, tool_name, tool_input, active_role, policy_quyen, policy_vung, project_root
+        effective_mode, tool_name, tool_input, active_role, policy_quyen, policy_vung, project_root,
+        lock_policy=args.lock_policy,
     )
     exit_code, out_str, err_str = format_engine_response(engine, allowed, reason, eff_warn_only)
     if err_str:

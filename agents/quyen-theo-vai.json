@@ -137,6 +137,25 @@
       "kubectl apply*",
       "kubectl delete*"
     ],
+    "policy_protected_paths": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "CODEX.md",
+      "GEMINI.md",
+      "agents/quyen-theo-vai.json",
+      "agents/vung-tri-thuc.json",
+      ".claude/settings.json",
+      ".agents/hooks.json",
+      "scripts/ep-quyen-theo-vai.py",
+      "scripts/kiem-vung-tri-thuc.py",
+      "scripts/chan-khi-chua-doc-goi.py",
+      "scripts/security-hook.py",
+      ".claude/settings.local.json",
+      "scripts/bash_ghi_file.py",
+      "scripts/nhat_ky_vai.py",
+      "scripts/kiem-giao-viec.py"
+    ],
+    "policy_edit_roles": [],
     "trunk_paths": [
       "AGENTS.md",
       "agents/**",
@@ -179,6 +198,7 @@
   },
   "roles": {
     "dev": {
+      "co_the_giao": [],
       "description": "Cài đặt đúng một task trong worktree riêng, sửa file trong scope_edit, chạy test. Không tự commit.",
       "mode": "all",
       "tools": [
@@ -199,6 +219,19 @@
       "edit_deny": [
         "AGENTS.md",
         "GEMINI.md",
+        "CLAUDE.md",
+        "CODEX.md",
+        "agents/quyen-theo-vai.json",
+        "agents/vung-tri-thuc.json",
+        ".claude/settings.json",
+        "scripts/ep-quyen-theo-vai.py",
+        "scripts/kiem-vung-tri-thuc.py",
+        "scripts/chan-khi-chua-doc-goi.py",
+        "scripts/security-hook.py",
+        ".claude/settings.local.json",
+        "scripts/bash_ghi_file.py",
+        "scripts/nhat_ky_vai.py",
+        "scripts/kiem-giao-viec.py",
         "agents/roles/**",
         "docs/source/**",
         ".kilo/**",
@@ -233,7 +266,8 @@
         "kien-truc-phan-mem",
         "csdl-va-du-lieu",
         "so-do-thiet-ke",
-        "giao-dien-va-di-dong"
+        "giao-dien-va-di-dong",
+        "kiem-thu-chat-luong"
       ],
       "co_the_hoi": [
         "ba",
@@ -261,6 +295,7 @@
       "writing_audience": "mixed"
     },
     "reviewer": {
+      "co_the_giao": ["runner", "agy"],
       "description": "Đọc diff, kiểm tra checklist, duyệt hoặc trả lại Dev. Chỉ ghi tasks/** và docs/notes/inbox/**.",
       "mode": "all",
       "tools": [
@@ -339,6 +374,7 @@
       "writing_audience": "human"
     },
     "qa": {
+      "co_the_giao": ["runner"],
       "description": "Viết và chạy test, xác nhận tiêu chí xong. Không sửa src/ hoặc agent_core/.",
       "mode": "all",
       "tools": [
@@ -424,6 +460,7 @@
       "writing_audience": "human"
     },
     "ba": {
+      "co_the_giao": [],
       "description": "Phân tích tài liệu nghiệp vụ, viết R-xxx/BR-xxx, sơ đồ. Không sửa docs/source/ hay code.",
       "mode": "all",
       "tools": [
@@ -491,6 +528,7 @@
       "writing_audience": "human"
     },
     "dba": {
+      "co_the_giao": [],
       "description": "Thiết kế bảng, viết migration, tối ưu truy vấn. Không sửa src/ ngoài migration.",
       "mode": "all",
       "tools": [
@@ -521,14 +559,28 @@
       "bash_allow": [
         "archify*",
         "node scripts/run-archify.mjs*",
-        "flyway*",
-        "liquibase*",
-        "alembic*",
-        "npx prisma migrate*",
+        "flyway info*",
+        "flyway validate*",
+        "liquibase status*",
+        "liquibase validate*",
+        "liquibase update-sql*",
+        "liquibase updateSQL*",
+        "liquibase history*",
+        "alembic current*",
+        "alembic history*",
+        "alembic heads*",
+        "npx prisma migrate status*",
+        "npx prisma migrate diff*",
         "./mvnw test*",
         "mvn test*"
       ],
-      "bash_deny": [],
+      "bash_deny": [
+        "flyway *migrate*",
+        "flyway *clean*",
+        "flyway *undo*",
+        "flyway *repair*",
+        "flyway *baseline*"
+      ],
       "bash_ask": [
         "psql*",
         "mysql*",
@@ -565,6 +617,7 @@
       "writing_audience": "mixed"
     },
     "runner": {
+      "co_the_giao": [],
       "description": "Terminal Runner. Chỉ chạy build, test, lint, kiểm tra và báo kết quả nguyên văn. Không sửa file.",
       "mode": "all",
       "tools": [
@@ -628,20 +681,64 @@
         "dotnet test*",
         "dotnet build*",
         "dotnet format --verify-no-changes*",
-        "mvnw*",
         "mvn test*",
         "mvn verify*",
-        ".\\mvnw.cmd*",
-        "./mvnw*",
-        "gradlew*",
-        ".\\gradlew.bat*",
-        "./gradlew*"
+        "mvnw test*",
+        "mvnw verify*",
+        "mvnw -q test*",
+        "mvnw -B test*",
+        "./mvnw test*",
+        "./mvnw verify*",
+        "./mvnw compile*",
+        "./mvnw -q test*",
+        "./mvnw -B test*",
+        "./mvnw clean test*",
+        "./mvnw clean verify*",
+        "./mvnw -pl * test*",
+        "./mvnw -q -pl * test*",
+        ".\\mvnw.cmd test*",
+        ".\\mvnw.cmd verify*",
+        "gradlew test*",
+        "gradlew check*",
+        "./gradlew test*",
+        "./gradlew check*",
+        "./gradlew build*",
+        ".\\gradlew.bat test*",
+        ".\\gradlew.bat check*",
+        ".\\gradlew.bat build*"
       ],
       "bash_deny": [
         "*--fix*",
         "*--write*",
         "*--update-snapshots*",
-        "*--snapshot-update*"
+        "*--snapshot-update*",
+        "*mvn* deploy",
+        "*mvn* deploy *",
+        "*mvn* deploy:*",
+        "*mvn* install",
+        "*mvn* install *",
+        "*mvn* install:*",
+        "*mvn* publish",
+        "*mvn* publish *",
+        "*mvn* release:*",
+        "*mvn*:deploy",
+        "*mvn*:deploy *",
+        "*mvn*:install",
+        "*mvn*:install *",
+        "*mvn*maven-deploy-plugin*",
+        "*mvn*maven-install-plugin*",
+        "*mvn*exec:*",
+        "*mvn*exec-maven-plugin*",
+        "*mvn*antrun:*",
+        "*mvn*maven-antrun-plugin*",
+        "*gradlew* deploy",
+        "*gradlew* deploy *",
+        "*gradlew* install",
+        "*gradlew* install *",
+        "*gradlew* publish",
+        "*gradlew* publish *",
+        "*gradlew* publishto*",
+        "*gradlew* publishall*"
       ],
       "bash_ask": [],
       "web": "deny",
@@ -667,6 +764,7 @@
       "writing_audience": "agent"
     },
     "lead": {
+      "co_the_giao": ["*"],
       "description": "Lead điều phối dự án. Nhận yêu cầu, phân cỡ việc, tách task card, điều phối luồng làm việc. Không sửa code.",
       "mode": "primary",
       "tools": [
@@ -780,6 +878,7 @@
       "writing_audience": "mixed"
     },
     "ai-eng": {
+      "co_the_giao": [],
       "description": "AI & LLM Engineer. Thiết kế prompt, xây dựng pipeline RAG, tối ưu chi phí token và kiểm thử Prompt Injection.",
       "mode": "all",
       "tools": [
@@ -842,6 +941,7 @@
       "writing_audience": "mixed"
     },
     "analyst": {
+      "co_the_giao": [],
       "description": "Project Analyst. Đối chiếu tài liệu với hiện trạng mã nguồn, phát hiện khoảng lệch (gap), mâu thuẫn. Không sửa code hay tài liệu gốc.",
       "mode": "all",
       "tools": [
@@ -900,6 +1000,7 @@
       "writing_audience": "human"
     },
     "architect": {
+      "co_the_giao": ["dba", "designer", "agy"],
       "description": "Architect. Thiết kế đặc tả kỹ thuật, chia ranh giới module Deep Modules, ghi ADR, vẽ sơ đồ. Không sửa src.",
       "mode": "all",
       "tools": [
@@ -971,6 +1072,7 @@
       "writing_audience": "mixed"
     },
     "data-eng": {
+      "co_the_giao": [],
       "description": "Data Engineer. Xây dựng pipeline dữ liệu ETL/ELT, xử lý streaming Kafka/RabbitMQ và thiết kế kho OLAP.",
       "mode": "all",
       "tools": [
@@ -1041,6 +1143,7 @@
       "writing_audience": "mixed"
     },
     "debt-hunter": {
+      "co_the_giao": [],
       "description": "Tech Debt Hunter. Rà soát mã chết, thu hoạch comment nợ # debt:, duy trì sổ cái DEBT.md và đề xuất dọn dẹp.",
       "mode": "all",
       "tools": [
@@ -1093,6 +1196,7 @@
       "writing_audience": "human"
     },
     "designer": {
+      "co_the_giao": [],
       "description": "UI/UX Designer. Thiết kế luồng người dùng, wireframe SVG, Design Tokens và ma trận giao diện. Không sửa code.",
       "mode": "all",
       "tools": [
@@ -1157,6 +1261,7 @@
       "writing_audience": "human"
     },
     "devops": {
+      "co_the_giao": [],
       "description": "DevOps Engineer. Thiết lập CI/CD, đóng gói Docker, hạ tầng Kubernetes và runbook triển khai. Không sửa code ứng dụng.",
       "mode": "all",
       "tools": [
@@ -1232,6 +1337,7 @@
       "writing_audience": "mixed"
     },
     "mobile": {
+      "co_the_giao": [],
       "description": "Mobile Engineer. Phát triển ứng dụng di động Flutter/SwiftUI/React Native trong thư mục mobile. Tối ưu 60 FPS, Offline-First.",
       "mode": "all",
       "tools": [
@@ -1302,6 +1408,7 @@
       "writing_audience": "mixed"
     },
     "model-tester": {
+      "co_the_giao": [],
       "description": "Model Tester & Evaluator. Nghiên cứu benchmark mô hình AI trong sandbox cô lập (tests/models, ai/evals). Không sửa src.",
       "mode": "all",
       "tools": [
@@ -1372,6 +1479,7 @@
       "writing_audience": "human"
     },
     "product": {
+      "co_the_giao": [],
       "description": "Product Manager / Lead. Đánh giá giá trị kinh doanh, phân tích người dùng, rà soát Plan CEO Review và viết Spec. Không sửa code.",
       "mode": "all",
       "tools": [
@@ -1429,6 +1537,7 @@
       "writing_audience": "human"
     },
     "researcher": {
+      "co_the_giao": [],
       "description": "Researcher. Khảo sát công nghệ, viết brief có trích dẫn nguồn và spike thử nhanh trong docs/research/. Không sửa src.",
       "mode": "all",
       "tools": [
@@ -1485,6 +1594,7 @@
       "writing_audience": "human"
     },
     "security": {
+      "co_the_giao": [],
       "description": "Security Specialist. Rà soát lỗ hổng bảo mật CSO, secrets scanning, dependency review và kiểm toán an ninh. Không sửa code.",
       "mode": "all",
       "tools": [
@@ -1492,12 +1602,12 @@
         "Glob",
         "Edit",
         "Write",
-        "Bash",
-        "WebFetch",
-        "WebSearch"
+        "Bash"
       ],
       "disallowedTools": [
-        "Grep"
+        "Grep",
+        "WebFetch",
+        "WebSearch"
       ],
       "edit_allow": [
         "docs/notes/inbox/**",
@@ -1523,7 +1633,7 @@
       ],
       "bash_deny": [],
       "bash_ask": [],
-      "web": "ask",
+      "web": "deny",
       "vung_doc": [
         "quy-tac-chung",
         "quy-trinh-cong-ty",
@@ -1551,6 +1661,7 @@
       "writing_audience": "human"
     },
     "sre": {
+      "co_the_giao": [],
       "description": "Site Reliability Engineer. Điều tra sự cố chỉ đọc (Read-Only Forensics), phân tích metrics, SLI/SLO và viết Post-Mortem. Không sửa code ứng dụng.",
       "mode": "all",
       "tools": [
@@ -1584,7 +1695,14 @@
         "docker ps*",
         "docker logs *",
         "docker stats*",
-        "curl *",
+        "curl -s *",
+        "curl -sS *",
+        "curl -sSL *",
+        "curl -sL *",
+        "curl -I *",
+        "curl -i *",
+        "curl --head *",
+        "curl http*",
         "k6 run*",
         "wrk *",
         "locust *"
@@ -1592,7 +1710,32 @@
       "bash_deny": [
         "*rm -rf*",
         "*drop table*",
-        "*truncate*"
+        "*truncate*",
+        "curl* -[XdTFoOKDc]*",
+        "curl* -[A-Za-z][XdTFoOKDc]*",
+        "curl* -[A-Za-z][A-Za-z][XdTFoOKDc]*",
+        "curl* -[A-Za-z][A-Za-z][A-Za-z][XdTFoOKDc]*",
+        "curl* -[A-Za-z][A-Za-z][A-Za-z][A-Za-z][XdTFoOKDc]*",
+        "curl* -[A-Za-z][A-Za-z][A-Za-z][A-Za-z][A-Za-z][XdTFoOKDc]*",
+        "curl* -[A-Za-z][A-Za-z][A-Za-z][A-Za-z][A-Za-z][A-Za-z][XdTFoOKDc]*",
+        "curl *--stderr*",
+        "curl *--etag-save*",
+        "curl *--hsts*",
+        "curl *--libcurl*",
+        "curl *--create-dirs*",
+        "curl *--alt-svc*",
+        "curl *--request*",
+        "curl *--data*",
+        "curl *--form*",
+        "curl *--upload*",
+        "curl *--output*",
+        "curl *--json*",
+        "curl *--config*",
+        "curl *--remote-name*",
+        "curl *--dump-header*",
+        "curl *--cookie-jar*",
+        "curl *--trace*",
+        "curl *ftp:*"
       ],
       "bash_ask": [
         "kubectl*",
@@ -1626,6 +1769,7 @@
       "writing_audience": "human"
     },
     "writer": {
+      "co_the_giao": [],
       "description": "Tech Writer. Cập nhật README, CHANGELOG, đồng bộ ghi chú vào docs/PROJECT-NOTES.md sau merge. Không sửa src.",
       "mode": "all",
       "tools": [
@@ -1683,6 +1827,49 @@
         "retro"
       ],
       "writing_audience": "human"
+    }
+  },
+  "executors": {
+    "agy": {
+      "co_the_giao": [],
+      "co_the_hoi": [],
+      "description": "Agent bọc (executor, không phải vai) giao việc cho Antigravity qua scripts/agy-giao.py. Chỉ chạy lệnh giao việc, không sửa file, không dùng mạng.",
+      "mode": "all",
+      "tools": [
+        "Read",
+        "Glob",
+        "Bash"
+      ],
+      "disallowedTools": [
+        "Grep",
+        "Edit",
+        "Write",
+        "WebFetch",
+        "WebSearch"
+      ],
+      "edit_allow": [],
+      "edit_deny": [
+        "*"
+      ],
+      "bash_mode": "readonly",
+      "bash_allow": [
+        "python3 scripts/agy-giao.py *",
+        "python3 ~/Documents/agent-base/scripts/agy-giao.py *",
+        "python3 $HOME/Documents/agent-base/scripts/agy-giao.py *"
+      ],
+      "bash_deny": [
+        "python3 -*",
+        "python3 * -m *",
+        "*/../*",
+        "*-c *",
+        "*$(*",
+        "*`*",
+        "*>*",
+        "*<*",
+        "python3 *.py *agy-giao.py*"
+      ],
+      "web": "deny",
+      "vung_doc": []
     }
   }
 }

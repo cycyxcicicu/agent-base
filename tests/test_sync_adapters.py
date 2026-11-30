@@ -169,7 +169,7 @@ class TestQoderAdapters(unittest.TestCase):
     def test_all_generated_claude_agents_have_no_powershell_and_only_valid_posix_tools(self):
         claude_agents_dir = ROOT / ".claude" / "agents"
         agent_files = list(claude_agents_dir.glob("*.md"))
-        self.assertEqual(len(agent_files), 20)
+        self.assertEqual(len(agent_files), 21)  # 20 vai subagent + executor agy (agents/executors/)
         allowed_tools = {"Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "SendMessage"}
 
         for f in agent_files:

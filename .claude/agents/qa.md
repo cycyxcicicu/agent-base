@@ -4,7 +4,8 @@ description: "Viết và chạy test, xác nhận từng tiêu chí xong của t
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: medium
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

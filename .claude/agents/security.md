@@ -1,10 +1,11 @@
 ---
 name: security
 description: "Rà lỗ hổng bảo mật của một nhánh hoặc cả dự án (khóa bí mật, gói phụ thuộc, xác thực, đầu vào không tin cậy). Báo cáo và trả lại Dev, không tự sửa code."
-tools: Read, Glob, Edit, Write, Bash, WebFetch, WebSearch, SendMessage
-disallowedTools: Grep
+tools: Read, Glob, Edit, Write, Bash, SendMessage
+disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: high
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

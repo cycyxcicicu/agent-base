@@ -4,7 +4,8 @@ description: "Trả lời một câu hỏi công nghệ cụ thể bằng brief 
 tools: Read, Glob, Edit, Write, Bash, WebFetch, WebSearch, SendMessage
 disallowedTools: Grep
 permissionMode: default
-model: inherit
+model: sonnet
+effort: medium
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

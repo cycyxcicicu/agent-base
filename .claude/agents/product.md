@@ -4,7 +4,8 @@ description: "Product Manager / Lead. Đánh giá giá trị kinh doanh, phân t
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: high
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

@@ -69,6 +69,15 @@ Mặc định cho phép; chỉ chặn nhóm nguy hiểm. Agy không bị dừng 
 - Chính sách mục 4 đã nằm trong `scripts/agy-acp-bridge.py` (kiểm 2026-11-15: 139 test OK, bảng 26 lệnh cho phép và 40 lệnh chặn đúng). Chưa sửa: khi mọi lệnh bị từ chối, STATUS vẫn có thể là `ok` thay vì `warn`; luôn đọc `denied=` và `FILES`.
 - Dọn worktree `~/Documents/worktrees/agy/<repo>-<slug>-<ts>` và nhánh `agy/*` sau mỗi lượt đã kiểm và đã `--apply`, khi người dùng cho phép dọn. Bridge không tự xóa.
 
+## 7a. Gọi agy như một agent
+`agy` được khai báo là executor (agent bọc, không phải vai) ở `agents/executors/agy.md`, quyền khai ở mục `executors` của `agents/quyen-theo-vai.json`, subagent sinh ra ở `.claude/agents/agy.md` (Haiku, chỉ chạy lệnh giao việc, không sửa file, không web). Bảng model `agy` trong `agents/model-theo-tang.json` do `scripts/agy-giao.py` đọc, thay cho việc tự nhớ id ở mục 3.
+1. Người giao viết brief như mục 2, rồi gọi `Agent(subagent_type="agy", prompt=<brief + tham số>)`. Hook giao việc (`kiem-giao-viec.py`) chỉ cho `lead`, `architect`, `reviewer` giao `agy`; các vai khác phải nhờ `@lead`.
+2. Agent bọc chạy MỘT lệnh: `python3 scripts/agy-giao.py --vai <vai>|--tier strong|standard|fast --task-file <brief> --dir <repo> [--allow-write <đường dẫn>]... [--worktree] [--seed <file>]... [--apply]`. Model chọn theo `model_tier` của vai hoặc tầng chỉ định; id sai mẫu `gemini-*|claude-*|gpt-*`, chứa model bị cấm, hoặc vai `dba`, `devops`, `sre`, `security`, `researcher` bị từ chối (mã thoát 1). `--dry-run` chỉ in kế hoạch, không chạy cầu nối.
+3. Kết quả: các dòng `EVENT HH:MM:SS ...` ở mốc, ba dòng `STATUS`/`FILES`/`REPORT` và mã thoát giữ nguyên của cầu nối, thêm `MODEL: yeu_cau=<id> thuc_te=<id|khong-doc-duoc>`. Báo cáo `.md` của cầu nối được nối thêm mục model yêu cầu/thực tế, `agy --version`, token cầu nối và token trong `.db`.
+4. Model thực tế đọc từ `~/.gemini/antigravity-cli/conversations/<session>.db` chỉ đọc (bảng `gen_metadata`, trường 1.19). Không đọc được thì ghi `khong-doc-duoc`, lượt không bị fail.
+- **Giới hạn:** chưa theo dõi trực tiếp lúc chạy (cầu nối chỉ in ba dòng khi xong, nên `EVENT` chỉ có mốc bắt đầu/kết thúc); token trong `.db` (trường 1.4.2/1.4.3/1.4.5) là suy luận chưa có tài liệu xác nhận và có thể lệch số của cầu nối; định dạng `.db` là nội bộ của agy và đổi theo phiên bản.
+- **Chỉ giao việc ít rủi ro:** tài liệu, phân tích, review chéo/nháp, việc nhánh lá trong worktree riêng. Không giao việc lõi, migration, bảo mật, file chính sách. Mọi cổng kiểm ở mục 6 vẫn bắt buộc.
+
 ## 8. Bẫy đã gặp
 **`STATUS: fail` mã 3 (VIOLATION) mà agy vẫn làm xong việc.**
 - **Triệu chứng:** báo cáo ở mục "Vi phạm" liệt kê các file agy không được giao (`pom.xml`, DAO, `target/`...), "Danh sách file thay đổi" lên hàng trăm file, nhưng agy chỉ đổi đúng file trong `--allow-write`.

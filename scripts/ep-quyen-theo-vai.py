@@ -15,6 +15,7 @@ import argparse
 import fnmatch
 import json
 import os
+import posixpath
 import re
 import sys
 from datetime import datetime, timezone
@@ -74,7 +75,9 @@ def _norm_path(raw_path: str, project_root: Path, additional_dirs: list[str] | N
             return resolved.relative_to(root_resolved).as_posix(), True
         found = _resolve_in_additional_dirs(resolved, root_resolved, additional_dirs or [])
         return found if found else (p_str, False)
-    norm = re.sub(r"^(?:\./)+", "", p_str)
+    norm = posixpath.normpath(re.sub(r"^(?:\./)+", "", p_str))
+    if norm == "..":
+        norm = "../"
     if norm.startswith("../"):
         found = _resolve_in_additional_dirs((root_resolved / norm).resolve(), root_resolved, additional_dirs or [])
         return found if found else (norm, False)
@@ -172,6 +175,72 @@ def _effective_edit_deny(role_cfg: dict, project_root: Path) -> list[str]:
     return deny
 
 
+_DEFAULT_POLICY_PROTECTED = (
+    "AGENTS.md", "CLAUDE.md", "CODEX.md", "GEMINI.md",
+    "agents/quyen-theo-vai.json", "agents/vung-tri-thuc.json",
+    ".claude/settings.json", ".agents/hooks.json",
+    "scripts/ep-quyen-theo-vai.py", "scripts/kiem-vung-tri-thuc.py",
+    "scripts/chan-khi-chua-doc-goi.py", "scripts/security-hook.py",
+    ".claude/settings.local.json", "scripts/bash_ghi_file.py", "scripts/nhat_ky_vai.py",
+    "scripts/kiem-giao-viec.py",
+)
+_POLICY_OVERRIDE_HINT = (
+    "Chỉ người dùng (đặt AGENT_BASE_POLICY_EDIT=1 cho phiên Claude Code, bỏ qua cả edit_deny nhóm chính sách) "
+    "hoặc vai trong policy_edit_roles mới sửa được; hãy báo '@lead' để xin người dùng duyệt."
+)
+
+
+def _policy_paths(gd: dict) -> list[str]:
+    """Danh sách file chính sách; rơi về mặc định cứng nếu khóa thiếu/sai kiểu."""
+    paths = gd.get("policy_protected_paths")
+    if isinstance(paths, list) and paths:
+        return [p for p in paths if isinstance(p, str)]
+    return list(_DEFAULT_POLICY_PROTECTED)
+
+
+def _policy_override(role: str, gd: dict) -> bool:
+    """Người dùng bật AGENT_BASE_POLICY_EDIT=1 hoặc vai nằm trong policy_edit_roles (chỉ nhận kiểu list)."""
+    if os.environ.get("AGENT_BASE_POLICY_EDIT") == "1":
+        return True
+    roles = gd.get("policy_edit_roles") or []
+    return isinstance(roles, list) and role in roles
+
+
+def _policy_protected_match(rel_path: str, role: str, gd: dict) -> str:
+    """Trả mẫu file chính sách khớp rel_path (không phân biệt hoa thường) nếu vai không được miễn."""
+    if _policy_override(role, gd):
+        return ""
+    low = rel_path.casefold()
+    for pat in _policy_paths(gd):
+        if _match_path_glob(low, pat.casefold()):
+            return pat
+    return ""
+
+
+def _deconcat_command(low: str) -> tuple[str, ...]:
+    """Gộp chuỗi tách bằng +, dấu cách hoặc nhiều literal cùng loại nháy để bắt lách ghép chuỗi."""
+    folded = re.sub(r"""['"`]\s*(?:[+,]\s*)?['"`]""", "", low)
+    sq = "".join(re.findall(r"'([^']*)'", low))
+    dq = "".join(re.findall(r'"([^"]*)"', low))
+    bq = "".join(re.findall(r"`([^`]*)`", low))
+    return folded, sq, dq, bq
+
+
+def _command_mentions_policy_file(command: str, labels: list[str], gd: dict) -> str:
+    """Mẫu file chính sách mà lệnh nhắc tới (tên đầy đủ, tên file, hoặc glob đích khớp); rỗng nếu không."""
+    low = command.casefold()
+    haystacks = (low, *_deconcat_command(low))
+    for pat in _policy_paths(gd):
+        p = pat.casefold()
+        name = Path(p).name
+        if any(p in h or name in h for h in haystacks):
+            return pat
+        for lbl in labels:
+            if any(c in lbl for c in "*?[") and fnmatch.fnmatch(p, lbl.casefold().lstrip("./")):
+                return pat
+    return ""
+
+
 def _check_path_write(
     file_path: str,
     tool_name: str,
@@ -189,7 +258,17 @@ def _check_path_write(
         for sec_pat in gd.get("secret_read_deny", []):
             if _match_path_glob(rel_path, sec_pat):
                 return False, f"Vai '{role}' bị cấm ghi file bí mật ({sec_pat}): {rel_path}"
-    for d_pat in _effective_edit_deny(role_cfg, project_root):
+    protected = _policy_protected_match(rel_path, role, gd)
+    if protected:
+        return False, (
+            f"Vai '{role}' không được {tool_name} file chính sách/hook '{rel_path}' (khớp '{protected}'). "
+            + _POLICY_OVERRIDE_HINT
+        )
+    deny_list = _effective_edit_deny(role_cfg, project_root)
+    if _policy_override(role, gd):
+        policy_low = {p.casefold() for p in _policy_paths(gd)}
+        deny_list = [d for d in deny_list if d.casefold() not in policy_low]
+    for d_pat in deny_list:
         if _match_path_glob(rel_path, d_pat):
             return False, _format_edit_deny_reason(role, tool_name, rel_path, f"khớp edit_deny: '{d_pat}'", policy)
     allow_list = role_cfg.get("edit_allow", [])
@@ -231,6 +310,13 @@ def _check_bash_writes(
         ok, ly_do = _check_path_write(target_path, tool_name, role, role_cfg, gd, policy, project_root)
         if not ok:
             return False, f"[Bash ghi file] {ly_do}"
+    if kq.khong_chac and not _policy_override(role, gd):
+        mentioned = _command_mentions_policy_file(command, kq.khong_chac, gd)
+        if mentioned:
+            return False, (
+                f"Vai '{role}' chạy {tool_name} có đích ghi chưa xác định được ({', '.join(kq.khong_chac)}) "
+                f"mà lệnh nhắc tới file chính sách '{mentioned}': {command}. " + _POLICY_OVERRIDE_HINT
+            )
     allow_list = role_cfg.get("edit_allow", [])
     deny_list = _effective_edit_deny(role_cfg, project_root)
     unapproved = [u for u in kq.khong_chac if not _uncertain_prefix_allowed(u, allow_list, deny_list)]
@@ -398,12 +484,46 @@ def _handle_subagent_event(event_name: str, payload: dict, policy: dict, project
 def _resolve_policy_path(raw_cfg: str, project_root: Path) -> Path | None:
     """Tìm đường dẫn file quyen-theo-vai.json."""
     cfg_path = Path(raw_cfg)
-    if not cfg_path.is_absolute():
-        cfg_path = project_root / cfg_path
-    if cfg_path.is_file():
-        return cfg_path
+    if cfg_path.is_absolute():
+        return cfg_path if cfg_path.is_file() else None
+    rel_path = project_root / cfg_path
+    if rel_path.is_file():
+        return rel_path
     fallback = Path(__file__).resolve().parent.parent / "agents" / "quyen-theo-vai.json"
     return fallback if fallback.is_file() else None
+
+
+def _fail_startup(args: argparse.Namespace, reason: str) -> int:
+    """Chặn fail-closed khi --enforce và cảnh báo khi --warn-only nếu stdin/cấu hình lỗi."""
+    msg = f"[ep-quyen-theo-vai] {reason}"
+    if args.warn_only:
+        print(msg, file=sys.stderr)
+        return 0
+    print(json.dumps(make_deny_output(msg), ensure_ascii=False))
+    return 0
+
+
+def gop_executors(policy: dict) -> dict:
+    """Gộp `executors` (agent bọc không phải vai, ví dụ agy) vào `roles` để hook nhận agent_type của chúng.
+    Tên trùng vai thì vai thắng (không cho executor ghi đè quyền của vai)."""
+    executors = policy.get("executors")
+    if not isinstance(executors, dict) or not isinstance(policy.get("roles"), dict):
+        return policy
+    return {**policy, "roles": {**executors, **policy["roles"]}}
+
+
+def _load_policy_safe(raw_cfg: str, project_root: Path) -> tuple[dict | None, str]:
+    """Nạp và kiểm tra JSON cấu hình quyền theo vai an toàn."""
+    cfg_path = _resolve_policy_path(raw_cfg, project_root)
+    if not cfg_path:
+        return None, f"Không tìm thấy cấu hình {raw_cfg}."
+    try:
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        return None, f"Không đọc được cấu hình {cfg_path}: {exc}"
+    if not isinstance(data, dict):
+        return None, f"Cấu hình {cfg_path} không phải JSON object."
+    return gop_executors(data), ""
 
 
 def _parse_args() -> argparse.Namespace:
@@ -428,14 +548,14 @@ def main() -> int:
     try:
         payload = json.loads(raw_stdin)
     except json.JSONDecodeError:
-        return 0
+        return _fail_startup(args, "Dữ liệu stdin không phải JSON hợp lệ.")
+    if not isinstance(payload, dict):
+        return _fail_startup(args, "Dữ liệu stdin không phải JSON object.")
 
     project_root = Path(args.root).resolve()
-    cfg_path = _resolve_policy_path(args.config, project_root)
-    if not cfg_path:
-        print(f"[ep-quyen-theo-vai] Không tìm thấy cấu hình {args.config}, bỏ qua.", file=sys.stderr)
-        return 0
-    policy = json.loads(cfg_path.read_text(encoding="utf-8"))
+    policy, err = _load_policy_safe(args.config, project_root)
+    if policy is None:
+        return _fail_startup(args, err)
 
     event_name = args.event or str(payload.get("hook_event_name") or payload.get("hookEventName") or "PreToolUse")
     if event_name in ("SubagentStart", "SubagentStop"):

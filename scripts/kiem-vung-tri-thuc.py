@@ -63,17 +63,29 @@ _INDEX_TO_ZONE_HINTS = {
 }
 
 
-def _load_role_fn_from_file(p: Path) -> Optional[Callable]:
-    """Nạp load_active_role từ một tệp Python cụ thể."""
+def _load_role_fn_from_file(p: Path, ten_ham: str = "load_active_role") -> Optional[Callable]:
+    """Nạp một hàm (mặc định load_active_role) từ một tệp Python cụ thể."""
     try:
         spec = importlib.util.spec_from_file_location("ep_quyen_theo_vai", p)
         mod = importlib.util.module_from_spec(spec) if spec and spec.loader else None
         if mod is None:
             return None
         spec.loader.exec_module(mod)
-        return getattr(mod, "load_active_role", None)
+        return getattr(mod, ten_ham, None)
     except Exception:
         return None
+
+
+def _gop_executors(policy: dict) -> dict:
+    """Gộp `executors` (agent bọc như agy) vào `roles` bằng gop_executors của ep-quyen-theo-vai.py để hook nhận ra chúng.
+    Executor có vung_doc rỗng nghĩa là không đọc vùng tri thức nào (agent bọc không cần vùng này)."""
+    current_dir = Path(__file__).resolve().parent
+    for p in (current_dir / "ep-quyen-theo-vai.py", Path.cwd() / "scripts" / "ep-quyen-theo-vai.py"):
+        if p.is_file():
+            fn = _load_role_fn_from_file(p, "gop_executors")
+            if fn is not None:
+                return fn(policy)
+    return policy
 
 
 def _tim_ham_load_active_role() -> Callable:
@@ -311,7 +323,7 @@ def main() -> int:
         return 0
 
     try:
-        policy_quyen = json.loads(cfg_path.read_text(encoding="utf-8"))
+        policy_quyen = _gop_executors(json.loads(cfg_path.read_text(encoding="utf-8")))
         policy_vung = json.loads(vung_path.read_text(encoding="utf-8"))
     except Exception as exc:
         print(f"[kiem-vung-tri-thuc] CẢNH BÁO: lỗi đọc chính sách ({exc}).", file=sys.stderr)

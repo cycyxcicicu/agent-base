@@ -4,7 +4,8 @@ description: "Data Engineer. Xây dựng pipeline ETL/ELT, xử lý hàng đợi
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: medium
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

@@ -52,6 +52,16 @@
           "items": { "type": "string" },
           "description": "Mẫu đường dẫn mặc định cấm sửa ở repo downstream"
         },
+        "policy_protected_paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "File chính sách/hook: mọi vai bị cấm sửa trừ vai trong policy_edit_roles hoặc AGENT_BASE_POLICY_EDIT=1"
+        },
+        "policy_edit_roles": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Vai được miễn khỏi policy_protected_paths (mặc định rỗng)"
+        },
         "trunk_paths": {
           "type": "array",
           "items": { "type": "string" },
@@ -136,6 +146,11 @@
             "items": { "type": "string" },
             "description": "Các vùng tri thức được phép đọc"
           },
+          "co_the_giao": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Vai trò được phép giao việc (Agent/invoke_subagent); \"*\" là mọi vai. Rỗng nghĩa là chỉ được hỏi theo co_the_hoi"
+          },
           "co_the_hoi": {
             "type": "array",
             "items": { "type": "string" },
@@ -158,6 +173,11 @@
           }
         }
       }
+    },
+    "executors": {
+      "type": "object",
+      "description": "Agent bọc không phải vai (ví dụ agy): cùng khuôn với roles, không tính vào 21 vai; hook quyền và hook giao việc gộp vào danh sách đích. Định nghĩa ở agents/executors/<tên>.md",
+      "additionalProperties": { "$ref": "#/properties/roles/additionalProperties" }
     }
   }
 }

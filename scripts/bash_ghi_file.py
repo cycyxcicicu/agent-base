@@ -456,16 +456,17 @@ def _phan_tich_ma_noi_tuyen(
             _ghi_nhan_dich(_Token(m.group(2)), cwd_rel, ket_qua, f"{ngon_ngu} -c open()")
             return_seen = True
 
-        # Trường hợp open(var, 'w') không phải chuỗi tĩnh
+        # Trường hợp open(var, 'w') không phải chuỗi tĩnh (kể cả ghép chuỗi)
         for m in re.finditer(
-            r"""open\(\s*([^,'")\s][^,)]*)\s*,\s*(?:mode\s*=\s*)?(['"])([wax+][^'"]*|[rbt]*\+[^'"]*)\2""",
+            r"""open\(\s*([^,)]+)\s*,\s*(?:mode\s*=\s*)?(['"])([wax+][^'"]*|[rbt]*\+[^'"]*)\2""",
             code,
         ):
-            ket_qua.co_ghi_file = True
             label = m.group(1).strip()
-            if label not in ket_qua.khong_chac:
-                ket_qua.khong_chac.append(label)
-            ket_qua.ly_do.append(f"{ngon_ngu} -c open() đích động: {label}")
+            if not re.fullmatch(r"""(['"])[^'"]+\1""", label):
+                ket_qua.co_ghi_file = True
+                if label not in ket_qua.khong_chac:
+                    ket_qua.khong_chac.append(label)
+                ket_qua.ly_do.append(f"{ngon_ngu} -c open() đích động: {label}")
 
         # 2. Path('...').write_text / write_bytes / open('w') / unlink / touch / mkdir / rename
         for m in re.finditer(
@@ -476,7 +477,7 @@ def _phan_tich_ma_noi_tuyen(
 
         # 3. os.remove / os.unlink / os.mkdir / os.makedirs / shutil.copy* / shutil.move / shutil.rmtree
         for m in re.finditer(
-            r"""(?:os\.(?:remove|unlink|mkdir|makedirs|rmdir|rename|replace)|shutil\.(?:copy|copy2|copyfile|copytree|move|rmtree))\(\s*(['"])([^'"]+)\1(?:\s*,\s*(['"])([^'"]+)\3)?""",
+            r"""(?:os\.(?:remove|unlink|mkdir|makedirs|rmdir|rename|replace)|shutil\.(?:copy|copy2|copyfile|copytree|move|rmtree))\(\s*(['"])([^'"]+)\1(?=\s*[,)])(?:\s*,\s*(['"])([^'"]+)\3(?=\s*[,)]))?""",
             code,
         ):
             if m.group(4):
@@ -495,8 +496,12 @@ def _phan_tich_ma_noi_tuyen(
                 ket_qua.ly_do.append(f"{ngon_ngu} -c có thao tác ghi/xóa file động")
 
     elif ngon_ngu in ("node", "nodejs"):
+        node_fs_prefix = (
+            r"""(?:fs|require\(\s*['"`]fs['"`]\s*\))(?:\.promises)?\."""
+            r"""(?:writeFileSync|writeFile|appendFileSync|appendFile|createWriteStream|unlinkSync|unlink|rmSync|rm|mkdirSync|mkdir|renameSync|rename|copyFileSync|copyFile)"""
+        )
         for m in re.finditer(
-            r"""fs(?:\.promises)?\.(?:writeFileSync|writeFile|appendFileSync|appendFile|createWriteStream|unlinkSync|unlink|rmSync|rm|mkdirSync|mkdir|renameSync|rename|copyFileSync|copyFile)\(\s*(['"`])([^'"`]+)\1(?:\s*,\s*(['"`])([^'"`]+)\3)?""",
+            node_fs_prefix + r"""\(\s*(['"`])([^'"`]+)\1(?=\s*[,)])(?:\s*,\s*(['"`])([^'"`]+)\3(?=\s*[,)]))?""",
             code,
         ):
             func_text = m.group(0)
@@ -505,17 +510,14 @@ def _phan_tich_ma_noi_tuyen(
             else:
                 _ghi_nhan_dich(_Token(m.group(2)), cwd_rel, ket_qua, f"{ngon_ngu} -e")
         if not ket_qua.duong_dan_ghi and not ket_qua.khong_chac:
-            if re.search(
-                r"""fs(?:\.promises)?\.(?:writeFileSync|writeFile|appendFileSync|appendFile|createWriteStream|unlinkSync|unlink|rmSync|rm|mkdirSync|mkdir|renameSync|rename|copyFileSync|copyFile)\b""",
-                code,
-            ):
+            if re.search(node_fs_prefix + r"\b", code):
                 ket_qua.co_ghi_file = True
                 ket_qua.khong_chac.append(f"{ngon_ngu}-e-dynamic")
                 ket_qua.ly_do.append(f"{ngon_ngu} -e có thao tác ghi/xóa file động")
 
     elif ngon_ngu == "ruby":
         for m in re.finditer(
-            r"""(?:File\.(?:write|open|delete|unlink|rename)|FileUtils\.(?:cp|mv|rm|rm_rf|mkdir_p|touch))\(\s*(['"])([^'"]+)\1""",
+            r"""(?:File\.(?:write|open|delete|unlink|rename)|FileUtils\.(?:cp|mv|rm|rm_rf|mkdir_p|touch))\(\s*(['"])([^'"]+)\1(?=\s*[,)])""",
             code,
         ):
             _ghi_nhan_dich(_Token(m.group(2)), cwd_rel, ket_qua, "ruby -e")
@@ -552,6 +554,32 @@ def _loc_doi_so_tuy_chon(
         pos.append(tok)
         i += 1
     return flags, pos
+
+
+def _la_co_ma_noi_tuyen(tok_val: str, code_flag: str) -> bool:
+    """Kiểm tra cờ đơn hoặc cờ gộp kết thúc bằng c/e (vd -uc, -Bc, -pe) hay --eval."""
+    if tok_val in (code_flag, "--eval"):
+        return True
+    if not tok_val.startswith("-") or tok_val.startswith("--") or len(tok_val) < 2:
+        return False
+    return tok_val[1:].isalpha() and tok_val.endswith(code_flag[1])
+
+
+def _phan_tich_interpreter_inline(
+    cmd: str,
+    args: List[_Token],
+    cwd_rel: Optional[str],
+    ket_qua: KetQuaPhanTichBash,
+) -> Optional[str]:
+    """Phân tích lệnh chạy mã nội tuyến của python/node/ruby kể cả cờ gộp."""
+    code_flag = "-c" if cmd.startswith("python") else "-e"
+    for idx, tok in enumerate(args):
+        if tok.gia_tri in ("--", "-m"):
+            break
+        if _la_co_ma_noi_tuyen(tok.gia_tri, code_flag) and idx + 1 < len(args):
+            _phan_tich_ma_noi_tuyen(cmd, args[idx + 1].gia_tri, cwd_rel, ket_qua)
+            return cwd_rel
+    return cwd_rel
 
 
 def _phan_tich_lenh_don(
@@ -596,14 +624,9 @@ def _phan_tich_lenh_don(
                 ket_qua.hop_nhat(sub_res)
                 return cwd_rel
 
-    # Trình thông dịch chạy mã nội tuyến: python3 -c "...", node -e "...", ruby -e "..."
+    # Trình thông dịch chạy mã nội tuyến: python3 -c "...", -uc, node -pe "...", ruby -e "..."
     if cmd in _INTERPRETERS:
-        code_flag = "-c" if cmd.startswith("python") else "-e"
-        for idx, tok in enumerate(args):
-            if tok.gia_tri in (code_flag, "--eval") and idx + 1 < len(args):
-                _phan_tich_ma_noi_tuyen(cmd, args[idx + 1].gia_tri, cwd_rel, ket_qua)
-                return cwd_rel
-        return cwd_rel
+        return _phan_tich_interpreter_inline(cmd, args, cwd_rel, ket_qua)
 
     # tee [opts] FILE...
     if cmd == "tee":

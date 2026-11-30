@@ -24,6 +24,9 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from model_theo_tang import dong_model_effort  # noqa: E402
+
 # Force UTF-8 on Windows console if needed
 try:
     if hasattr(sys.stdout, 'reconfigure'):
@@ -662,11 +665,12 @@ def build_kilo(meta: dict, body: str, src_rel: str) -> str:
 
 
 def _load_role_policy_map() -> dict:
-    """Đọc bảng cấu hình roles từ agents/quyen-theo-vai.json."""
+    """Đọc bảng cấu hình roles (kèm executors như agy) từ agents/quyen-theo-vai.json."""
     try:
-        return json.loads(ROLE_POLICY_PATH.read_text(encoding='utf-8')).get('roles', {})
+        data = json.loads(ROLE_POLICY_PATH.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return {}
+    return {**data.get('executors', {}), **data.get('roles', {})}
 
 
 def build_claude(meta: dict, body: str, src_rel: str) -> str:
@@ -696,7 +700,7 @@ def build_claude(meta: dict, body: str, src_rel: str) -> str:
              f"tools: {', '.join(tools)}"]
     if disallowed:
         lines.append(f"disallowedTools: {', '.join(disallowed)}")
-    lines += ['permissionMode: default', 'model: inherit']
+    lines += ['permissionMode: default'] + dong_model_effort(ROOT, meta.get('model_tier'))
     lines += role_permission_hook_lines(meta['name'], has_edit=bool(get_list(meta, 'edit_allow')))
     lines += ['---', f'<!-- {MARKER} from {src_rel}. Do not edit. -->']
     return '\n'.join(lines) + '\n' + note_block + '\n' + ANTI_LOOP_PROMPT.strip() + '\n\n' + body.rstrip('\n') + '\n'
@@ -925,6 +929,9 @@ def _build_claude_hooks() -> dict:
                 {"type": "command", "command": LEAD_ROLE_HOOK_COMMAND, "timeout": 10},
             ]},
             {"matcher": "Edit|Write", "hooks": [{"type": "command", "command": GATE_HOOK_COMMAND, "timeout": 10}]},
+            {"matcher": "Agent|SendMessage", "hooks": [
+                {"type": "command", "command": f'python3 {base}/kiem-giao-viec.py" --config "${{AGENT_BASE_DIR:-$HOME/Documents/agent-base}}/agents/quyen-theo-vai.json" --root . --default-role lead', "timeout": 10},
+            ]},
             {"matcher": "Read|Grep|Glob|Bash|mcp__xerj__.*|mcp__graphify__.*", "hooks": [
                 {"type": "command", "command": KNOWLEDGE_HOOK_COMMAND, "timeout": 10},
             ]},
@@ -1040,7 +1047,22 @@ def _process_role_outputs(root: Path, outputs: dict) -> int:
             outputs[f".claude/agents/{meta['name']}.md"] = build_claude(meta, body, src_rel)
             outputs[f".codex/agents/{meta['name']}.toml"] = build_codex(meta, body, src_rel)
     outputs['.agents/rules/01-orchestration.md'] = _build_antigravity_orchestration_rule(role_metas, root)
+    _process_executor_outputs(root, outputs)
     return check_role_policy_parity(root, role_metas)
+
+
+def _process_executor_outputs(root: Path, outputs: dict) -> None:
+    """Executor (agent bọc không phải vai, ví dụ agy) trong agents/executors/*.md chỉ sinh subagent Claude Code."""
+    for f in sorted((root / 'agents' / 'executors').glob('*.md'), key=lambda x: x.name):
+        src_rel = f"agents/executors/{f.name}"
+        front, body = split_front_matter(f.read_text(encoding='utf-8'))
+        meta = parse_meta(front)
+        for k in ('name', 'description', 'bash'):
+            if not meta.get(k):
+                raise ValueError(f"executor {src_rel} is missing '{k}'")
+        if meta['name'] != f.stem:
+            raise ValueError(f"executor {src_rel}: name '{meta['name']}' does not match file name")
+        outputs[f".claude/agents/{meta['name']}.md"] = build_claude(meta, body, src_rel)
 
 
 def _write_or_check_outputs(root: Path, outputs: dict, check: bool) -> int:
