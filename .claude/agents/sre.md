@@ -4,7 +4,8 @@ description: "Site Reliability Engineer. Điều tra sự cố chỉ đọc (Rea
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: high
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

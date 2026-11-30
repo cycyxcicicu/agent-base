@@ -4,7 +4,8 @@ description: "AI & LLM Engineer. Thiết kế prompt, xây dựng pipeline RAG, 
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: high
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

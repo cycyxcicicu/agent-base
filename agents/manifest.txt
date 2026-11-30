@@ -22,6 +22,8 @@ template   agents/knowledge/knowledge-manifest.json
 copy       AGENTS.md
 copy       agents/
 copy       scripts/
+copy       scripts/model_theo_tang.py
+copy       agents/model-theo-tang.json
 copy       agent_core/
 copy       examples/
 copy       schemas/

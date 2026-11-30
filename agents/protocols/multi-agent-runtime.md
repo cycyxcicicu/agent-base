@@ -25,6 +25,7 @@ Hệ thống tách biệt rạch ròi hai tầng kiểm soát:
    - `PreToolUse`:
      - `Edit|Write|Bash`: chạy `ep-quyen-theo-vai.py --enforce --default-role lead` (nếu thiếu `agent_type` và `.local/role`, mặc định vào `lead` để không lấn quyền Dev/Architect).
      - `Read|Grep|Glob|Bash|mcp__xerj__.*|mcp__graphify__.*`: chạy `kiem-vung-tri-thuc.py --enforce`.
+     - `Agent|SendMessage`: chạy `kiem-giao-viec.py` (mặc định chỉ cảnh báo; thêm `--enforce` để chặn bằng exit 2). Xem mục 5.4.
    - `SubagentStart` / `SubagentStop`: ghi nhận ngữ cảnh vai và kiểm bàn giao Micro-Summary khi subagent kết thúc.
    - `Stop`: chạy `scripts/verify-gate.py hook --root .`.
 2. **Subagent chuyên trách (`.claude/agents/<vai>.md`):**
@@ -40,6 +41,8 @@ Hệ thống tách biệt rạch ròi hai tầng kiểm soát:
 2. **Cô lập subagent bằng `define_subagent` + `invoke_subagent`:**
    - **Nhóm chỉ đọc / thẩm định / kiến trúc** (`architect`, `reviewer`, `analyst`, `security`, `sre`, `researcher`, `runner`, `model-tester`, `product`): `EnableWriteTools=false`, `Workspace="inherit"`.
    - **Nhóm thực thi ghi file / test / DB** (`dev`, `qa`, `dba`, `ba`, `designer`, `ai-eng`, `data-eng`, `devops`, `mobile`, `writer`, `debt-hunter`): `EnableWriteTools=true`, `Workspace="share"` (hoặc `"branch"` cho việc lớn chạy song song).
+   - **Hook của Antigravity** (`.agents/hooks.json`, file nguồn viết tay, không có script sinh; dev không được sửa): `agent-base-role-guard` chạy `chuyen-hook-theo-cong-cu.py --engine antigravity --mode tiered` và thêm `--lock-policy` để chặn thật mọi vai sửa file chính sách (`policy_protected_paths`, kể cả `Bash` ghi file) trong khi mọi luật khác vẫn theo Tier 1/Tier 2 như cũ; không bật `--enforce` toàn cục. Người dùng gỡ khóa bằng `AGENT_BASE_POLICY_EDIT=1` cho phiên. Vai trong Antigravity lấy từ `--role`, rồi `.local/role_codex_active`, rồi `.local/role`, cuối cùng `unassigned_role`; việc payload `toolCall` có mang `agent_type`/`role` hay không chưa kiểm chứng được (mã chỉ đọc nếu có).
+   - **Chưa có** giám sát giao việc cho `define_subagent`/`invoke_subagent`: `kiem-giao-viec.py` đọc payload kiểu Claude (`tool_name`, `subagent_type`, `session_id`), còn payload Antigravity chưa kiểm chứng được tên trường đích (`AgentName` trong mẫu `dieu-phoi.py` nhưng `Role`/`TypeName` trong bộ chuẩn hóa) và không có vai gọi, nên không đăng ký để khỏi giả lập.
 3. **Chạy nhiều lane hàng loạt:** Dùng `scripts/agy-queue.py` kết hợp `scripts/agy-acp-bridge.py` (`--worktree`, `--allow-write`, `--apply`).
 4. **Sinh kế hoạch điều phối đa nền tảng & tự ghim Task Card:**
    ```bash
@@ -75,3 +78,10 @@ Hệ thống tách biệt rạch ròi hai tầng kiểm soát:
      python3 scripts/hoi-vai.py --toi <vai_hien_hanh> --hoi <vai_chu_vung> --vung <ma_vung> --cau-hoi "<câu hỏi cụ thể>"
      ```
      Sau đó gửi `SendMessage` (Claude Code) hoặc `invoke_subagent` (Antigravity) tới `<vai_chu_vung>` (hoặc `lead` nếu không nằm trong `co_the_hoi`) để nhận kết luận ngắn có dẫn nguồn rồi mới tiếp tục công việc.
+4. **Giao việc và hỏi giữa các vai (`co_the_giao`, `kiem-giao-viec.py`):**
+   - `co_the_giao` trong `agents/quyen-theo-vai.json` liệt kê vai được giao việc (`Agent`): `lead` giao mọi vai (`"*"`); `architect` giao `dba`, `designer`; `reviewer` và `qa` giao `runner`; vai còn lại để rỗng và chỉ hỏi theo `co_the_hoi`.
+   - Hook `kiem-giao-viec.py` đọc `subagent_type` (giao) hoặc `to` (hỏi), xác định vai gọi như `ep-quyen-theo-vai.py`, và cảnh báo hoặc chặn (`--enforce`, exit 2) khi trái danh sách. Vai có quyền giao một vai thì cũng được nhắn vai đó. Cấu hình hoặc stdin lỗi: cảnh báo, hoặc chặn khi `--enforce`.
+   - Mỗi cặp (vai gọi, đích, task) chỉ hỏi tối đa 2 lượt mỗi phiên; lượt thứ 3 bị cảnh báo hoặc chặn. Chỉ `lead` (`co_the_giao` chứa `"*"`) được miễn giới hạn này; `architect`, `reviewer`, `qa` vẫn bị giới hạn kể cả với vai họ được giao. Thiếu `session_id` thì bộ đếm dùng chung một phiên rỗng và chỉ cảnh báo (ghi nhật ký), không bao giờ chặn lượt.
+   - Đích không phải vai (`general-purpose`, mã agent) được ghi nhật ký và cho qua; `main` tính là `lead`.
+   - Nhật ký `<thư mục trạng thái>/giao-viec.jsonl` (mặc định `.local/`, đã gitignore) chỉ có thời gian, vai gọi, đích, loại, quyết định, session, mã task; không có nội dung tin nhắn.
+   - Rollout: chạy chế độ cảnh báo, xem nhật ký, rồi mới thêm `--enforce` vào `.claude/settings.json`.

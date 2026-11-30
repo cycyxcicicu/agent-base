@@ -4,7 +4,8 @@ description: "DBA / Data engineer. Thiết kế bảng, viết migration, tối 
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: medium
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

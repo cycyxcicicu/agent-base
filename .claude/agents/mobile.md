@@ -4,7 +4,8 @@ description: "Mobile Engineer. Phát triển ứng dụng di động đa nền t
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: medium
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

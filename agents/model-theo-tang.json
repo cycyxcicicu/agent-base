@@ -1,0 +1,30 @@
+{
+  "ngay_kiem_tra": "2026-11-30",
+  "nguon": [
+    "https://platform.claude.com/docs/en/about-claude/pricing",
+    "https://code.claude.com/docs/en/sub-agents.md",
+    "https://aistudio.google.com/docs/pricing"
+  ],
+  "claude": {
+    "strong": {"model": "sonnet", "effort": "high"},
+    "standard": {"model": "sonnet", "effort": "medium"},
+    "fast": {"model": "haiku", "effort": "medium"}
+  },
+  "claude_nang_opus": {
+    "model": "opus",
+    "effort": "high",
+    "dieu_kien": [
+      "việc cỡ lớn/đổi kiến trúc/API chung/cấu trúc dữ liệu",
+      "bảo mật",
+      "migration/deploy khó hoàn tác",
+      "Sonnet thất bại 2 lần cùng lỗi"
+    ]
+  },
+  "cam": ["fable"],
+  "agy": {
+    "strong": {"model": "gemini-4-neon-high", "effort": "high"},
+    "standard": {"model": "gemini-4-hydrogen-medium", "effort": "medium"},
+    "fast": {"model": "gemini-4-hydrogen-low", "effort": "low"}
+  },
+  "ghi_chu": "Id agy đúng như `agy models`. Chưa gán thêm Neon/Argon; tránh Carbon/Argon vì tăng giá 1/12/2026; 3.8 Flash chỉ cho việc cơ học đến 31/12/2026. Giá USD/triệu token (đầu vào/đầu ra) do researcher tra ngày 2026-11-30, cần xem lại định kỳ: Haiku 5.5 0,10/0,50 (đến 100K prompt); Sonnet 5.5 2/10; Opus 5.5 4/20; Gemini Hydrogen 1,50/7,50; Neon 3/15."
+}

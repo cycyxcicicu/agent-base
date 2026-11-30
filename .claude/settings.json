@@ -886,6 +886,16 @@
         ]
       },
       {
+        "matcher": "Agent|SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/kiem-giao-viec.py\" --config \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/quyen-theo-vai.json\" --root . --default-role lead",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "Read|Grep|Glob|Bash|mcp__xerj__.*|mcp__graphify__.*",
         "hooks": [
           {

@@ -23,11 +23,11 @@
     "enabled": true,
     "PreToolUse": [
       {
-        "matcher": "run_command|edit_file|write_file|write_to_file|read_file|view_file",
+        "matcher": "run_command|edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content|read_file|view_file",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chuyen-hook-theo-cong-cu.py\" --engine antigravity --mode tiered",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chuyen-hook-theo-cong-cu.py\" --engine antigravity --mode tiered --lock-policy",
             "timeout": 10
           }
         ]

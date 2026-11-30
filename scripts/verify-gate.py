@@ -93,6 +93,7 @@ def _build_security_and_craft_steps(changed_against: str | None) -> list[tuple[s
         ("markdown-leak-guard", "markdown-leak-guard.py"),
         ("code-craft", "code-craft-check.py"),
         ("liquibase-guard", "liquibase-guard.py"),
+        ("chinh-sach-check", "chinh-sach-check.py"),
     ]
     res: list[tuple[str, list[str]]] = []
     for label, script_name in scripts:

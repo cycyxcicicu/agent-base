@@ -17,13 +17,18 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from model_theo_tang import dong_model_effort, tier_cua_vai  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+
 
 def _dedupe_keep_order(items: list[str]) -> list[str]:
     """Loại bỏ phần tử trùng lặp nhưng giữ nguyên thứ tự xuất hiện đầu tiên."""
     return list(dict.fromkeys(items))
 
 
-def build_subagent_frontmatter(role_name: str, role_cfg: dict) -> str:
+def build_subagent_frontmatter(role_name: str, role_cfg: dict, root: Path = ROOT) -> str:
     """Sinh khối YAML frontmatter cho subagent Claude Code đúng tên trường trong tài liệu."""
     tools = _dedupe_keep_order(role_cfg.get("tools", []))
     disallowed = _dedupe_keep_order(role_cfg.get("disallowedTools", []))
@@ -36,7 +41,8 @@ def build_subagent_frontmatter(role_name: str, role_cfg: dict) -> str:
     ]
     if disallowed:
         lines.append(f"disallowedTools: {', '.join(disallowed)}")
-    lines.extend(["model: inherit", "---"])
+    lines.extend(dong_model_effort(root, tier_cua_vai(root, role_name)))
+    lines.append("---")
     return "\n".join(lines) + "\n"
 
 

@@ -4,7 +4,8 @@ description: "Đọc diff của một nhánh, kiểm tra theo checklist, duyệt
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: high
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

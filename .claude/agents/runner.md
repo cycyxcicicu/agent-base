@@ -4,7 +4,8 @@ description: "Terminal Runner. Chỉ chạy lệnh build, test, lint, kiểm tra
 tools: Read, Glob, Bash, SendMessage
 disallowedTools: Grep, Edit, Write, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: haiku
+effort: medium
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

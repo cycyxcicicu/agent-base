@@ -4,7 +4,8 @@ description: "Xây và giữ CI/CD, môi trường chạy, đóng gói và quy t
 tools: Read, Glob, Edit, Write, Bash, SendMessage
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
-model: inherit
+model: sonnet
+effort: medium
 hooks:
   PreToolUse:
     - matcher: "Edit|Write|Bash"

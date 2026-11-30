@@ -41,3 +41,15 @@ Ký hiệu: ✅ done · 👀 review · 🔄 doing · ⬜ todo · ⛔ blocked · 
   - 📄 `.agents/rules/`
 - ✅ **T-09** Đóng Gói, Kiểm Định Tự Động Toàn Diện & Nghiệm Thu Hệ Thống · _lead_
   - 📄 `docs/reports/FINAL-VERIFICATION-REPORT.md`
+
+## GĐ4  ░░░░░░░░░░ 0/7 xong
+
+### E04 Cứng hóa phân quyền vai & liên lạc giữa các vai  (0/7)  · `tasks/e04/`
+
+- 👀 **T-10** Khóa file chính sách khỏi vai dev tự sửa · _dev_
+- 👀 **T-11** Giám sát việc giao và hỏi giữa các agent · _dev_ · chờ T-10
+- 👀 **T-12** Sửa quyền lệch so với quy tắc chung · _dev_ · chờ T-11
+- 👀 **T-13** Cổng đối chiếu nhất quán chính sách quyền · _dev_ · chờ T-12
+- 👀 **T-14** Khóa file chính sách trên Antigravity · _dev_ · chờ T-13
+- 👀 **T-15** Ép model rẻ theo tầng cho subagent, cấm Fable · _dev_ · chờ T-14
+- 👀 **T-16** Khai báo agy như một agent có thể giao việc · _dev_ · chờ T-15

@@ -334,6 +334,23 @@ class TestChuyenHookTheoCongCu(unittest.TestCase):
         self.assertIn("an-ninh-bao-mat", data.get("reason", ""))
         self.assertIn("security", data.get("reason", ""))
 
+    def test_12_antigravity_enforce_lock_policy_blocks_bash_policy_write(self):
+        """Chạy --mode enforce --lock-policy chặn dev ghi file chính sách qua Bash."""
+        (self.test_root / ".local" / "role").write_text("dev", encoding="utf-8")
+        payload = {
+            "conversationId": "conv-lock-01",
+            "hookEventName": "PreToolUse",
+            "toolCall": {
+                "name": "run_command",
+                "args": {"CommandLine": "echo x >> CLAUDE.md"}
+            }
+        }
+        code, out, err = self._chay_cli(payload, ["--engine", "antigravity", "--mode", "enforce", "--lock-policy"])
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertEqual(data.get("decision"), "deny")
+        self.assertIn("chính sách", data.get("reason", ""))
+
 
 if __name__ == "__main__":
     unittest.main()
