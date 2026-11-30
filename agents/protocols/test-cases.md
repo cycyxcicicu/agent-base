@@ -12,9 +12,10 @@ Tài liệu tham chiếu gốc: Cẩm nang **`istqb-test-engineering-playbook.md
 
 1. **Test-First (Viết kịch bản trước khi code)**: Kịch bản kiểm thử phải được lập ngay từ Bước 3 của chu trình task (`task-execution-cycle.md`); cấm nhảy vào code khi chưa có kịch bản test và chưa qua phê duyệt Swarm Gate 2.
 2. **Phân biệt rạch ròi 3 tầng kiểm thử**:
-   - **Cấp 1: Golden Thread (HP-00 — Luồng sợi chỉ vàng)**: Luồng nghiệp vụ chính xuyên suốt toàn trình từ đầu đến cuối (End-to-End Golden Thread) qua nhiều tác nhân/vai trò. Nếu Golden Thread hỏng, toàn bộ hệ thống tê liệt.
+   - **Cấp 1: Business flow (HP-00 — Luồng nghiệp vụ xuyên suốt)**: Luồng nghiệp vụ chính xuyên suốt toàn trình từ đầu đến cuối qua nhiều tác nhân/vai trò *(tên gọi cũ: Golden Thread)*. Nếu Business flow (HP-00) hỏng, toàn bộ hệ thống tê liệt.
    - **Cấp 2: Happy Path E2E (HP-01..HP-n)**: Luồng thuận lợi chuẩn mực của từng phân hệ/màn hình khi mọi rẽ nhánh đều thành công. Happy Path là xương sống; Happy Path hỏng thì các test case khác (biên, ngoại lệ) không được chạy.
    - **Cấp 3: Happy Case chức năng & Test Cases (TC-01..TC-n)**: Từng ca kiểm thử cụ thể cho từng lát cắt chức năng, bao gồm Happy Cases, Error Cases, Boundary Cases và Edge Cases. Dev bắt buộc phải viết và chạy đạt trên môi trường thật trước khi tạo PR/MR.
+   - **Ranh giới 3 nơi (Code – TestLink – Excel `SRS_FDD`)**: **Code** chạy `UT_xx`/`IT_xx` (Unit Test & Integration Test hàm, service, hook, RabbitMQ/DB/API nội bộ); **TestLink** chỉ chứa `HP_xx`/`EC_xx` (kịch bản QA tự bấm tay & quan sát trên hệ thống/giao diện — cấm tuyệt đối đưa ca dừng RabbitMQ/DB/service, chạy `curl`, gọi `POST /api/...`/`POST /internal/...`, sửa `localStorage`, bơm `DLQ`/`outbox`, `bootstrap`, đo NFR hay `Fail-Closed` lên TestLink); **Excel `SRS_FDD`** (`TDD_TestCases` + `Function_RTM`) là sổ cái tổng khai báo & truy vết cả hai.
 3. **Chiến lược Kiểm thử Hướng Bài toán (Problem-Driven Testing)**:
    - Nghiêm cấm viết test mù quáng, sinh test hời hợt hoặc chọn kỹ thuật cảm tính.
    - Phân tích cấu trúc bài toán/code thành **8 Lát cắt Nguyên tử (Atomic Facets)**:
@@ -105,7 +106,7 @@ Tính năng này kết hợp đồng thời **4 Lát cắt Bài toán**:
 
 | Mã Case | Căn cứ RTM | Lát cắt & Kỹ thuật | Tiền điều kiện | Các bước thực hiện & Dữ liệu test | Kết quả mong đợi quan sát được | Trạng thái |
 |---|---|---|---|---|---|---|
-| **TC-ORD-01** | R-01 (Happy Path) | Use Case / Golden Thread | Sản phẩm A có tồn kho 10; User VIP có giỏ hàng 600k | 1. Chọn mua số lượng $Q=2$<br/>2. Áp mã voucher `VIP50`<br/>3. Bấm Đặt hàng & Thanh toán | Đơn tạo thành công, giảm giá 50k, tồn kho A giảm còn 8, trạng thái đơn `Paid`. | Draft |
+| **TC-ORD-01** | R-01 (Happy Path) | Use Case / Business flow (HP-00) | Sản phẩm A có tồn kho 10; User VIP có giỏ hàng 600k | 1. Chọn mua số lượng $Q=2$<br/>2. Áp mã voucher `VIP50`<br/>3. Bấm Đặt hàng & Thanh toán | Đơn tạo thành công, giảm giá 50k, tồn kho A giảm còn 8, trạng thái đơn `Paid`. | Draft |
 | **TC-ORD-02** | R-02 (Biên dưới) | Miền giá trị / BVA 2-point | Sản phẩm A tồn kho 10 | Nhập số lượng $Q=0$ vào ô số lượng | Hệ thống báo lỗi "Số lượng phải từ 1 đến 99", nút Đặt hàng bị vô hiệu hóa. | Draft |
 | **TC-ORD-03** | R-02 (Biên trên) | Miền giá trị / BVA 2-point | Sản phẩm A tồn kho 200 | Nhập số lượng $Q=100$ vào ô số lượng | Hệ thống báo lỗi "Số lượng tối đa cho mỗi đơn là 99 sản phẩm". | Draft |
 | **TC-ORD-04** | BR-01 (Voucher) | Tổ hợp / Decision Table | Giỏ hàng 400k (dưới 500k), voucher `VIP50` | 1. Nhập mã voucher `VIP50`<br/>2. Bấm áp dụng | Hệ thống từ chối áp dụng: "Đơn hàng tối thiểu 500.000đ để áp dụng mã này". | Draft |

@@ -66,7 +66,7 @@ Mở file `~/.gemini/config/mcp_config.json` và thêm block `"testlink"` vào t
 }
 ```
 
-> Nếu sau này muốn bật thêm các tool ghi (tạo Test Suite, tạo Test Case, ghi kết quả chạy test), đổi `"TESTLINK_READ_ONLY": "false"`.
+> Nếu sau này muốn bật thêm các tool ghi (tạo/sửa Test Suite, tạo/sửa Test Case, ghi kết quả chạy test), đổi `"TESTLINK_READ_ONLY": "false"`. Tool xoá mức thấp cần thêm `"TESTLINK_ALLOW_DELETE": "true"`.
 
 Sau khi lưu và đồng bộ, tải lại MCP Servers trong IDE/CLI (hoặc mở lại phiên chat mới) và gọi thử `testlink_ping` / `testlink_check_auth` / `testlink_list_projects`.
 
@@ -91,6 +91,15 @@ Sau khi lưu và đồng bộ, tải lại MCP Servers trong IDE/CLI (hoặc m�
 - `testlink_create_test_suite` — Tạo Test Suite mới
 - `testlink_create_test_case` — Tạo Test Case mới
 - `testlink_report_tc_result` — Ghi nhận kết quả chạy (`p`, `f`, `b`)
+- `testlink_update_test_case` — Sửa Test Case theo `testcase_external_id` (tùy chọn: `version`, `name`, `summary`, `preconditions`, `steps`, `importance`; chỉ trường được truyền mới bị đổi)
+- `testlink_update_test_suite` — Sửa Test Suite theo `testsuite_id` (bắt buộc kèm `project_id`; tùy chọn: `name`, `details`, `parent_id`)
+
+### Nhóm xoá mức thấp (chỉ đăng ký khi `TESTLINK_READ_ONLY=false` **và** `TESTLINK_ALLOW_DELETE=true`)
+Mặc định tắt. `TESTLINK_ALLOW_DELETE` chỉ nhận `true`, `1`, `yes`, `on` (không phân biệt hoa thường); mọi giá trị khác (kể cả `tru`, `2`, rỗng) đều giữ tool xoá tắt. Mỗi lệnh gọi phải truyền `confirm` là boolean JSON `true` thật; `"true"`, `1`, `"yes"` đều bị từ chối và không gọi API.
+- `testlink_delete_test_case_steps` — Xoá các bước (theo `step_number`, danh sách không được rỗng) của một Test Case. `tl.deleteTestCaseSteps` của TestLink có thể yêu cầu `version`; tham số `version` ở đây là tuỳ chọn và chỉ được gửi khi bạn truyền, nên hãy truyền `version` nếu server báo thiếu (chưa xác minh được từ mã nguồn TestLink trong môi trường này)
+- `testlink_delete_execution` — Xoá một kết quả chạy theo `execution_id` (server TestLink phải bật `$tlCfg->exec_cfg->can_delete_execution`)
+
+> TestLink XML-RPC API **không có** lệnh xoá Test Case hay Test Suite, và server này cố ý không cung cấp xoá Test Plan / Test Project. Không dùng đường vòng qua DB.
 
 ## 5. Lưu ý bảo mật
 
