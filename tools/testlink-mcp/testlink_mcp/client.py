@@ -333,3 +333,58 @@ class TestLinkClient:
         if build_name:
             params["buildname"] = build_name
         return self._call("reportTCResult", params)
+
+    def update_test_case(
+        self,
+        testcase_external_id: str,
+        version: int | None = None,
+        name: str | None = None,
+        summary: str | None = None,
+        preconditions: str | None = None,
+        steps: list[dict[str, Any]] | None = None,
+        importance: int | None = None,
+    ) -> Any:
+        """Update a Test Case via tl.updateTestCase; only provided fields are sent."""
+        params: dict[str, Any] = {"testcaseexternalid": testcase_external_id}
+        optional = {
+            "version": version,
+            "testcasename": name,
+            "summary": summary,
+            "preconditions": preconditions,
+            "steps": steps,
+            "importance": importance,
+        }
+        params.update({key: val for key, val in optional.items() if val is not None})
+        return self._call("updateTestCase", params)
+
+    def update_test_suite(
+        self,
+        testsuite_id: int,
+        project_id: int,
+        name: str | None = None,
+        details: str | None = None,
+        parent_id: int | None = None,
+    ) -> Any:
+        """Update a Test Suite via tl.updateTestSuite (testprojectid is mandatory in the API)."""
+        params: dict[str, Any] = {"testsuiteid": testsuite_id, "testprojectid": project_id}
+        optional = {"testsuitename": name, "details": details, "parentid": parent_id}
+        params.update({key: val for key, val in optional.items() if val is not None})
+        return self._call("updateTestSuite", params)
+
+    # --- Delete methods (gated behind TESTLINK_ALLOW_DELETE=true in server.py) ---
+
+    def delete_test_case_steps(
+        self,
+        testcase_external_id: str,
+        steps: list[int],
+        version: int | None = None,
+    ) -> Any:
+        """Delete steps (by step_number) of a Test Case via tl.deleteTestCaseSteps."""
+        params: dict[str, Any] = {"testcaseexternalid": testcase_external_id, "steps": steps}
+        if version is not None:
+            params["version"] = version
+        return self._call("deleteTestCaseSteps", params)
+
+    def delete_execution(self, execution_id: int) -> Any:
+        """Delete one execution via tl.deleteExecution."""
+        return self._call("deleteExecution", {"executionid": execution_id})

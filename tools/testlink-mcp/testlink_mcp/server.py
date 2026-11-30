@@ -22,6 +22,12 @@ def _parse_bool_env(name: str, default: bool) -> bool:
     return raw.strip().lower() not in {"false", "0", "no", "off", ""}
 
 
+def _parse_strict_true_env(name: str) -> bool:
+    """Whitelist parse for destructive flags: only true/1/yes/on enable; anything else is off."""
+    raw = os.environ.get(name)
+    return raw is not None and raw.strip().lower() in {"true", "1", "yes", "on"}
+
+
 def _parse_timeout_env() -> float:
     raw = os.environ.get("TESTLINK_TIMEOUT", "15").strip()
     try:
@@ -238,6 +244,83 @@ def _register_write_tools(mcp: FastMCP, tl: TestLinkClient) -> None:
             )
         )
 
+    @mcp.tool()
+    def testlink_update_test_case(
+        testcase_external_id: str,
+        version: int | None = None,
+        name: str | None = None,
+        summary: str | None = None,
+        preconditions: str | None = None,
+        steps: list[dict[str, Any]] | None = None,
+        importance: int | None = None,
+    ) -> str:
+        """Update a Test Case by external ID (e.g. 'PROJ-12'); only provided fields change.
+
+        steps: list of {step_number, actions, expected_results, execution_type}.
+        Enabled only when TESTLINK_READ_ONLY=false.
+        """
+        return _safe_call(
+            lambda: tl.update_test_case(
+                testcase_external_id=testcase_external_id,
+                version=version,
+                name=name,
+                summary=summary,
+                preconditions=preconditions,
+                steps=steps,
+                importance=importance,
+            )
+        )
+
+    @mcp.tool()
+    def testlink_update_test_suite(
+        testsuite_id: int,
+        project_id: int,
+        name: str | None = None,
+        details: str | None = None,
+        parent_id: int | None = None,
+    ) -> str:
+        """Update a Test Suite; project_id is required by TestLink, other fields change only if given."""
+        return _safe_call(
+            lambda: tl.update_test_suite(
+                testsuite_id=testsuite_id,
+                project_id=project_id,
+                name=name,
+                details=details,
+                parent_id=parent_id,
+            )
+        )
+
+
+def _confirm_required(action: str) -> str:
+    return _err(ValueError(f"Refusing to {action}: pass confirm=true to proceed"))
+
+
+def _register_delete_tools(mcp: FastMCP, tl: TestLinkClient) -> None:
+    @mcp.tool()
+    def testlink_delete_test_case_steps(
+        testcase_external_id: str,
+        steps: list[int],
+        version: int | None = None,
+        confirm: Any = False,
+    ) -> str:
+        """DESTRUCTIVE: delete steps (by step_number) of a Test Case; requires confirm=true."""
+        if confirm is not True:
+            return _confirm_required("delete test case steps")
+        if not steps:
+            return _err(ValueError("Refusing to delete test case steps: steps must not be empty"))
+        return _safe_call(
+            lambda: tl.delete_test_case_steps(
+                testcase_external_id=testcase_external_id, steps=steps, version=version
+            )
+        )
+
+    @mcp.tool()
+    def testlink_delete_execution(execution_id: int, confirm: Any = False) -> str:
+        """DESTRUCTIVE: delete one execution result; requires confirm=true."""
+        if confirm is not True:
+            return _confirm_required("delete execution")
+        return _safe_call(lambda: tl.delete_execution(execution_id=execution_id))
+
 
 def build_server(
     client: TestLinkClient | None = None,
@@ -251,6 +334,8 @@ def build_server(
     _register_read_tools(mcp, tl)
     if not is_read_only:
         _register_write_tools(mcp, tl)
+        if _parse_strict_true_env("TESTLINK_ALLOW_DELETE"):
+            _register_delete_tools(mcp, tl)
     return mcp
 
 
