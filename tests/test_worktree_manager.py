@@ -100,6 +100,8 @@ class TestWorktreeManager(unittest.TestCase):
         self.assertEqual((wt / "CLAUDE.workspace.md").resolve(), (self.ws_root / "CLAUDE.md").resolve())
         self.assertEqual((wt / "PROJECT.workspace.md").resolve(), (self.ws_root / "PROJECT.md").resolve())
         self.assertEqual((wt / "GEMINI.md").resolve(), (self.ws_root / "GEMINI.md").resolve())
+        self.assertTrue((wt / ".agents").is_symlink())
+        self.assertTrue((wt / ".agents").resolve().is_dir())
 
         claude_md = (wt / "CLAUDE.md").read_text(encoding="utf-8")
         self.assertIn("@AGENTS.workspace.md", claude_md)

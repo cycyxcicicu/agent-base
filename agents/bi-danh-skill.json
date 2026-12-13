@@ -529,7 +529,7 @@
       "rà soát api backend"
     ]
   },
-  "ship": {
+  "ship-gdt": {
     "mo_ta_vi": "Quy trình kiểm soát sẵn sàng phát hành sản phẩm, chạy bộ kiểm thử toàn diện, nâng phiên bản, cập nhật nhật ký thay đổi và tạo pull request an toàn.",
     "bi_danh": [
       "chuẩn bị đóng gói phát hành",
@@ -1531,6 +1531,30 @@
     ],
     "khong_dung_khi": [
       "chỉ kiểm thử giao diện trình duyệt qa-web"
+    ]
+  },
+  "mentor-hoc-tap": {
+    "mo_ta_vi": "Gia sư kỹ thuật cá nhân giải phẫu mã nguồn thật, hỏi ngược kiểu Socrates và ôn tập sổ tay học tập theo chu kỳ ngắt quãng.",
+    "bi_danh": [
+      "gia sư kỹ thuật giải phẫu code để học",
+      "gia su ky thuat giai phau code de hoc",
+      "ôn tập sổ tay nhật ký học tập",
+      "hỏi ngược kiểu socrates để tôi tự suy luận"
+    ],
+    "khong_dung_khi": [
+      "sửa code hoặc tài liệu dự án"
+    ]
+  },
+  "testlink-qa-writing": {
+    "mo_ta_vi": "Quy chuẩn viết, gộp gọn và rà soát test case Manual QA trên TestLink MCP bằng tiếng Việt nghiệp vụ, chuẩn HTML và bảo toàn trạng thái Pass.",
+    "bi_danh": [
+      "rà soát test case manual trên testlink mcp",
+      "ra soat test case manual tren testlink mcp",
+      "gộp gọn test case testlink bị chẻ vụn",
+      "cập nhật test case testlink giữ trạng thái pass"
+    ],
+    "khong_dung_khi": [
+      "viết unit test junit trong code"
     ]
   },
   "tdd-workflow": {

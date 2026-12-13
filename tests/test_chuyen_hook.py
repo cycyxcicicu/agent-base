@@ -351,6 +351,183 @@ class TestChuyenHookTheoCongCu(unittest.TestCase):
         self.assertEqual(data.get("decision"), "deny")
         self.assertIn("chính sách", data.get("reason", ""))
 
+    def test_13_antigravity_call_mcp_tool_vung_tri_thuc(self):
+        """Vai ba gọi call_mcp_tool truy vấn file ngoài vung_doc bị chặn; vùng chung được phép."""
+        (self.test_root / ".local" / "role").write_text("ba", encoding="utf-8")
+        denied_payload = {
+            "conversationId": "conv-mcp-01",
+            "hookEventName": "PreToolUse",
+            "toolCall": {
+                "name": "call_mcp_tool",
+                "args": {
+                    "ServerName": "xerj",
+                    "ToolName": "xerj_search",
+                    "Arguments": {"query": "agents/knowledge/cso-security-framework.md"},
+                },
+            },
+        }
+        code, out, _ = self._chay_cli(denied_payload, ["--engine", "antigravity", "--enforce"])
+        self.assertEqual(code, 0)
+        data = json.loads(out)
+        self.assertEqual(data.get("decision"), "deny")
+        self.assertIn("an-ninh-bao-mat", data.get("reason", ""))
+
+        allowed_payload = {
+            "conversationId": "conv-mcp-02",
+            "hookEventName": "PreToolUse",
+            "toolCall": {
+                "name": "call_mcp_tool",
+                "args": {
+                    "ServerName": "xerj",
+                    "ToolName": "xerj_def",
+                    "Arguments": {"symbol": "OrderService", "prefix": "gdt"},
+                },
+            },
+        }
+        code_ok, out_ok, _ = self._chay_cli(allowed_payload, ["--engine", "antigravity", "--enforce"])
+        self.assertEqual(code_ok, 0)
+        self.assertEqual(json.loads(out_ok).get("decision"), "allow")
+
+    def test_14_default_role_override_when_no_role_file(self):
+        """Khi thiếu .local/role mà truyền --default-role lead thì áp dụng vai lead."""
+        role_file = self.test_root / ".local" / "role"
+        if role_file.exists():
+            role_file.unlink()
+        ok_payload = {
+            "conversationId": "conv-def-01",
+            "hookEventName": "PreToolUse",
+            "toolCall": {"name": "write_file", "args": {"Path": "tasks/T-01.md", "Content": "# Task"}},
+        }
+        code_ok, out_ok, _ = self._chay_cli(
+            ok_payload, ["--engine", "antigravity", "--enforce", "--default-role", "lead"]
+        )
+        self.assertEqual(code_ok, 0)
+        self.assertEqual(json.loads(out_ok).get("decision"), "allow")
+
+        deny_payload = {
+            "conversationId": "conv-def-02",
+            "hookEventName": "PreToolUse",
+            "toolCall": {"name": "write_file", "args": {"Path": "src/app.py", "Content": "x = 1"}},
+        }
+        code_deny, out_deny, _ = self._chay_cli(
+            deny_payload, ["--engine", "antigravity", "--enforce", "--default-role", "lead"]
+        )
+        self.assertEqual(code_deny, 0)
+        data_deny = json.loads(out_deny)
+        self.assertEqual(data_deny.get("decision"), "deny")
+        self.assertIn("Vai 'lead'", data_deny.get("reason", ""))
+
+    def test_15_additional_directories_allows_external_shared_dirs_and_blocks_others(self):
+        """additional_directories cho phép dev ghi vào ../worktrees, ../agent-base, ../hoc-tap nhưng vẫn chặn vùng lạ."""
+        parent = Path(tempfile.mkdtemp(prefix="test_add_dirs_"))
+        try:
+            proj = parent / "my-proj"
+            (proj / ".local").mkdir(parents=True)
+            (proj / ".local" / "role").write_text("dev", encoding="utf-8")
+            (parent / "worktrees" / "wt-1" / "src").mkdir(parents=True)
+            (parent / "agent-base").mkdir(parents=True)
+            (parent / "hoc-tap").mkdir(parents=True)
+            (parent / "forbidden").mkdir(parents=True)
+
+            for allowed_path in (
+                "../worktrees/wt-1/src/app.py",
+                "../agent-base/docs/note.md",
+                str((parent / "hoc-tap" / "nhat-ky-hoc-tap.md").resolve()),
+            ):
+                payload = {
+                    "conversationId": "conv-ext-ok",
+                    "hookEventName": "PreToolUse",
+                    "toolCall": {"name": "write_file", "args": {"Path": allowed_path, "Content": "ok"}},
+                }
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(self.script_path),
+                        "--root",
+                        str(proj),
+                        "--config",
+                        str(self.quyen_path),
+                        "--engine",
+                        "antigravity",
+                        "--enforce",
+                    ],
+                    input=json.dumps(payload, ensure_ascii=False),
+                    text=True,
+                    capture_output=True,
+                    cwd=str(proj),
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(json.loads(proc.stdout).get("decision"), "allow", allowed_path)
+
+            for denied_path in ("../forbidden/bad.py", str((parent / "forbidden" / "bad.py").resolve())):
+                payload = {
+                    "conversationId": "conv-ext-deny",
+                    "hookEventName": "PreToolUse",
+                    "toolCall": {"name": "write_file", "args": {"Path": denied_path, "Content": "bad"}},
+                }
+                proc = subprocess.run(
+                    [
+                        sys.executable,
+                        str(self.script_path),
+                        "--root",
+                        str(proj),
+                        "--config",
+                        str(self.quyen_path),
+                        "--engine",
+                        "antigravity",
+                        "--enforce",
+                    ],
+                    input=json.dumps(payload, ensure_ascii=False),
+                    text=True,
+                    capture_output=True,
+                    cwd=str(proj),
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertEqual(json.loads(proc.stdout).get("decision"), "deny", denied_path)
+        finally:
+            shutil.rmtree(parent, ignore_errors=True)
+
+    def test_16_git_dash_c_readonly_and_claude_scratchpad_allowed(self):
+        """git -C đọc được phép cho runner/lead và scratchpad tạm /private/tmp/claude-* được phép cho dev."""
+        for role in ("runner", "lead"):
+            (self.test_root / ".local" / "role").write_text(role, encoding="utf-8")
+            payload = {
+                "conversationId": f"conv-git-c-{role}",
+                "hookEventName": "PreToolUse",
+                "toolCall": {
+                    "name": "run_command",
+                    "args": {"CommandLine": "git -C ../worktrees/wt-1 status --short"},
+                },
+            }
+            code, out, _ = self._chay_cli(payload, ["--engine", "antigravity", "--enforce"])
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out).get("decision"), "allow", role)
+
+        (self.test_root / ".local" / "role").write_text("dev", encoding="utf-8")
+        ok_scratch = {
+            "conversationId": "conv-scratch-ok",
+            "hookEventName": "PreToolUse",
+            "toolCall": {
+                "name": "write_file",
+                "args": {"Path": "/private/tmp/claude-501/proj/scratchpad/probe.py", "Content": "x = 1"},
+            },
+        }
+        code_ok, out_ok, _ = self._chay_cli(ok_scratch, ["--engine", "antigravity", "--enforce"])
+        self.assertEqual(code_ok, 0)
+        self.assertEqual(json.loads(out_ok).get("decision"), "allow")
+
+        deny_tmp = {
+            "conversationId": "conv-scratch-deny",
+            "hookEventName": "PreToolUse",
+            "toolCall": {
+                "name": "write_file",
+                "args": {"Path": "/private/tmp/other-dir/probe.py", "Content": "x = 1"},
+            },
+        }
+        code_deny, out_deny, _ = self._chay_cli(deny_tmp, ["--engine", "antigravity", "--enforce"])
+        self.assertEqual(code_deny, 0)
+        self.assertEqual(json.loads(out_deny).get("decision"), "deny")
+
 
 if __name__ == "__main__":
     unittest.main()

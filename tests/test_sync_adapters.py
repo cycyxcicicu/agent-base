@@ -80,13 +80,13 @@ class TestQoderAdapters(unittest.TestCase):
     def test_sweep_removes_marked_orphan_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            rules = root / ".qoder" / "rules"
+            rules = root / ".agents" / "rules"
             rules.mkdir(parents=True)
             orphan = rules / "00-humana-loader.md"
             orphan.write_text(f"<!-- {sync_adapters.MARKER} -->\n", encoding="utf-8")
             manual = rules / "manual.md"
             manual.write_text("hand-written\n", encoding="utf-8")
-            agents = root / ".qoder" / "agents"
+            agents = root / ".kilo" / "agents"
             agents.mkdir(parents=True)
             manual_agent = agents / "manual.md"
             manual_agent.write_text("hand-written\n", encoding="utf-8")
@@ -99,7 +99,7 @@ class TestQoderAdapters(unittest.TestCase):
     def test_sweep_check_reports_stale_without_deleting(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            rules = root / ".qoder" / "rules"
+            rules = root / ".agents" / "rules"
             rules.mkdir(parents=True)
             orphan = rules / "00-humana-loader.md"
             orphan.write_text(f"<!-- {sync_adapters.MARKER} -->\n", encoding="utf-8")
@@ -122,14 +122,15 @@ class TestQoderAdapters(unittest.TestCase):
                 shutil.copy(role, root / "agents" / "roles" / role.name)
 
             _run_main(root, check=False)
-            first = {p.name: p.read_text(encoding="utf-8") for p in (root / ".qoder").rglob("*.md")}
+            first = {p.name: p.read_text(encoding="utf-8") for p in (root / ".kilo" / "agents").glob("*.md")}
             _run_main(root, check=False)
-            second = {p.name: p.read_text(encoding="utf-8") for p in (root / ".qoder").rglob("*.md")}
+            second = {p.name: p.read_text(encoding="utf-8") for p in (root / ".kilo" / "agents").glob("*.md")}
 
-            self.assertEqual(len(second) - 1, len(roles))  # trừ loader
+            self.assertEqual(len(second), len(roles))
             self.assertEqual(first, second)
+            self.assertFalse((root / ".qoder").exists())
 
-    def test_check_detects_missing_qoder_files_then_generates(self):
+    def test_check_detects_missing_adapter_files_then_generates(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             _make_project(root)
@@ -138,9 +139,10 @@ class TestQoderAdapters(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 1)
 
             _run_main(root, check=False)
-            self.assertTrue((root / ".qoder" / "agents" / "lead.md").is_file())
-            self.assertTrue((root / ".qoder" / "agents" / "dev.md").is_file())
-            self.assertTrue((root / ".qoder" / "rules" / "00-agent-loader.md").is_file())
+            self.assertTrue((root / ".kilo" / "agents" / "lead.md").is_file())
+            self.assertTrue((root / ".kilo" / "agents" / "dev.md").is_file())
+            self.assertTrue((root / ".agents" / "agents" / "lead.md").is_file())
+            self.assertFalse((root / ".qoder").exists())
             self.assertTrue((root / "CLAUDE.md").is_file())
             self.assertTrue((root / "GEMINI.md").is_file())
             self.assertIn("Cơ chế Subagents trong Claude Code", (root / "CLAUDE.md").read_text(encoding="utf-8"))
@@ -195,7 +197,8 @@ class TestQoderAdapters(unittest.TestCase):
         self.assertTrue(gemini_path.is_file())
         content = gemini_path.read_text(encoding="utf-8")
         self.assertIn(sync_adapters.MARKER, content)
-        self.assertIn("# AGENTS.md — quy tắc chung cho mọi agent", content)
+        self.assertIn("AGENTS.md", content)
+        self.assertNotIn("# AGENTS.md — quy tắc chung cho mọi agent", content)
         self.assertIn("Hướng dẫn riêng cho Gemini Code Assist", content)
         self.assertIn("agents/roles/", content)
 

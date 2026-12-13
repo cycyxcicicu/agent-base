@@ -53,6 +53,10 @@ class TestApDungChuan(unittest.TestCase):
         (self.hub_root / ".agents" / "rules" / "role-dev.md").write_text("Rule dev", encoding="utf-8")
         (self.hub_root / ".agents" / "hooks.json").write_text("{}", encoding="utf-8")
         (self.hub_root / ".agents" / "skills.json").write_text("{}", encoding="utf-8")
+        (self.hub_root / ".agents" / "agents").mkdir(parents=True)
+        (self.hub_root / ".agents" / "agents" / "dev.md").write_text("Dev agy", encoding="utf-8")
+        (self.hub_root / ".agents" / "role-hooks").mkdir(parents=True)
+        (self.hub_root / ".agents" / "role-hooks" / "dev.json").write_text("{}", encoding="utf-8")
 
         # Giả lập workspace gốc
         self.ws_root = self.temp_root / "gdt-workspace"
@@ -192,6 +196,26 @@ class TestApDungChuan(unittest.TestCase):
         # Xác nhận đã phục hồi nguyên trạng
         restored_r4_text = (self.repo4 / ".claude" / "settings.json").read_text(encoding="utf-8")
         self.assertEqual(orig_r4_text, restored_r4_text, "Nội dung sau khi quay lui phải giống hệt ban đầu")
+
+    def test_04_antigravity_agents_role_hooks_and_gemini_md_propagated(self):
+        """Áp chuẩn tự động symlink .agents/agents + role-hooks và nâng cấp GEMINI.md cũ."""
+        (self.repo2 / "GEMINI.md").write_text(
+            "3. Nhận diện 20 vai trò chuyên trách từ `.agents/rules/role-<tên-vai>.md`.\n",
+            encoding="utf-8",
+        )
+        applier = StandardApplier(self.hub_root, self.ws_root, self.backup_dir, dry_run=False)
+        for act in applier.plan_repo(self.repo2, "Service Java"):
+            applier.execute_action(act)
+
+        for sub in ("agents", "role-hooks", "hooks.json"):
+            link = self.repo2 / ".agents" / sub
+            self.assertTrue(link.is_symlink(), f".agents/{sub} phải là symlink")
+            self.assertTrue(link.resolve().exists(), f".agents/{sub} symlink phải sống")
+
+        gemini_text = (self.repo2 / "GEMINI.md").read_text(encoding="utf-8")
+        self.assertIn(".agents/agents/", gemini_text)
+        self.assertIn("invoke_subagent", gemini_text)
+        self.assertNotIn(".agents/rules/role-", gemini_text)
 
 
 if __name__ == "__main__":

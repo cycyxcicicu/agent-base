@@ -166,6 +166,25 @@ class TestTieredEnforcement(unittest.TestCase):
         self.assertEqual(res_gdoc["decision"], "deny")
         self.assertIn("gdoc-tool.py", res_gdoc["reason"])
 
+    def test_chuyen_hook_lead_tier2_never_suggests_chon_vai(self) -> None:
+        (self.tmp_dir / ".local" / "role").write_text("lead", encoding="utf-8")
+        trunk_payload = {
+            "conversationId": "c-lead-t2",
+            "cwd": str(self.tmp_dir),
+            "toolCall": {"name": "edit_file", "args": {"Path": "scripts/core_gate.py"}},
+        }
+        _, out, _ = _run_json_hook(
+            CHUYEN_HOOK,
+            trunk_payload,
+            ["--engine", "antigravity", "--mode", "tiered", "--config", str(QUYEN_CFG)],
+            self.env,
+            self.tmp_dir,
+        )
+        res = json.loads(out)
+        self.assertEqual(res["decision"], "deny")
+        self.assertIn("invoke_subagent", res["reason"])
+        self.assertNotIn("chon-vai.py", res["reason"])
+
     def test_chan_khi_chua_doc_goi_tiered_and_external_skill_unlock(self) -> None:
         # Đặt policy giả lập có trunk_paths, file_knowledge_map và writing_audience=human
         (self.tmp_dir / "agents").mkdir(parents=True, exist_ok=True)

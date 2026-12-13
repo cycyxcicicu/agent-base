@@ -23,11 +23,41 @@
     "enabled": true,
     "PreToolUse": [
       {
-        "matcher": "run_command|edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content|read_file|view_file",
+        "matcher": "run_command|edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content|read_file|view_file|call_mcp_tool",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chuyen-hook-theo-cong-cu.py\" --engine antigravity --mode tiered --lock-policy",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chuyen-hook-theo-cong-cu.py\" --engine antigravity --mode tiered --lock-policy --default-role dev",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "agent-base-delegation-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "invoke_subagent|send_message",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/kiem-giao-viec-agy.py\" --config \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/quyen-theo-vai.json\" --root . --default-role lead",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "agent-base-read-budget": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "read_file|view_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/canh-bao-doc-ca-file.py\" --engine antigravity",
             "timeout": 10
           }
         ]
@@ -59,6 +89,20 @@
             "type": "command",
             "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chan-khi-chua-doc-goi.py\" --event PostToolUse",
             "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "agent-base-stop-verify": {
+    "enabled": true,
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/verify-gate.py\" hook --engine antigravity --root .",
+            "timeout": 180
           }
         ]
       }

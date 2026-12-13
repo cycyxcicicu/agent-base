@@ -1,6 +1,6 @@
 {
   "$schema_version": 1,
-  "description": "Danh mục 25 công cụ CLI thực chiến trong scripts/ phục vụ Tool Router 4-trong-1.",
+  "description": "Danh mục 29 công cụ CLI thực chiến trong scripts/ phục vụ Tool Router 4-trong-1.",
   "tools": [
     {
       "id": "ve-so-do",
@@ -176,6 +176,34 @@
       "command_template": "python3 scripts/quan-ly-skill-toan-cuc.py --status",
       "intents": ["quản lý skill toàn cục", "compact skills", "hot core skills", "~/.agents/skills", "restore skills"],
       "roles": ["lead", "ai-eng", "devops", "dev"]
+    },
+    {
+      "id": "testlink-lint",
+      "script": "scripts/testlink-lint.py",
+      "command_template": "python3 scripts/testlink-lint.py <file.xml|json>",
+      "intents": ["testlink lint", "kiểm chuẩn testlink", "lint xml testlink", "testlink xml"],
+      "roles": ["qa", "dev", "ba", "reviewer", "lead"]
+    },
+    {
+      "id": "testlink-reconcile",
+      "script": "scripts/testlink-reconcile.py",
+      "command_template": "python3 scripts/testlink-reconcile.py check-suites|reconcile ...",
+      "intents": ["testlink reconcile", "đối soát testlink", "khôi phục pass testlink", "check suites testlink"],
+      "roles": ["qa", "dev", "lead"]
+    },
+    {
+      "id": "agy-giao",
+      "script": "scripts/agy-giao.py",
+      "command_template": "python3 scripts/agy-giao.py --vai <vai> --task-file <brief.md> --dir <repo>",
+      "intents": ["giao agy", "agy-giao", "ủy thác antigravity", "chạy agy theo tầng"],
+      "roles": ["lead", "architect", "reviewer"]
+    },
+    {
+      "id": "chinh-sach-check",
+      "script": "scripts/chinh-sach-check.py",
+      "command_template": "python3 scripts/chinh-sach-check.py --root .",
+      "intents": ["kiểm chính sách", "chinh-sach-check", "đối chiếu quyền vai", "kiểm bảng model"],
+      "roles": ["lead", "dev", "reviewer", "security"]
     }
   ]
 }

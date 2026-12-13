@@ -39,8 +39,11 @@ class TestAgyHooksConfig(unittest.TestCase):
             "agent-base-session",
             "agent-base-knowledge",
             "agent-base-role-guard",
+            "agent-base-delegation-guard",
+            "agent-base-read-budget",
             "agent-base-knowledge-gate",
             "agent-base-read-tracker",
+            "agent-base-stop-verify",
         }
         self.assertEqual(set(data.keys()), expected_keys)
         for key in expected_keys:
@@ -57,7 +60,23 @@ class TestAgyHooksConfig(unittest.TestCase):
         pre_tool = data["agent-base-role-guard"]["PreToolUse"][0]
         self.assertIn("run_command", pre_tool["matcher"])
         self.assertIn("edit_file", pre_tool["matcher"])
+        self.assertIn("call_mcp_tool", pre_tool["matcher"])
         self.assertIn("--mode tiered", pre_tool["hooks"][0]["command"])
+        self.assertIn("--default-role dev", pre_tool["hooks"][0]["command"])
+
+        del_tool = data["agent-base-delegation-guard"]["PreToolUse"][0]
+        self.assertEqual(del_tool["matcher"], "invoke_subagent|send_message")
+        self.assertIn("kiem-giao-viec-agy.py", del_tool["hooks"][0]["command"])
+        self.assertIn("--default-role lead", del_tool["hooks"][0]["command"])
+
+        budget_tool = data["agent-base-read-budget"]["PreToolUse"][0]
+        self.assertEqual(budget_tool["matcher"], "read_file|view_file")
+        self.assertIn("canh-bao-doc-ca-file.py", budget_tool["hooks"][0]["command"])
+        self.assertIn("--engine antigravity", budget_tool["hooks"][0]["command"])
+
+        stop_hook = data["agent-base-stop-verify"]["Stop"][0]
+        self.assertIn("verify-gate.py", stop_hook["hooks"][0]["command"])
+        self.assertIn("--engine antigravity", stop_hook["hooks"][0]["command"])
 
         kg_pre_tool = data["agent-base-knowledge-gate"]["PreToolUse"][0]
         self.assertIn("edit_file", kg_pre_tool["matcher"])
@@ -168,6 +187,104 @@ class TestAgyHooksConfig(unittest.TestCase):
         usage_file = self.state_dir / "knowledge-usage.jsonl"
         self.assertTrue(usage_file.is_file())
         self.assertIn('"tdd"', usage_file.read_text(encoding="utf-8"))
+
+    def test_canh_bao_doc_ca_file_antigravity_engine(self) -> None:
+        kb_dir = self.tmp_dir / "agents" / "knowledge"
+        kb_dir.mkdir(parents=True)
+        big_md = kb_dir / "big-guide.md"
+        big_md.write_text("\n".join(f"Line {i}" for i in range(1, 350)), encoding="utf-8")
+
+        warn_payload = {
+            "conversationId": "c1",
+            "toolCall": {"name": "read_file", "args": {"Path": str(big_md)}},
+        }
+        proc_warn = subprocess.run(
+            [sys.executable, str(SCRIPTS / "canh-bao-doc-ca-file.py"), "--engine", "antigravity"],
+            input=json.dumps(warn_payload),
+            cwd=self.tmp_dir,
+            env=self.env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc_warn.returncode, 0, proc_warn.stderr)
+        out_warn = json.loads(proc_warn.stdout)
+        self.assertEqual(out_warn["decision"], "allow")
+        self.assertIn("NGÂN SÁCH CONTEXT", out_warn.get("reason", ""))
+
+        sliced_payload = {
+            "conversationId": "c1",
+            "toolCall": {
+                "name": "read_file",
+                "args": {"Path": str(big_md), "StartLine": 1, "EndLine": 80},
+            },
+        }
+        proc_ok = subprocess.run(
+            [sys.executable, str(SCRIPTS / "canh-bao-doc-ca-file.py"), "--engine", "antigravity"],
+            input=json.dumps(sliced_payload),
+            cwd=self.tmp_dir,
+            env=self.env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc_ok.returncode, 0, proc_ok.stderr)
+        self.assertEqual(json.loads(proc_ok.stdout), {"decision": "allow"})
+
+    def test_verify_gate_stop_hook_antigravity_engine(self) -> None:
+        repo = self.tmp_dir / "repo"
+        repo.mkdir()
+        trust_file = self.tmp_dir / "trust.json"
+        (repo / "CLAUDE.md").write_text(
+            "<!-- agentbase:verify: python3 -c \"import sys; sys.exit(1)\" -->\n",
+            encoding="utf-8",
+        )
+        # Chưa trust -> trả {}
+        untrusted = subprocess.run(
+            [sys.executable, str(SCRIPTS / "verify-gate.py"), "hook", "--engine", "antigravity", "--root", str(repo), "--trust-file", str(trust_file)],
+            input=json.dumps({"cwd": str(repo), "terminationReason": "NO_TOOL_CALL", "continuationActive": False}),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(untrusted.returncode, 0, untrusted.stderr)
+        self.assertEqual(json.loads(untrusted.stdout), {})
+
+        # Đánh dấu trust
+        trust_proc = subprocess.run(
+            [sys.executable, str(SCRIPTS / "verify-gate.py"), "--trust", "--root", str(repo), "--trust-file", str(trust_file)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(trust_proc.returncode, 0, trust_proc.stderr)
+
+        # Lệnh verify fail -> Antigravity trả decision: continue
+        fail_proc = subprocess.run(
+            [sys.executable, str(SCRIPTS / "verify-gate.py"), "hook", "--engine", "antigravity", "--root", str(repo), "--trust-file", str(trust_file)],
+            input=json.dumps({"cwd": str(repo), "terminationReason": "NO_TOOL_CALL", "continuationActive": False}),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(fail_proc.returncode, 0, fail_proc.stderr)
+        out_fail = json.loads(fail_proc.stdout)
+        self.assertEqual(out_fail["decision"], "continue")
+        self.assertIn("thất bại", out_fail["reason"])
+
+        # continuationActive=True hoặc USER_CANCELED -> không lặp, trả {}
+        for extra in ({"continuationActive": True}, {"terminationReason": "USER_CANCELED"}):
+            payload = {"cwd": str(repo), "terminationReason": "NO_TOOL_CALL", "continuationActive": False}
+            payload.update(extra)
+            skip_proc = subprocess.run(
+                [sys.executable, str(SCRIPTS / "verify-gate.py"), "hook", "--engine", "antigravity", "--root", str(repo), "--trust-file", str(trust_file)],
+                input=json.dumps(payload),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(skip_proc.returncode, 0, skip_proc.stderr)
+            self.assertEqual(json.loads(skip_proc.stdout), {})
 
 
 if __name__ == "__main__":

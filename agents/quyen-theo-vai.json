@@ -8,7 +8,9 @@
       "Grep"
     ],
     "additional_directories": [
-      "../worktrees"
+      "../worktrees",
+      "../agent-base",
+      "../hoc-tap"
     ],
     "secret_read_deny": [
       "**/.env",
@@ -40,6 +42,17 @@
       "git ls-tree*",
       "git cat-file*",
       "git remote -v*",
+      "git -C * status*",
+      "git -C * diff*",
+      "git -C * log*",
+      "git -C * show*",
+      "git -C * blame*",
+      "git -C * branch*",
+      "git -C * worktree list*",
+      "git -C * rev-parse*",
+      "git -C * merge-base*",
+      "git -C * ls-files*",
+      "git -C * remote -v*",
       "ls*",
       "pwd",
       "tree*",
@@ -198,7 +211,13 @@
   },
   "roles": {
     "dev": {
-      "co_the_giao": [],
+      "co_the_giao": [
+        "researcher",
+        "runner",
+        "reviewer",
+        "security",
+        "dev"
+      ],
       "description": "Cài đặt đúng một task trong worktree riêng, sửa file trong scope_edit, chạy test. Không tự commit.",
       "mode": "all",
       "tools": [
@@ -312,6 +331,8 @@
       ],
       "edit_allow": [
         "docs/notes/inbox/**",
+        "doc/notes/inbox/**",
+        "doc/delivery/tasks/**",
         "tasks/**"
       ],
       "edit_deny": [
@@ -392,6 +413,9 @@
       "edit_allow": [
         "docs/notes/inbox/**",
         "docs/qa/**",
+        "doc/notes/inbox/**",
+        "doc/qa/**",
+        "doc/delivery/**",
         "tests/**",
         "**/tests/**",
         "tasks/**"
@@ -480,10 +504,17 @@
         "docs/converted/**",
         "docs/requirements/**",
         "docs/diagrams/**",
+        "doc/notes/inbox/**",
+        "doc/converted/**",
+        "doc/requirements/**",
+        "doc/features/**",
+        "doc/diagrams/**",
+        "doc/hinh/**",
         "tasks/**"
       ],
       "edit_deny": [
         "docs/source/**",
+        "doc/source/**",
         "src/**",
         "agent_core/**"
       ],
@@ -782,6 +813,9 @@
       "edit_allow": [
         "docs/notes/inbox/**",
         "docs/risk/**",
+        "doc/notes/inbox/**",
+        "doc/delivery/tasks/**",
+        "doc/risk/**",
         "tasks/**",
         "quick-log.md",
         "tasks/quick-log.md"
@@ -791,6 +825,7 @@
         "agent_core/**",
         "tests/**",
         "docs/source/**",
+        "doc/source/**",
         ".env*",
         "**/.env*",
         "AGENTS.md",
@@ -960,10 +995,14 @@
         "docs/notes/inbox/**",
         "docs/analysis/**",
         "docs/CODEMAP.md",
+        "doc/notes/inbox/**",
+        "doc/analysis/**",
+        "doc/features/**",
         "tasks/**"
       ],
       "edit_deny": [
         "docs/source/**",
+        "doc/source/**",
         "docs/requirements/**",
         "src/**",
         "tests/**",
@@ -1021,6 +1060,11 @@
         "docs/adr/**",
         "docs/spec/**",
         "docs/diagrams/**",
+        "doc/notes/inbox/**",
+        "doc/architecture/**",
+        "doc/spec/**",
+        "doc/adr/**",
+        "doc/hinh/**",
         "tasks/**"
       ],
       "edit_deny": [
@@ -1786,13 +1830,17 @@
       ],
       "edit_allow": [
         "docs/**",
+        "doc/**",
+        "doc/notes/inbox/**",
         "README.md",
         "CHANGELOG.md",
         "tasks/**"
       ],
       "edit_deny": [
         "docs/source/**",
+        "doc/source/**",
         "docs/risk/**",
+        "doc/risk/**",
         "src/**",
         "agent_core/**"
       ],

@@ -449,6 +449,7 @@ def inject_worktree_rules(wt_path: Path, service_name: str = "", task_code: str 
     root_doc = WORKSPACE_ROOT / doc_dir
     root_ai_rules = WORKSPACE_ROOT / ".ai-rules"
     hub_claude_dir = agentbase_root / ".claude"
+    hub_agents_dir = WORKSPACE_ROOT / ".agents" if (WORKSPACE_ROOT / ".agents").is_dir() else agentbase_root / ".agents"
     hub_mcp = WORKSPACE_ROOT / "mcp.json" if (WORKSPACE_ROOT / "mcp.json").exists() else agentbase_root / "mcp.json"
 
     # 1. Giữ sạch AGENTS.md nếu bị git track trong repo con; luôn tạo AGENTS.workspace.md
@@ -500,6 +501,9 @@ def inject_worktree_rules(wt_path: Path, service_name: str = "", task_code: str 
     if hub_claude_dir.is_dir() and not _is_git_tracked(wt_path, ".claude"):
         _ensure_symlink(wt_path / ".claude", hub_claude_dir, allow_replace_regular=False)
 
+    if hub_agents_dir.is_dir() and not _is_git_tracked(wt_path, ".agents"):
+        _ensure_symlink(wt_path / ".agents", hub_agents_dir, allow_replace_regular=False)
+
     if hub_mcp.exists() and not _is_git_tracked(wt_path, "mcp.json"):
         _ensure_symlink(wt_path / "mcp.json", hub_mcp, allow_replace_regular=False)
 
@@ -535,8 +539,6 @@ def inject_worktree_rules(wt_path: Path, service_name: str = "", task_code: str 
                 ".kilo/",
                 ".agents",
                 ".agents/",
-                ".qoder",
-                ".qoder/",
                 "project-graph.json",
                 "graphify-out/",
             ]

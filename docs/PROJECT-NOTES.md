@@ -15,6 +15,8 @@ Bộ nhớ chung của dự án cho mọi agent. **Đọc file này (và `docs/n
 
 | ID | Ngày | Nguồn | Phạm vi | Lưu ý |
 |---|---|---|---|---|
+| N-1090 | 2026-11-30 | `LEARN` | Toàn cục | Tin bảng tóm tắt phái sinh và dán template kỹ thuật rập khuôn gây sai nghiệp vụ (TC_ACC-2120, TC_ACC-2092) |
+| N-1091 | 2026-11-30 | `LEARN` | Toàn cục | [Bài học] Tên Suite TestLink phải lấy nguyên văn từ Google Sheet Planning (<=100 ký tự); tách hẳn UT_xx về Code+Excel RTM, không dán hộp kỹ thuật vào ca UI |
 | N-003 | 2026-10-28 | `KNOWLEDGE-DIAGRAMS-EPIC` | Toàn cục | Bẫy tọa độ 2D của LLM: Tuyệt đối không để AI tính toán tọa độ x, y, width, height để sinh XML Draw.io thô vì tỷ lệ lệch dây nối và đè chữ lên tới 85%. Bắt buộc dùng Auto-Layout (CSV Import, D2, Mermaid, Diagrams Python). |
 | N-004 | 2026-10-28 | `KNOWLEDGE-DIAGRAMS-EPIC` | Toàn cục | Tránh ô nhiễm bộ khung: Không commit dữ liệu runtime của dự án ngoài (inbox notes, task board, proposals) lên repo framework agent-base; bắt buộc duy trì vành đai cách ly trong .gitignore. |
 | N-049 | 2026-11-09 | `LEARN` | Toàn cục | 1. Antigravity IDE đọc ~/.gemini/GEMINI.md làm user_global có độ ưu tiên cao nhất đè lên mọi file; nếu thiếu luật ở đây thì model vẫn chạy grep. 2. Worktree mới tạo nếu thiếu GEMINI.md sẽ mất ngữ cảnh Antigravity. 3. MCP AST (xerj) chỉ tìm được symbol/hàm/lớp, không tìm được chuỗi text tự do trong JSX/i18n, khiến Agent tự chế python script làm grep-proxy. |
@@ -40,6 +42,7 @@ Bộ nhớ chung của dự án cho mọi agent. **Đọc file này (và `docs/n
 
 | ID | Ngày | Quyết định | ADR |
 |---|---|---|---|
+| N-1092 | 2026-11-30 | Áp chuẩn 9 trường trong testlink-happycase-gdt/SKILL.md và chạy testlink-lint.py đạt 0 lỗi trước khi đẩy MCP | Theo `LEARN` |
 | N-005 | 2026-10-28 | Quyết định chuẩn hóa sơ đồ kiến trúc Draw.io thông qua định dạng CSV Auto-Layout (Header # style, # connect, # layout: auto) và Python diagrams thay vì viết XML mxGraphModel trực tiếp. | Theo `KNOWLEDGE-DIAGRAMS-EPIC` |
 | N-006 | 2026-10-28 | Quyết định phân tách tri thức: Giữ nguyên doc/ và .ai-rules/ ở gốc workspace làm la bàn chung; agent-base chỉ sao phần dùng chung được (quy trình, chuẩn, mẫu) vào agents/knowledge và agents/templates, dữ liệu dự án ở lại bên ngoài. | Theo `KNOWLEDGE-DIAGRAMS-EPIC` |
 | N-051 | 2026-11-09 | 1. Cài đặt Hard Shim exit code 2 tại ~/.gemini/antigravity/bin/grep và find. 2. scripts/worktree-manager.py tự động symlink GEMINI.md và CLAUDE.md sang 100% worktree. 3. Phân định rõ ràng: Tra cứu symbol dùng MCP xerj/graphify; đọc file đã biết dùng read_file; tìm chuỗi text thuần phải dùng công cụ giới hạn dòng an toàn, cấm quét thô. | Theo `LEARN` |

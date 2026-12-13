@@ -106,9 +106,13 @@ class TestRoleSkillMatrix(unittest.TestCase):
         stripped = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
         self.assertLessEqual(len(stripped), 28000)
 
-        for role_name in ("dev", "product", "security", "writer", "lead"):
+        core_roles = ("dev", "researcher", "runner", "reviewer", "security", "lead")
+        for role_name in core_roles:
             req = ", ".join(self.policy["roles"][role_name]["skills_bat_buoc"])
             self.assertRegex(text, rf"\|\s*`{re.escape(role_name)}`\s*\|.*`{re.escape(req)}`")
+
+        for extra_role in sorted(set(self.policy["roles"].keys()) - set(core_roles)):
+            self.assertIn(f"`{extra_role}`", text)
 
 
 if __name__ == "__main__":

@@ -6,9 +6,7 @@ Generate tool-specific files from the single source of truth:
                      ->  .agents/rules/role-<name>.md  (Antigravity rules)
                      ->  .claude/agents/<name>.md      (Claude Code subagents, bỏ vai mode primary)
                      ->  .codex/agents/<name>.toml     (Codex custom agents, bỏ vai mode primary)
-                     ->  .qoder/agents/<name>.md       (Qoder custom agents)
   AGENTS.md          ->  CLAUDE.md, GEMINI.md, CODEX.md, .github/copilot-instructions.md, .agents/rules/agents-core.md
-  static             ->  .qoder/rules/00-agent-loader.md (Qoder rule Always Apply)
 
 Usage:
   python scripts/sync-adapters.py          # write generated files
@@ -25,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model_theo_tang import dong_model_effort  # noqa: E402
+from model_theo_tang import agy_model_tier, dong_model_effort  # noqa: E402
 
 # Force UTF-8 on Windows console if needed
 try:
@@ -80,17 +78,20 @@ Claude Code tự động nhận diện và nạp các subagents được định
 """
 
 GEMINI_GUIDE = """
-# Hướng dẫn riêng cho Gemini Code Assist (VSCode / JetBrains / macOS)
+# Hướng dẫn riêng cho Antigravity (`agy`) & Gemini Code Assist
 
-## Nhận diện và kích hoạt vai trò từ `agents/roles/`
+## 1. Cơ chế Subagents trong Antigravity (`.agents/agents/`)
 
-Gemini Code Assist trên VSCode hoặc JetBrains (đặc biệt trên môi trường macOS/Unix) tự động nạp ngữ cảnh dự án từ `GEMINI.md`. Để nhận diện và kích hoạt các vai trò chuyên trách:
-1. **Tra cứu vai trò**: Toàn bộ định nghĩa vai trò, quyền hạn (`edit_allow`, `edit_deny`, `bash`, `web`) và checklist nhiệm vụ nằm tại thư mục `agents/roles/<tên-vai>.md` (ví dụ `agents/roles/dev.md`, `agents/roles/reviewer.md`, `agents/roles/qa.md`, `agents/roles/architect.md`, v.v.).
-2. **Kích hoạt vai trò**: Khi người dùng yêu cầu đóng vai (ví dụ: "Hãy đóng vai @reviewer để review PR này" hoặc "Thực hiện task với vai trò dev"), Gemini đọc ngay file `agents/roles/<tên-vai>.md` tương ứng để nạp quy tắc làm việc, phạm vi sửa file và kịch bản thực thi.
-3. **Tuân thủ ranh giới**:
-   - Chỉ sửa các file nằm trong phạm vi `edit_allow` của vai đó, tuyệt đối không sửa file thuộc `edit_deny`.
-   - Với các vai chỉ đọc (`reviewer`, `qa`, `runner`), không sửa đổi mã nguồn (`src/`).
-   - Tuân thủ quy tắc git và quy trình 5 bước (Khảo sát/Phản biện -> Thiết kế kỹ thuật -> ATDD/TDD Test Design -> Hồ sơ đặc tả -> Gate 2 / Code) được quy định ở trên.
+Antigravity tự động nạp đủ 21 vai từ `.agents/agents/<tên-vai>.md` kèm hook phân quyền riêng tại `.agents/role-hooks/<tên-vai>.json` (sinh tự động từ `agents/roles/*.md` qua `scripts/sync-adapters.py`).
+- **Vai điều phối (`lead`)**: Mở phiên chính bằng `agy --agent lead` (hoặc chọn `lead` ở `/agents`), chỉ điều phối, không tự sửa `src/` hay `scripts/`.
+- **Kích hoạt Subagent**: Gọi thẳng `invoke_subagent(TypeName="<tên-vai>", Role="...", Prompt="...")` tới 20 vai có sẵn (`dev`, `reviewer`, `qa`, `architect`, `security`, `dba`, `sre`...); **không cần** gọi `define_subagent` thủ công.
+- **Model theo tầng**: Mỗi vai được gán sẵn `model:` theo bảng `agents/model-theo-tang.json` (`strong -> pro`, `standard -> flash`, `fast -> flash_lite`). Cấm chọn/truyền model `fable`.
+
+## 2. Hướng dẫn riêng cho Gemini Code Assist (VSCode / JetBrains / macOS)
+
+Khi dùng Gemini Code Assist trong IDE (không có `.agents/agents/` runtime):
+1. **Tra cứu vai trò**: Đọc định nghĩa vai trò, `edit_allow`, `edit_deny`, `bash`, `web` tại `agents/roles/<tên-vai>.md`.
+2. **Tuân thủ ranh giới**: Chỉ sửa file trong `edit_allow`; vai chỉ đọc (`reviewer`, `qa`, `runner`) không sửa `src/`.
 """
 
 # Model tiers & role overrides mapping
@@ -713,13 +714,13 @@ ROLE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scr
                      '--root . --enforce')
 LEAD_ROLE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/ep-quyen-theo-vai.py" '
                           '--config "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/quyen-theo-vai.json" '
-                          '--root . --default-role lead --enforce')
+                          '--root . --default-role dev --enforce')
 GATE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/chan-khi-chua-doc-goi.py" '
                      '--root . --enforce')
 KNOWLEDGE_HOOK_COMMAND = ('python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/kiem-vung-tri-thuc.py" '
                           '--config "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/quyen-theo-vai.json" '
                           '--vung "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/agents/vung-tri-thuc.json" '
-                          '--root . --enforce')
+                          '--root . --warn-only')
 
 
 def role_permission_hook_lines(role_name: str, has_edit: bool = True) -> list:
@@ -741,6 +742,89 @@ def role_permission_hook_lines(role_name: str, has_edit: bool = True) -> list:
         '        - type: command', f'          command: {json.dumps(KNOWLEDGE_HOOK_COMMAND, ensure_ascii=False)}',
     ]
     return lines
+
+
+def _agy_tools_for_role(meta: dict, can_delegate: bool, role_cfg: dict | None = None) -> list[str]:
+    """Ánh xạ quyền vai sang danh sách tên công cụ chuẩn Antigravity."""
+    cfg = role_cfg or {}
+    tools = ['read_file', 'send_message', 'manage_task']
+    if meta.get('mode') == 'primary':
+        tools += ['invoke_subagent', 'manage_subagents', 'update_steps', 'ask_question']
+    elif can_delegate:
+        tools += ['invoke_subagent', 'manage_subagents']
+    if get_list(meta, 'edit_allow'):
+        tools += ['edit_file', 'write_file']
+    if meta.get('bash') in ('readonly', 'full'):
+        tools.append('run_command')
+    web = cfg.get('web', meta.get('web', 'deny'))
+    if web in ('allow', 'ask') and 'WebSearch' not in cfg.get('disallowedTools', []):
+        tools.append('search_web')
+    return tools
+
+
+def build_antigravity_role_hook(role_name: str, has_edit: bool = True) -> str:
+    """Sinh file hook riêng (.agents/role-hooks/<vai>.json) ép quyền và giám sát giao việc cho Antigravity."""
+    hub_var = '${AGENT_BASE_DIR:-$HOME/Documents/agent-base}'
+    write_matcher = 'edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content'
+    role_cmd = (f'python3 "{hub_var}/scripts/chuyen-hook-theo-cong-cu.py" '
+                f'--engine antigravity --role {role_name} --mode enforce --lock-policy')
+    del_cmd = (f'python3 "{hub_var}/scripts/kiem-giao-viec-agy.py" '
+               f'--config "{hub_var}/agents/quyen-theo-vai.json" --root . --role {role_name}')
+    hooks: dict = {
+        'agent-role-guard': {
+            'enabled': True,
+            'PreToolUse': [{
+                'matcher': f'run_command|{write_matcher}|read_file|view_file|call_mcp_tool',
+                'hooks': [{'type': 'command', 'command': role_cmd, 'timeout': 10}],
+            }],
+        },
+        'agent-delegation-guard': {
+            'enabled': True,
+            'PreToolUse': [{
+                'matcher': 'invoke_subagent|send_message',
+                'hooks': [{'type': 'command', 'command': del_cmd, 'timeout': 10}],
+            }],
+        },
+    }
+    if has_edit:
+        gate_cmd = f'python3 "{hub_var}/scripts/chan-khi-chua-doc-goi.py" --engine antigravity --event PreToolUse --mode tiered'
+        hooks['agent-knowledge-gate'] = {
+            'enabled': True,
+            'PreToolUse': [{'matcher': write_matcher, 'hooks': [{'type': 'command', 'command': gate_cmd, 'timeout': 10}]}],
+        }
+    return json.dumps(hooks, indent=2, ensure_ascii=False) + '\n'
+
+
+def build_antigravity_agent(
+    meta: dict,
+    body: str,
+    src_rel: str,
+    delegate_targets: list[str] | None = None,
+    role_cfg: dict | None = None,
+) -> str:
+    """Sinh custom Markdown agent chuẩn Antigravity (.agents/agents/<vai>.md)."""
+    is_primary = meta.get('mode') == 'primary'
+    targets = list(delegate_targets or [])
+    tools = _agy_tools_for_role(meta, can_delegate=bool(targets), role_cfg=role_cfg)
+    lines = [
+        '---',
+        f"name: {meta['name']}",
+        f"description: {yq(str(meta.get('description', '')))}",
+        f"mainAgent: {'true' if is_primary else 'false'}",
+        f"subagent: {'false' if is_primary else 'true'}",
+        f"model: {agy_model_tier(meta.get('model_tier'))}",
+        'inheritCustomizations: true',
+        'inheritMcp: true',
+        'hooks:',
+        f"  - ../role-hooks/{meta['name']}.json",
+    ]
+    if targets:
+        lines.append('agents:')
+        lines.extend(f'  - {t}.md' for t in targets)
+    lines.append('tools:')
+    lines.extend(f'  - {t}' for t in tools)
+    lines += ['---', f'<!-- {MARKER} from {src_rel}. Do not edit. -->', '', ANTI_LOOP_PROMPT.strip(), '', body.rstrip('\n'), '']
+    return '\n'.join(lines)
 
 
 def build_qoder(meta: dict, body: str, src_rel: str) -> str:
@@ -795,8 +879,8 @@ def build_codex(meta: dict, body: str, src_rel: str) -> str:
 def sweep_stale(root: Path, outputs: dict, check: bool = False) -> int:
     """Xóa (hoặc báo, khi check) file sinh mồ côi trong các thư mục adapter."""
     problems = 0
-    for dir_rel, pat in (('.kilo/agents', '*.md'), ('.agents/rules', '*.md'), ('.claude/agents', '*.md'),
-                         ('.codex/agents', '*.toml'), ('.qoder/agents', '*.md'), ('.qoder/rules', '*.md')):
+    for dir_rel, pat in (('.kilo/agents', '*.md'), ('.agents/rules', '*.md'), ('.agents/agents', '*.md'),
+                         ('.claude/agents', '*.md'), ('.codex/agents', '*.toml')):
         dir_full = root / dir_rel
         if not dir_full.exists():
             continue
@@ -897,7 +981,7 @@ def _build_claude_safety_allow() -> list[str]:
 
 
 def _resolve_claude_additional_dirs(root: Path) -> list[str]:
-    """Chuẩn hóa additionalDirectories (mặc định ../worktrees) về đường dẫn tương đối."""
+    """Chuẩn hóa additionalDirectories (mặc định ../worktrees, ../agent-base, ../hoc-tap) về đường dẫn tương đối."""
     settings_file = root / '.claude' / 'settings.json'
     existing_dirs = []
     if settings_file.exists():
@@ -906,15 +990,16 @@ def _resolve_claude_additional_dirs(root: Path) -> list[str]:
             existing_dirs = raw_dirs if isinstance(raw_dirs, list) else []
         except Exception:
             existing_dirs = []
+    default_dirs = ["../worktrees", "../agent-base", "../hoc-tap"]
     final_dirs = []
-    for d in (existing_dirs or ["../worktrees"]):
-        if not isinstance(d, str):
+    for d in list(existing_dirs) + default_dirs:
+        if not isinstance(d, str) or not d.strip():
             continue
         p = Path(d)
         rel_d = os.path.relpath(str(p), str(root)).replace("\\", "/") if p.is_absolute() else d.replace("\\", "/")
         if rel_d != "." and rel_d not in final_dirs:
             final_dirs.append(rel_d)
-    return final_dirs or ["../worktrees"]
+    return final_dirs or default_dirs
 
 
 def _build_claude_hooks() -> dict:
@@ -981,25 +1066,41 @@ def _build_antigravity_orchestration_rule(role_metas: list[dict], root: Path | N
         roles_cfg = json.loads(policy_path.read_text(encoding='utf-8')).get('roles', {})
     except (OSError, ValueError):
         roles_cfg = {}
+    core_roles = ("dev", "researcher", "runner", "reviewer", "security", "lead")
     rows = []
+    extra_roles = []
     for meta in role_metas:
         name = meta['name']
+        if name not in core_roles:
+            extra_roles.append(f"`{name}`")
+            continue
         write_flag = "true" if get_list(meta, 'edit_allow') else "false"
         allow_str = ", ".join(get_list(meta, 'edit_allow')) or "read-only"
         req_skills = ", ".join(roles_cfg.get(name, {}).get('skills_bat_buoc', [])) or "-"
         rows.append(f"| `{name}` | `{write_flag}` | `{allow_str}` | `{req_skills}` | {meta.get('description', '')} |")
     table = "\n".join(rows)
+    extra_line = (
+        f"\n**{len(extra_roles)} vai chuyên biệt khác (chỉ gọi khi cần đích danh — xem `.agents/agents/<vai>.md`):** "
+        f"{', '.join(extra_roles)}.\n"
+    ) if extra_roles else ""
     return (
-        "---\ntrigger: model_decision\n"
-        'description: "Hướng dẫn điều phối 21 vai trò qua define_subagent / invoke_subagent trong Antigravity."\n'
+        "---\ntrigger: always_on\n"
+        'description: "Điều phối 1 agent làm mặc định và gọi 20 vai trò subagent khi có lợi ích ròng trong Antigravity."\n'
         f"---\n<!-- {MARKER} from agents/roles/*.md. Do not edit. -->\n"
-        "# Điều phối Đa Vai Trò (Antigravity Subagent Isolation)\n\n"
-        "- Phiên chính mặc định đóng vai **`lead`** (chỉ điều phối, sửa `tasks/**`, `docs/notes/inbox/**`, `docs/risk/**`, `quick-log.md`).\n"
-        "- Không tự làm thay việc chuyên môn: dùng `define_subagent` (`EnableWriteTools=true/false`) + `invoke_subagent` (`Workspace=\"share\"` khi sửa song song), trỏ tới `agents/roles/<vai>.md`.\n"
+        "# Điều phối Đa Vai Trò (Antigravity Native Subagents)\n\n"
+        "- **Mặc định 1 Agent làm thẳng (70–80% việc hàng ngày)**: Fix bug, sửa ≤ 3–5 file, hỏi đáp, viết script/test vừa phải, chỉnh UI/config — không cần tách subagent để tránh tốn gấp 2–3x token & thời gian đọc lặp.\n"
+        "- **Chỉ gọi subagent khi có lợi ích ròng rõ ràng (ngưỡng kích hoạt cụ thể)**:\n"
+        "  1. **Chạy song song thật sự**: nhiều module/file độc lập làm cùng lúc trong `worktree` / `Workspace=\"share\"` để rút ngắn tổng thời gian.\n"
+        "  2. **Cách ly context rác & bảo vệ quyền**: dò codebase rộng, chạy suite test/log dài nghìn dòng, hoặc đọc nguồn web/tài liệu ngoài không tin cậy → giao `research`/`researcher`/`runner` để giữ phiên chính gọn & an toàn.\n"
+        "  3. **Review độc lập cho thay đổi rủi ro cao**: khi chạm `migrations/`, `auth/`, `core/` hoặc sửa `> 5` file → tự gọi `reviewer`/`security` 1 lượt cuối bằng ngữ cảnh mới, tránh thiên kiến tự kiểm.\n"
+        "  4. **Phân tầng Model (khi cần tối ưu tốc độ/chi phí hoặc giải nút thắt)**: cho phép chọn `Model=\"flash\"` cho việc lặp lại/boilerplate và `Model=\"pro\"` cho bài toán kiến trúc/concurrency khó.\n"
+        "- Phiên điều phối chuyên biệt mở bằng `agy --agent lead` khi cần phân rã task lớn; gọi subagent qua `invoke_subagent(TypeName=\"<vai>\", Role=\"...\", Prompt=\"...\")` tới 20 vai có sẵn trong `.agents/agents/*.md` (không cần `define_subagent`).\n"
+        "- Quyền công cụ, model theo tầng (`agents/model-theo-tang.json`) và hook riêng (`.agents/role-hooks/<vai>.json`) đã gắn sẵn cho từng vai.\n"
         "- Chạy `python3 scripts/dieu-phoi.py -t \"<mô tả>\"` để nhận blueprint phân vai + gói tri thức; dùng `python3 scripts/hoi-vai.py` khi cần hỏi liên vai.\n\n"
         "| Vai trò | EnableWriteTools | Phạm vi sửa (`edit_allow`) | Skills bắt buộc | Mô tả |\n"
         "|---|---|---|---|---|\n"
         f"{table}\n"
+        f"{extra_line}"
     )
 
 
@@ -1028,9 +1129,32 @@ def check_role_policy_parity(root: Path, role_metas: list[dict]) -> int:
     return problems
 
 
+def _agy_delegate_targets(name: str, is_primary: bool, role_names: list[str], roles_cfg: dict) -> list[str]:
+    """Xác định danh sách subagent AGY hợp lệ mà vai có thể gọi."""
+    subagents = [r for r in role_names if r != name]
+    giao = roles_cfg.get(name, {}).get('co_the_giao', [])
+    if is_primary or '*' in giao:
+        return [r for r in subagents if r != 'lead']
+    return [r for r in giao if r in subagents and r != 'lead']
+
+
+def _process_agy_outputs(root: Path, role_entries: list[tuple[dict, str, str]], outputs: dict) -> None:
+    """Sinh 21 file .agents/agents/<vai>.md và .agents/role-hooks/<vai>.json."""
+    try:
+        roles_cfg = json.loads((root / 'agents' / 'quyen-theo-vai.json').read_text(encoding='utf-8')).get('roles', {})
+    except (OSError, ValueError):
+        roles_cfg = {}
+    role_names = [m['name'] for m, _, _ in role_entries]
+    for meta, body, src_rel in role_entries:
+        name = meta['name']
+        targets = _agy_delegate_targets(name, meta.get('mode') == 'primary', role_names, roles_cfg)
+        outputs[f".agents/agents/{name}.md"] = build_antigravity_agent(meta, body, src_rel, targets, roles_cfg.get(name))
+        outputs[f".agents/role-hooks/{name}.json"] = build_antigravity_role_hook(name, bool(get_list(meta, 'edit_allow')))
+
+
 def _process_role_outputs(root: Path, outputs: dict) -> int:
-    """Đọc agents/roles/*.md và sinh adapter cho Kilo, Qoder, Claude, Codex và Antigravity orchestration."""
-    role_metas = []
+    """Đọc agents/roles/*.md và sinh adapter cho Kilo, Claude, Codex và Antigravity."""
+    role_entries = []
     for f in sorted((root / 'agents' / 'roles').glob('*.md'), key=lambda x: x.name):
         src_rel = f"agents/roles/{f.name}"
         front, body = split_front_matter(f.read_text(encoding='utf-8'))
@@ -1040,13 +1164,14 @@ def _process_role_outputs(root: Path, outputs: dict) -> int:
                 raise ValueError(f"role {src_rel} is missing '{k}'")
         if meta['name'] != f.stem:
             raise ValueError(f"role {src_rel}: name '{meta['name']}' does not match file name")
-        role_metas.append(meta)
+        role_entries.append((meta, body, src_rel))
         outputs[f".kilo/agents/{meta['name']}.md"] = build_kilo(meta, body, src_rel)
-        outputs[f".qoder/agents/{meta['name']}.md"] = build_qoder(meta, body, src_rel)
         if meta['mode'] != 'primary':
             outputs[f".claude/agents/{meta['name']}.md"] = build_claude(meta, body, src_rel)
             outputs[f".codex/agents/{meta['name']}.toml"] = build_codex(meta, body, src_rel)
+    role_metas = [m for m, _, _ in role_entries]
     outputs['.agents/rules/01-orchestration.md'] = _build_antigravity_orchestration_rule(role_metas, root)
+    _process_agy_outputs(root, role_entries, outputs)
     _process_executor_outputs(root, outputs)
     return check_role_policy_parity(root, role_metas)
 
@@ -1133,12 +1258,16 @@ def main():
     role_problems = _process_role_outputs(ROOT, outputs)
 
     agents_md = norm((ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
-    outputs['GEMINI.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md + '\n' + norm(GEMINI_GUIDE).strip() + '\n'
+    gemini_pointer = (
+        "> Quy tắc chung cho mọi agent nằm tại `AGENTS.md` "
+        "(Antigravity và Gemini CLI tự nạp `AGENTS.md` cùng thư mục — không lặp lại để tránh tốn gấp đôi ngữ cảnh). "
+        "Nếu dùng Gemini Code Assist trong IDE không tự nạp `AGENTS.md`, hãy đọc trực tiếp `AGENTS.md`.\n"
+    )
+    outputs['GEMINI.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + gemini_pointer + '\n' + norm(GEMINI_GUIDE).strip() + '\n'
     outputs['CLAUDE.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md + '\n' + norm(CLAUDE_GUIDE).strip() + '\n'
     outputs['CODEX.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md
     outputs['.github/copilot-instructions.md'] = f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md
     outputs['.agents/rules/agents-core.md'] = "---\ntrigger: manual\n---\n" + f"<!-- {MARKER} from AGENTS.md. Do not edit. -->\n" + agents_md
-    outputs['.qoder/rules/00-agent-loader.md'] = QODER_LOADER_RULE
 
     claude_settings = _build_claude_settings(ROOT, include_powershell=('--include-powershell' in sys.argv))
     outputs['.claude/settings.json'] = json.dumps(claude_settings, indent=2, ensure_ascii=False) + '\n'

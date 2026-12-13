@@ -40,3 +40,9 @@ Khi mở cờ tính năng trên Production, áp dụng chiến lược mở dầ
 - **Giai đoạn 2 (Canary 25%):** Nâng lên 25% traffic. Theo dõi P99 latency và số lượng ngoại lệ.
 - **Giai đoạn 3 (Full Rollout 100%):** Mở toàn bộ traffic khi không có cảnh báo vi phạm SLO/Error Budget.
 - **Quy tắc Rollback khẩn cấp:** Nếu P99 latency tăng $> 50\%$ hoặc Error Rate $> 1\%$, lập tức tắt cờ tính năng về OFF.
+
+## 5. Kiểm Tra Lệch Schema DB & Dọn Trạng Thái Đa Tầng (Schema-First & State Invalidation)
+
+Trước khi mở traffic hoặc deploy code/ETL phiên bản mới lên môi trường đích, bắt buộc rà 2 cổng sau để tránh kẹt dữ liệu ở hàng đợi hoặc chạy lẫn dữ liệu cũ:
+1. **Expand-Before-Code (Kiểm tra lệch schema trước deploy):** Đối chiếu `information_schema.columns` và bảng lịch sử migration (`databasechangelog`) giữa môi trường đã pass (UAT) và môi trường đích trước khi bật code/ETL đọc ghi cột mới; luôn chạy migration mở rộng cột nullable trước khi deploy code.
+2. **Multi-layer State Invalidation (Khi đổi định dạng nguồn ETL):** Dọn đồng bộ đủ 4 tầng trạng thái — (a) artifact/runtime cache, (b) thư mục landing file tạm, (c) file checkpoint/state cục bộ, (d) bảng watermark/metadata trong DB — và xác nhận không còn worker bản cũ nào ở máy khác trỏ chung DB.

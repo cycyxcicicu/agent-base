@@ -35,7 +35,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from model_theo_tang import dong_model_effort  # noqa: E402
+from model_theo_tang import agy_model_tier, dong_model_effort  # noqa: E402
 
 TIERS = ("strong", "standard", "fast")
 ALIAS_CLAUDE = frozenset({"sonnet", "opus", "haiku"})
@@ -324,6 +324,76 @@ def check_model_tang(root: Path) -> list[str]:
     return _check_ngay(bang) + _check_vai_tang(bang, root)
 
 
+def _check_one_agy_agent(name: str, cfg: dict, tier: str | None, root: Path) -> list[str]:
+    """Kiểm một cặp .agents/agents/<vai>.md và .agents/role-hooks/<vai>.json."""
+    out: list[str] = []
+    ag_md = root / ".agents" / "agents" / f"{name}.md"
+    if not ag_md.is_file():
+        return [f"FAIL thiếu .agents/agents/{name}.md"]
+    head = ag_md.read_text(encoding="utf-8").split("\n---", 1)[0]
+    if name == "lead" and ("mainAgent: true" not in head or "subagent: false" not in head):
+        out.append("FAIL .agents/agents/lead.md phải có mainAgent: true và subagent: false")
+    if name != "lead" and "subagent: true" not in head:
+        out.append(f"FAIL .agents/agents/{name}.md thiếu subagent: true")
+    want_model = f"model: {agy_model_tier(tier)}"
+    if want_model not in head:
+        out.append(f"FAIL .agents/agents/{name}.md thiếu '{want_model}' theo tầng '{tier}'")
+    if name not in WEB_EXCEPTIONS and "- search_web" in head:
+        out.append(f"FAIL .agents/agents/{name}.md không được cấp search_web")
+    if not cfg.get("edit_allow") and ("- edit_file" in head or "- write_file" in head):
+        out.append(f"FAIL .agents/agents/{name}.md vai chỉ đọc không được cấp edit_file/write_file")
+    hook_p = root / ".agents" / "role-hooks" / f"{name}.json"
+    if not hook_p.is_file():
+        return out + [f"FAIL thiếu .agents/role-hooks/{name}.json"]
+    htxt = hook_p.read_text(encoding="utf-8", errors="replace")
+    if f"--role {name}" not in htxt or "kiem-giao-viec-agy.py" not in htxt:
+        out.append(f"FAIL .agents/role-hooks/{name}.json thiếu --role {name} hoặc kiem-giao-viec-agy.py")
+    return out
+
+
+def check_agy_agents(policy: dict, root: Path, skip_sync: bool = False) -> list[str]:
+    """Mục 10: kiểm đủ 21 .agents/agents/*.md, .agents/role-hooks/*.json, quyền và tầng model AGY."""
+    if not (root / ".agents" / "agents").is_dir():
+        if skip_sync or not is_hub(root):
+            return []
+        return ["FAIL thiếu .agents/agents/ (chạy python3 scripts/sync-adapters.py)"]
+    out: list[str] = []
+    for name, cfg in sorted((policy.get("roles") or {}).items()):
+        md = root / "agents" / "roles" / f"{name}.md"
+        tier = None
+        if md.is_file():
+            m = re.search(r"^model_tier:\s*(\S+)", md.read_text(encoding="utf-8").split("\n---", 1)[0], re.MULTILINE)
+            tier = m.group(1) if m else None
+        out.extend(_check_one_agy_agent(name, cfg, tier, root))
+    return out
+
+
+def check_tool_catalog(root: Path, skip_sync: bool = False) -> list[str]:
+    """Mục 11: kiểm agents/tool-catalog.json không trùng id và mọi script đều tồn tại."""
+    cat_path = root / "agents" / "tool-catalog.json"
+    if not cat_path.is_file():
+        return [] if (skip_sync or not is_hub(root)) else ["FAIL thiếu agents/tool-catalog.json trong kho trung tâm"]
+    out: list[str] = []
+    data = _load_json(cat_path, out, "tool-catalog")
+    if data is None:
+        return out
+    tools = data.get("tools")
+    if not isinstance(tools, list):
+        return ["FAIL tool-catalog.tools phải là danh sách"]
+    seen: set[str] = set()
+    for item in tools:
+        if not isinstance(item, dict) or not item.get("id") or not item.get("script"):
+            out.append("FAIL tool-catalog có mục thiếu id hoặc script")
+            continue
+        tid, script = str(item["id"]), str(item["script"])
+        if tid in seen:
+            out.append(f"FAIL tool-catalog trùng id '{tid}'")
+        seen.add(tid)
+        if not (root / script).is_file():
+            out.append(f"FAIL tool-catalog '{tid}': không thấy '{script}'")
+    return out
+
+
 def run_checks(root: Path, skip_sync: bool = False) -> list[str]:
     cfg_path = root / "agents" / "quyen-theo-vai.json"
     if not cfg_path.is_file():
@@ -339,6 +409,7 @@ def run_checks(root: Path, skip_sync: bool = False) -> list[str]:
     if not skip_sync:
         problems += check_sync(root)
     problems += check_roles_md_web(policy, root) + check_model_tang(root)
+    problems += check_agy_agents(policy, root, skip_sync) + check_tool_catalog(root, skip_sync)
     return problems
 
 

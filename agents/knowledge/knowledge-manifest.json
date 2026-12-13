@@ -22,7 +22,7 @@
       "content_ref": "agents/roles/qa.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "ab5e148acae22ba8d518f80a3791be44b546312ac12a8edaf1c0fc5907a5ed42",
+      "content_sha256": "87d7596125826d0da3c2f358bae8987aec3886004834ed911859ee1a2a7b5a49",
       "provenance": []
     },
     {
@@ -505,7 +505,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "e164d12d7106f74134784c4c89f424436a62c4c9a4538df3f8e57eb995b770b1",
+      "content_sha256": "41742f19d746d4956779a2576a72cbc0f35b312894aa5a2fbd6aabbfeb96167e",
       "provenance": []
     },
     {
@@ -2278,7 +2278,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "2e516bdb6289d498cc503fe7fd151ac659441fb126d8b74c8ade679cf495c968",
+      "content_sha256": "fcf0443436c870ce94465522a0bb8aef88ffb349b8023d6e2d80a7264bd8568f",
       "provenance": []
     },
     {
@@ -2689,7 +2689,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "afdabaab0ee70b07b508508489ec82d5048a2ead263eac0707bd8d465862672b",
+      "content_sha256": "ba665f561c71ee03bbe9e6e1a1363d7c47e8109a32c83d3832936197ef7bccb9",
       "provenance": []
     },
     {
@@ -2710,7 +2710,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "9e95fbb4f228828d7acf25bc0296a2dd8b2e9f8088d692e044cd38787817f345",
+      "content_sha256": "df28bcdba0bf212e9a871eec391f42fc27ba925ae432aaa1dbe71fec9ebd773b",
       "provenance": []
     },
     {
@@ -5103,6 +5103,33 @@
       "provenance": []
     },
     {
+      "id": "Design:cong-ty-quy-tac-dien-usp-planning",
+      "kind": "Design",
+      "title": "Quy tắc điền USP (Story Points) và Kiểm định Google Sheet Planning/Sprint",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-tac-dien-usp-planning-sheet.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-video-agile-scrum"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-user-story-viet-va-dem"
+        }
+      ],
+      "keywords": "usp, story point, ucp, planning, sprint, gsheets, carry-over, burndown, watermelon metric, vertical slicing",
+      "summary": "Quy chuẩn điền nhóm cột HG:HS trên sheet Planning, công thức tính USP sprint đầu và carry-over nhiều sprint, cùng 4 chốt chặn kỹ thuật gsheets tránh circular #REF! và đụng nhầm dữ liệu người khác.",
+      "content_sha256": "cf093e2201e1d6ad881ee0e9f175907bcde094b1b81211ee57b1bc0f76720819",
+      "provenance": []
+    },
+    {
       "id": "Design:quy-tac-phan-doan-agent",
       "kind": "Design",
       "title": "Bốn quy tắc phán đoán kỹ thuật cho agent",
@@ -5656,7 +5683,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "20f0cdbf494ddd4b473808838e5300789392f7540a2ccee6539aec39fbb528b7",
+      "content_sha256": "e809555c76b9377ee37c8ac7fff0c80360c2e36369af7075799155865b7c380e",
       "provenance": []
     },
     {
@@ -7050,6 +7077,31 @@
       "provenance": []
     },
     {
+      "id": "Skill:humanizer",
+      "kind": "Skill",
+      "title": "humanizer: |",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/humanizer/SKILL.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "70938f3cce25970e1ded5fdd194b755c03f1e4e4fa76820958ce78f86b677b1a",
+      "provenance": []
+    },
+    {
       "id": "Skill:i-have-adhd",
       "kind": "Skill",
       "title": "i-have-adhd: Shape output for a reader with ADHD: lead with the next action, number multi-step work, re",
@@ -7167,6 +7219,27 @@
         }
       ],
       "content_sha256": "bcdd45c5e435df259856b20aae47182209b0467b542eacfc7e32bcf452326839",
+      "provenance": []
+    },
+    {
+      "id": "Skill:mentor-hoc-tap",
+      "kind": "Skill",
+      "title": "mentor-hoc-tap: Gia sư kỹ thuật cá nhân chuẩn 4C/ID + Active Recall: giải phẫu code thật theo Feynman Tech",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/mentor-hoc-tap/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "a0e70d67aa89207de8ffc7ea4e2db40370a64f5a3ebea710f4491e38922a225b",
       "provenance": []
     },
     {
@@ -7439,28 +7512,24 @@
       "provenance": []
     },
     {
-      "id": "Skill:ship",
+      "id": "Skill:ship-gdt",
       "kind": "Skill",
-      "title": "ship: Production release workflow. Enforces pre-flight checks, automated test suites, version bu",
+      "title": "ship-dự án: Production release workflow. Enforces pre-flight checks, automated test suites, version bu",
       "state": "draft",
       "version": 1,
-      "content_ref": ".agents/skills/ship/SKILL.md",
-      "owner_role": "architect",
+      "content_ref": ".agents/skills/ship-gdt/SKILL.md",
+      "owner_role": "lead",
       "relations": [
         {
           "type": "owned_by",
-          "target": "Role:architect"
-        },
-        {
-          "type": "owned_by",
-          "target": "Role:dev"
+          "target": "Role:lead"
         },
         {
           "type": "related_to",
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "0c69d9fcadbccfd85aae096bd7f8109c62c10d55c9a80c036b5b7eece203db29",
+      "content_sha256": "a7d7502b263c3669dccdf0017db8aee7d04e28a8721cee9e86d21c7faaa71557",
       "provenance": []
     },
     {
@@ -7751,6 +7820,35 @@
         }
       ],
       "content_sha256": "a47f7d9c739c726f16a59e669e384869b6ea6f2a0c47b49c6614e50539969c7b",
+      "provenance": []
+    },
+    {
+      "id": "Skill:testlink-qa-writing",
+      "kind": "Skill",
+      "title": "testlink-qa-writing: Quy chuẩn viết, gộp gọn và rà soát Test Case Manual QA trên TestLink MCP — khớp 100% code ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/testlink-qa-writing/SKILL.md",
+      "owner_role": "qa",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "75fc9a82df9f59bb3d325fa6361887e83bca2b3d08ebc650d6194788bb529c5e",
       "provenance": []
     },
     {

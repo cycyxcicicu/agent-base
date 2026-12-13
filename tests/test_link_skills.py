@@ -1,4 +1,4 @@
-"""Tests for scripts/link-skills.py: cầu nối .claude/skills và .qoder/skills.
+"""Tests for scripts/link-skills.py: cầu nối .claude/skills.
 
 Mọi ca chạy script qua subprocess với `sys.executable`, thư mục gốc là
 `tempfile.TemporaryDirectory` và nguồn skill cũng nằm trong thư mục tạm đó
@@ -22,7 +22,6 @@ SCRIPT = REPO / "scripts" / "link-skills.py"
 SKILLS = ("demo-alpha", "demo-beta")
 
 CLAUDE = Path(".claude") / "skills"
-QODER = Path(".qoder") / "skills"
 
 EXIT_OK = 0
 EXIT_PROBLEM = 1
@@ -97,9 +96,7 @@ class LinkSkillsTest(unittest.TestCase):
         self.root = Path(self._tmp.name)
         self.source = make_skills(self.root / ".agents" / "skills")
         self.claude = self.root / CLAUDE
-        self.qoder = self.root / QODER
-        for target in (self.claude, self.qoder):
-            self.addCleanup(remove_link_quiet, target)
+        self.addCleanup(remove_link_quiet, self.claude)
 
     # ------------------------------------------------------------------ #
     # Tiện ích
@@ -130,17 +127,17 @@ class LinkSkillsTest(unittest.TestCase):
     # 1. Tạo cầu nối đủ hai đích rồi --check xanh
     # ------------------------------------------------------------------ #
 
-    def test_create_builds_both_bridges_then_check_passes(self):
+    def test_create_builds_claude_bridge_and_skips_qoder_then_check_passes(self):
         self.assertExit(EXIT_OK, self.run_script())
 
-        for target in (self.claude, self.qoder):
-            self.assertTrue(target.is_dir(), "thiếu cầu nối: {}".format(target))
-            self.assertEqual(sorted(SKILLS), skill_names(target))
+        self.assertTrue(self.claude.is_dir(), "thiếu cầu nối: {}".format(self.claude))
+        self.assertEqual(sorted(SKILLS), skill_names(self.claude))
+        self.assertFalse((self.root / ".qoder").exists(), "không được tạo .qoder")
 
         # Đọc xuyên cầu nối phải thấy nội dung skill.
         for name in SKILLS:
             self.assertTrue((self.claude / name / "SKILL.md").is_file())
-            self.assertTrue((self.qoder / name / "references" / "notes.md").is_file())
+            self.assertTrue((self.claude / name / "references" / "notes.md").is_file())
 
         self.assertExit(EXIT_OK, self.run_script("--check"))
 
@@ -151,17 +148,13 @@ class LinkSkillsTest(unittest.TestCase):
     def test_second_run_is_idempotent(self):
         self.assertExit(EXIT_OK, self.run_script())
         before_claude = skill_names(self.claude)
-        before_qoder = skill_names(self.qoder)
 
         self.assertExit(EXIT_OK, self.run_script())
 
         self.assertEqual(before_claude, skill_names(self.claude))
-        self.assertEqual(before_qoder, skill_names(self.qoder))
-        for target in (self.claude, self.qoder):
-            # Link lồng sẽ nằm ngay trong đích: <đích>/.claude/skills, <đích>/skills ...
-            self.assertFalse((target / ".claude").exists(), "sinh link lồng trong {}".format(target))
-            self.assertFalse((target / ".qoder").exists(), "sinh link lồng trong {}".format(target))
-            self.assertFalse((target / "skills").exists(), "sinh link lồng trong {}".format(target))
+        # Link lồng sẽ nằm ngay trong đích: <đích>/.claude/skills, <đích>/skills ...
+        self.assertFalse((self.claude / ".claude").exists(), "sinh link lồng trong {}".format(self.claude))
+        self.assertFalse((self.claude / "skills").exists(), "sinh link lồng trong {}".format(self.claude))
 
         self.assertExit(EXIT_OK, self.run_script("--check"))
 
@@ -172,15 +165,13 @@ class LinkSkillsTest(unittest.TestCase):
     def test_check_reports_missing_targets(self):
         self.assertExit(EXIT_PROBLEM, self.run_script("--check"))
         self.assertFalse(os.path.exists(self.claude), "--check không được tạo đích")
-        self.assertFalse(os.path.exists(self.qoder), "--check không được tạo đích")
 
     # ------------------------------------------------------------------ #
     # 4. Chế độ copy: sửa một file trong đích → --check rc 1
     # ------------------------------------------------------------------ #
 
     def test_copy_mode_detects_content_drift(self):
-        for target in (self.claude, self.qoder):
-            shutil.copytree(self.source, target)
+        shutil.copytree(self.source, self.claude)
 
         # Bản copy khớp nội dung là chế độ hợp lệ: chỉ cảnh báo, vẫn rc 0.
         self.assertExit(EXIT_OK, self.run_script("--check"))

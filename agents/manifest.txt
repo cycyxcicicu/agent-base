@@ -34,6 +34,7 @@ copy       setup.ps1
 copy       setup.bat
 copy       setup.sh
 copy       .agents/skills/
+copy       .agents/hooks.json
 copy       .githooks/
 copy       tasks/_template.md
 
@@ -42,10 +43,10 @@ generated  CODEX.md
 generated  CLAUDE.md
 generated  .kilo/agents/
 generated  .agents/rules/
+generated  .agents/agents/
+generated  .agents/role-hooks/
 generated  .claude/agents/
 generated  .codex/agents/
-generated  .qoder/agents/
-generated  .qoder/rules/
 generated  .claude/settings.json
 generated  .github/copilot-instructions.md
 

@@ -159,18 +159,25 @@ def build_skills_by_task_type_table(available_skills: List[str]) -> str:
 def generate_session_map(root_dir: Path) -> str:
     """Sinh nội dung bản đồ ngữ cảnh đầu phiên (gọn dưới 1.500 tokens)."""
     role, is_role_set = read_current_role(root_dir)
+    effective_role = role if is_role_set else "lead"
     available_skills = discover_available_skills(root_dir)
     skills_table = build_skills_by_task_type_table(available_skills)
-    role_status = f"`{role}`" if is_role_set else f"**{role}** *(chạy `python3 scripts/chon-vai.py <vai>`)*"
-    profile_line = _load_role_profile(role, is_role_set)
+    role_status = f"`{role}`" if is_role_set else "`lead` *(mặc định điều phối — chưa đặt `.local/role`)*"
+    profile_line = _load_role_profile(effective_role, True)
     project_docs_block = _detect_project_docs_section(root_dir)
-    q_role = role if is_role_set else "dev"
+    q_role = effective_role
     parts = [
         "# 🗺️ BẢN ĐỒ ĐIỀU PHỐI ĐẦU PHIÊN (SESSION MAP)",
         f"> **Vai trò hiện tại:** {role_status} | **Hub:** `{HUB_ROOT.name}` | **Ngân sách:** ≤ 1.500 tokens",
     ]
     if profile_line:
         parts.append(profile_line)
+    if effective_role == "lead":
+        parts.append(
+            "> **Cơ chế Lead (bắt buộc):** Chỉ điều phối, KHÔNG tự gọi `Edit`/`Write` ngoài `tasks/**`. "
+            "Khi cần sửa code/tài liệu, **tự động giao ngay** qua `Agent(subagent_type='<vai>', ...)` (Claude) "
+            "hoặc `invoke_subagent(TypeName='<vai>', ...)` (Antigravity); KHÔNG dừng hỏi người dùng và KHÔNG gợi ý `chon-vai.py`."
+        )
     parts.extend([
         project_docs_block,
         "## 1. Đường Lấy Tri Thức & Tra Cứu Chuẩn\n"

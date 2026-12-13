@@ -51,7 +51,7 @@ Chứng minh bằng test rằng task đạt tiêu chí xong và không làm hỏ
 > 3. Nạp cẩm nang kỹ nghệ kiểm thử trung tâm: **`istqb-test-engineering-playbook.md`** (`agents/knowledge/quy-trinh/istqb-test-engineering-playbook.md`) và 4 vệ tinh chuyên sâu trong `agents/knowledge/quy-trinh/testing/`.
 > 4. Ghi rõ kỹ năng & cẩm nang kiểm thử đã áp dụng vào báo cáo kiểm thử / Handoff Note.
 
-- **Skills bắt buộc**: `test-value`, `qa-web` (`writing_audience: human`).
+- **Skills bắt buộc**: `test-value`, `qa-web` (`writing_audience: human`), `testlink-qa-writing` (khi viết/gộp/rà soát TestLink MCP hoặc kịch bản Manual QA).
 - **Skills khuyến nghị**: `springboot-tdd`, `tdd-workflow`, `e2e-testing`, `browse`, `feature-map`, `systematic-debugging`.
 - **`test-value`** (`.agents/skills/test-value/SKILL.md`): Đánh giá giá trị test, loại bỏ test giòn/thừa/hình thức và chọn đúng tầng kiểm thử.
 - **`springboot-tdd`** / **`tdd-workflow`** / **`e2e-testing`**: Áp dụng TDD cho dịch vụ backend và chuẩn Playwright Page Object Model ổn định cho luồng E2E.
@@ -105,6 +105,7 @@ Chứng minh bằng test rằng task đạt tiêu chí xong và không làm hỏ
   5. **Bảng Lý giải Căn cứ Kỹ thuật (Technique Justification Table)**:
      - Từng nhóm ca kiểm thử phải nêu rõ: Lát cắt bài toán, Kỹ thuật áp dụng, Công thức sizing và lý do lựa chọn.
   6. **Quy tắc viết test case chuẩn & Xuất TestLink XML**:
+     - **Phân tầng Automation vs Manual TestLink:** Các trường hợp biên EP/BVA dày đặc, test tải quy mô lớn và giả lập lỗi hạ tầng ưu tiên khóa bằng Unit/Integration Test tự động. Trên TestLink (Manual QA), **gom gọn theo luồng thao tác/biểu mẫu**, không chẻ 1-1 mỗi biên thành 1 ca và tuân thủ Skill `testlink-qa-writing` (thuần tiếng Việt nghiệp vụ, chuẩn HTML `<br/>`, bảo toàn `Pass` bằng `version: 1`).
      - Một bước - một hành động cụ thể.
      - Dữ liệu test cụ thể (giá trị thật, cấm ghi "dữ liệu hợp lệ").
      - Kết quả mong đợi đo lường được bằng mắt hoặc dữ liệu cụ thể, duy nhất một kết quả cho mỗi case.

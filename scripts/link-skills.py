@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 scripts/link-skills.py
-Tạo cầu nối để Claude Code (`.claude/skills/`) và Qoder (`.qoder/skills/`) nhìn thấy
+Tạo cầu nối để Claude Code (`.claude/skills/`) nhìn thấy
 bộ skill chuẩn trong `.agents/skills/` mà không nhân bản nội dung.
 
 Thứ tự tạo (đúng thứ tự, không nhảy bước):
@@ -46,7 +46,6 @@ ROOT = Path(__file__).resolve().parent.parent
 # Đích cần cầu nối, tính từ thư mục gốc.
 TARGETS = (
     Path('.claude') / 'skills',
-    Path('.qoder') / 'skills',
 )
 
 # Bỏ qua khi băm nội dung: rác sinh tự động, không phải nội dung skill.
@@ -362,7 +361,7 @@ def link_profile_skills(root: Path, profile_names: list[str], allow_copy: bool) 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
-        description="Tạo/kiểm cầu nối .claude/skills và .qoder/skills trỏ tới bộ skill chuẩn.")
+        description="Tạo/kiểm cầu nối .claude/skills trỏ tới bộ skill chuẩn.")
     parser.add_argument('--check', action='store_true',
                         help='Chỉ đọc: báo chế độ cầu nối và kiểm hash nội dung từng skill.')
     parser.add_argument('--copy', action='store_true',

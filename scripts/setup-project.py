@@ -343,14 +343,14 @@ Thư mục này được quản trị bởi agent-base. Mọi quy tắc cốt l�
     if not gemini_md.exists():
         gemini_content = """# Hướng dẫn cho Gemini / Antigravity
 
-Thư mục này được quản trị bởi agent-base. Mọi quy tắc cốt lõi và phân vai nằm tại `AGENTS.md`.
-
-Đọc `AGENTS.md` ở cùng thư mục để nhận diện 20 vai trò và quy tắc vận hành.
+Thư mục này được quản trị bởi agent-base (không lặp lại `AGENTS.md` để tiết kiệm token).
+- Luật chung: đọc `AGENTS.md` ở cùng thư mục.
+- Antigravity (`agy`): phiên chính dùng `agy --agent lead` (hoặc mặc định `lead` qua `.agents/hooks.json`); giao việc bằng `invoke_subagent` tới `.agents/agents/<vai>.md` (kèm `.agents/role-hooks/<vai>.json`).
 """
         gemini_md.write_text(gemini_content, encoding="utf-8")
-        print("✅ 4.2. Khởi tạo file luật Gemini: GEMINI.md -> AGENTS.md")
+        print("✅ 4.2. Khởi tạo file luật Gemini: GEMINI.md -> AGENTS.md + .agents/agents/")
 
-    # 5. Cấu hình adapter Kilo Code (.kilo/) và AI Adapters (.agents/, .claude/, .codex/, .qoder/)
+    # 5. Cấu hình adapter Kilo Code (.kilo/) và AI Adapters (.agents/, .claude/, .codex/)
     # Đặc biệt: Kilo Code sandbox chặn nạp agent nếu .kilo/agents là symlink ra ngoài project scope.
     # Do đó, thư mục .kilo cục bộ của project luôn là thư mục thực tế (không symlink cả thư mục .kilo).
     # Và agents được cấu hình toàn cục tại ~/.config/kilo/agents để 100% không bị sandbox chặn mà vẫn đồng bộ real-time.
@@ -379,7 +379,7 @@ Thư mục này được quản trị bởi agent-base. Mọi quy tắc cốt l�
             pass
 
     # Các AI adapters còn lại hỗ trợ symlink thư mục
-    adapters = [".agents", ".claude", ".codex", ".qoder"]
+    adapters = [".agents", ".claude", ".codex"]
     for adapter in adapters:
         src_adapter = HUB_ROOT / adapter
         dst_adapter = target_dir / adapter
@@ -422,11 +422,12 @@ Thư mục này được quản trị bởi agent-base. Mọi quy tắc cốt l�
                         hub_data = json.loads(hub_settings_file.read_text(encoding="utf-8"))
                         proj_data = json.loads(proj_settings_file.read_text(encoding="utf-8"))
                         proj_data["permissions"] = hub_data.get("permissions", {})
+                        proj_data.setdefault("hooks", hub_data.get("hooks", {}))
                         proj_settings_file.write_text(json.dumps(proj_data, indent=2, ensure_ascii=False), encoding="utf-8")
                     except Exception:
                         pass
 
-    # 5.1. Đồng bộ cầu nối kỹ năng (.claude/skills, .qoder/skills) trỏ về Hub chuẩn
+    # 5.1. Đồng bộ cầu nối kỹ năng (.claude/skills) trỏ về Hub chuẩn
     link_skills_script = HUB_ROOT / "scripts" / "link-skills.py"
     if link_skills_script.is_file():
         try:
@@ -436,7 +437,7 @@ Thư mục này được quản trị bởi agent-base. Mọi quy tắc cốt l�
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL
             )
-            print("✅ 5.1. Đồng bộ cầu nối kỹ năng (.claude/skills, .qoder/skills) trỏ về Hub chuẩn")
+            print("✅ 5.1. Đồng bộ cầu nối kỹ năng (.claude/skills) trỏ về Hub chuẩn")
         except Exception as e:
             print(f"⚪ 5.1. Cầu nối kỹ năng: {e}")
 

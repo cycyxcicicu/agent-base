@@ -14,6 +14,12 @@ from pathlib import Path
 
 TEP_BANG = Path("agents") / "model-theo-tang.json"
 INHERIT = ["model: inherit"]
+_AGY_TIER_MAP = {"strong": "pro", "standard": "flash", "fast": "flash_lite"}
+
+
+def agy_model_tier(tier: str | None) -> str:
+    """Ánh xạ tầng của vai sang model tier chuẩn trong frontmatter .agents/agents/*.md."""
+    return _AGY_TIER_MAP.get(str(tier or "").strip(), "inherit")
 
 
 def tai_bang(root: Path) -> dict:

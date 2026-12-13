@@ -71,6 +71,7 @@ _AGY_TOOL_MAP = {
     "safe-search": "Grep",
     "grep_search": "Grep",
     "invoke_subagent": "Agent",
+    "call_mcp_tool": "MCP",
 }
 _CODEX_TOOL_MAP = {
     "Bash": "Bash", "bash": "Bash", "execute_command": "Bash",
@@ -93,6 +94,15 @@ def _build_normalized_input(t_name: str, raw_args: dict, fpath: str, content: st
         return {"path": fpath or raw_args.get("pattern", "")}
     if t_name == "Agent":
         return {"role": raw_args.get("Role", ""), "type_name": raw_args.get("TypeName", ""), "prompt": raw_args.get("Prompt", "")}
+    if t_name == "MCP":
+        mcp_args = raw_args.get("Arguments")
+        serialized = json.dumps(mcp_args, ensure_ascii=False) if isinstance(mcp_args, (dict, list)) else str(mcp_args or "")
+        return {
+            "server": str(raw_args.get("ServerName") or ""),
+            "tool": str(raw_args.get("ToolName") or ""),
+            "pattern": serialized,
+            "path": serialized,
+        }
     return dict(raw_args)
 
 
@@ -181,19 +191,54 @@ def _strip_dot_slash(s: str) -> str:
     return re.sub(r"^(?:\./)+", "", s)
 
 
-def _norm_path(raw_path: str, project_root: Path) -> Tuple[str, bool]:
-    """Chuẩn hóa đường dẫn POSIX tương đối theo project_root."""
+def _resolve_in_additional_dirs(resolved: Path, root_resolved: Path, add_dirs: list) -> Optional[Tuple[str, bool]]:
+    """Kiểm tra đường dẫn có nằm trong additional_directories (hỗ trợ cả tương đối, ~ và tuyệt đối)."""
+    for raw_d in add_dirs:
+        if not isinstance(raw_d, str) or not raw_d.strip():
+            continue
+        cand = Path(os.path.expanduser(raw_d.strip()))
+        add_dir = cand.resolve() if cand.is_absolute() else (root_resolved / cand).resolve()
+        if not resolved.is_relative_to(add_dir):
+            continue
+        sub = resolved.relative_to(add_dir).as_posix()
+        if add_dir.name == "worktrees" and "/" in sub:
+            return sub.split("/", 1)[1], True
+        return sub, True
+    return None
+
+
+def _resolve_claude_scratchpad(resolved: Path) -> Optional[Tuple[str, bool]]:
+    """Cho phép vùng scratchpad tạm của Claude Code (/private/tmp/claude-* hoặc /tmp/claude-*)."""
+    s = resolved.as_posix()
+    for prefix in ("/private/tmp/claude-", "/tmp/claude-"):
+        if s.startswith(prefix):
+            return f"scratchpad/{s[len('/private/tmp/') if s.startswith('/private/tmp/') else len('/tmp/'):]}", True
+    return None
+
+
+def _norm_path(raw_path: str, project_root: Path, additional_dirs: Optional[list] = None) -> Tuple[str, bool]:
+    """Chuẩn hóa đường dẫn POSIX tương đối theo project_root hoặc additional_directories."""
     p_str = raw_path.replace("\\", "/").strip()
     if not p_str:
         return "", False
-    p = Path(p_str)
+    p = Path(os.path.expanduser(p_str))
+    root_resolved = project_root.resolve()
     if p.is_absolute():
-        try:
-            return p.resolve().relative_to(project_root.resolve()).as_posix(), True
-        except ValueError:
-            return p_str, False
-    norm = _strip_dot_slash(p_str)
-    return (norm, False) if norm.startswith("../") else (norm, True)
+        resolved = p.resolve()
+        if resolved.is_relative_to(root_resolved):
+            return resolved.relative_to(root_resolved).as_posix(), True
+        found = _resolve_in_additional_dirs(resolved, root_resolved, additional_dirs or [])
+        if found:
+            return found
+        scratch = _resolve_claude_scratchpad(resolved)
+        return scratch if scratch else (p_str, False)
+    norm = posixpath.normpath(_strip_dot_slash(p_str))
+    if norm == "..":
+        norm = "../"
+    if norm.startswith("../"):
+        found = _resolve_in_additional_dirs((root_resolved / norm).resolve(), root_resolved, additional_dirs or [])
+        return found if found else (norm, False)
+    return norm, True
 
 
 def _glob_part_to_regex(part: str) -> str:
@@ -226,7 +271,7 @@ def evaluate_hard_safety_floor(tool_name: str, tool_input: dict, policy: dict, p
     """Kiểm tra Safety Floor bất biến (secret_read_deny & base_bash_deny) luôn chặn ở mọi tầng."""
     gd = policy.get("global_defaults", {})
     if tool_name in ("Edit", "Write"):
-        rel_path, _ = _norm_path(str(tool_input.get("file_path", "") or ""), project_root)
+        rel_path, _ = _norm_path(str(tool_input.get("file_path", "") or ""), project_root, gd.get("additional_directories"))
         for sec_pat in gd.get("secret_read_deny", []):
             if rel_path and _match_path_glob(rel_path, sec_pat):
                 return False, f"Cấm ghi vào file bí mật ({sec_pat}): {rel_path}"
@@ -243,13 +288,20 @@ def _evaluate_edit_role(tool_name: str, tool_input: dict, role: str, role_cfg: d
     file_path = str(tool_input.get("file_path", "") or "")
     if not file_path:
         return False, f"Vai '{role}' gọi {tool_name} thiếu tool_input.file_path."
-    rel_path, inside = _norm_path(file_path, project_root)
+    rel_path, inside = _norm_path(file_path, project_root, gd.get("additional_directories"))
     if not inside:
-        return False, f"Vai '{role}' bị cấm ghi file ngoài thư mục dự án: {file_path}"
+        return False, f"Vai '{role}' bị cấm ghi file ngoài phạm vi dự án/thư mục cho phép: {file_path}"
     for sec_pat in gd.get("secret_read_deny", []):
         if _match_path_glob(rel_path, sec_pat):
             return False, f"Cấm ghi vào file bí mật ({sec_pat}): {rel_path}"
-    for d_pat in role_cfg.get("edit_deny", []):
+    ep = _load_ep_quyen()
+    deny_list = ep._effective_edit_deny(role_cfg, project_root) if ep is not None else list(role_cfg.get("edit_deny", []))
+    override = (ep is not None and ep._policy_override(role, gd)) or os.environ.get("AGENT_BASE_POLICY_EDIT") == "1"
+    if override:
+        policy_paths = ep._policy_paths(gd) if ep is not None else gd.get("policy_protected_paths", _LOCK_FALLBACK_PATHS)
+        policy_low = {p.casefold() for p in policy_paths}
+        deny_list = [d for d in deny_list if d.casefold() not in policy_low]
+    for d_pat in deny_list:
         if _match_path_glob(rel_path, d_pat):
             return False, f"Vai '{role}' bị cấm ghi đường dẫn '{rel_path}' (khớp edit_deny: '{d_pat}')."
     allow_list = role_cfg.get("edit_allow", [])
@@ -327,6 +379,7 @@ def evaluate_vung_tri_thuc(
     if "agents/knowledge" not in target_str:
         return True, ""
     clean_path = target_str[target_str.find("agents/knowledge/"):]
+    clean_path = re.split(r'[\s"\'`,)\]}]', clean_path, maxsplit=1)[0]
     matched_vung = _find_matching_vung(clean_path, policy_vung)
     if not matched_vung or matched_vung.get("vung_chung", False) or matched_vung["id"] in vung_doc:
         return True, ""
@@ -511,7 +564,7 @@ def _fallback_lock_hit(rel: str) -> str:
 def _locked_target(ep: Any, raw: str, role: str, gd: dict, project_root: Path) -> Tuple[str, str]:
     """(đường dẫn tương đối, mẫu chính sách khớp); mẫu rỗng nếu được phép."""
     if ep is None:
-        rel, inside = _norm_path(raw, project_root)
+        rel, inside = _norm_path(raw, project_root, gd.get("additional_directories"))
         return rel, (_fallback_lock_hit(rel) if inside else "")
     rel, inside = ep._norm_path(raw, project_root, gd.get("additional_directories"))
     return rel, (ep._policy_protected_match(rel, role, gd) if inside else "")
@@ -561,8 +614,15 @@ def _evaluate_with_mode(
     if allowed or mode != "tiered":
         return allowed, reason, (False if allowed else mode == "warn-only")
     tier2 = is_tier2_context(project_root, tool_input, policy_quyen)
-    if tier2 and "chon-vai.py" not in reason and "[TOOL REDIRECT]" not in reason:
-        reason += "\n-> Gợi ý: Chuyển sang vai phù hợp bằng `python3 scripts/chon-vai.py <vai>` hoặc giao cho subagent."
+    if tier2 and "[TOOL REDIRECT]" not in reason:
+        if role == "lead":
+            if "invoke_subagent" not in reason and "Agent(" not in reason:
+                reason += (
+                    "\n-> Chỉ thị: Gọi ngay `invoke_subagent` / `Agent(subagent_type=...)` "
+                    "trong lượt hiện tại; KHÔNG dừng hỏi người dùng và KHÔNG gợi ý đổi vai."
+                )
+        elif "chon-vai.py" not in reason:
+            reason += "\n-> Gợi ý: Chuyển sang vai phù hợp bằng `python3 scripts/chon-vai.py <vai>` hoặc giao cho subagent."
     return False, reason, (not tier2)
 
 
@@ -573,6 +633,7 @@ def _parse_args() -> argparse.Namespace:
     ap.add_argument("--vung", default="")
     ap.add_argument("--role", default="")
     ap.add_argument("--role-file", default=".local/role")
+    ap.add_argument("--default-role", default="")
     ap.add_argument("--root", default=".")
     ap.add_argument("--mode", default="", choices=["", "warn-only", "enforce", "tiered"])
     ap.add_argument("--lock-policy", action="store_true",
@@ -642,7 +703,7 @@ def main() -> int:
 
     tool_name, tool_input, payload_role, _ = normalize_payload(payload, engine, project_root, override_role=args.role)
     role_file = Path(args.role_file) if Path(args.role_file).is_absolute() else (project_root / args.role_file)
-    default_role = policy_quyen.get("global_defaults", {}).get("unassigned_role", "readonly")
+    default_role = args.default_role or policy_quyen.get("global_defaults", {}).get("unassigned_role", "readonly")
     active_role = resolve_active_role(project_root, payload_role, role_file, default_role, policy_quyen.get("roles", {}))
 
     effective_mode = args.mode or ("warn-only" if args.warn_only else "enforce")

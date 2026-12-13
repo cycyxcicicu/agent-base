@@ -117,6 +117,15 @@ class TestSessionMap(unittest.TestCase):
         self.assertEqual(parsed["hookSpecificOutput"]["hookEventName"], "SessionStart")
         self.assertIn("BẢN ĐỒ ĐIỀU PHỐI", parsed["hookSpecificOutput"]["additionalContext"])
 
+    def test_07_default_lead_orchestration_directive(self):
+        """Ca 7: Khi chưa có .local/role, hiển thị vai mặc định lead kèm chỉ thị tự điều phối."""
+        map_text = generate_session_map(self.root)
+        self.assertIn("`lead`", map_text)
+        self.assertIn("invoke_subagent", map_text)
+        self.assertIn("Agent(subagent_type=", map_text)
+        self.assertNotIn("chạy `python3 scripts/chon-vai.py", map_text)
+        self.assertLess(estimate_tokens(map_text), MAX_TOKEN_BUDGET)
+
 
 if __name__ == "__main__":
     unittest.main()

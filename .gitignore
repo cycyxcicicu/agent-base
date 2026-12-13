@@ -83,3 +83,6 @@ mcp-servers.local.json
 
 # Tài liệu tham khảo ngoài nặng (~50MB)
 docs/source/dwh_integration/
+
+# MCP Config (Chặn tuyệt đối không commit lên Git)
+.mcp.json

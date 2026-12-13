@@ -138,10 +138,10 @@ Quy tắc cốt lõi được nạp tự động qua:
 
 STANDARD_GEMINI_MD = """# Hướng dẫn Google Antigravity & Gemini
 
-Thư mục này tuân thủ chuẩn điều phối agent tập trung.
-1. Đọc `AGENTS.core.md` để nạp 100% luật cứng nền tảng.
-2. Đọc `AGENTS.project.md` để nắm quy trình nghiệp vụ và các cổng kiểm riêng của service.
-3. Nhận diện 20 vai trò chuyên trách từ `.agents/rules/role-<tên-vai>.md`.
+Thư mục này tuân thủ chuẩn điều phối agent tập trung (không lặp lại nội dung `AGENTS.core.md` để tiết kiệm token).
+1. Đọc `AGENTS.core.md` để nạp luật cứng nền tảng và `AGENTS.project.md` cho nghiệp vụ riêng của service.
+2. Phiên chính mở bằng `agy --agent lead` (hoặc mặc định `lead` qua `.agents/hooks.json`); giao việc chuyên môn bằng `invoke_subagent` tới 20 vai tại `.agents/agents/<tên-vai>.md` (kèm `.agents/role-hooks/<tên-vai>.json`).
+3. Phân tầng model theo `agents/model-theo-tang.json` (`strong -> pro`, `standard -> flash`, `fast -> flash_lite`).
 """
 
 STANDARD_CODEX_MD = """# Hướng dẫn OpenAI Codex CLI
@@ -269,7 +269,7 @@ class StandardApplier:
                 "reason": "Tạo thư mục cấu hình Universal Hub .agents/ cho repo",
             })
 
-        for sub_hub in ["skills", "rules", "hooks.json", "skills.json"]:
+        for sub_hub in ["skills", "rules", "agents", "role-hooks", "hooks.json", "skills.json"]:
             target_sub = agents_dir / sub_hub
             hub_src = self.hub_root / ".agents" / sub_hub
             if hub_src.exists():
@@ -336,11 +336,12 @@ class StandardApplier:
             })
 
         gemini_md = repo_path / "GEMINI.md"
-        if not gemini_md.exists():
+        gemini_text = gemini_md.read_text(encoding="utf-8", errors="ignore") if gemini_md.exists() else ""
+        if not gemini_md.exists() or ".agents/rules/role-" in gemini_text:
             actions.append({
                 "action": "create_file",
                 "path": gemini_md,
-                "reason": "Tạo GEMINI.md chuẩn hỗ trợ Google Antigravity",
+                "reason": "Tạo/cập nhật GEMINI.md chuẩn hỗ trợ Google Antigravity",
                 "content_fn": lambda: STANDARD_GEMINI_MD,
             })
 

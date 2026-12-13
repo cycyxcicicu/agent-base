@@ -218,37 +218,59 @@ def run_tests_and_record(root: Path, test_cmd: str) -> int:
     return proc.returncode
 
 
-def run_stop_hook(project_root: Path, trust_file: Path = DEFAULT_TRUST_FILE) -> int:
-    # Đọc stdin Stop hook payload (tránh chặn đệ quy khi stop_hook_active=True)
-    raw = ""
-    if not sys.stdin.isatty():
-        try:
-            raw = sys.stdin.read()
-        except Exception:
-            raw = ""
-    if raw.strip():
-        try:
-            payload = json.loads(raw)
-            if payload.get("stop_hook_active"):
-                return 0
-            if payload.get("cwd"):
-                project_root = Path(os.path.expanduser(str(payload["cwd"]))).resolve()
-        except Exception:
-            pass
+def _parse_stop_stdin(default_root: Path) -> tuple[Path, dict]:
+    """Đọc payload Stop hook từ stdin và chuẩn hóa (project_root, payload)."""
+    if sys.stdin.isatty():
+        return default_root, {}
+    try:
+        raw = sys.stdin.read()
+        payload = json.loads(raw) if raw.strip() else {}
+    except Exception:
+        return default_root, {}
+    if not isinstance(payload, dict):
+        return default_root, {}
+    if payload.get("cwd"):
+        return Path(os.path.expanduser(str(payload["cwd"]))).resolve(), payload
+    return default_root, payload
 
-    cmd = extract_verify_command(project_root)
-    if not cmd:
-        return 0
-    trusted = load_trust_map(trust_file).get(str(project_root.resolve()))
-    if trusted != _sha256(cmd):
-        return 0
 
-    proc = subprocess.run(cmd, cwd=str(project_root), shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")  # cso: allow INJ-02 chạy các tool cổng kiểm tra qua lệnh shell an toàn
-    if proc.returncode != 0:
-        sys.stderr.write(f"[verify-gate] Lệnh kiểm tra `{cmd}` thất bại (exit {proc.returncode}):\n{(proc.stdout or '')[-1500:]}\n")
+def _stop_finish(engine: str, continue_reason: str = "") -> int:
+    """Xuất kết quả Stop hook theo đúng contract của Claude hoặc Antigravity."""
+    if engine == "antigravity":
+        out = {"decision": "continue", "reason": continue_reason} if continue_reason else {}
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
+    if continue_reason:
+        sys.stderr.write(continue_reason + "\n")
         sys.stderr.flush()
         return 2
     return 0
+
+
+def run_stop_hook(
+    project_root: Path,
+    trust_file: Path = DEFAULT_TRUST_FILE,
+    engine: str = "claude",
+) -> int:
+    project_root, payload = _parse_stop_stdin(project_root)
+    if payload.get("stop_hook_active") or payload.get("continuationActive"):
+        return _stop_finish(engine)
+    term_reason = payload.get("terminationReason")
+    if engine == "antigravity" and term_reason and term_reason != "NO_TOOL_CALL":
+        return _stop_finish(engine)
+
+    cmd = extract_verify_command(project_root)
+    if not cmd:
+        return _stop_finish(engine)
+    trusted = load_trust_map(trust_file).get(str(project_root.resolve()))
+    if trusted != _sha256(cmd):
+        return _stop_finish(engine)
+
+    proc = subprocess.run(cmd, cwd=str(project_root), shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8")  # cso: allow INJ-02 chạy các tool cổng kiểm tra qua lệnh shell an toàn
+    if proc.returncode != 0:
+        msg = f"[verify-gate] Lệnh kiểm tra `{cmd}` thất bại (exit {proc.returncode}):\n{(proc.stdout or '')[-1500:]}"
+        return _stop_finish(engine, msg)
+    return _stop_finish(engine)
 
 
 def _build_cli_parser() -> argparse.ArgumentParser:
@@ -265,9 +287,10 @@ def _build_cli_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--fast-path", action="store_true", help="Bỏ qua task-gate, chỉ chạy hard-check và glossary-check trên diff nhỏ")
     p_run.add_argument("--test-cmd", default="", help="Lệnh chạy test do chính cổng thực hiện (vd: './mvnw test -Dtest=FooTest'); ghi .local/verify-test-run.json")
 
-    p_hook = sub.add_parser("hook", help="Chạy chế độ Claude Stop hook")
+    p_hook = sub.add_parser("hook", help="Chạy chế độ Stop hook (Claude hoặc Antigravity)")
     p_hook.add_argument("--root", default=".")
     p_hook.add_argument("--trust-file", default=str(DEFAULT_TRUST_FILE))
+    p_hook.add_argument("--engine", choices=["claude", "antigravity"], default="claude")
 
     ap.add_argument("--trust", action="store_true", help="Ghi dấu tin cậy lệnh `agentbase:verify:` trong CLAUDE.md của --root")
     ap.add_argument("--root", default=".", help="Thư mục gốc dự án khi chạy --trust")
@@ -289,7 +312,11 @@ def main() -> int:
         return 0
 
     if args.subcmd == "hook":
-        return run_stop_hook(Path(args.root).resolve(), trust_file=Path(args.trust_file))
+        return run_stop_hook(
+            Path(args.root).resolve(),
+            trust_file=Path(args.trust_file),
+            engine=args.engine,
+        )
 
     if args.subcmd == "run":
         return run_bundle(

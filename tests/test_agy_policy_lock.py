@@ -144,6 +144,13 @@ class TestHookBehavior(unittest.TestCase):
         env = dict(self.env, AGENT_BASE_POLICY_EDIT="1")
         self.assertEqual(self.edit("CLAUDE.md", role="lead", env=env)["decision"], "allow")
 
+    def test_user_override_env_allows_dev_edit_agents_md_and_still_blocks_without_env(self) -> None:
+        no_override_env = {k: v for k, v in self.env.items() if k != "AGENT_BASE_POLICY_EDIT"}
+        self.assertEqual(self.edit("AGENTS.md", role="dev", mode="tiered", env=no_override_env)["decision"], "deny")
+        env = dict(no_override_env, AGENT_BASE_POLICY_EDIT="1")
+        self.assertEqual(self.edit("AGENTS.md", role="dev", mode="tiered", env=env)["decision"], "allow")
+        self.assertEqual(self.edit("docs/risk/RK-1.md", role="dev", mode="enforce", env=env)["decision"], "deny")
+
     def test_lock_policy_enforced_in_enforce_and_warn_only_modes(self) -> None:
         out_bash = self.call("run_command", {"CommandLine": "echo x >> CLAUDE.md"}, role="dev", mode="enforce")
         self.assertEqual(out_bash["decision"], "deny")

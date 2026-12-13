@@ -62,6 +62,15 @@ def _resolve_in_additional_dirs(resolved: Path, root_resolved: Path, add_dirs: l
     return None
 
 
+def _resolve_claude_scratchpad(resolved: Path) -> tuple[str, bool] | None:
+    """Cho phép vùng scratchpad tạm của Claude Code (/private/tmp/claude-* hoặc /tmp/claude-*)."""
+    s = resolved.as_posix()
+    for prefix in ("/private/tmp/claude-", "/tmp/claude-"):
+        if s.startswith(prefix):
+            return f"scratchpad/{s[len('/private/tmp/') if s.startswith('/private/tmp/') else len('/tmp/'):]}", True
+    return None
+
+
 def _norm_path(raw_path: str, project_root: Path, additional_dirs: list[str] | None = None) -> tuple[str, bool]:
     """Chuẩn hóa đường dẫn về dạng POSIX tương đối theo project_root hoặc worktree."""
     p_str = raw_path.replace("\\", "/").strip()
@@ -74,7 +83,10 @@ def _norm_path(raw_path: str, project_root: Path, additional_dirs: list[str] | N
         if resolved.is_relative_to(root_resolved):
             return resolved.relative_to(root_resolved).as_posix(), True
         found = _resolve_in_additional_dirs(resolved, root_resolved, additional_dirs or [])
-        return found if found else (p_str, False)
+        if found:
+            return found
+        scratch = _resolve_claude_scratchpad(resolved)
+        return scratch if scratch else (p_str, False)
     norm = posixpath.normpath(re.sub(r"^(?:\./)+", "", p_str))
     if norm == "..":
         norm = "../"

@@ -45,7 +45,6 @@ CONFIG_PATTERNS = {
         ".claude",
         ".agents",
         ".cursor",
-        ".qoder",
         ".kilo",
         ".codex",
     ],
@@ -61,14 +60,12 @@ CONFIG_PATTERNS = {
         ".agents/teamwork",
         ".agents/teamwork/PROJECT.md",
         ".cursor/mcp.json",
-        ".qoder/rules",
-        ".qoder/skills",
         ".kilo/agents",
         ".codex/agents",
         ".codex/skills",
     ],
     "mcp_files": [
-        "mcp.json",
+        ".mcp.json",
         ".cursor/mcp.json",
     ],
     "rule_surfaces": [
@@ -187,9 +184,9 @@ SURFACE_METADATA = {
         "reader": "Antigravity Rules Engine",
         "role": "Các luật ngữ cảnh tự động nạp theo model_decision",
     },
-    "mcp.json": {
+    ".mcp.json": {
         "generator": "agent-base/scripts/sync-mcp.py hoặc tạo tay",
-        "ssot": "agent-base/mcp.json & mcp_config.template.json",
+        "ssot": "agent-base/mcp/mcp-servers.template.json & mcp/mcp-servers.local.json",
         "reader": "Claude Code / Cursor / Codex / Qoder MCP Clients",
         "role": "Cấu hình các máy chủ Model Context Protocol (XERJ, Graphify, DB...)",
     },
@@ -356,8 +353,8 @@ def inspect_item(item_path: Path, base_dirs: Dict[str, Path], hub_root: Path) ->
         except Exception:
             info["notes"] = "JSON không hợp lệ"
 
-    # Kiểm tra riêng cho mcp.json: CHỈ lấy tên server, KHÔNG lấy arguments/env
-    if item_path.name == "mcp.json":
+    # Kiểm tra riêng cho .mcp.json / mcp.json: CHỈ lấy tên server, KHÔNG lấy arguments/env
+    if item_path.name in (".mcp.json", "mcp.json"):
         try:
             data = json.loads(content)
             servers = []
@@ -397,7 +394,7 @@ def scan_unusual_surfaces(repo_path: Path) -> List[str]:
                 found.append(name)
             elif name.startswith(".") and name not in {
                 ".git", ".gitignore", ".gitattributes", ".gitlab", ".gitlab-ci.yml",
-                ".claude", ".agents", ".cursor", ".qoder", ".kilo", ".codex",
+                ".claude", ".agents", ".cursor", ".kilo", ".codex",
                 ".idea", ".vscode", ".DS_Store", ".dockerignore", ".oxlintrc.json",
                 ".ai-rules", ".ai-rules.workspace", ".agentbase.json", ".agent-base.json",
                 ".agent-base.local.json", ".githooks", ".github", ".m2", ".local",
@@ -516,7 +513,7 @@ def main() -> int:
         ".agents/hooks.json",
         ".agents/skills.json",
         ".cursor/mcp.json",
-        "mcp.json",
+        ".mcp.json",
         ".ai-rules",
         ".ai-rules.workspace",
         "doc.workspace",
@@ -710,7 +707,7 @@ def build_markdown_report(payload: Dict[str, Any], components: List[str]) -> str
     lines.append("")
     lines.append("### Bảng 3.2: Bộ Điều Khiển Tooling, Adapters & MCP")
     lines.append("")
-    tool_files = [".claude/settings.json", ".claude/settings.local.json", ".claude/agents", ".claude/skills", ".agents", ".cursor/mcp.json", "mcp.json", ".ai-rules.workspace", "doc.workspace", ".agentbase.json", ".gitlab-ci.yml"]
+    tool_files = [".claude/settings.json", ".claude/settings.local.json", ".claude/agents", ".claude/skills", ".agents", ".cursor/mcp.json", ".mcp.json", ".ai-rules.workspace", "doc.workspace", ".agentbase.json", ".gitlab-ci.yml"]
     header2 = "| Kho / Worktree | " + " | ".join([f"`{c.replace('.claude/', 'claude/').replace('.agents/', 'agents/')}`" for c in tool_files]) + " |"
     lines.append(header2)
     lines.append("|:---| " + " | ".join([":---:" for _ in tool_files]) + " |")
@@ -728,7 +725,7 @@ def build_markdown_report(payload: Dict[str, Any], components: List[str]) -> str
             else:
                 if c == ".claude/settings.local.json":
                     cols.append(f"📄 {c_info.get('local_item_count', 0)} mục")
-                elif c in ("mcp.json", ".cursor/mcp.json"):
+                elif c in (".mcp.json", "mcp.json", ".cursor/mcp.json"):
                     servers = c_info.get("mcp_servers", [])
                     cols.append(f"📄 {len(servers)} svr ({', '.join(servers[:2])}..)" if servers else "📄 0 svr")
                 else:
