@@ -505,7 +505,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "41742f19d746d4956779a2576a72cbc0f35b312894aa5a2fbd6aabbfeb96167e",
+      "content_sha256": "7a0d3bb6425b97fb0b3327cf23e9e1c0060e6a39b14ddc2606d579f57587a296",
       "provenance": []
     },
     {
@@ -7518,11 +7518,15 @@
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/ship-gdt/SKILL.md",
-      "owner_role": "lead",
+      "owner_role": "architect",
       "relations": [
         {
           "type": "owned_by",
-          "target": "Role:lead"
+          "target": "Role:architect"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
         },
         {
           "type": "related_to",

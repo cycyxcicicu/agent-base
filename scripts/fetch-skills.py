@@ -130,6 +130,13 @@ SUBFOLDER_MAP = {
     "ub-mode": "",
     "xerj": "skills/xerj",
     "xerj-hub": "skills/xerj-hub",
+    "archify-tuning": ".agents/skills/archify-tuning",
+    "simplify-codebase": ".agents/skills/simplify-codebase",
+    "verification-loop": "skills/verification-loop",
+    "database-migrations": "skills/database-migrations",
+    "docker-patterns": "skills/docker-patterns",
+    "springboot-security": "skills/springboot-security",
+    "deep-research": "skills/deep-research",
 }
 
 
@@ -396,6 +403,13 @@ def get_quarantine_map(quarantine_dir: Path) -> Dict[str, Path]:
         "harness2": quarantine_dir / "harness2",
         "xerj": quarantine_dir / "xerj/skills/xerj",
         "xerj-hub": quarantine_dir / "xerj/skills/xerj-hub",
+        "archify-tuning": quarantine_dir / "archify/.agents/skills/archify-tuning",
+        "simplify-codebase": quarantine_dir / "archify/.agents/skills/simplify-codebase",
+        "verification-loop": quarantine_dir / "ECC/skills/verification-loop",
+        "database-migrations": quarantine_dir / "ECC/skills/database-migrations",
+        "docker-patterns": quarantine_dir / "ECC/skills/docker-patterns",
+        "springboot-security": quarantine_dir / "ECC/skills/springboot-security",
+        "deep-research": quarantine_dir / "ECC/skills/deep-research",
     }
 
 
