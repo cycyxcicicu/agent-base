@@ -29,7 +29,7 @@ try:
 except Exception:
     pass
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 PROJ_FILE = ROOT / 'PROJECT.md'
 EPICS_FILE = ROOT / 'tasks' / 'EPICS.md'
 KILO_MGR = ROOT / '.kilo' / 'agent-manager.json'
@@ -1012,7 +1012,7 @@ class SwarmHandler(BaseHTTPRequestHandler):
             else:
                 self.send_response(404)
                 self.end_headers()
-                self.wfile.write('Chưa có dashboard. Chạy: python scripts/generate-dashboard.py'.encode('utf-8'))
+                self.wfile.write('Chưa có dashboard. Chạy: python tools/dashboard/generate-dashboard.py'.encode('utf-8'))
         elif path == '/api/state':
             state = get_current_swarm_state()
             with _STATE_LOCK:

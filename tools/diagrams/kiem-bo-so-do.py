@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-VE = Path(__file__).with_name("ve-so-do.py")
+VE = Path(__file__).resolve().parent.parent.parent / "scripts" / "ve-so-do.py"
 FORBID_LANE = re.compile(r"nhánh lỗi|kết thúc|^chung$|^lỗi$|error|failure", re.I)
 INTERNAL = re.compile(r"frontend|backend|giao diện|gateway|\bapi\b|ws-|-service|database|postgres|controller|\bdao\b", re.I)
 MERGED_ROLE = re.compile(r"\bhoặc\b|/|&|\bvà\b", re.I)

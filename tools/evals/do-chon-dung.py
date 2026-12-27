@@ -43,9 +43,9 @@ def resolve_agent_base(agent_base_arg: Optional[str] = None) -> Path:
             return p
 
     # Thử tìm theo cấu trúc thư mục lân cận hoặc home
-    here = Path(__file__).resolve().parent
+    here = Path(__file__).resolve().parent.parent.parent
     candidates = [
-        here.parent,
+        here,
         Path.home() / "Documents" / "agent-base",
         Path.home() / "agent-base",
     ]
@@ -356,7 +356,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Bộ đo độ chính xác chọn Tri thức và Skill (G14)")
     parser.add_argument(
         "--kich-ban",
-        default=str(Path(__file__).resolve().parent.parent / "evals" / "kich-ban.json"),
+        default=str(Path(__file__).resolve().parent.parent.parent / "evals" / "kich-ban.json"),
         help="Đường dẫn file kich-ban.json",
     )
     parser.add_argument(

@@ -7,7 +7,7 @@ Dựng bảng điều khiển dạng nhiều file nhẹ trong build/viewer/ (kh�
   dashboard.js      logic giao diện (nguồn: tools/viewer/assets/dashboard.js)
   data.js           window.DASH: task card, cổng, epic, chỉ mục tài liệu (không kèm nội dung tài liệu)
   docs/<id>.js      nội dung HTML của từng tài liệu, chỉ nạp khi người dùng mở (chạy được cả khi mở file:// trực tiếp)
-  monitor.html      trang giám sát agent (nguồn: tools/viewer/assets/monitor.html, cần scripts/watch-swarm.py chạy)
+  monitor.html      trang giám sát agent (nguồn: tools/viewer/assets/monitor.html, cần tools/dashboard/watch-swarm.py chạy)
 """
 
 import json

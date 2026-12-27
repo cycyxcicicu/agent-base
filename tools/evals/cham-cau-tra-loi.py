@@ -246,7 +246,7 @@ def main() -> int:
     parser.add_argument("--tra-loi-text", default=None, help="Nội dung câu trả lời trực tiếp từ chuỗi")
     parser.add_argument(
         "--kich-ban-file",
-        default=str(Path(__file__).resolve().parent.parent / "evals" / "kich-ban.json"),
+        default=str(Path(__file__).resolve().parent.parent.parent / "evals" / "kich-ban.json"),
         help="Đường dẫn file kich-ban.json",
     )
     parser.add_argument("--format", choices=["text", "json"], default="text", help="Định dạng xuất báo cáo")

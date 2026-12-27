@@ -11,4 +11,4 @@ from pathlib import Path
 args = sys.argv[1:]
 if args[:1] == ["--mau"]:
     args = ["--mau", "class"]
-sys.exit(subprocess.call([sys.executable, str(Path(__file__).with_name("ve-so-do.py"))] + args))
+sys.exit(subprocess.call([sys.executable, str(Path(__file__).resolve().parent.parent.parent / "scripts" / "ve-so-do.py")] + args))

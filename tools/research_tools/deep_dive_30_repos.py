@@ -20,7 +20,7 @@ if sys.platform == "win32":
 
 REPOS_DIR = Path("D:/test-repo/repos")
 OUT_FILE_TEST = Path("D:/test-repo/benchmarks/30-repos-deep-dive.md")
-OUT_FILE_DOCS = Path("docs/research/30-repos-deep-dive.md")
+OUT_FILE_DOCS = Path("docs/research/archive/30-repos-deep-dive.md")
 
 def read_sample(file_path: Path, max_lines: int = 40) -> str:
     """Đọc an toàn một đoạn mã nguồn mẫu từ file."""

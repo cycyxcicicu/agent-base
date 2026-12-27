@@ -67,7 +67,7 @@
         s2.src = kind + '/' + bodyFileName(item.id) + '.js';
         s2.onerror = function () {
           delete BODY_CALLBACKS[key];
-          cb('<p>Không tải được nội dung (' + label + '). Chạy lại python scripts/generate-dashboard.py.</p>');
+          cb('<p>Không tải được nội dung (' + label + '). Chạy lại python tools/dashboard/generate-dashboard.py.</p>');
         };
         document.head.appendChild(s2);
       };
