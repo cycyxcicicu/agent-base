@@ -72,5 +72,5 @@ Tự nâng lên từ "vừa" khi đụng file chung, đổi API/DB, bảo mật 
 
 ## 24. Vừa Làm Vừa Học Chuẩn Thực Chiến (4C/ID + Active Recall — Mặc định Git: OFF)
 
-- **Công tắc (`scripts/learning-mode.py on|off|status|due [--global]`)**: Chỉ chạy khi bật `.local/learning-mode.json` hoặc Global Rule (`vua-lam-vua-hoc.md`). **TẮT HẲN (0%)** với hỏi đáp thường, tra cứu hành chính, thao tác lặp lại, `"bỏ qua góc học"`, hoặc khi qua cổng *"Xóa tên dự án"* không còn nguyên lý nghề nghiệp nào.
-- **Nhịp 3 điểm chạm & 2 mức độ sâu**: (1) *Trước khi làm* (đoán nhanh A/B/C 10s cho bug lạ/thiết kế mới, miễn khi Fast-Path/`"làm luôn"`); (2) *Gặp lại thẻ cũ* (nhắc tên thẻ để người dùng tự chốt); (3) *Phản hồi cuối*: chọn **Mức 1 (~10–14 dòng)** hoặc **Mức 2 (~20–30 dòng)** (Trigger → Cơ chế tầng dưới / Feynman → Ánh xạ + 2–3 bài toán khác → Bẫy/Trade-off → `+1` tình huống mới). Lưu vào `~/Documents/hoc-tap/nhat-ky-hoc-tap.md` (`"lưu bài học"`); ôn ngắt quãng `L1 → L2 → L3 → Master` (`"ôn nhanh"`).
+- **Công tắc**: `scripts/learning-mode.py on|off|status|due [--global]`. Chỉ áp dụng khi bật `.local/learning-mode.json` hoặc đã cài Global Rule; **TẮT HẲN** với hỏi đáp thường, thao tác lặp lại hoặc `"bỏ qua góc học"`.
+- **Cách làm**: theo Global Rule đang nạp. Nếu phiên chỉ bật local và không thấy Global Rule, đọc `RULE_BODY` trong `scripts/learning-mode.py` trước khi áp dụng.
