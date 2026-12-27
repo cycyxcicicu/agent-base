@@ -58,6 +58,45 @@
       "disabled": false,
       "description": "Graphify: Máy chủ đồ thị tri thức mã nguồn (Knowledge Graph & Call-flow extraction qua tree-sitter)."
     },
+    "ssh-aetherion": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "ssh-mcp@latest",
+        "--",
+        "--host=192.168.1.11",
+        "--port=22",
+        "--user=aetherion",
+        "--key=~/.ssh/<KEY_NAME>",
+        "--disableSudo"
+      ],
+      "scope": "global",
+      "disabled": true,
+      "description": "SSH Mac mini Aetherion (192.168.1.11): xem docker log, debug container. Khai báo --key thật trong mcp-servers.local.json."
+    },
+    "db-aetherion-postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:<POSTGRES_PASSWORD>@192.168.1.11:5432/postgres"
+      ],
+      "scope": "global",
+      "disabled": true,
+      "description": "PostgreSQL 18.4 trên Aetherion. Khai báo password thật trong mcp-servers.local.json. Khuyến nghị: tạo user read-only riêng thay vì dùng postgres."
+    },
+    "redis-aetherion": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-server-redis@latest",
+        "--url",
+        "redis://192.168.1.11:6379"
+      ],
+      "scope": "global",
+      "disabled": true,
+      "description": "Redis 8.2 trên Aetherion. Nếu có password: redis://:<REDIS_PASS>@192.168.1.11:6379 trong mcp-servers.local.json."
+    },
     "testlink": {
       "command": "testlink-mcp",
       "args": [],

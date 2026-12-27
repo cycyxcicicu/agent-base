@@ -25,7 +25,7 @@ Ký hiệu: ✅ done · 👀 review · 🔄 doing · ⬜ todo · ⛔ blocked · 
 ### E02 Giải phẫu 30+ Repo & Thiết kế Kiến trúc KG 2.0  (2/2)  · `tasks/e02/`
 
 - ✅ **T-05** Tải Về & Giải Phẫu Đối Chuẩn 30+ Siêu Repo Kinh Điển Thế Giới · _researcher_
-  - 📄 `docs/research/30-repos-analysis.md`
+  - 📄 `docs/research/archive/30-repos-analysis.md`
 - ✅ **T-06** Nghiên Cứu & Thiết Kế Kiến Trúc Knowledge Graph 2.0 Tối Ưu Cho AI · _architect_
   - 📄 `docs/spec/knowledge-graph-v2-architecture.md`
 

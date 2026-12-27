@@ -6,7 +6,7 @@ owner: researcher
 epic: E02
 phase: GĐ2
 outputs:
-  - docs/research/30-repos-analysis.md
+  - docs/research/archive/30-repos-analysis.md
 branch: feature/05-clone-analyze-30-repos
 requirements: [REQ-KG-04]
 scope_edit:

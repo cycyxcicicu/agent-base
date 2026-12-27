@@ -1,6 +1,6 @@
 # Ví dụ Eval cho skill (chạy được ngay, không cần model thật)
 
-Bộ ví dụ này dùng **runner, trọng tài và người cải thiện giả** (script Python nhỏ) để bạn thấy trọn vòng của `scripts/skill-eval.py` trước khi nối với model thật. Giao thức đầy đủ: `agents/protocols/skill-eval.md`.
+Bộ ví dụ này dùng **runner, trọng tài và người cải thiện giả** (script Python nhỏ) để bạn thấy trọn vòng của `tools/evals/skill-eval.py` trước khi nối với model thật. Giao thức đầy đủ: `agents/protocols/skill-eval.md`.
 
 | File | Vai trò |
 |---|---|
@@ -17,9 +17,9 @@ Lưu ý: lệnh được tách bằng shlex; nếu đường dẫn thư mục d�
 ## Thử nhanh (từ thư mục gốc dự án)
 
 ```
-python scripts/skill-eval.py plan --skill examples/skill-eval/SKILL.example.md --rubric examples/skill-eval/rubric.example.json --tasks examples/skill-eval/tasks.example.json --models claude-a,gpt-b --judge gemini-c
+python tools/evals/skill-eval.py plan --skill examples/skill-eval/SKILL.example.md --rubric examples/skill-eval/rubric.example.json --tasks examples/skill-eval/tasks.example.json --models claude-a,gpt-b --judge gemini-c
 
-python scripts/skill-eval.py run --skill examples/skill-eval/SKILL.example.md --rubric examples/skill-eval/rubric.example.json --tasks examples/skill-eval/tasks.example.json --models claude-a,gpt-b --judge gemini-c --runner-cmd "python examples/skill-eval/demo_runner.py {model} {skill_file} {prompt_file}" --judge-cmd "python examples/skill-eval/demo_judge.py {rubric_file} {task_file} {output_file}" --improver-cmd "python examples/skill-eval/demo_improver.py {skill_file} {report_file}" --target 10
+python tools/evals/skill-eval.py run --skill examples/skill-eval/SKILL.example.md --rubric examples/skill-eval/rubric.example.json --tasks examples/skill-eval/tasks.example.json --models claude-a,gpt-b --judge gemini-c --runner-cmd "python examples/skill-eval/demo_runner.py {model} {skill_file} {prompt_file}" --judge-cmd "python examples/skill-eval/demo_judge.py {rubric_file} {task_file} {output_file}" --improver-cmd "python examples/skill-eval/demo_improver.py {skill_file} {report_file}" --target 10
 ```
 
 Kết quả mong đợi: vòng 1 điểm thấp, vòng 2 đạt 10/10, bản tốt nhất ghi ở `examples/skill-eval/SKILL.example.best.md` (file `SKILL.example.md` **không bị sửa**). Xóa file `.best.md` sau khi xem.
@@ -27,12 +27,12 @@ Kết quả mong đợi: vòng 1 điểm thấp, vòng 2 đạt 10/10, bản t�
 Soạn nháp rubric bằng agent điều phối:
 
 ```
-python scripts/skill-eval.py rubric --skill examples/skill-eval/SKILL.example.md --rubric-cmd "python examples/skill-eval/demo_rubric.py {skill_file}" --out rubric.draft.json
+python tools/evals/skill-eval.py rubric --skill examples/skill-eval/SKILL.example.md --rubric-cmd "python examples/skill-eval/demo_rubric.py {skill_file}" --out rubric.draft.json
 ```
 
 ## Nối với model thật
 
-Thay ba lệnh giả bằng CLI của công cụ bạn dùng, theo chỗ giữ chỗ ở đầu `scripts/skill-eval.py`:
+Thay ba lệnh giả bằng CLI của công cụ bạn dùng, theo chỗ giữ chỗ ở đầu `tools/evals/skill-eval.py`:
 - `--runner-cmd`: chạy agent với skill ({skill_file}) và việc ({prompt_file}), **in câu trả lời ra stdout**.
 - `--judge-cmd`: cho model **khác họ** chấm theo rubric, **in JSON** `{"scores": {"<mã tiêu chí>": 0..10}}`.
 - `--improver-cmd` (tùy chọn): in nội dung skill mới ra stdout.

@@ -4,25 +4,39 @@ Bộ khung dùng lại cho nhiều dự án: một "phòng ban" agent có vai tr
 
 ## Có gì trong đây
 
+### Phân biệt nhanh: `agents/` vs `agent_core/` vs `.agents/`
+
+| Thư mục | Bản chất | Chứa gì bên trong |
+|---|---|---|
+| `agents/` | **Kho nội dung (Markdown/JSON)** — nguồn gốc (Source of Truth) | `roles/` (21 vai), `protocols/` (49 quy trình), `knowledge/`, `templates/`, `stacks/` |
+| `agent_core/` | **Thư viện code Python lõi** — động cơ xử lý dùng chung + CLI | `core/`, `knowledge/`, `eval/`, `verification/`, `workflow/`, `debt/`, `design/`, `ingest/`, `cli.py` |
+| `.agents/` | **Adapter runtime của Antigravity** + kho `skills/` gốc | `agents/`, `role-hooks/`, `rules/` (sinh tự động) và `.agents/skills/` |
+
 ```
 AGENTS.md            quy tắc chung (nguồn duy nhất, chỉ người sửa)
-CLAUDE.md            nhập AGENTS.md cho Claude Code
+CLAUDE.md            nhập AGENTS.md cho Claude Code (SINH RA từ AGENTS.md)
 GEMINI.md            SINH RA từ AGENTS.md (cho Gemini)
 CODEX.md             SINH RA từ AGENTS.md (cho OpenAI Codex / ChatGPT)
 .github/             chứa copilot-instructions.md (SINH RA từ AGENTS.md)
 PROJECT.md           phần riêng của từng dự án (điền khi bắt đầu dự án mới)
 agents/
-  roles/             20 vai trò (nguồn duy nhất), xem bảng bên dưới
+  roles/             21 vai trò (nguồn duy nhất), xem bảng bên dưới
   models.txt         ánh xạ tầng model (strong/standard/fast) sang model cụ thể
-  protocols/         mẫu task card, tin nhắn, ghi chú bàn giao, brief nghiên cứu,
-                     nhập tài liệu, định nghĩa hoàn thành
+  protocols/         quy trình, mẫu task card, tin nhắn, ghi chú bàn giao, định nghĩa hoàn thành
   stacks/            quy ước theo ngôn ngữ: java, python, node, dotnet (+ _template)
-  knowledge/         tech-radar.md dùng chung giữa các dự án
-.kilo/agents/        SINH RA cho Kilo Code
-.agents/rules/       SINH RA cho Antigravity
+  knowledge/         tri thức dùng chung và quy trình tham khảo
+stacks/              Path-Scoped Rules (.claude/rules/) theo công nghệ cho dự án con
+profiles/            cấu hình, rule và skill đặc thù từng tổ chức (vd: profiles/gdt/)
+.agents/             adapter Antigravity (SINH RA) + kho skills/ gốc
+.claude/             adapter Claude Code (SINH RA) + settings.json + rules/
+.codex/              adapter OpenAI Codex (SINH RA)
+.kilo/               adapter Kilo Code (SINH RA)
 infra/               docker-compose.dev.yml mẫu (Postgres, Redis, RabbitMQ)
-scripts/             Lõi Python đa nền tảng (.py) kèm wrapper PowerShell (.ps1) và Bash (.sh)
-tasks/               task card, quick-log
+agent_core/          thư viện Python lõi (sandbox, eval, verification, knowledge, workflow, cli)
+scripts/             lõi chạy Hook, Gate, Sync, Bootstrap (.py)
+tools/               công cụ độc lập (media, diagrams, evals, dashboard, qa)
+archive/             script và tài liệu cũ đã cất gọn
+tests/               bộ kiểm thử tự động
 docs/
   PROJECT-NOTES.md   sổ tay dự án: bộ nhớ chung cho mọi agent (chỉ writer sửa)
   notes/inbox/       ghi chú của từng agent sau mỗi việc, chờ writer gộp
@@ -31,9 +45,7 @@ docs/
   requirements/      danh sách yêu cầu R-xxx
   analysis/          báo cáo của analyst
   research/  spec/  adr/  design/  security/  db/  runbooks/
-agent_core/          mã nguồn lõi bộ khung (sandbox, eval, cso, ingest)
-src/                 code ứng dụng dự án (để trống cho dự án mới)
-tests/               bộ kiểm thử tự động
+tasks/               task card, quick-log
 ```
 
 ## 20 vai trò
@@ -156,6 +168,7 @@ python scripts/bootstrap-project.py --target <thư mục dự án> --mode hidden
 ```
 
 - `--mode hidden`: agent-base chỉ nằm trên máy, tự ghi `.git/info/exclude` (cần `git init -b main` ở dự án trước). `--mode git`: agent-base lên git của dự án.
+- **Vai của phiên chính (Claude Code):** hook chọn vai theo thứ tự `agent_type` (subagent) rồi file `.local/role` rồi `--default-role`. Phiên chính không đặt `.local/role` thì là `dev` (theo `--default-role dev` trong `.claude/settings.json`), không phải `lead`. Muốn phiên chính chỉ điều phối thì ghi `lead` vào `.local/role` của dự án.
 - Không ghi đè file đã có; ghi `.agent-base.json` làm mốc để sau này biết phía nào đã sửa.
 - **Sửa phần khung ở dự án thì phải đưa ngược về đây**: chạy `python scripts/agent-base-diff.py` trong dự án (chi tiết `agents/protocols/agent-base-sync.md`).
 
@@ -191,13 +204,13 @@ powershell -File scripts/sync-adapters.ps1 -Check
 Lấy agent-base về dùng cho dự án nào cũng xem được tiến độ, tài liệu và sơ đồ của dự án đó. Không cần cài thêm, chỉ cần Python:
 
 ```
-python scripts/generate-dashboard.py     # sinh build/viewer/ (thư mục sinh ra, đã .gitignore)
+python tools/dashboard/generate-dashboard.py     # sinh build/viewer/ (thư mục sinh ra, đã .gitignore)
 ```
 
 Rồi mở `build/viewer/index.html` trên trình duyệt: lộ trình epic, task card, thư viện tài liệu (`docs/**`), nút mở bản đồ sơ đồ nếu có `docs/diagrams/index.html`. Nội dung tự lấy từ `PROJECT.md`, `tasks/` và `docs/`, không gắn với dự án nào. Muốn xem trực tiếp trạng thái agent đang chạy:
 
 ```
-python scripts/watch-swarm.py            # http://localhost:4200/ (giám sát) và /dashboard.html; chỉ nghe 127.0.0.1
+python tools/dashboard/watch-swarm.py            # http://localhost:4200/ (giám sát) và /dashboard.html; chỉ nghe 127.0.0.1
 ```
 
 Mã nằm ở `tools/viewer/` (thu thập dữ liệu, dựng site, giao diện tách riêng). Trang đầu rất nhẹ, nội dung từng tài liệu chỉ nạp khi bạn mở nó.
