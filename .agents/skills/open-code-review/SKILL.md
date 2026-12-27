@@ -1,11 +1,6 @@
 ---
 name: open-code-review
-description: >
-  Học hỏi và áp dụng chuẩn chỉ quy trình AI Code Review từ alibaba/open-code-review (OCR).
-  Hỗ trợ review theo diff Git, định dạng nhận xét theo dòng (line-level structured comments),
-  phân loại Blocking (Critical/High) vs Non-Blocking (Medium/Low), và áp dụng triết lý
-  "Favor precision over recall". Hỗ trợ cả Delegation Mode (chạy thuần trên Host Agent mà không
-  cần cấu hình endpoint LLM phụ trợ) và CLI Mode.
+description: "Use BEFORE reviewing any Git diff, pull request, or merge request; apply structured line-level comments, Blocking (Critical/High) vs Non-Blocking (Medium/Low), and precision over recall."
 ---
 
 # Open Code Review (Alibaba OCR Standard)

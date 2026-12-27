@@ -1,6 +1,6 @@
 ---
 name: codebase-map
-description: Orient an agent in an unfamiliar codebase before touching it. Level 0 is a hand-written folder map (docs/CODEMAP.md); level 1 is optional read-only queries against a Graphify knowledge graph the user built locally. Use when taking over an existing project, entering an unfamiliar module, or planning a change that crosses folders.
+description: "Orient an agent in an unfamiliar codebase before touching it. Level 0 is a hand-written folder map (docs/CODEMAP.md); level 1 is optional read-only queries against a Graphify knowledge graph the user built locally. Use when taking over an existing project, entering an unfamiliar module, planning a change that crosses folders, or asked for a folder map, codemap, architecture overview, where is this code, or what calls this."
 triggers:
   - unfamiliar codebase
   - where is this code

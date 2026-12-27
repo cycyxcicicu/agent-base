@@ -1,6 +1,6 @@
 ---
 name: cso
-description: Chief Security Officer audit. Enforces evidence before assurance, finds exploitable vulnerabilities, OWASP flaws, and credential leaks.
+description: "Chief Security Officer audit. Enforces evidence before assurance, finds exploitable vulnerabilities, OWASP flaws, and credential leaks. Use when asked for a security audit, check for vulnerabilities, owasp review, or cso review."
 triggers:
   - security audit
   - check for vulnerabilities

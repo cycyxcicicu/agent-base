@@ -149,4 +149,4 @@ Every time you are asked to make a change follow:
 
 * Commit often, in small ordered commits.
 * Each commit says why, what changed, and how you proved it.
-* Push to the main line at the end.
+* Push only when the user asks, to your own branch, never to `main`/`develop`/`release/*` (AGENTS.md wins).

@@ -1,6 +1,6 @@
 ---
 name: archify
-description: Generate polished, interactive HTML and SVG architecture, workflow, sequence, data-flow, and state machine diagrams from typed JSON specifications.
+description: "Generate polished, interactive HTML and SVG architecture, workflow, sequence, data-flow, ERD, table, and state machine diagrams or system maps from typed JSON specifications. Use when asked for an interactive diagram, architecture diagram, system map, data flow diagram, sequence diagram, workflow diagram, state diagram, erd diagram, or table diagram."
 triggers:
   - system map
   - architecture diagram

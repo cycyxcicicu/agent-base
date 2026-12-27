@@ -1,6 +1,6 @@
 ---
 name: devex-review
-description: Developer experience audit. Tests onboarding ergonomics, times time-to-hello-world (TTHW), evaluates error messages, and tests CLI clarity.
+description: "Developer experience audit. Tests onboarding ergonomics, times time-to-hello-world (TTHW), evaluates error messages, and tests CLI clarity. Use when asked for a dx audit, devex review, test developer experience, or developer experience audit."
 triggers:
   - dx audit
   - devex review

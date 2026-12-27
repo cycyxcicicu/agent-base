@@ -1,6 +1,6 @@
 ---
 name: xerj
-description: Definition-first & hybrid AST code search over locally indexed repositories via XERJ CLI and MCP. Use instead of grep/cat to find symbols, class/method definitions, and relevant passages with exact line numbers while saving context tokens.
+description: "Use INSTEAD OF grep/rg/find/cat to search source code, find symbol/class/method definitions, or do AST/codebase lookup via xerj CLI and MCP."
 triggers:
   - xerj
   - code search

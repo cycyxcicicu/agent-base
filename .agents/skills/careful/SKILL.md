@@ -1,6 +1,6 @@
 ---
 name: careful
-description: Safety guardrails for destructive commands. Warns and halts before rm -rf, DROP TABLE, force push, hard reset, and dangerous system alterations.
+description: "Safety guardrails for destructive commands. Warns and halts before rm -rf, DROP TABLE, force push, hard reset, and dangerous system alterations. Use when asked to be careful, enable safety mode, warn before destructive, or check destructive commands."
 triggers:
   - be careful
   - safety mode

@@ -1,6 +1,6 @@
 ---
 name: feature-map
-description: Create and maintain a Feature Map (docs/design/feature-map.md) so agents can find any UI feature, reach it, operate it and locate its elements. Create mode explores the codebase and drafts the map, then verifies it on the running app; maintain mode updates only the entries touched by UI changes and runs the drift check. Use for projects with a UI before bug reproduction, visual QA or UI tasks.
+description: "Create and maintain a Feature Map (docs/design/feature-map.md) so agents can find any UI feature, reach it, operate it and locate its elements. Create mode explores the codebase and drafts the map, then verifies it on the running app; maintain mode updates only the entries touched by UI changes and runs the drift check. Use for projects with a UI before bug reproduction, visual QA, UI tasks, or when asked to create feature map, maintain feature map, map the UI, or where is this feature in the app."
 triggers:
   - feature map
   - create feature map

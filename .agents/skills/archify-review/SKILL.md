@@ -1,6 +1,6 @@
 ---
 name: archify-review
-description: Review issues, PRs, and architectural changes through Value, Cost, and Impact to support evidence-based maintenance and triage decisions.
+description: "Review issues, PRs, and architectural changes through Value, Cost, and Impact to support evidence-based maintenance and triage decisions. Use when asked to triage issue, run archify review, architecture review, or assess change."
 triggers:
   - triage issue
   - archify review

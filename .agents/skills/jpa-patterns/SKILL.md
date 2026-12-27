@@ -1,6 +1,6 @@
 ---
 name: jpa-patterns
-description: JPA/Hibernate patterns for entity design, relationships, query optimization, transactions, auditing, indexing, pagination, and pooling in Spring Boot. Use when designing JPA entities or relationships, or when a Hibernate query, transaction, or N+1 problem needs fixing.
+description: "Use BEFORE designing or modifying Spring Boot JPA/Hibernate entities, repositories, transactions, pagination, or fixing N+1 and slow SQL/JPA queries."
 metadata:
   origin: ECC
 ---

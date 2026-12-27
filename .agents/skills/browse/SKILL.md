@@ -1,6 +1,6 @@
 ---
 name: browse
-description: Drive a browser to navigate pages, inspect the interactive accessibility tree, click user flows, capture screenshots, and trap console errors.
+description: "Drive a browser to navigate pages, inspect the interactive accessibility tree, click user flows, capture screenshots, and trap console errors. Use when asked to browse a page, open this url, take page screenshot, inspect web page, or run a browser test."
 triggers:
   - browse a page
   - open this url
