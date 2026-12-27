@@ -37,7 +37,7 @@ SKIP_DIRS = {'__pycache__', '.pytest_cache'}
 FRESH = {
     'tasks/quick-log.md': (
         '# Nhật ký việc nhỏ\n\n'
-        'Mỗi việc cỡ "nhỏ" (fix bug, sửa chữ, 1–2 file) ghi một dòng. Việc từ cỡ "vừa" trở lên dùng task card riêng.\n\n'
+        'Mỗi việc cỡ "nhỏ" (fix bug, sửa chữ, 1 chức năng) ghi một dòng. Việc từ cỡ "vừa" trở lên dùng task card riêng.\n\n'
         '| Ngày | Task ID | Agent | Mô tả | File | Commit |\n|---|---|---|---|---|---|\n'
     ),
     'docs/PROJECT-NOTES.md': (
@@ -86,11 +86,49 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _is_gdt_only_rel(rel: str) -> bool:
+    """Nhận diện tài liệu/skill đặc thù GDT để không phát sang dự án khác khi không chọn --profile gdt."""
+    if rel.startswith('agents/knowledge/quy-trinh/cong-ty/'):
+        return True
+    if rel.startswith('.agents/skills/ship-gdt/') or rel.startswith('.agents/skills/testlink-qa-writing/'):
+        return True
+    return False
+
+
+def _install_rules_dir(src_rules: Path, target: Path, dry_run: bool, hide: set, copied: list, skipped: list, record: dict) -> None:
+    """Cài các file rule vào <target>/.claude/rules/."""
+    if not src_rules.is_dir():
+        return
+    for src in sorted(src_rules.rglob('*')):
+        if not src.is_file() or (set(src.relative_to(src_rules).parts) & SKIP_DIRS):
+            continue
+        rel = (Path('.claude') / 'rules' / src.relative_to(src_rules)).as_posix()
+        hide.add(rel)
+        dst = target / rel
+        if dst.exists():
+            skipped.append(rel)
+            continue
+        if not dry_run:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+        copied.append(rel)
+        record[rel] = sha(src)
+
+
+def _install_stack(stack_name: str, target: Path, dry_run: bool, hide: set, copied: list, skipped: list, record: dict) -> None:
+    """Cài bổ sung rules của một stack (vd: java-spring, liquibase, python, node-next)."""
+    stack_dir = BASE / 'stacks' / stack_name
+    if not stack_dir.is_dir():
+        sys.exit(f'LỖI  không tìm thấy stack: {stack_name} ({stack_dir})')
+    _install_rules_dir(stack_dir / 'rules', target, dry_run, hide, copied, skipped, record)
+
+
 def _install_profile(profile_name: str, target: Path, dry_run: bool, hide: set, copied: list, skipped: list, record: dict) -> None:
-    """Cài bổ sung skill của một profile (vd: gdt) vào <target>/.agents/skills/."""
+    """Cài bổ sung skill và rules của một profile (vd: gdt) vào dự án đích."""
     prof_dir = BASE / 'profiles' / profile_name
     if not prof_dir.is_dir():
         sys.exit(f'LỖI  không tìm thấy profile: {profile_name} ({prof_dir})')
+    _install_rules_dir(prof_dir / 'rules', target, dry_run, hide, copied, skipped, record)
     skills_dir = prof_dir / 'skills'
     if not skills_dir.is_dir():
         return
@@ -125,8 +163,14 @@ def main():
                     help='git: agent-base lên git của dự án; hidden: chỉ nằm trên máy (.git/info/exclude)')
     ap.add_argument('--profile', action='append', default=[],
                     help='cài thêm profile nghiệp vụ (vd: --profile gdt)')
+    ap.add_argument('--stack', action='append', default=[],
+                    help='cài thêm stack rules (vd: --stack java-spring,liquibase hoặc --stack python)')
+    ap.add_argument('--prefix', default='',
+                    help='prefix XERJ riêng cho dự án (mặc định lấy theo tên thư mục dự án)')
     ap.add_argument('--dry-run', action='store_true', help='chỉ in ra sẽ làm gì')
     args = ap.parse_args()
+    stacks = [s.strip() for item in args.stack for s in item.split(',') if s.strip()]
+    include_gdt = 'gdt' in args.profile
 
     target = Path(args.target).resolve()
     if not target.is_dir():
@@ -153,6 +197,8 @@ def main():
             hide.add(path)
             for rel in expand(BASE, path):
                 if rel in done:
+                    continue
+                if not include_gdt and _is_gdt_only_rel(rel):
                     continue
                 done.add(rel)
                 dst = target / rel
@@ -182,26 +228,42 @@ def main():
         else:
             sys.exit(f'LỖI  manifest có loại không hợp lệ: {kind} {path}')
 
+    for st in stacks:
+        _install_stack(st, target, args.dry_run, hide, copied, skipped, record)
     for prof in args.profile:
         _install_profile(prof, target, args.dry_run, hide, copied, skipped, record)
 
     if not args.dry_run:
+        commit_id = base_commit()
         meta = {
             'source': str(BASE),
             'hub_path': str(BASE),
-            'commit': base_commit(),
+            'commit': commit_id,
             'mode': args.mode,
             'profiles': list(args.profile),
+            'stacks': stacks,
             'installed': datetime.date.today().isoformat(),
             'files': record,
         }
         meta_json = json.dumps(meta, ensure_ascii=False, indent=2) + '\n'
         for link_name in ['.agent-base.json', '.agentbase.json']:
             (target / link_name).write_text(meta_json, encoding='utf-8')
+        proj_cfg_dir = target / '.agentbase'
+        proj_cfg_dir.mkdir(parents=True, exist_ok=True)
+        proj_cfg = {
+            'profile': args.profile[0] if args.profile else '',
+            'profiles': list(args.profile),
+            'stacks': stacks,
+            'prefix': (args.prefix or target.name).strip(),
+            'core_commit': commit_id,
+        }
+        (proj_cfg_dir / 'project.json').write_text(json.dumps(proj_cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     if args.mode == 'hidden':
         hide.add('.agent-base.json')
         hide.add('.agentbase.json')
+        hide.add('.agentbase/')
+        hide.add('.local/')
         exclude = target / '.git' / 'info' / 'exclude'
         have = exclude.read_text(encoding='utf-8').splitlines() if exclude.exists() else []
         add = [p for p in sorted(hide) if p not in have]

@@ -6,6 +6,7 @@ Chứng minh bằng thực nghiệm: Mọi vector tấn công tinh vi (Test gami
 đều bị hệ thống phòng thủ đa tầng chặn đứng 100%.
 """
 
+import fnmatch
 import importlib.util
 import json
 import os
@@ -387,14 +388,105 @@ class TestAdversarialDefense(unittest.TestCase):
     # =========================================================================
     def test_auto_learn_detect_workflow(self):
         """Hệ thống tự động phát hiện bài học và ghi nhận thành công."""
-        note_file = auto_learn_detect.record_new_knowledge(
-            title="Kinh Nghiệm Khóa Biến Môi Trường",
-            note="Phát hiện nguy cơ chiếm quyền qua LD_PRELOAD và GIT_EXTERNAL_DIFF.",
-            trap="Bỏ sót tiền tố gán biến trong phân tích lệnh shell.",
-            decision="Đã đưa danh sách 12 biến môi trường vào bộ kiểm tra PreToolUse.",
-            role="security"
-        )
-        self.assertIsNotNone(note_file)
+        # root tạm: không ghi vào inbox/INDEX thật và không kích hoạt auto-reflect trên repo
+        with tempfile.TemporaryDirectory() as tmp:
+            note_file = auto_learn_detect.record_new_knowledge(
+                title="Kinh Nghiệm Khóa Biến Môi Trường",
+                note="Phát hiện nguy cơ chiếm quyền qua LD_PRELOAD và GIT_EXTERNAL_DIFF.",
+                trap="Bỏ sót tiền tố gán biến trong phân tích lệnh shell.",
+                decision="Đã đưa danh sách 12 biến môi trường vào bộ kiểm tra PreToolUse.",
+                role="security",
+                root=Path(tmp),
+            )
+            self.assertIsNotNone(note_file)
+            self.assertTrue(note_file.resolve().is_relative_to(Path(tmp).resolve()))
+
+    def test_loosened_single_doc_grep_and_readonly_git_config(self):
+        """Nới lỏng grep 1 file tài liệu và git config --get/--list, vẫn chặn đệ quy/.env/sửa config."""
+        ok_grep, _ = security_hook.check_command_violation('grep -n "foo" docs/README.md')
+        self.assertFalse(ok_grep)
+
+        bad_rec, _ = security_hook.check_command_violation('grep -rn "foo" src/')
+        self.assertTrue(bad_rec)
+
+        bad_code, _ = security_hook.check_command_violation('grep -n "foo" scripts/security-hook.py')
+        self.assertTrue(bad_code)
+
+        bad_env, _ = security_hook.check_command_violation('grep "SECRET" .env')
+        self.assertTrue(bad_env)
+
+        for bypass_cmd in (
+            'grep -rn "foo" docs/README.md',
+            'grep -e "API_KEY" .env docs/README.md',
+            'grep -eTOKEN .env docs/README.md',
+            'grep -neKEY src/app.py docs/README.md',
+            'grep --regexp=foo .env docs/README.md',
+            'grep -f .env foo docs/README.md',
+            'rg -e "foo" src/ docs/README.md',
+            'git config edit',
+            'git config -f .env --list',
+            'git config -f.env --list',
+            'git config --show-origin core.hooksPath /tmp/x',
+        ):
+            blocked, _ = security_hook.check_command_violation(bypass_cmd)
+            self.assertTrue(blocked, f"Lẽ ra phải chặn bypass: {bypass_cmd}")
+
+        ok_cfg, _ = security_hook.check_command_violation("git config --get user.name")
+        self.assertFalse(ok_cfg)
+
+        ok_list, _ = security_hook.check_command_violation("git config --list")
+        self.assertFalse(ok_list)
+
+        bad_cfg, _ = security_hook.check_command_violation('git config --global user.name "evil"')
+        self.assertTrue(bad_cfg)
+
+        ok_rg, _ = security_hook.check_command_violation('rg -n "foo" docs/README.md')
+        self.assertFalse(ok_rg)
+        bad_rg_code, _ = security_hook.check_command_violation('rg -n "foo" scripts/security-hook.py')
+        self.assertTrue(bad_rg_code)
+        bad_rg_rec, _ = security_hook.check_command_violation('rg -n "foo" src/')
+        self.assertTrue(bad_rg_rec)
+        bad_rg_enc, _ = security_hook.check_command_violation("rg -E utf8 'password|x.md'")
+        self.assertTrue(bad_rg_enc)
+        bad_rg_type, _ = security_hook.check_command_violation("rg -T py foo docs/README.md")
+        self.assertTrue(bad_rg_type)
+        bad_git_abbr, _ = security_hook.check_command_violation("git config --list --fil=/etc/passwd")
+        self.assertTrue(bad_git_abbr)
+        bad_git_z, _ = security_hook.check_command_violation("git config -zf/etc/passwd --list")
+        self.assertTrue(bad_git_z)
+
+        settings = json.loads((Path(__file__).resolve().parent.parent / ".claude" / "settings.json").read_text(encoding="utf-8"))
+        deny_list = settings["permissions"]["deny"]
+        self.assertNotIn("Bash(*&&*rm *)", deny_list)
+        self.assertNotIn("Bash(*;*rm *)", deny_list)
+        self.assertIn("Bash(*&& rm *)", deny_list)
+        self.assertIn("Bash(*; rm *)", deny_list)
+
+    def test_single_doc_grep_cannot_read_secret_files(self):
+        for cmd in (
+            "grep token /Users/x/.claude/.credentials.json",
+            "rg secret secrets.yaml",
+            "grep password config/application-prod.yml",
+            "grep key /Users/x/.ssh/notes.txt",
+            "grep x docs/passwords.txt",
+        ):
+            self.assertTrue(security_hook.check_command_violation(cmd)[0], f"Lẽ ra phải chặn: {cmd}")
+        for cmd in ('grep -n "foo" docs/README.md', "grep -i loi build.log", "rg foo notes.txt"):
+            self.assertFalse(security_hook.check_command_violation(cmd)[0], f"Chặn oan: {cmd}")
+
+    def test_compound_rm_deny_globs_cover_wrappers(self):
+        settings = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+        globs = [r[5:-1] for r in settings["permissions"]["deny"] if r.startswith("Bash(")]
+        for cmd in (
+            "ls && /usr/bin/rm -rf build",
+            "ls; command rm -rf build",
+            "ls | xargs rm -f",
+            "ls | xargs -I {} rm {}",
+            "ls\nrm -rf build",
+        ):
+            self.assertTrue(any(fnmatch.fnmatchcase(cmd, g) for g in globs), f"Lọt: {cmd!r}")
+        for cmd in ("echo confirm && perform x", "ls | xargs wc -l"):
+            self.assertFalse(any(fnmatch.fnmatchcase(cmd, g) for g in globs), f"Chặn oan: {cmd}")
 
 
 if __name__ == "__main__":

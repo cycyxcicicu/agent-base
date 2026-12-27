@@ -1,7 +1,7 @@
 ---
 name: data-eng
 description: "Data Engineer. Xây dựng pipeline ETL/ELT, xử lý hàng đợi dữ liệu lớn (Kafka, RabbitMQ), thiết kế kho dữ liệu phân tích (OLAP, ClickHouse, BigQuery) và tối ưu thông lượng dữ liệu."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

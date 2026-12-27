@@ -97,6 +97,6 @@ Khi có thay đổi phát sinh sau khi baseline yêu cầu đã đóng:
      * `REJECTED`: Ghi rõ lý do từ chối và lưu trữ vào hồ sơ.
      * `DEFERRED`: Tạm hoãn sang giai đoạn sau (Backlog).
 4. **Cập nhật & Thực thi:**
-   - Cập nhật phiên bản tài liệu SRS, cập nhật ma trận truy vết yêu cầu qua `scripts/rtm.py` (`build/rtm/RTM.md`).
+   - Cập nhật phiên bản tài liệu SRS, cập nhật ma trận truy vết yêu cầu qua `tools/qa/rtm.py` (`build/rtm/RTM.md`).
    - Phân rã task mới vào WBS và thông báo cho đội ngũ thực thi.
 5. **Nghiệm thu & Đóng CR:** Kiểm thử UAT tính năng thay đổi $\rightarrow$ Ký biên bản $\rightarrow$ Đóng CR.

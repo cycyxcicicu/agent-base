@@ -11,6 +11,7 @@ node_modules/
 .venv/
 venv/
 __pycache__/
+.pytest_cache/
 *.pyc
 *.egg-info/
 bin/
@@ -38,6 +39,8 @@ doc/architecture/project-graph.json
 !.claude/settings.json
 !.claude/agents/
 !.claude/agents/**
+!.claude/rules/
+!.claude/rules/**
 .codex/*
 !.codex/agents/
 !.codex/agents/**

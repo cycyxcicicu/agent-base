@@ -1,7 +1,7 @@
 # agents/manifest.txt
 # Danh sách CHÍNH THỨC phần "khung" của agent-base mang sang dự án khác.
 # Được đọc bởi scripts/bootstrap-project.py (cài sang dự án) và scripts/agent-base-diff.py (so sánh, đồng bộ ngược).
-# Thứ không có trong file này (cookies/, tools/ trừ tools/viewer/, src/, tests/, tasks/T-*, nội dung docs/...) là của riêng repo agent-base, KHÔNG mang sang.
+# Thứ không có trong file này (cookies/, tools/research_tools/, tools/testlink-mcp/, src/, tests/, tasks/T-*, nội dung docs/...) là của riêng repo agent-base, KHÔNG mang sang.
 #
 # Cú pháp: <loại> <đường dẫn>   (thư mục kết thúc bằng /, luôn bỏ qua __pycache__)
 #   copy       copy sang dự án; là nguồn dùng chung, sửa ở dự án thì phải đưa ngược về agent-base
@@ -28,12 +28,18 @@ copy       agent_core/
 copy       examples/
 copy       schemas/
 copy       tools/viewer/
+copy       tools/dashboard/
+copy       tools/diagrams/
+copy       tools/evals/
+copy       tools/media/
+copy       tools/qa/
 copy       archify.cmd
 copy       archify
 copy       setup.ps1
 copy       setup.bat
 copy       setup.sh
 copy       .agents/skills/
+copy       .claude/rules/
 copy       .agents/hooks.json
 copy       .githooks/
 copy       tasks/_template.md

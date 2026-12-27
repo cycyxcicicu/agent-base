@@ -34,7 +34,7 @@ Mọi loại có công cụ đều: viết JSON trước, `--check-only`, sinh, 
 
 **BỘ MẪU VÀNG để bắt chước (một UC đủ năm sơ đồ):** `doc/features/UC-04-advanced-filter/hinh/` gồm `UC-04.spec.json` (bundle ERD, Class, Sequence, Activity), `UC-04-activity.spec.json`, `UC-04-class.spec.json`, `UC-04-erd.spec.json`, `UC-04-sequence-loc.spec.json` và `UC-04-use-case.spec.json` (use case, ra file `UC-04-use-case-chuan.drawio`). Xem JSON để biết cách đặt tên, chia làn, đặt hàng, ghi nhãn; KHÔNG chép nội dung UC-04 sang UC khác.
 
-**Sau khi vẽ xong cả bộ: chạy `python3 ~/Documents/agent-base/scripts/kiem-bo-so-do.py doc/features/<UC>/hinh` (vòng lặp vẽ, kiểm, sửa, xem ở `mau-phan-tich/00-quy-trinh-mot-uc.md` mục 7).**
+**Sau khi vẽ xong cả bộ: chạy `python3 ~/Documents/agent-base/tools/diagrams/kiem-bo-so-do.py doc/features/<UC>/hinh` (vòng lặp vẽ, kiểm, sửa, xem ở `mau-phan-tich/00-quy-trinh-mot-uc.md` mục 7).**
 
 ## 1. Tám bước bắt buộc (không đảo, không bỏ)
 

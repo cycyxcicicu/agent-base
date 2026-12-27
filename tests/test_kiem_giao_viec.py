@@ -20,7 +20,7 @@ SCRIPT = ROOT / "scripts" / "kiem-giao-viec.py"
 CFG = ROOT / "agents" / "quyen-theo-vai.json"
 POLICY = json.loads(CFG.read_text(encoding="utf-8"))
 
-MATRIX = {"lead": ["*"], "architect": ["dba", "designer", "agy"], "reviewer": ["runner", "agy"], "qa": ["runner"]}
+MATRIX = {"lead": ["*"], "dev": ["researcher", "runner", "reviewer", "security", "dev"],"architect": ["dba", "designer", "agy"], "reviewer": ["runner", "agy"], "qa": ["runner"]}
 
 
 class _Base(unittest.TestCase):

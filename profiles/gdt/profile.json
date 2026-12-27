@@ -3,5 +3,18 @@
   "description": "Profile nghiệp vụ cho gdt-workspace (accounting-service, Liquibase, TestLink, vẽ sơ đồ GDT)",
   "skill_suffix": "-gdt",
   "skills_dir": "skills",
-  "registry": "skills.md"
+  "rules_dir": "rules",
+  "registry": "skills.md",
+  "liquibase_author": "ducnvh",
+  "maven_filter_repos": ["accounting-service"],
+  "mcp_skill_guards": {
+    "mcp__testlink__testlink_create_test_case": {
+      "any_of": ["testlink-qa-writing", "testlink-happycase-gdt"],
+      "enforce_allowed": true
+    },
+    "mcp__testlink__testlink_update_test_case": {
+      "any_of": ["testlink-qa-writing", "testlink-happycase-gdt"],
+      "enforce_allowed": true
+    }
+  }
 }

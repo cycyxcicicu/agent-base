@@ -1,0 +1,12 @@
+---
+paths:
+  - "**/*Repository.java"
+  - "**/*Entity.java"
+  - "**/*Service.java"
+  - "**/*ServiceImpl.java"
+---
+- Tránh lỗi N+1: dùng `@EntityGraph` hoặc `JOIN FETCH` cho quan hệ cần tải cùng lúc; kiểm tra SQL sinh ra.
+- Hàm chỉ đọc gắn `@Transactional(readOnly = true)`; giao dịch ghi tách biệt rõ biên.
+- Không dùng FQN nội tuyến trong thân hàm, không để unused import, dùng `enum` thay magic string.
+- Viết unit test JUnit 5 + Mockito (hoặc Testcontainers cho query thật) trước khi báo xong.
+- Skill chuẩn cần nạp khi chạm các lớp này: `springboot-patterns`, `jpa-patterns`, `springboot-tdd`.

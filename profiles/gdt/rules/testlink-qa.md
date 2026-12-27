@@ -1,0 +1,11 @@
+---
+paths:
+  - "**/*testlink*"
+  - "**/*test-case*"
+  - "**/qa/**"
+  - "**/tests/**/*.xml"
+---
+- Test case QA viết thuần tiếng Việt nghiệp vụ; cấm nhét hộp kỹ thuật / UT_xx vào ca UI.
+- Tên Suite trên TestLink lấy nguyên văn từ Google Sheet Planning (<= 100 ký tự), giữ nguyên trạng thái Pass cũ.
+- Định dạng HTML TestLink chuẩn (`<p><b>...</b></p>`, `<br/>`, `•`); cấm `\n` thô, `<code>`, placeholder `<...>` và Markdown.
+- Chạy `python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/tools/qa/testlink-lint.py"` đạt 0 lỗi trước khi đẩy MCP.

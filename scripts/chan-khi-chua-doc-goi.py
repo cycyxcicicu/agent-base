@@ -40,8 +40,10 @@ except Exception:
     pass
 
 CURRENT_DIR = Path(__file__).resolve().parent
-if str(CURRENT_DIR) not in sys.path:
-    sys.path.insert(0, str(CURRENT_DIR))
+REPO_ROOT = CURRENT_DIR.parent
+for _p in (str(REPO_ROOT), str(CURRENT_DIR)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 try:
     from knowledge_pointer import resolve_state_dir, find_knowledge_log_paths
@@ -81,6 +83,21 @@ SOURCE_EXTENSIONS = {
 EDIT_TOOL_NAMES = {
     "Edit", "Write", "MultiEdit",
     "edit_file", "write_file", "write_to_file", "replace_file_content", "multi_replace_file_content",
+}
+
+MCP_SKILL_GUARD_MAP: Dict[str, Dict[str, Any]] = {
+    "mcp__testlink__testlink_create_test_case": {
+        "any_of": ("testlink-qa-writing", "testlink-happycase-gdt"),
+        "enforce_allowed": True,
+    },
+    "mcp__testlink__testlink_update_test_case": {
+        "any_of": ("testlink-qa-writing", "testlink-happycase-gdt"),
+        "enforce_allowed": True,
+    },
+    "mcp__chrome-devtools__navigate_page": {
+        "any_of": ("chrome-devtools", "browse", "qa-web"),
+        "enforce_allowed": False,
+    },
 }
 DEFAULT_TRUNK_PATHS = (
     "AGENTS.md", "agents/**", "scripts/**", "agent_core/**",
@@ -341,8 +358,8 @@ def _ingest_usage_record(data: dict, used_nodes: Set[str], used_skills: Set[str]
         _record_skill_variants(used_skills, data["skill_name"])
 
 
-def _ingest_jsonl_file(path: Path, used_nodes: Set[str], used_skills: Set[str]) -> None:
-    """Đọc một tệp jsonl nhật ký và nạp vào tập đã tra cứu."""
+def _ingest_jsonl_file(path: Path, used_nodes: Set[str], used_skills: Set[str], session_id: str = "") -> None:
+    """Đọc một tệp jsonl nhật ký và nạp vào tập đã tra cứu (lọc theo session_id nếu có)."""
     try:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     except Exception:
@@ -354,28 +371,24 @@ def _ingest_jsonl_file(path: Path, used_nodes: Set[str], used_skills: Set[str]) 
             data = json.loads(line)
         except Exception:
             continue
-        if isinstance(data, dict):
-            _ingest_usage_record(data, used_nodes, used_skills)
+        if not isinstance(data, dict):
+            continue
+        src = str(data.get("source") or "")
+        if src not in ("post_read", "post_skill", "lay_doan"):
+            continue
+        if str(data.get("session_id") or "").strip() != session_id.strip():
+            continue
+        _ingest_usage_record(data, used_nodes, used_skills)
 
 
-def load_knowledge_usage_history(root_dir: Path) -> Tuple[Set[str], Set[str]]:
-    """Đọc nhật ký tra cứu từ knowledge-usage.jsonl, knowledge-push.jsonl và session-knowledge.json."""
+def load_knowledge_usage_history(root_dir: Path, session_id: str = "") -> Tuple[Set[str], Set[str]]:
+    """Đọc nhật ký tra cứu THẬT từ knowledge-usage.jsonl (chỉ tính post_read/post_skill/lay_doan, lọc session_id)."""
     used_nodes: Set[str] = set()
     used_skills: Set[str] = set()
     for lf in find_knowledge_log_paths(root_dir):
-        _ingest_jsonl_file(lf, used_nodes, used_skills)
-
-    state_dir = resolve_state_dir(root_dir)
-    for sdir in (state_dir, root_dir / ".local"):
-        sess_file = sdir / "session-knowledge.json"
-        if not sess_file.is_file():
+        if lf.name != "knowledge-usage.jsonl":
             continue
-        try:
-            sdata = json.loads(sess_file.read_text(encoding="utf-8", errors="replace"))
-            if isinstance(sdata, dict):
-                _ingest_usage_record(sdata, used_nodes, used_skills)
-        except Exception:
-            continue
+        _ingest_jsonl_file(lf, used_nodes, used_skills, session_id=session_id)
     return used_nodes, used_skills
 
 
@@ -411,7 +424,7 @@ def _build_missing_result(
         missing_parts.append(f"nút tri thức: {', '.join(sorted(missing_nodes))}")
     reason_detail = (
         f"Bạn chưa đọc gói tri thức bắt buộc trong Task Card '{card_path.name}': thiếu {' và '.join(missing_parts)}. "
-        "Vui lòng chạy `python3 scripts/knowledge.py query -q '<chủ đề>'` hoặc `python3 scripts/lay-doan.py <file>:<dòng>` trước khi sửa mã nguồn."
+        "Vui lòng gọi `Skill('<tên>')`, đọc file `SKILL.md` / tri thức bằng `Read`, hoặc chạy `python3 scripts/lay-doan.py <file>:<dòng>` trước khi sửa mã nguồn."
     )
     is_enforced = enforce or (os.environ.get("AGENT_BASE_ENFORCE_GATE") == "1")
     decision = "deny" if is_enforced else "warn"
@@ -515,6 +528,7 @@ def _check_tiered_gate(
     root_dir: Path,
     cli_card: Optional[str],
     role_hint: str,
+    session_id: str = "",
 ) -> Dict[str, Any]:
     """Kiểm tra cổng tri thức theo 2 tầng (Tier 1 Leaf nhắc nhẹ, Tier 2/Card/Trunk ép đọc)."""
     if is_test_file(target_file):
@@ -533,7 +547,7 @@ def _check_tiered_gate(
         if map_matched:
             sys.stderr.write(f"[Tier 1 nhắc nhẹ] Nên đọc trước: {', '.join(sorted(req_skills | req_nodes))}\n")
         return {"decision": "allow", "reason": "Tier 1 (Leaf không có Task Card): cho phép Fast-Path."}
-    used_nodes, used_skills = load_knowledge_usage_history(root_dir)
+    used_nodes, used_skills = load_knowledge_usage_history(root_dir, session_id=session_id)
     if is_human_doc and ("in-your-own-words" in used_skills or "humanizer" in used_skills):
         req_skills.discard("in-your-own-words")
         req_skills.discard("humanizer")
@@ -542,6 +556,53 @@ def _check_tiered_gate(
         return {"decision": "allow", "reason": "Tier 2: đã đọc đủ gói tri thức & kỹ năng bắt buộc."}
     label = card_path or Path(rel_target or target_file)
     return _build_missing_result(label, missing_nodes, missing_skills, enforce=True)
+
+
+def _resolve_mcp_guard_spec(tool_name: str, root_dir: Path) -> Optional[Dict[str, Any]]:
+    """Lấy quy tắc MCP guard theo cấu hình dự án (.agentbase/project.json) hoặc fallback mặc định."""
+    cfg_path = root_dir / ".agentbase" / "project.json"
+    if cfg_path.is_file():
+        try:
+            from agent_core.core.project_config import load_project_config
+            cfg = load_project_config(root_dir, hub_root=REPO_ROOT)
+            proj_guards = cfg.get("mcp_skill_guards") or {}
+        except ImportError:
+            try:
+                raw_cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+                proj_guards = raw_cfg.get("mcp_skill_guards") if isinstance(raw_cfg, dict) else {}
+            except Exception:
+                proj_guards = {}
+        if isinstance(proj_guards, dict) and tool_name in proj_guards:
+            return proj_guards[tool_name]
+        if tool_name.startswith("mcp__testlink__"):
+            return None
+    return MCP_SKILL_GUARD_MAP.get(tool_name)
+
+
+def _check_mcp_skill_guard(
+    tool_name: str,
+    root_dir: Path,
+    enforce: bool,
+    session_id: str = "",
+) -> Optional[Dict[str, Any]]:
+    """Kiểm tra skill bắt buộc trước khi gọi các công cụ MCP trọng yếu (TestLink, Chrome DevTools)."""
+    spec = _resolve_mcp_guard_spec(tool_name, root_dir)
+    if not spec:
+        return None
+    _, used_skills = load_knowledge_usage_history(root_dir, session_id=session_id)
+    any_of = tuple(spec.get("any_of", ()))
+    if any(s in used_skills or s.lower() in used_skills for s in any_of):
+        return {"decision": "allow", "reason": f"Đã nạp skill phù hợp cho MCP '{tool_name}'."}
+    skills_hint = " hoặc ".join(f"`Skill('{s}')`" for s in any_of)
+    should_deny = bool(spec.get("enforce_allowed")) and (enforce or os.environ.get("AGENT_BASE_ENFORCE_GATE") == "1")
+    decision = "deny" if should_deny else "warn"
+    prefix = "BỊ CHẶN (MCP Skill Gate)" if should_deny else "⚠️ CẢNH BÁO MCP SKILL"
+    return {
+        "decision": decision,
+        "reason": f"{prefix}: Trước khi gọi `{tool_name}`, hãy gọi {skills_hint} để nạp chuẩn nghiệp vụ.",
+        "missing_nodes": [],
+        "missing_skills": list(any_of),
+    }
 
 
 def check_knowledge_gate(
@@ -553,14 +614,18 @@ def check_knowledge_gate(
     bypass: bool = False,
     mode: str = "",
     role_hint: str = "",
+    session_id: str = "",
 ) -> Dict[str, Any]:
-    """Hàm lõi kiểm tra cổng tri thức trước khi sửa file mã nguồn."""
-    if tool_name not in EDIT_TOOL_NAMES:
-        return {"decision": "allow", "reason": f"Công cụ '{tool_name}' không thuộc đối tượng kiểm soát sửa mã nguồn."}
+    """Hàm lõi kiểm tra cổng tri thức trước khi sửa file mã nguồn hoặc gọi MCP trọng yếu."""
     if bypass or os.environ.get("AGENT_BASE_NO_GATE") == "1":
         return {"decision": "allow", "reason": "Cổng kiểm đã được bỏ qua qua AGENT_BASE_NO_GATE=1 hoặc cờ bypass."}
+    mcp_res = _check_mcp_skill_guard(tool_name, root_dir, enforce=enforce, session_id=session_id)
+    if mcp_res is not None:
+        return mcp_res
+    if tool_name not in EDIT_TOOL_NAMES:
+        return {"decision": "allow", "reason": f"Công cụ '{tool_name}' không thuộc đối tượng kiểm soát sửa mã nguồn."}
     if mode == "tiered":
-        return _check_tiered_gate(target_file, root_dir, cli_card, role_hint)
+        return _check_tiered_gate(target_file, root_dir, cli_card, role_hint, session_id=session_id)
     if not is_source_code_file(target_file):
         return {"decision": "allow", "reason": f"File '{Path(target_file).name}' là tài liệu/cấu hình phi mã nguồn, được phép sửa mà không cần chặn."}
     if is_test_file(target_file):
@@ -568,13 +633,27 @@ def check_knowledge_gate(
 
     card_path = find_active_task_card(root_dir, cli_card, target_file=target_file)
     if not card_path:
+        policy = _load_quyen_policy(root_dir)
+        rel_target = _rel_posix(target_file, root_dir)
+        req_n, req_s, map_matched, _ = _collect_tiered_requirements(rel_target, root_dir, None, policy, role="")
+        if map_matched and (req_n or req_s):
+            used_nodes, used_skills = load_knowledge_usage_history(root_dir, session_id=session_id)
+            miss_n, miss_s = _find_missing_items(req_n, req_s, used_nodes, used_skills)
+            if miss_n or miss_s:
+                items = ", ".join(sorted(miss_s | miss_n))
+                return {
+                    "decision": "warn",
+                    "reason": f"[CẢNH BÁO FILE MAP] Chưa có task card nhưng file khớp vùng kiến thức; nên đọc/gọi trước: {items}",
+                    "missing_nodes": sorted(miss_n),
+                    "missing_skills": sorted(miss_s),
+                }
         return {"decision": "allow", "reason": "Chưa có task card (chế độ ad-hoc / việc nhỏ không ép buộc task card), cho phép sửa."}
 
     required_nodes, required_skills = extract_required_knowledge_from_card(card_path)
     if not required_nodes and not required_skills:
         return {"decision": "allow", "reason": f"Task Card '{card_path.name}' không có khối gói tri thức hoặc gói rỗng, cho phép sửa."}
 
-    used_nodes, used_skills = load_knowledge_usage_history(root_dir)
+    used_nodes, used_skills = load_knowledge_usage_history(root_dir, session_id=session_id)
     missing_nodes, missing_skills = _find_missing_items(required_nodes, required_skills, used_nodes, used_skills)
     if not missing_nodes and not missing_skills:
         return {"decision": "allow", "reason": "Đã tra cứu đầy đủ toàn bộ tri thức và kỹ năng được ghim trong Task Card."}
@@ -656,7 +735,21 @@ def _lookup_manifest_node_ids(rel_posix_path: str, root_dir: Path) -> List[str]:
     return found
 
 
-def record_read_usage(file_path: str, root_dir: Path) -> bool:
+def record_skill_usage(skill_name: str, root_dir: Path, session_id: str = "") -> bool:
+    """Ghi nhận lượt gọi công cụ Skill thật vào knowledge-usage.jsonl."""
+    clean = (skill_name or "").strip().split(":")[-1]
+    if not clean:
+        return False
+    eff_session = (session_id or os.environ.get("CLAUDE_CODE_SESSION_ID", "")).strip()
+    usage_file = resolve_state_dir(root_dir) / "knowledge-usage.jsonl"
+    usage_file.parent.mkdir(parents=True, exist_ok=True)
+    record = {"source": "post_skill", "session_id": eff_session, "skills": [clean], "hits": []}
+    with usage_file.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return True
+
+
+def record_read_usage(file_path: str, root_dir: Path, session_id: str = "") -> bool:
     """Ghi nhận lượt đọc trực tiếp SKILL.md (trong hoặc ngoài repo) hoặc tài liệu tri thức."""
     raw = (file_path or "").replace("\\", "/").strip()
     if not raw:
@@ -675,9 +768,10 @@ def record_read_usage(file_path: str, root_dir: Path) -> bool:
             hits.append(p.stem)
     if not skills and not hits:
         return False
+    eff_session = (session_id or os.environ.get("CLAUDE_CODE_SESSION_ID", "")).strip()
     usage_file = resolve_state_dir(root_dir) / "knowledge-usage.jsonl"
     usage_file.parent.mkdir(parents=True, exist_ok=True)
-    record = {"source": "post_read", "skills": list(dict.fromkeys(skills)), "hits": list(dict.fromkeys(hits)), "path": norm_rel}
+    record = {"source": "post_read", "session_id": eff_session, "skills": list(dict.fromkeys(skills)), "hits": list(dict.fromkeys(hits)), "path": norm_rel}
     with usage_file.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(record, ensure_ascii=False) + "\n")
     return True
@@ -714,9 +808,14 @@ def main() -> int:
     hook_cwd = hook_input.get("cwd") or (ws_paths[0] if ws_paths else None)
     root_dir = resolve_project_root(args.root, hook_cwd)
     is_agy = (args.engine == "antigravity") or (args.engine == "auto" and ("toolCall" in hook_input or "conversationId" in hook_input))
+    session_id = str(hook_input.get("session_id") or hook_input.get("conversationId") or os.environ.get("CLAUDE_CODE_SESSION_ID", "")).strip()
     event_name = args.event or str(hook_input.get("hook_event_name") or hook_input.get("hookEventName") or "PreToolUse")
     if event_name == "PostToolUse":
-        record_read_usage(str(file_path), root_dir)
+        if tool_name == "Skill":
+            skill_val = str(tool_input.get("skill") or tool_input.get("skill_name") or "")
+            record_skill_usage(skill_val, root_dir, session_id=session_id)
+        else:
+            record_read_usage(str(file_path), root_dir, session_id=session_id)
         if is_agy:
             print("{}")
         return 0
@@ -726,6 +825,7 @@ def main() -> int:
     res = check_knowledge_gate(
         file_path, tool_name, root_dir, cli_card=args.card,
         enforce=(eff_mode == "enforce"), bypass=args.bypass, mode=eff_mode, role_hint=role_hint,
+        session_id=session_id,
     )
     _emit_gate_output(res, engine=("antigravity" if is_agy else "claude"))
     return 0

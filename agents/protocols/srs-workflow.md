@@ -58,7 +58,7 @@ Tên theo `task-card.md` mục "Đặt tên task": loại việc (`feat`, `fix`,
 | 6 | Viết tiêu chí nghiệm thu `AC-xx` và ca kiểm thử (`test-cases.md`): mỗi `AC` có ít nhất một ca | qa | bảng ca kiểm thử có cột `A/C ref` |
 | 7 | **Tự kiểm**: `python scripts/srs-check.py <file>` và `python scripts/diagram-describe.py <file.drawio> --check` | người viết | báo cáo sạch lỗi |
 | 8 | Soát chéo (Solution-Pair, `pair-review.md`), rồi người dùng duyệt (`approval.md`) | reviewer | đặc tả `Approved` |
-| 9 | Cập nhật truy vết `python scripts/rtm.py` và ghi đường dẫn nguồn sơ đồ | dev, qa | RTM khớp |
+| 9 | Cập nhật truy vết `python tools/qa/rtm.py` và ghi đường dẫn nguồn sơ đồ | dev, qa | RTM khớp |
 
 Không bước nào được bỏ qua để chạy trước. Đổi nghiệp vụ thì làm lại từ bước 3, sơ đồ trước rồi mô tả rồi đặc tả (`change-request.md` nếu đặc tả đã duyệt).
 
@@ -83,7 +83,7 @@ Mỗi sơ đồ có **mô tả hoạt động bằng chữ** ngay dưới ảnh 
 | Kiểm **hồ sơ hoàn chỉnh** trước bàn giao | `python scripts/srs-check.py --full <file.md>`: bắt thêm Nhật ký thay đổi, Hạng mục thiết kế, WBS, RTM, rủi ro, câu hỏi chờ xác nhận và use-case đủ tiền điều kiện, luồng chính, luồng thay thế, luồng lỗi. Khung: `knowledge/srs/ho-so-hoan-chinh-khung-bat-buoc.md` |
 | Chuyển md sang docx để lên Google Docs | `python scripts/md_to_docx.py <file.md> <file.docx>` (cần `pandoc`); lỗi hay gặp: `knowledge/srs/md-to-office-fidelity.md` mục 4 |
 | Đọc và kiểm sơ đồ `.drawio` | `python scripts/diagram-describe.py <file.drawio> [--check]` |
-| Truy vết yêu cầu | `python scripts/rtm.py` |
+| Truy vết yêu cầu | `python tools/qa/rtm.py` |
 
 `srs-check.py` **lỗi** (mã thoát 1) khi: thiếu mục bắt buộc (tác nhân, use case hoặc user story, tiêu chí nghiệm thu, sơ đồ, yêu cầu phi chức năng, kiểm thử, câu hỏi mở), ảnh sơ đồ không tồn tại, một `AC-xx` không có ca kiểm thử nào, sơ đồ `.drawio` được dẫn tới vi phạm quy tắc. **Cảnh báo**: từ cảm tính ("nhanh", "mượt", "trực quan"...), ảnh không có mô tả bước, thiếu ERD hay trạng thái khi văn bản nhắc tới bảng hay trạng thái, câu hỏi mở không nằm cuối.
 

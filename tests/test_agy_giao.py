@@ -13,6 +13,7 @@ import hashlib
 import importlib.util
 import io
 import json
+import os
 import shutil
 import sqlite3
 import sys
@@ -23,6 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "agy-giao.py"
 BANG = json.loads((ROOT / "agents" / "model-theo-tang.json").read_text(encoding="utf-8"))
+_STATE_DIR = tempfile.TemporaryDirectory()
+# Hook thật chạy với --root ROOT: chuyển nhật ký vi phạm sang thư mục tạm, không ghi vào .local thật.
+HOOK_ENV = {**os.environ, "AGENT_BASE_STATE_DIR": _STATE_DIR.name}
 
 
 def _load():
@@ -79,9 +83,12 @@ class TestChonModel(unittest.TestCase):
         self.assertEqual(model, BANG["agy"][tier]["model"])
 
     def test_vai_trunk_bi_tu_choi(self) -> None:
-        for vai in ("dba", "devops", "sre", "security", "researcher"):
+        for vai in ("dba", "devops", "sre", "security"):
             with self.assertRaises(self.g.GiaoLoi, msg=vai):
                 self.g.chon_model(ROOT, vai=vai)
+
+    def test_researcher_duoc_giao(self) -> None:
+        self.assertIn(self.g.chon_model(ROOT, vai="researcher")[0], ("strong", "standard", "fast"))
 
     def test_thieu_vai_va_tier(self) -> None:
         with self.assertRaises(self.g.GiaoLoi):
@@ -243,6 +250,22 @@ class TestMain(unittest.TestCase):
         self.assertIn("tham khảo", text)
         self.assertNotIn("NOI-DUNG-BI-MAT", text)
 
+    def test_vai_duoc_chen_vao_brief_va_xoa_file_tam(self) -> None:
+        self._gia_cau_noi("STATUS: ok session=khong-co tokens=5 denied=0")
+        script = self.g.BRIDGE
+        noi_dung = self.tmp / "noi-dung.md"
+        script.write_text(script.read_text(encoding="utf-8").replace(
+            "print('bat dau', flush=True)\n",
+            f"a = sys.argv; open({str(noi_dung)!r}, 'w').write(open(a[a.index('--task-file') + 1]).read())\n"), encoding="utf-8")
+        with contextlib.redirect_stdout(io.StringIO()):
+            code = self.g.main(["--vai", "researcher", "--task-file", str(self.brief), "--dir", str(self.tmp)])
+        self.assertEqual(code, 0)
+        gui = noi_dung.read_text(encoding="utf-8")
+        self.assertIn("Vai của bạn trong lượt này: researcher", gui)
+        self.assertIn("KHÔNG đưa tên dự án", gui)
+        self.assertIn("viet tai lieu", gui)
+        self.assertEqual(sorted(p.name for p in self.tmp.glob("brief*.md")), ["brief.md"])
+
     def test_khong_doc_duoc_db_khong_lam_fail(self) -> None:
         self._gia_cau_noi("STATUS: ok session=khong-co tokens=5 denied=0", code=0)
         code, out = self._chay()
@@ -266,7 +289,7 @@ class TestQuyenExecutorAgy(unittest.TestCase):
         res = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "ep-quyen-theo-vai.py"), "--config",
              str(ROOT / "agents" / "quyen-theo-vai.json"), "--root", str(ROOT), "--default-role", "lead", "--enforce"],
-            input=json.dumps(payload), text=True, capture_output=True, check=False)
+            input=json.dumps(payload), text=True, capture_output=True, check=False, env=HOOK_ENV)
         return json.loads(res.stdout)["hookSpecificOutput"] if res.stdout.strip() else None
 
     def test_lenh_giao_viec_duoc_phep(self) -> None:
@@ -449,7 +472,7 @@ class TestVungTriThucExecutor(unittest.TestCase):
             [sys.executable, str(ROOT / "scripts" / "kiem-vung-tri-thuc.py"), "--config",
              str(ROOT / "agents" / "quyen-theo-vai.json"), "--vung", str(ROOT / "agents" / "vung-tri-thuc.json"),
              "--root", str(ROOT), "--role-file", str(ROOT / ".khong-co-vai"), "--enforce"],
-            input=json.dumps(payload), text=True, capture_output=True, check=False)
+            input=json.dumps(payload), text=True, capture_output=True, check=False, env=HOOK_ENV)
         return json.loads(res.stdout)["hookSpecificOutput"] if res.stdout.strip() else None
 
     def test_agy_bi_chan_doc_vung_tri_thuc(self) -> None:

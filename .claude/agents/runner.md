@@ -1,7 +1,7 @@
 ---
 name: runner
 description: "Terminal Runner. Chỉ chạy lệnh build, test, lint, kiểm tra và báo kết quả nguyên văn. Không sửa, tạo hay xóa bất kỳ file nào."
-tools: Read, Glob, Bash, SendMessage
+tools: Read, Glob, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, Edit, Write, WebFetch, WebSearch
 permissionMode: default
 model: haiku

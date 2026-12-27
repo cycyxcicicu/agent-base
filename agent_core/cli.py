@@ -4,6 +4,7 @@ Giao diện dòng lệnh tập trung điều khiển toàn bộ các module kỹ
 """
 
 import sys
+import subprocess
 import argparse
 from pathlib import Path
 
@@ -22,6 +23,29 @@ from agent_core.workflow.tracer_bullet import TicketParser, DependencyGraph
 from agent_core.eval.redteam import RedTeamScanner
 from agent_core.ingest.doc_converter import DocumentConverter
 from agent_core.ingest.web_cleaner import WebCleaner
+
+_SCRIPT_DISPATCH = {
+    ("gate", "verify"): ("verify-gate.py", []),
+    ("gate", "merge"): ("merge-gate.py", []),
+    ("gate", "task"): ("task-gate.py", []),
+    ("gate", "launch"): ("launch-gate.py", []),
+    ("know", "query"): ("knowledge.py", ["query"]),
+    ("know", "section"): ("lay-doan.py", []),
+    ("sync", "adapters"): ("sync-adapters.py", []),
+    ("sync", "mcp"): ("sync-mcp.py", []),
+    ("sync", "projects"): ("sync-projects.py", []),
+}
+
+
+def _dispatch_script(group: str, action: str, extra_args: list[str]) -> int:
+    """Ủy quyền trong suốt tới script tương ứng trong scripts/, giữ nguyên cwd và mã thoát."""
+    script_name, prefix_args = _SCRIPT_DISPATCH[(group, action)]
+    script_path = ROOT_DIR / "scripts" / script_name
+    if not script_path.is_file():
+        print(f"❌ Không tìm thấy script: {script_path}", file=sys.stderr)
+        return 1
+    proc = subprocess.run([sys.executable, str(script_path), *prefix_args, *extra_args], check=False)
+    return proc.returncode
 
 
 def main():
@@ -44,7 +68,19 @@ def main():
     p_conv = subparsers.add_parser("convert", help="Chuyển đổi CSV/JSON hoặc HTML sang Markdown sạch")
     p_conv.add_argument("file", help="Đường dẫn file cần chuyển đổi")
 
-    args = parser.parse_args()
+    # Lệnh 5-7: Ủy quyền CLI thống nhất tới cổng kiểm, tri thức và đồng bộ (giữ nguyên scripts/*.py)
+    p_gate = subparsers.add_parser("gate", add_help=False, help="Chạy các cổng kiểm (verify, merge, task, launch)")
+    p_gate.add_argument("action", choices=["verify", "merge", "task", "launch"], help="Loại cổng kiểm")
+
+    p_know = subparsers.add_parser("know", add_help=False, help="Tra cứu tri thức và trích đoạn (query, section)")
+    p_know.add_argument("action", choices=["query", "section"], help="Thao tác tri thức")
+
+    p_sync = subparsers.add_parser("sync", add_help=False, help="Đồng bộ adapter, MCP và dự án con (adapters, mcp, projects)")
+    p_sync.add_argument("action", choices=["adapters", "mcp", "projects"], help="Mục tiêu đồng bộ")
+
+    args, extra_args = parser.parse_known_args()
+    if extra_args and args.command not in ("gate", "know", "sync"):
+        parser.error(f"unrecognized arguments: {' '.join(extra_args)}")
 
     if args.command == "debt":
         ledger = DebtLedger(ROOT_DIR)
@@ -102,6 +138,9 @@ def main():
             print(WebCleaner.clean_html(content))
         else:
             print(content)
+
+    elif args.command in ("gate", "know", "sync"):
+        sys.exit(_dispatch_script(args.command, args.action, extra_args))
 
 
 if __name__ == "__main__":

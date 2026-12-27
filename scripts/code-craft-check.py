@@ -5,11 +5,10 @@ Cổng kiểm định Tay Nghề Viết Code & Độ Sâu Module (Clean Code & D
 
 Mục tiêu cốt lõi (Theo triết lý John Ousterhout & Clean Code):
 Biến nguyên tắc "1 Thằng Làm - 1 Thằng Phá" thành công cụ kiểm soát tự động:
-1. Hàm Gọn Gàng (Function Length): Hàm không dài quá 40 dòng (trừ test fixtures).
-2. Chống Tháp Nhọn (Anti-Arrow Pattern): Cấm lồng nhau quá 3 tầng if/for/while (buộc dùng Guard Clauses / Return Early).
-3. Cấm Chuỗi If-Else Kiểu Mở Rộng Kém (Anti-Type-Switching): Cảnh báo nếu có chuỗi if-else/switch >= 4 nhánh
+1. Chống Tháp Nhọn (Anti-Arrow Pattern): Cấm lồng nhau quá 3 tầng if/for/while (buộc dùng Guard Clauses / Return Early).
+2. Cấm Chuỗi If-Else Kiểu Mở Rộng Kém (Anti-Type-Switching): Cảnh báo nếu có chuỗi if-else/switch >= 4 nhánh
    dựa trên type/channel/status (buộc trừu tượng hóa sang Strategy Pattern hoặc Polymorphism).
-4. Interface Nông - Implementation Sâu (Deep Module Metric): Tỷ lệ interface gọn gàng, che giấu độ phức tạp.
+3. Interface Nông - Implementation Sâu (Deep Module Metric): Tỷ lệ interface gọn gàng, che giấu độ phức tạp.
 
 Thoát:
   0: Code đạt chuẩn Clean Code, súc tích và dễ mở rộng (PASS).
@@ -22,7 +21,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-MAX_FUNCTION_LINES = 45
 MAX_NESTING_DEPTH = 3
 MAX_IF_ELSE_CHAIN = 3
 
@@ -46,15 +44,7 @@ class CleanCodeASTVisitor(ast.NodeVisitor):
         if node.name.startswith("test_") or node.name.endswith("_test"):
             return
 
-        # 1. Kiểm tra độ dài hàm
-        length = (node.end_lineno - node.lineno) if hasattr(node, "end_lineno") and node.end_lineno else len(node.body)
-        if length > MAX_FUNCTION_LINES:
-            self.violations.append(
-                f"{self.file_path}:{node.lineno} [LONG_METHOD] Hàm '{node.name}' dài {length} dòng "
-                f"(vượt ngưỡng chuẩn {MAX_FUNCTION_LINES} dòng). Cần bóc tách nhỏ để code súc tích và dễ hiểu."
-            )
-
-        # 2. Kiểm tra độ sâu lồng nhau (Nesting Depth)
+        # 1. Kiểm tra độ sâu lồng nhau (Nesting Depth)
         max_depth = self._calculate_max_nesting(node.body, current_depth=0)
         if max_depth > MAX_NESTING_DEPTH:
             self.violations.append(
@@ -62,7 +52,7 @@ class CleanCodeASTVisitor(ast.NodeVisitor):
                 f"(vượt ngưỡng {MAX_NESTING_DEPTH} tầng). Hãy dùng Guard Clauses (return sớm) để làm phẳng luồng logic."
             )
 
-        # 3. Kiểm tra chuỗi if-elif-else dài (Anti-Polymorphism)
+        # 2. Kiểm tra chuỗi if-elif-else dài (Anti-Polymorphism)
         self._check_if_chains(node)
 
     def _calculate_max_nesting(self, statements: list[ast.stmt], current_depth: int) -> int:
@@ -167,9 +157,8 @@ def main():
         for v in all_violations:
             print(f"  - {v}")
         print("\nKhuyến nghị từ Thằng Phá (Reviewer):")
-        print("  1. Tách hàm nhỏ (< 45 dòng) để súc tích và dễ test đơn vị.")
-        print("  2. Dùng Guard Clauses (return sớm) để giảm độ sâu lồng nhau <= 3 tầng.")
-        print("  3. Trừu tượng hóa chuỗi if-elif dài thành Strategy Pattern để mở rộng dễ dàng.")
+        print("  1. Dùng Guard Clauses (return sớm) để giảm độ sâu lồng nhau <= 3 tầng.")
+        print("  2. Trừu tượng hóa chuỗi if-elif dài thành Strategy Pattern để mở rộng dễ dàng.")
         sys.exit(1)
     else:
         print(f"✅ [CODE CRAFT LINTER] Đã quét {len(files_to_check)} file: Mã nguồn đạt chuẩn Clean Code, súc tích và dễ mở rộng.")

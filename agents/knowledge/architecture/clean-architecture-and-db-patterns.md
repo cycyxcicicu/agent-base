@@ -3,7 +3,7 @@
 **Loại: tham khảo.**
 > **Phân vùng**: Architecture, Backend Engineering & Database  
 > **Phân quyền truy cập (RBAC)**: `["architect", "dev", "dba", "reviewer"]`  
-> **Nguồn đối chuẩn**: 30 Repositories lớn tại `docs/research/30-repos-deep-dive.md` (Aider, PR-Agent, Vlad Mihalcea HPJP, BuckPal, Alibaba P3C)  
+> **Nguồn đối chuẩn**: 30 Repositories lớn tại `docs/research/archive/30-repos-deep-dive.md` (Aider, PR-Agent, Vlad Mihalcea HPJP, BuckPal, Alibaba P3C)  
 
 ---
 

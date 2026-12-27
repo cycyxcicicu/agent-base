@@ -1,7 +1,7 @@
 ---
 name: debt-hunter
 description: "Tech Debt Hunter. Chuyên viên rà soát mã chết, quét comment nợ kỹ thuật (# debt:), duy trì sổ nợ DEBT.md và đề xuất kế hoạch dọn rác, tối giản hóa mã nguồn."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

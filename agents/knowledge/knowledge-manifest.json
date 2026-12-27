@@ -119,7 +119,7 @@
           "target": "Design:cmmi-l3-70-checks"
         }
       ],
-      "content_sha256": "e8572f5bf5fa764334a1f9e112cb1a9d6d9dc3b175b087d8503f904e92a34c05",
+      "content_sha256": "978df691fee0ebf269d6e9d13d2bb38b61c9f0c238835e69d19f0ad483f9f02b",
       "provenance": []
     },
     {
@@ -144,7 +144,7 @@
           "target": "Skill:verification-skills-cdp"
         }
       ],
-      "content_sha256": "d1285305b0ca35dca45eb6beb934df3eb773e5016aeb5ff05fefba113bf4d47e",
+      "content_sha256": "9be37d30a8adb41cf9db33fb1bac54cf92ecc37316eee5858497e44fea206f85",
       "provenance": []
     },
     {
@@ -185,7 +185,7 @@
           "target": "Design:cmmi-l3-70-checks"
         }
       ],
-      "content_sha256": "9147e5ab113e3acb561d0f11ab049c2aaf026a149394b0c6fecc171a78a35179",
+      "content_sha256": "5271d466d0e9d55ad93ed46ff42dd2b1a41989dcf6774304e8fc744efd679ebb",
       "provenance": [
         "Source:notebook1-agile-sdlc"
       ]
@@ -304,7 +304,7 @@
           "target": "Design:cmmi-l3-70-checks"
         }
       ],
-      "content_sha256": "e8572f5bf5fa764334a1f9e112cb1a9d6d9dc3b175b087d8503f904e92a34c05",
+      "content_sha256": "978df691fee0ebf269d6e9d13d2bb38b61c9f0c238835e69d19f0ad483f9f02b",
       "provenance": [
         "Source:notebook1-agile-sdlc"
       ],
@@ -505,7 +505,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "7a0d3bb6425b97fb0b3327cf23e9e1c0060e6a39b14ddc2606d579f57587a296",
+      "content_sha256": "af137d24d3de4736598f96a1a54ca99f9271667145d27678d6cd34d22f6382a1",
       "provenance": []
     },
     {
@@ -864,7 +864,7 @@
           "target": "Design:git-rules"
         }
       ],
-      "content_sha256": "e300d9e36b669756e3441af380c21efc275da530ca77f7c511adef4621152b21",
+      "content_sha256": "03092d0eda6b42d615da6be2819e372191a04c5179526502e174c5b0aaa216b3",
       "provenance": [
         "Source:company-process"
       ],
@@ -1327,7 +1327,7 @@
       "content_ref": "agents/roles/designer.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "21f5c3d9fbd05532f6dbac99af91482f87a0bb7f9b5dcd18f12e28ce4cf9fe44",
+      "content_sha256": "4f172a6d039c7e238de57831f217d8186c7d411ef52f9687403df6c9af906c66",
       "provenance": []
     },
     {
@@ -2240,6 +2240,27 @@
       "provenance": []
     },
     {
+      "id": "Requirement:readme",
+      "kind": "Requirement",
+      "title": "Mục lục Giao thức (`agents/protocols/`)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/protocols/README.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Rule:task-loop"
+        }
+      ],
+      "content_sha256": "82cff3fcfda9e2479c29cbc512c526fed2fddd57bae3ab13d9b7e35a31507060",
+      "provenance": []
+    },
+    {
       "id": "Requirement:agent-base-sync",
       "kind": "Requirement",
       "title": "Cài agent-base vào dự án và đồng bộ ngược",
@@ -2278,7 +2299,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "fcf0443436c870ce94465522a0bb8aef88ffb349b8023d6e2d80a7264bd8568f",
+      "content_sha256": "7e35e9ea053a8efbcc0f16e21c22d89db4567ee81e2b62457e4acd649701b615",
       "provenance": []
     },
     {
@@ -2357,7 +2378,7 @@
           "target": "Skill:systematic-debugging"
         }
       ],
-      "content_sha256": "5d5734a49f50472c0a8731064cd623d24b3fc2c1de0deaf95f8ecd2184043f66",
+      "content_sha256": "b1c318a59045f837b246fa6c1cabaa9fdec7120e71d77410dd103f2538dace76",
       "provenance": []
     },
     {
@@ -2374,7 +2395,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "6dd31c30b03797d12cc74f7a4fa918391f78abcb70ca9211d3bbff683953f456",
+      "content_sha256": "b8a711c6412cb4bde5ccd54174f285d3e66d18218cbcad2718f4dd2922879781",
       "provenance": []
     },
     {
@@ -2424,7 +2445,28 @@
           "target": "Design:bug-handling-pipeline"
         }
       ],
-      "content_sha256": "be5625cd6da07b385948e2167c4802698ba83f876b5be285a7834d10b140ab75",
+      "content_sha256": "7a9dab19b7bb691219cf03ddb34e9d755a40fa205f69336ad656f10dab06e463",
+      "provenance": []
+    },
+    {
+      "id": "Requirement:definition-of-ready",
+      "kind": "Requirement",
+      "title": "Cổng Đủ Thông Tin Trước Khi Code (Ready-to-Code Gate)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/protocols/definition-of-ready.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Rule:task-loop"
+        }
+      ],
+      "content_sha256": "90f34953a54582870ebe533871c4b7d029c5eece35099da7a1c2f4339f3e626c",
       "provenance": []
     },
     {
@@ -2487,7 +2529,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "feeb31d45c2193fb7d51f20111f012d5b8e59626ecb76855a1291a3ab2b2bc79",
+      "content_sha256": "0dd868e2182776290759cfce79c2f1b834919701a4f0dc3e9110741dd91e0755",
       "provenance": []
     },
     {
@@ -2609,7 +2651,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "dc645802aca0708878d079bda03db002d531d170aa506e0fdcaf2e34ad22b135",
+      "content_sha256": "cb707f5ab0add8c360373f82519bdf14333297325b8badba8af294f481444a47",
       "provenance": []
     },
     {
@@ -2668,7 +2710,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "09185b9b8159a8e33248e67d482b4ad1066ccc20eaff34d039886ed3b34da02a",
+      "content_sha256": "3bb9a1da3f22a3cdcc5802b12a946a30b9710454258ab003f0db5ff922f0405b",
       "provenance": []
     },
     {
@@ -2710,7 +2752,28 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "df28bcdba0bf212e9a871eec391f42fc27ba925ae432aaa1dbe71fec9ebd773b",
+      "content_sha256": "cd8714071d5b68a62061e431e8c5cef0500318eb88214ca841c66dee99ebfe62",
+      "provenance": []
+    },
+    {
+      "id": "Requirement:ngoai-du-an",
+      "kind": "Requirement",
+      "title": "Làm việc ngoài dự án",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/protocols/ngoai-du-an.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Rule:task-loop"
+        }
+      ],
+      "content_sha256": "506814a9ce686f427055832e27ef59632079cdb8cd23b964bd6b5651b5c56b36",
       "provenance": []
     },
     {
@@ -2806,7 +2869,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "b688412c989717392b91ab7a5587225324da752fd3e02bac1fb36ee6cf91b665",
+      "content_sha256": "04f99d08d18675fb5169ad82aebf3a6b294ab9e21050dbbea9cbbd737cd4e08c",
       "provenance": []
     },
     {
@@ -2848,7 +2911,7 @@
           "target": "Requirement:change-request"
         }
       ],
-      "content_sha256": "9c8b80ab90723875ca1e47b7e5076f47d73e2909ccd7209f93f958a86454be38",
+      "content_sha256": "ef2b00dee8de55f18f21232ab61983539d8595795e4840ce9ff5b84d7e6b3eb3",
       "provenance": []
     },
     {
@@ -2930,7 +2993,7 @@
           "target": "Design:md-to-office-fidelity"
         }
       ],
-      "content_sha256": "b162fb0f3a5a123d95a26349687d5025ab372d6a0df813262b7743dbe7e6ec3e",
+      "content_sha256": "fca80a09125fb6f0ede4e7a2353831a46f9bd87873ce7c3c15eff66389248a90",
       "provenance": [],
       "keywords": "viết srs quy trình đặc tả từ đầu đến cuối checklist kiểm srs-check sơ đồ tối thiểu thư mục srs"
     },
@@ -2973,7 +3036,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "e284ff90332c1322625ad5ce227b7eba5b39fabf76cff8719fb98fe5c5918aa5",
+      "content_sha256": "24f6e18f38322c902fc2419d52f39f4d5e6def9a914b8cc2fb50bf6784bca110",
       "provenance": []
     },
     {
@@ -2994,7 +3057,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "44ad6d90d287b573ba2076063a85f8257c5d6ca3bc8de0befcb9ff9f1fe31b44",
+      "content_sha256": "1d9a5e83f82cadef738c3d4f441d2a4144228b2dd460e8cd5434f9cafb2f958b",
       "provenance": []
     },
     {
@@ -3103,7 +3166,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "bbcaf10e444a7f22722e92c44fbcf38245b570b8ade65f3105f3bc84626b4745",
+      "content_sha256": "fa030ee1f757c217cd1da2611e992a1611c1438a3f021e627d15127bb19d57a0",
       "provenance": []
     },
     {
@@ -3187,7 +3250,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "8d336867d6a75671b590518748aff959fe4d5b97c0b409e87ec82300aeeb8a73",
+      "content_sha256": "17b896516161364a409e1130fbefe3d45844816ed87f09c1d759c243086c1e87",
       "provenance": []
     },
     {
@@ -3397,7 +3460,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "54a86cdf55dd8c3f0d3978b9b9c7ff22bb1026a42f74c5d3f245e87f2380cf35",
+      "content_sha256": "34c353ff8bbccd75e54f959141828098c7010a520553d8dec0ef3baccba3d60f",
       "provenance": []
     },
     {
@@ -4317,7 +4380,7 @@
       ],
       "keywords": "lay tai lieu, fetch-web-text, save-drive-result, youtube-transcript, google drive, cloudflare, phu de youtube, clipboard",
       "summary": "Hướng dẫn chọn công cụ lấy tài liệu từ web công khai, Google Drive và video YouTube riêng tư/không công khai, kèm các giới hạn thực tế đã gặp.",
-      "content_sha256": "a62b730aac328a17b864e8d8df10c536df49072c533ee6d8953451a600d373ec",
+      "content_sha256": "1cecf8fe32c996e77e6f871e857df670136c5688de8b959ad06c4b18713c5348",
       "provenance": []
     },
     {
@@ -5103,6 +5166,27 @@
       "provenance": []
     },
     {
+      "id": "Design:quy-tac-dien-google-sheets-wbs-usecase",
+      "kind": "Design",
+      "title": "Quy chuẩn điền đặc tả & kiểm thử lên Google Sheets (`workflow_wbs`)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-tac-dien-google-sheets-wbs-usecase.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "a8b3dd826ec39c748aa352b7b112ca87efd489f43fbd406dce85cd680162016d",
+      "provenance": []
+    },
+    {
       "id": "Design:cong-ty-quy-tac-dien-usp-planning",
       "kind": "Design",
       "title": "Quy tắc điền USP (Story Points) và Kiểm định Google Sheet Planning/Sprint",
@@ -5150,6 +5234,33 @@
       "keywords": "quy tắc phán đoán tên task lệch happy path failed blocked nhiều happy case discriminative title tự kích hoạt skill signal matrix",
       "summary": "Bốn quy tắc phán đoán kỹ thuật giúp agent tự động tư duy, phản biện và hành động chuẩn xác từ tài liệu công ty và AGENTS.md.",
       "content_sha256": "b34c47d822204403ea6043a812616cec366793033d1b3ee3aaa9599cd310e72c",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-ty-quy-trinh-dong-bo-5-he-thong-task",
+      "kind": "Design",
+      "title": "Quy trình khép kín đồng bộ 5 hệ thống khi làm và merge task (Planning/Sprint, GitLab Work Item/MR, MantisBT, TestLink)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/cong-ty/quy-trinh-dong-bo-5-he-thong-khi-lam-va-merge-task.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-quy-tac-dien-usp-planning"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-video-agile-scrum"
+        }
+      ],
+      "keywords": "gitlab, work item, merge request, closes, mantis, testlink, planning, sprint log, gi, gitid, usp, gsheets, glab, dod, workflow",
+      "summary": "Quy trình 4 chặng (Trước khi code · Trong lúc code/test · Khi mở MR trước khi merge · Sau khi merge) đồng bộ đủ 5 hệ thống, kèm bẫy thực chiến (widget Development cần Closes trước khi merge, không tự đóng MantisBT, merge ngược hotfix/release về develop, đồng bộ Done/100% Planning và ProjectReports).",
+      "content_sha256": "fc2f4592250405382772d750038a31e6072c4538e6e4a3c825128f82dfab1b5a",
       "provenance": []
     },
     {
@@ -5540,7 +5651,7 @@
       ],
       "keywords": "đội agent điều phối lead subagent sendmessage hỏi vai khác vùng tri thức quyền theo vai handoff note nạp tri thức đẩy con trỏ kéo khi cần dieu-phoi nhat-ky-doi",
       "summary": "Cách tổ chức đội 21 vai chạy được: lead là phiên chính điều phối, luồng theo cỡ việc, chuyển giao bằng task card và handoff note, vai thiếu vùng tri thức thì hỏi vai chủ vùng qua SendMessage (tối đa 2 lượt), lời hỏi vai khác không thay được sự đồng ý của người dùng; nạp tri thức theo phương án lai.",
-      "content_sha256": "81e1031c6eee821457e08ba865102d36f6b9162128c852556aaaacfd137dcc33",
+      "content_sha256": "9d854f9c3e8a4056aa451756c759adb3172fdc9e12400ee742d4a4c5d70951d8",
       "provenance": []
     },
     {
@@ -5817,7 +5928,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "9daa8cf0a5d62814cec101565bc986f6ffc5f08f5869cc808d5883ba4261f362",
+      "content_sha256": "83bd1d34f113ec1101411ff786fd5665b0782961f9db24db4f7e50225ba86543",
       "provenance": []
     },
     {
@@ -6601,7 +6712,7 @@
     {
       "id": "Skill:api-design",
       "kind": "Skill",
-      "title": "api-design: REST API design patterns including resource naming, status codes, pagination, filtering, e",
+      "title": "api-design: Use BEFORE designing, implementing, or reviewing REST API endpoints, status codes, paginat",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/api-design/SKILL.md",
@@ -6624,13 +6735,13 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "250e464413a13c0eb93cc73447b423df1f9aa8e4f80e5e68c41f895b2c33e352",
+      "content_sha256": "36cdc48a671a53ffe7ee8b4a738abe2359c9c4fdf72bb11d8e590d2649934d7c",
       "provenance": []
     },
     {
       "id": "Skill:archify",
       "kind": "Skill",
-      "title": "archify: Generate polished, interactive HTML and SVG architecture, workflow, sequence, data-flow, a",
+      "title": "archify: Generate polished, interactive HTML and SVG architecture, workflow, sequence, data-flow, E",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/archify/SKILL.md",
@@ -6649,7 +6760,7 @@
           "target": "Role:ba"
         }
       ],
-      "content_sha256": "9cc11878e6275e94cc04c2b4d2ae6a3c2b1b9f8a9f3f3e85085a46f8d6c15492",
+      "content_sha256": "541a67714d38b13967939f2ae592b3fdf789e94113d7e5abe32aa2b4ebe885d9",
       "provenance": []
     },
     {
@@ -6678,7 +6789,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "cbc477ed63a0edbe6cc85ec4075f6d231892212466f96f6232418cdba001a50b",
+      "content_sha256": "c0f939565eb4e99e331ddecf15da110eeb2e0cbfb8931c3011e36b0f7d30704d",
       "provenance": []
     },
     {
@@ -6699,13 +6810,13 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "dc9f30044a7002439cf48d4909086ea6cf5e37e659f555400f94b67cfbcfde85",
+      "content_sha256": "3dcd400d2a9d7afdf6c28d781d84604100730ed5fb559a32944a235c6666d2e9",
       "provenance": []
     },
     {
       "id": "Skill:architecture-decision-records",
       "kind": "Skill",
-      "title": "architecture-decision-records: Capture architectural decisions made during Claude Code sessions as structured ADRs. Auto-",
+      "title": "architecture-decision-records: Capture architectural decisions as numbered ADR markdown files in docs/adr/ with context, ",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/architecture-decision-records/SKILL.md",
@@ -6716,7 +6827,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "525e51b4ed98222cd49ea7d2e42b51a010ecab391b25022a86164258c14b8bb0",
+      "content_sha256": "263b20e81801aa5fa7e75eaec6c38345c0ac028ca0edbd67b1b9071c5fcbe11f",
       "provenance": []
     },
     {
@@ -6749,7 +6860,28 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "142846f91637e4eb1c79c4e877b7dd80c2b2c0e5de6f2446f72a2a2f09169d9e",
+      "content_sha256": "3a41ee352afe37143c910351af137141a10ab8985730d5632e35a8e9cb020b3d",
+      "provenance": []
+    },
+    {
+      "id": "Skill:cap-nhat-skill",
+      "kind": "Skill",
+      "title": "cap-nhat-skill: Cập nhật skill từ repo nguồn. Dùng khi người dùng bảo cập nhật, đồng bộ, kiểm tra bản mới ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/cap-nhat-skill/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "bcdd26cc3026aec3b0eebb7f4c2a4b3dbdf4b4e691ebbdc48e677df7aaa15fe0",
       "provenance": []
     },
     {
@@ -6778,7 +6910,28 @@
           "target": "Requirement:mcp-policy"
         }
       ],
-      "content_sha256": "566508590536f9e51eb553412de3e42e77c0356ae9cba30eae68360936eac9f2",
+      "content_sha256": "6ca0f102d25722842ea777a29ed2e3c3b70487f7e8c2058e33c814d966f14982",
+      "provenance": []
+    },
+    {
+      "id": "Skill:claude-orchestrator",
+      "kind": "Skill",
+      "title": "claude-orchestrator: Điều phối, chọn model tiết kiệm token và theo dõi tiến độ realtime khi gọi claude, điều kh",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/claude-orchestrator/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "2f0fbeb0b33d39f37b1aa63a8bd7cb8e835c18cf0d009d4504ed87086464d454",
       "provenance": []
     },
     {
@@ -6828,7 +6981,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "27af921f501b42e4c04b37bfa3531e6acee85dcd9de5c1745785de5967db06df",
+      "content_sha256": "3ba1decc7abcb15a1797327893f22bed5ef9cab4acbbd7deb7b9d5eaa417d4bd",
       "provenance": []
     },
     {
@@ -6857,13 +7010,13 @@
           "target": "Requirement:mcp-policy"
         }
       ],
-      "content_sha256": "4783744378863aa022919e829c97f4ff802e9322954b7dcb4b816eede0f8d703",
+      "content_sha256": "8c8947f8c6dd20ccb0b72b749629249d639c187b940c37f801df31d9d32a0094",
       "provenance": []
     },
     {
       "id": "Skill:database-migrations",
       "kind": "Skill",
-      "title": "database-migrations: Safe, reversible database migration patterns: forward-only production changes, expand-cont",
+      "title": "database-migrations: Use BEFORE writing or reviewing any SQL schema or data migration, adding columns or indexe",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/database-migrations/SKILL.md",
@@ -6878,7 +7031,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "dad2f1964295eee14a96e06213ce3f60992bbcdc1f37a50c828bbc2e1abd79dd",
+      "content_sha256": "1655950355efc662a688a7a507b204303d393b75d1b8d847b252d17f16a2c187",
       "provenance": []
     },
     {
@@ -6936,13 +7089,13 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "e7cd8cde1b5f87fb2673efa4ed988879f522e6998389341672dca41b8d4ea137",
+      "content_sha256": "2a9298acf28adb7db5acbf36006e77fb793232299342e6a46d5ab7cf5aaf3b52",
       "provenance": []
     },
     {
       "id": "Skill:diagram-design",
       "kind": "Skill",
-      "title": "diagram-design: Create professional architecture, flowchart, sequence, ER/data model, state, and timeline ",
+      "title": "diagram-design: Create branded architecture, architecture delta, IT current-state, flowchart, sequence, st",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/diagram-design/SKILL.md",
@@ -6961,7 +7114,7 @@
           "target": "Skill:archify"
         }
       ],
-      "content_sha256": "749696817a874a98bc83047904452b4b0529cf9d9c67ca60d5f4559aaeeb9dd4",
+      "content_sha256": "c5e94d433537e76f84a38e465fd499732e1e96e3841a7434995479b0e744ab87",
       "provenance": []
     },
     {
@@ -7007,7 +7160,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "327a2b50620e2fd70abc6893cd6965e76b20f8d0adb0dc2c8d5eb3845efb643e",
+      "content_sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3",
       "provenance": []
     },
     {
@@ -7036,7 +7189,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "74eda678c7aebedd66809ec42271ef8ceb17da3923da10c11481c262c5c4c551",
+      "content_sha256": "29e54720da6b54e6c484e316b32711bb685ab4f54a560425eaf8d4dab953d861",
       "provenance": []
     },
     {
@@ -7123,7 +7276,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "3170b16ace00aecb0dd7feb54c0b5aa642e7502acda06ecd24fd89a11c7127e9",
+      "content_sha256": "88955c019bbb1419ff4b49dbb1f80a867467de6233d7865af2e06a7d7b76c7d3",
       "provenance": []
     },
     {
@@ -7203,7 +7356,7 @@
     {
       "id": "Skill:jpa-patterns",
       "kind": "Skill",
-      "title": "jpa-patterns: JPA/Hibernate patterns for entity design, relationships, query optimization, transactions,",
+      "title": "jpa-patterns: Use BEFORE designing or modifying Spring Boot JPA/Hibernate entities, repositories, transa",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/jpa-patterns/SKILL.md",
@@ -7218,7 +7371,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "bcdd45c5e435df259856b20aae47182209b0467b542eacfc7e32bcf452326839",
+      "content_sha256": "1922cba6d32234358bae0940ce41a80ce28e0e3786b1d2e0a143cf2ce05c9836",
       "provenance": []
     },
     {
@@ -7266,7 +7419,7 @@
     {
       "id": "Skill:open-code-review",
       "kind": "Skill",
-      "title": "open-code-review: >",
+      "title": "open-code-review: Use BEFORE reviewing any Git diff, pull request, or merge request; apply structured line-l",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/open-code-review/SKILL.md",
@@ -7289,7 +7442,7 @@
           "target": "Requirement:pair-review"
         }
       ],
-      "content_sha256": "046b4be52cfa3b24ea6bf93c9f2ffec45c9d37a4aabdae1a438982be313bef2f",
+      "content_sha256": "fa0ee7c7c35b80448c477064f0bf905e940ee33da5cbf9947e575de63f0ce149",
       "provenance": []
     },
     {
@@ -7410,7 +7563,7 @@
     {
       "id": "Skill:postgres-patterns",
       "kind": "Skill",
-      "title": "postgres-patterns: PostgreSQL database patterns for query optimization, schema design, indexing, and security",
+      "title": "postgres-patterns: Use BEFORE writing or tuning PostgreSQL schemas, queries, concurrent indexes, RLS policies",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/postgres-patterns/SKILL.md",
@@ -7429,7 +7582,7 @@
           "target": "Skill:jpa-patterns"
         }
       ],
-      "content_sha256": "9c8c391ae9e9aa87faa7ca091e1d395c97766df14080d0bfbea8a97721776163",
+      "content_sha256": "0b31fda22ad410b50aed3bfaecfa554e24881cf2ce548cb5ca5482104db1df46",
       "provenance": []
     },
     {
@@ -7479,7 +7632,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "33fbc28568e3146f20fd908b12998bc0ab30aa4f4c87288199a40793efa94696",
+      "content_sha256": "e0d326bca5949ebf7a519a251f532c77263efe17ab4f2d05d24b62a438fce3fe",
       "provenance": []
     },
     {
@@ -7508,7 +7661,7 @@
           "target": "Requirement:mcp-policy"
         }
       ],
-      "content_sha256": "74bc3006fb15eef9cea6bf70a4e9cc45ec118ef00733d1c8226c9dc428f8d658",
+      "content_sha256": "3d165536604222021daec5f16edb994f8601488e46f1dc1f64d55d88cad5736e",
       "provenance": []
     },
     {
@@ -7614,7 +7767,7 @@
     {
       "id": "Skill:springboot-patterns",
       "kind": "Skill",
-      "title": "springboot-patterns: Spring Boot architecture patterns, REST API design, layered services, data access, caching",
+      "title": "springboot-patterns: Use BEFORE building or reviewing Java Spring Boot backend services, REST controllers, laye",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/springboot-patterns/SKILL.md",
@@ -7649,7 +7802,7 @@
           "target": "Skill:systematic-debugging"
         }
       ],
-      "content_sha256": "ff1884a8492d078d1bbb35f3ce0a8ae25f1ad95dab8596f4944a7c3110680946",
+      "content_sha256": "e66a97f071c23458ea825ed63a4f9715c7724456ae527e7fe94581641eda0923",
       "provenance": []
     },
     {
@@ -7680,7 +7833,7 @@
     {
       "id": "Skill:springboot-tdd",
       "kind": "Skill",
-      "title": "springboot-tdd: Test-driven development for Spring Boot using JUnit 5, Mockito, MockMvc, Testcontainers, a",
+      "title": "springboot-tdd: Use BEFORE writing or refactoring Spring Boot unit tests and integration tests with JUnit ",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/springboot-tdd/SKILL.md",
@@ -7719,7 +7872,7 @@
           "target": "Skill:systematic-debugging"
         }
       ],
-      "content_sha256": "e4bd145484d93fb569eb0e1a09ffeb5cca68533d63c83805146b111c48bba172",
+      "content_sha256": "a6280c28b2b00f7a952e7f48d68b6630591b7f1b8b988284b671b6711b0f591d",
       "provenance": []
     },
     {
@@ -7744,7 +7897,7 @@
           "target": "Skill:systematic-debugging"
         }
       ],
-      "content_sha256": "a12d615f309a5f8708951a5ae99488e05e308a746ab9cfc3dbe94ef5da8f2f4e",
+      "content_sha256": "f1fb1d55d7d3b98b35c6991851fbdcb8183ea9c72fa95e87513e3e643eb6d25c",
       "provenance": []
     },
     {
@@ -7775,7 +7928,7 @@
     {
       "id": "Skill:systematic-debugging",
       "kind": "Skill",
-      "title": "systematic-debugging: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixe",
+      "title": "systematic-debugging: Use BEFORE proposing fixes when encountering any bug, stacktrace, test failure, or unexpec",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/systematic-debugging/SKILL.md",
@@ -7790,7 +7943,7 @@
           "target": "Role:qa"
         }
       ],
-      "content_sha256": "808fc5717aa88ad65efff312b11c186294d3e6ee301afb584e2f86599b137787",
+      "content_sha256": "674bd7d1e710d35f1ab2ff1a0bb33932b6b1fcd6f67eb611ab2d77108239a180",
       "provenance": []
     },
     {
@@ -7823,7 +7976,7 @@
           "target": "Skill:systematic-debugging"
         }
       ],
-      "content_sha256": "a47f7d9c739c726f16a59e669e384869b6ea6f2a0c47b49c6614e50539969c7b",
+      "content_sha256": "a260a8c79215bbfb5ee033f91cab77a049a3dcdceb1923497bca4987a22b4876",
       "provenance": []
     },
     {
@@ -7885,7 +8038,7 @@
           "target": "Requirement:challenger"
         }
       ],
-      "content_sha256": "7d21c4430cf018b8ed16684323b0de00536a1a8dc293bfac159b2022a29c5a7e",
+      "content_sha256": "2601802f0281c5a32840ef3189e4b8d0b8db9d80288019b69d28cc16790d791f",
       "provenance": []
     },
     {
@@ -7910,7 +8063,7 @@
           "target": "Requirement:challenger"
         }
       ],
-      "content_sha256": "9e43824b33b4102e396bdf892c17feeca18b53a0a904bf857b38fc30f464e7d7",
+      "content_sha256": "a1ae13ce9275c6a466e1cf78f002cfce1ab67855642f1ebdcf21efc249bb1d98",
       "provenance": []
     },
     {
@@ -7943,7 +8096,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "4120873db2e3681ea9b7de4d7105fc9d3406657c9ada91ce77b9b3c4962f3202",
+      "content_sha256": "22cdaa36efe696b9bd8a278a4c7c4a2970504014be0a6c4d0bae868052ec17b0",
       "provenance": []
     },
     {
@@ -7968,13 +8121,13 @@
           "target": "Design:playwright-and-k6-testing"
         }
       ],
-      "content_sha256": "ea087c341bfb5b23195c7302027268ede86da802554c18a5c4896a6017b439f9",
+      "content_sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
       "provenance": []
     },
     {
       "id": "Skill:verification-loop",
       "kind": "Skill",
-      "title": "verification-loop: Run a six-phase verification of a Claude Code session's work — build, type check, lint, te",
+      "title": "verification-loop: Use BEFORE claiming any task, feature, or refactor is complete or ready for PR/MR; run pro",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/verification-loop/SKILL.md",
@@ -8001,7 +8154,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "5b06be54d4852f60e6cf1b04c6e9a4748554334eb3e41af6c0959b544e6464ae",
+      "content_sha256": "cbe9989cba98ff3959b27eee71a3d75f6110d3cc4e6694bfe8094d687c69031d",
       "provenance": []
     },
     {
@@ -8030,7 +8183,7 @@
           "target": "Requirement:challenger"
         }
       ],
-      "content_sha256": "9be7b478c389605a24517d27752f278933588da97a1b5921b165f455edf4c5b7",
+      "content_sha256": "0eddd1b92cfa97dc862126580882fada59a357069d232c0c7cc647028996be0e",
       "provenance": []
     },
     {
@@ -8061,7 +8214,7 @@
     {
       "id": "Skill:xerj",
       "kind": "Skill",
-      "title": "xerj: Definition-first & hybrid AST code search over locally indexed repositories via XERJ CLI a",
+      "title": "xerj: Use INSTEAD OF grep/rg/find/cat to search source code, find symbol/class/method definition",
       "state": "draft",
       "version": 1,
       "content_ref": ".agents/skills/xerj/SKILL.md",
@@ -8088,7 +8241,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "32dd8db02e8a6e5cb23658e4d4dd532d23ef15f7bba897bc86e0e1f63b859fd0",
+      "content_sha256": "23c3f0104ea02946391bf616998a1989b8df1757febac407407f1086e9d1c9ed",
       "provenance": []
     },
     {
@@ -8147,6 +8300,31 @@
         }
       ],
       "content_sha256": "630732c13c3bd280841ed760d01aefc67ac39741e130e4be78567eca540e1a9c",
+      "provenance": []
+    },
+    {
+      "id": "Skill:delivery-handover-gdt",
+      "kind": "Skill",
+      "title": "delivery-handover-dự án: >-",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "profiles/gdt/skills/delivery-handover-gdt/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "a00cbaa5279e68a5deea36a7d6bb96c68df3697f79c59cc19e604acb7fbf4693",
       "provenance": []
     },
     {
@@ -8229,7 +8407,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "5a30432fc2aed3b98e0381038dd040a326df29b62fda8a9557d7272680faf634",
+      "content_sha256": "b812628c167e2fc73dfdb9ac8223db38e337b1c1ec2ec160a0cea8f3fb077c3f",
       "provenance": []
     },
     {
@@ -8258,7 +8436,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "ee4b193117918743d0b87663351b1a631c6d49d1f7d320dfe6e616f93d0351f5",
+      "content_sha256": "b801bbfaa98711c0f57b7d5f43ac198937e203b007287f3177ff697756897515",
       "provenance": []
     }
   ]

@@ -1,7 +1,7 @@
 ---
 name: ba
 description: "Business Analyst (BA). Phân tích chuyên sâu tài liệu nghiệp vụ, bóc tách yêu cầu chức năng (R-xxx) & quy tắc nghiệp vụ (BR-xxx), mô hình hóa luồng Use Cases, xây dựng từ điển thuật ngữ (Domain Glossary) và làm rõ các điểm mâu thuẫn. Không sửa code."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

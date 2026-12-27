@@ -126,6 +126,10 @@ class TestChinhSachCheckAgyAndCatalog(unittest.TestCase):
                 p.write_text("x", encoding="utf-8")
         for s in (ROOT / "scripts").glob("*.py"):
             shutil.copy(s, self.tmp / "scripts" / s.name)
+        for s in (ROOT / "tools").rglob("*.py"):
+            dest = self.tmp / s.relative_to(ROOT)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(s, dest)
 
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -167,8 +171,8 @@ class TestToolCatalogDiscovery(unittest.TestCase):
         catalog = json.loads((ROOT / "agents" / "tool-catalog.json").read_text(encoding="utf-8"))
         ids = {t["id"]: t["script"] for t in catalog["tools"]}
         for tid, script in (
-            ("testlink-lint", "scripts/testlink-lint.py"),
-            ("testlink-reconcile", "scripts/testlink-reconcile.py"),
+            ("testlink-lint", "tools/qa/testlink-lint.py"),
+            ("testlink-reconcile", "tools/qa/testlink-reconcile.py"),
             ("agy-giao", "scripts/agy-giao.py"),
             ("chinh-sach-check", "scripts/chinh-sach-check.py"),
         ):

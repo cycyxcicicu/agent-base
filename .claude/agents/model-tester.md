@@ -1,7 +1,7 @@
 ---
 name: model-tester
 description: "Nghiên cứu, benchmark, chạy thử nghiệm prompt và test mô hình AI trong môi trường sandbox cô lập. Không sửa mã nguồn lõi src/ hay hạ tầng."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

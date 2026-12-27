@@ -1,6 +1,6 @@
 # Danh Mục & Hướng Dẫn Công Cụ (`scripts/`)
 
-Tài liệu này tổng hợp các nhóm script vận hành tại `agent-base/scripts/`. Các script nghiên cứu/crawler dùng 1 lần được tách sang `tools/research_tools/`.
+Tài liệu này tổng hợp các nhóm script vận hành cốt lõi tại `agent-base/scripts/`. Các công cụ chạy độc lập theo nhu cầu (eval, TestLink/RTM, dashboard, thu thập media, kiểm bộ sơ đồ, nghiên cứu) đã được tách có cấu trúc sang `tools/` (xem [tools/README.md](../tools/README.md)).
 
 ## Mục lục phân nhóm nhanh
 
@@ -11,7 +11,7 @@ Tài liệu này tổng hợp các nhóm script vận hành tại `agent-base/sc
 | **Tri thức & Định tuyến Skill** | `knowledge.py`, `knowledge-hook.py`, `skill-router.py`, `harness-reflect.py`, `harvest-chat.py`, `bilingual-query.py`, `lay-doan.py` | Tra cứu tri thức JIT, chọn Top-k skill, thu hoạch và phản tư khử trùng lặp vào `PROJECT-NOTES.md` |
 | **Quản trị Quyền, Task & Worktree** | `worktree-manager.py`, `task-branch.py`, `task-board.py`, `task-gate.py`, `task-checkpoint.py`, `sinh-quyen.py`, `chon-vai.py`, `ep-quyen-theo-vai.py` | Tạo worktree ngoài workspace, quản lý task card/board, phân quyền vai trò |
 | **Tìm kiếm & An toàn Runtime** | `safe-search.py`, `safe-exec.py`, `hybrid-search.py`, `bash_ghi_file.py`, `test-lock.py` | Tìm chuỗi UI/i18n giới hạn dòng, nén output test, khóa toàn vẹn test |
-| **Đo lường & Tài liệu** | `do-chon-dung.py`, `cham-cau-tra-loi.py`, `build-doc-index.py`, `tim-tai-lieu.py`, `ve-so-do.py`, `gdoc-tool.py`, `agy-queue.py` | Chấm eval chọn skill, lập chỉ mục tài liệu, vẽ sơ đồ JSON-first, chạy queue đa làn |
+| **Đo lường & Tài liệu** | `build-doc-index.py`, `tim-tai-lieu.py`, `ve-so-do.py`, `gdoc-tool.py`, `agy-queue.py` *(evals & media xem `tools/README.md`)* | Lập chỉ mục tài liệu, vẽ sơ đồ JSON-first, tương tác Google Docs, chạy queue đa làn |
 
 ---
 
@@ -285,10 +285,10 @@ Trích xuất phụ đề video YouTube từ trình duyệt đã đăng nhập t
 ### Cách dùng
 ```bash
 # 1. In đoạn JavaScript cần chạy trên Console trình duyệt YouTube
-python3 scripts/youtube-transcript.py snippet
+python3 tools/media/youtube-transcript.py snippet
 
 # 2. Lưu phụ đề đã copy từ bộ nhớ tạm vào file Markdown
-python3 scripts/youtube-transcript.py luu [--link <url-video>] [--tieu-de "<tiêu-đề>"] <đường-dẫn-file.md>
+python3 tools/media/youtube-transcript.py luu [--link <url-video>] [--tieu-de "<tiêu-đề>"] <đường-dẫn-file.md>
 ```
 
 ### Tham số
@@ -316,7 +316,7 @@ Tải trang web công khai về dạng văn bản thuần phục vụ làm tài 
 
 ### Cách dùng
 ```bash
-python3 scripts/fetch-web-text.py [--giu-menu] <url> <file-đích>
+python3 tools/media/fetch-web-text.py [--giu-menu] <url> <file-đích>
 ```
 
 ### Tham số
@@ -342,7 +342,7 @@ Lưu kết quả JSON từ các công cụ tích hợp Google Drive thành file 
 
 ### Cách dùng
 ```bash
-python3 scripts/save-drive-result.py {doc|tai} <file-json-nguồn> <file-đích>
+python3 tools/media/save-drive-result.py {doc|tai} <file-json-nguồn> <file-đích>
 ```
 
 ### Tham số
@@ -364,7 +364,7 @@ Cổng thực thi bộ kiểm thử độc lập (Held-Out Test Suite) phục v�
 
 ### Cách dùng
 ```bash
-python3 scripts/heldout-run.py --repo <đường-dẫn-repo> --task <mã-task> --test-cmd "<lệnh-chạy-test>" [--heldout-dir <thư-mục-heldout>] [--manifest <file-manifest>] [--keep-files]
+python3 tools/evals/heldout-run.py --repo <đường-dẫn-repo> --task <mã-task> --test-cmd "<lệnh-chạy-test>" [--heldout-dir <thư-mục-heldout>] [--manifest <file-manifest>] [--keep-files]
 ```
 
 ### Tham số

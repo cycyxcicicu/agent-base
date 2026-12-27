@@ -86,7 +86,7 @@ _DANGEROUS_GIT_C_PREFIXES = (
 _HARD_DENIED_GIT_SUBCMDS = {
     "reset", "clean", "init", "clone", "filter-branch", "filter-repo",
     "update-ref", "gc", "prune", "replace", "sparse-checkout",
-    "bisect", "maintenance", "config",
+    "bisect", "maintenance",
 }
 
 _ALWAYS_ASK_GIT_SUBCMDS = {"add", "commit", "push"}
@@ -395,6 +395,20 @@ def _is_git_write_or_hard_denied(
         return True, f"[SECURITY GATE] Lệnh 'git {subcmd}' bị chặn cứng theo AGENTS.md."
 
     args_low = [a.lower() for a in args]
+    if subcmd == "config":
+        read_modes = {"--get", "--get-all", "--get-regexp", "--get-urlmatch", "--list", "-l"}
+        allowed_flags = read_modes | {"--name-only", "--null", "-z"}
+        if any(a.startswith("-") and a not in allowed_flags for a in args_low):
+            return True, "[SECURITY GATE] Cờ 'git config' không nằm trong danh sách chỉ đọc an toàn bị chặn cứng theo AGENTS.md."
+        pos = [a for a in args if not a.startswith("-")]
+        if pos and pos[0].lower() in ("set", "unset", "edit", "rename-section", "remove-section"):
+            return True, "[SECURITY GATE] Thay đổi cấu hình 'git config' bị chặn cứng theo AGENTS.md."
+        if not any(a in read_modes for a in args_low):
+            return True, "[SECURITY GATE] Thay đổi cấu hình 'git config' bị chặn cứng theo AGENTS.md."
+        if any(a in ("--list", "-l") for a in args_low) and pos:
+            return True, "[SECURITY GATE] 'git config --list' không nhận tham số vị trí."
+        if not any(a in ("--list", "-l") for a in args_low) and len(pos) != 1:
+            return True, "[SECURITY GATE] Lệnh đọc 'git config --get*' chỉ nhận đúng 1 khóa."
     if subcmd == "reflog" and any(a in ("expire", "delete") for a in args_low):
         return True, "[SECURITY GATE] Lệnh 'git reflog expire/delete' bị chặn cứng."
     if subcmd == "notes" and any(a in ("add", "remove") for a in args_low):
@@ -554,6 +568,60 @@ def _check_accounting_maven_guard(first: str, after_tokens: list[str], cwd: str 
     return False, ""
 
 
+_SAFE_DOC_GREP_EXTS = (".md", ".txt", ".log")
+# File cấu hình (json/yaml/xml...) hay chứa khoá nên không mở cho grep; tên gợi bí mật cũng chặn.
+_SECRET_PATH_MARKERS = (".env", ".ssh", "secret", "credential", "password", "passwd")
+
+
+_SAFE_DOC_GREP_SHORT_CHARS = frozenset("inHhlLcvwxoqsEFPbT")
+_SAFE_DOC_RG_SHORT_CHARS = frozenset("inHhlLcvwxoqsFPb")
+_SAFE_DOC_GREP_LONG_FLAGS = frozenset({
+    "--ignore-case", "--line-number", "--with-filename", "--no-filename",
+    "--count", "--invert-match", "--word-regexp", "--line-regexp",
+    "--only-matching", "--extended-regexp", "--fixed-strings",
+})
+
+
+def _is_safe_single_doc_grep(first: str, after_tokens: list[str]) -> bool:
+    """Cho phép grep/rg không đệ quy trên đúng 1 file tài liệu/log theo allowlist cờ an toàn."""
+    used_e = False
+    short_allow = _SAFE_DOC_RG_SHORT_CHARS if first == "rg" else _SAFE_DOC_GREP_SHORT_CHARS
+    val_flags = {"-m", "-A", "-B", "-C", "--max-count"}
+    pos, skip_next = [], False
+    for tok in after_tokens:
+        if skip_next:
+            skip_next = False
+            continue
+        if tok == "-e":
+            used_e = True
+            skip_next = True
+            continue
+        if tok.startswith("--regexp="):
+            used_e = True
+            continue
+        if tok in val_flags:
+            skip_next = True
+            continue
+        if tok.startswith("--"):
+            if tok not in _SAFE_DOC_GREP_LONG_FLAGS:
+                return False
+            continue
+        if tok.startswith("-") and len(tok) > 1:
+            short = tok[1:]
+            if not all(c in short_allow for c in short):
+                return False
+            continue
+        pos.append(tok)
+    expected_pos = 1 if used_e else 2
+    if len(pos) != expected_pos:
+        return False
+    target = pos[0] if used_e else pos[1]
+    low = target.lower()
+    if any(ch in target for ch in ("*", "?", "[", "{")) or any(m in low for m in _SECRET_PATH_MARKERS):
+        return False
+    return low.endswith(_SAFE_DOC_GREP_EXTS)
+
+
 def _check_other_cmd_violation(
     first: str, seg: str, after_tokens: list[str], after_pipe: bool, cwd: str | None = None
 ) -> tuple[bool, str]:
@@ -561,7 +629,9 @@ def _check_other_cmd_violation(
     b_mvn, m_mvn = _check_accounting_maven_guard(first, after_tokens, cwd=cwd)
     if b_mvn:
         return True, m_mvn
-    if first in ("grep", "egrep", "fgrep", "rg") and not _is_safe_pipe_grep(after_tokens, after_pipe):
+    if first in ("grep", "egrep", "fgrep", "rg") and not (
+        _is_safe_pipe_grep(after_tokens, after_pipe) or _is_safe_single_doc_grep(first, after_tokens)
+    ):
         return True, (
             f"[SECURITY GATE - VI PHẠM AGENTS.md] Lệnh '{first}' quét mã nguồn bị chặn cứng!\n"
             "-> BẮT BUỘC dùng MCP xerj_def, xerj_search (kèm prefix dự án) hoặc graphify (pipe lọc stdout vẫn được phép)."

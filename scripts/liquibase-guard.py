@@ -16,43 +16,81 @@ import subprocess
 import sys
 from pathlib import Path
 
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from agent_core.core.project_config import load_project_config  # noqa: E402
+
 CHANGESET_XML_PATTERN = re.compile(r'<changeSet\s+[^>]*author=["\']([^"\']+)["\']', re.IGNORECASE)
 CHANGESET_SQL_PATTERN = re.compile(r'--changeset\s+([^\s:]+):([^\s]+)', re.IGNORECASE)
 
 
-def _check_xml_author(file_path: Path, content: str) -> list[str]:
+def _find_project_root(project_root: Path | None = None, file_path: Path | None = None) -> Path:
+    """Tìm gốc dự án chứa .agentbase/project.json từ project_root hoặc đi ngược từ file_path."""
+    if project_root is not None:
+        return project_root
+    if file_path is not None:
+        resolved = file_path.resolve()
+        for parent in [resolved.parent, *resolved.parents]:
+            if (parent / ".agentbase" / "project.json").is_file():
+                return parent
+    return Path.cwd()
+
+
+def resolve_expected_author(
+    cli_author: str | None = None,
+    project_root: Path | None = None,
+    file_path: Path | None = None,
+) -> str:
+    """Xác định author Liquibase bắt buộc theo CLI/env/project_config (trả '' nếu dự án trung lập)."""
+    if cli_author is not None:
+        return cli_author.strip()
+    env_author = os.environ.get("AGENT_BASE_LIQUIBASE_AUTHOR")
+    if env_author is not None:
+        return env_author.strip()
+    eff_root = _find_project_root(project_root, file_path)
+    cfg = load_project_config(eff_root, hub_root=_REPO_ROOT)
+    if cfg["has_project_config"]:
+        return cfg["liquibase_author"]
+    return "ducnvh"
+
+
+def _check_xml_author(file_path: Path, content: str, expected_author: str) -> list[str]:
     """Kiểm tra author trong file XML."""
+    if not expected_author:
+        return []
     violations: list[str] = []
     for author in CHANGESET_XML_PATTERN.findall(content):
-        if author.lower() != "ducnvh":
+        if author.lower() != expected_author.lower():
             violations.append(
                 f"{file_path} [INVALID_LIQUIBASE_AUTHOR] Changeset có author='{author}'. "
-                "Quy tắc cứng yêu cầu author changeset mới luôn là 'ducnvh'."
+                f"Quy tắc dự án yêu cầu author changeset mới luôn là '{expected_author}'."
             )
     return violations
 
 
-def _check_sql_author(file_path: Path, content: str) -> list[str]:
+def _check_sql_author(file_path: Path, content: str, expected_author: str) -> list[str]:
     """Kiểm tra author trong file SQL formatted."""
-    if "--liquibase" not in content.lower():
+    if not expected_author or "--liquibase" not in content.lower():
         return []
     violations: list[str] = []
     for author, cs_id in CHANGESET_SQL_PATTERN.findall(content):
-        if author.lower() != "ducnvh":
+        if author.lower() != expected_author.lower():
             violations.append(
                 f"{file_path} [INVALID_LIQUIBASE_AUTHOR] Changeset id='{cs_id}' có author='{author}'. "
-                "Quy tắc cứng yêu cầu author changeset mới luôn là 'ducnvh'."
+                f"Quy tắc dự án yêu cầu author changeset mới luôn là '{expected_author}'."
             )
     return violations
 
 
-def _check_author_violations(file_path: Path, content: str) -> list[str]:
-    """Kiểm tra author của changeset mới phải luôn là ducnvh."""
+def _check_author_violations(file_path: Path, content: str, expected_author: str) -> list[str]:
+    """Kiểm tra author của changeset mới theo cấu hình dự án."""
     suffix = file_path.suffix.lower()
     if suffix == ".xml":
-        return _check_xml_author(file_path, content)
+        return _check_xml_author(file_path, content, expected_author)
     if suffix == ".sql":
-        return _check_sql_author(file_path, content)
+        return _check_sql_author(file_path, content, expected_author)
     return []
 
 
@@ -96,7 +134,12 @@ def _check_rollback_presence(file_path: Path, content: str) -> list[str]:
     return []
 
 
-def check_liquibase_file(file_path: Path, base_ref: str | None = None, require_rollback: bool = False) -> list[str]:
+def check_liquibase_file(
+    file_path: Path,
+    base_ref: str | None = None,
+    require_rollback: bool = False,
+    expected_author: str | None = None,
+) -> list[str]:
     """Kiểm tra toàn diện 1 file changeset liquibase."""
     if not file_path.is_file():
         return []
@@ -106,7 +149,8 @@ def check_liquibase_file(file_path: Path, base_ref: str | None = None, require_r
     except Exception:
         return []
 
-    violations = _check_author_violations(file_path, content)
+    eff_author = resolve_expected_author(expected_author, file_path=file_path)
+    violations = _check_author_violations(file_path, content, eff_author)
     if require_rollback:
         violations.extend(_check_rollback_presence(file_path, content))
     if base_ref:
@@ -143,12 +187,16 @@ def main() -> None:
     parser.add_argument("paths", nargs="*", help="File migration cần kiểm tra")
     parser.add_argument("--changed-against", help="So sánh với commit/nhánh gốc (vd: origin/develop)")
     parser.add_argument("--require-rollback", action="store_true", help="Bắt buộc mọi changeset có <rollback> / --rollback")
+    parser.add_argument("--author", default=None, help="Author bắt buộc (mặc định đọc từ .agentbase/project.json)")
+    parser.add_argument("--root", default=None, help="Thư mục gốc dự án chứa .agentbase/project.json")
     args = parser.parse_args()
 
+    proj_root = Path(args.root).expanduser().resolve() if args.root else None
     files = _resolve_target_files(args)
     all_violations: list[str] = []
     for f in files:
-        all_violations.extend(check_liquibase_file(f, base_ref=args.changed_against, require_rollback=args.require_rollback))
+        eff_author = resolve_expected_author(args.author, project_root=proj_root, file_path=f)
+        all_violations.extend(check_liquibase_file(f, base_ref=args.changed_against, require_rollback=args.require_rollback, expected_author=eff_author))
 
     if not all_violations:
         print(f"✅ [LIQUIBASE GUARD] Đã quét {len(files)} file migration: 100% hợp chuẩn.")
@@ -157,7 +205,9 @@ def main() -> None:
     print("❌ [LIQUIBASE GUARD - VI PHẠM QUY CHUẨN MIGRATION]")
     for v in all_violations:
         print(f"  - {v}")
-    print("\nQuy tắc cứng: Liquibase changeset mới author là 'ducnvh', cấm sửa changeset cũ.")
+    msg_author = args.author if args.author is not None else resolve_expected_author(None, project_root=proj_root, file_path=(files[0] if files else None))
+    if msg_author:
+        print(f"\nQuy tắc dự án: Liquibase changeset mới author là '{msg_author}', cấm sửa changeset cũ.")
     sys.exit(1)
 
 

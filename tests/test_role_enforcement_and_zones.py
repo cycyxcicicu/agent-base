@@ -41,6 +41,8 @@ class TestRoleEnforcementAndZones(unittest.TestCase):
         self.state_dir = self.tmp_dir / ".local"
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.env = dict(os.environ, AGENT_BASE_STATE_DIR=str(self.state_dir))
+        # Hook lọc nhật ký theo mã phiên; không để mã phiên thật của máy lọt vào test.
+        self.env.pop("CLAUDE_CODE_SESSION_ID", None)
 
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp_dir, ignore_errors=True)
@@ -242,7 +244,7 @@ class TestRoleEnforcementAndZones(unittest.TestCase):
 
         # After recording knowledge usage, Edit on src/service.py is allowed
         (self.state_dir / "knowledge-usage.jsonl").write_text(
-            json.dumps({"hits": ["Design:clean-architecture"], "skills": ["tdd"]}) + "\n",
+            json.dumps({"source": "post_read", "hits": ["Design:clean-architecture"], "skills": ["tdd"]}) + "\n",
             encoding="utf-8",
         )
         allowed = _run_hook(
@@ -257,9 +259,9 @@ class TestRoleEnforcementAndZones(unittest.TestCase):
         settings = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
         hooks = settings["hooks"]
         pre_cmds = [h["command"] for entry in hooks["PreToolUse"] for h in entry.get("hooks", [])]
-        self.assertTrue(any("ep-quyen-theo-vai.py" in c and "--default-role lead" in c and "--enforce" in c for c in pre_cmds))
+        self.assertTrue(any("ep-quyen-theo-vai.py" in c and "--default-role dev" in c and "--enforce" in c for c in pre_cmds))
         self.assertTrue(any("chan-khi-chua-doc-goi.py" in c and "--enforce" in c for c in pre_cmds))
-        self.assertTrue(any("kiem-vung-tri-thuc.py" in c and "--enforce" in c for c in pre_cmds))
+        self.assertTrue(any("kiem-vung-tri-thuc.py" in c and "--warn-only" in c for c in pre_cmds))
         self.assertIn("SubagentStart", hooks)
         self.assertIn("SubagentStop", hooks)
 
@@ -284,13 +286,21 @@ class TestRoleEnforcementAndZones(unittest.TestCase):
         )
         self.assertEqual(hub_res.stdout.strip(), "")
 
-        downstream_res = _run_hook(
+        downstream_hub_res = _run_hook(
+            "ep-quyen-theo-vai.py",
+            {"tool_name": "Edit", "agent_type": "dev", "tool_input": {"file_path": str(self.tmp_dir / "scripts" / "verify-gate.py")}},
+            ["--config", str(QUYEN_CFG), "--root", str(self.tmp_dir), "--enforce"],
+            env=self.env,
+        )
+        self.assertEqual(json.loads(downstream_hub_res.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+        downstream_local_res = _run_hook(
             "ep-quyen-theo-vai.py",
             {"tool_name": "Edit", "agent_type": "dev", "tool_input": {"file_path": str(self.tmp_dir / "scripts" / "helper.py")}},
             ["--config", str(QUYEN_CFG), "--root", str(self.tmp_dir), "--enforce"],
             env=self.env,
         )
-        self.assertEqual(json.loads(downstream_res.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+        self.assertEqual(downstream_local_res.stdout.strip(), "")
 
         casual = _run_hook("knowledge-hook.py", {"prompt": "chào buổi sáng"}, ["--root", str(ROOT)], env=self.env)
         self.assertEqual(casual.returncode, 0)

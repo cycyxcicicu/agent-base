@@ -136,7 +136,7 @@ requirements: [R-01]
         self._create_sample_card("T-01.md", "---\nid: T-01\n---\n# T-01\n")
 
         cmd = [
-            sys.executable, "scripts/rtm.py",
+            sys.executable, "tools/qa/rtm.py",
             "--req-dir", str(self.req_dir),
             "--tasks-dir", str(self.tasks_dir),
             "--output", str(self.out_dir / "custom_rtm.md"),

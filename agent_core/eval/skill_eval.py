@@ -9,7 +9,7 @@ Quy trình (agents/protocols/skill-eval.md):
   5. Leo núi (hill climbing): sửa skill, chạy lại, chỉ giữ bản tốt hơn, dừng khi đạt mục tiêu hoặc hết vòng.
 
 Module không gọi model nào. `runner`, `judge` và `improver` là hàm do người gọi truyền vào (ví dụ bọc một lệnh CLI,
-xem scripts/skill-eval.py), nên kiểm thử được bằng hàm giả và không tốn token.
+xem tools/evals/skill-eval.py), nên kiểm thử được bằng hàm giả và không tốn token.
 """
 
 import json

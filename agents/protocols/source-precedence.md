@@ -67,4 +67,5 @@ Khi dự án có cơ chế đồng bộ tài liệu tự động từ Google Dri
 3. **Pre-flight Remote Check & Sao lưu an toàn:**
    - Kiểm tra `modifiedTime` trên Cloud trước khi quyết định tải/ghi đè.
    - Luôn tự động sao lưu dữ liệu cũ vào thư mục `backup_<timestamp>/` trước khi ghi đè các tệp tài liệu lớn từ Cloud.
+4. **Ưu tiên Live Google Sheets hơn bản export local cũ:** Khi dự án đã ghim Spreadsheet ID gốc (WBS, site-map, planning...), trước khi phân tích/phân công/ước lượng bắt buộc đọc bản live qua `gsheets readonly` (nếu công cụ khả dụng) thay vì chỉ dựa vào tệp `.csv`/`.xlsx` export local (đặc biệt khi tệp local cũ hơn 24 giờ).
 

@@ -1,0 +1,11 @@
+---
+paths:
+  - "**/*.spec.json"
+  - "**/*.drawio"
+  - "**/diagrams/**"
+---
+- Bắt buộc viết `<tên>.spec.json` trước rồi sinh bằng `python3 "${AGENT_BASE_DIR:-$HOME/Documents/agent-base}/scripts/ve-so-do.py" <spec.json>`.
+- Cấm tuyệt đối tự viết XML `.drawio` bằng tay hoặc để Mermaid thô thiếu ảnh PNG.
+- Sau khi sinh, chạy đủ kiểm tra (`--check-only`, `diagram-describe.py --check`, `tools/diagrams/kiem-bo-so-do.py`).
+- Luôn mở xem trực quan ảnh `.png` xuất ra bằng `read_file` trước khi kết luận đạt; nếu có đè dây/cắt hộp thì chỉnh lại JSON và vẽ lại.
+- Với sơ đồ trình bày kiến trúc/sequence dạng HTML/SVG, ưu tiên dùng skill `archify` hoặc `diagram-design`.

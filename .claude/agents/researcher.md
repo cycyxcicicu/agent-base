@@ -1,7 +1,7 @@
 ---
 name: researcher
 description: "Trả lời một câu hỏi công nghệ cụ thể bằng brief có nguồn và kết quả thử nhanh. Không sửa src, không tự chọn công nghệ."
-tools: Read, Glob, Edit, Write, Bash, WebFetch, WebSearch, SendMessage
+tools: Read, Glob, Edit, Write, Bash, WebFetch, WebSearch, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep
 permissionMode: default
 model: sonnet

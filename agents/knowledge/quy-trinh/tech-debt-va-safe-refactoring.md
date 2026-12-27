@@ -10,7 +10,7 @@ Khi buộc phải đi đường tắt (shortcut) để kịp hotfix, kỹ sư b�
   `// ponytail: <Lý do đi đường tắt> | debt-cost: <ước lượng giờ trả> | due: <Sprint>`
 - **Bốn loại nợ kỹ thuật:**
   1. *Nợ Kiến trúc:* Vi phạm Ports & Adapters, lọt I/O vào Domain layer.
-  2. *Nợ Mã nguồn:* Hàm dài > 45 dòng, lồng nhau > 3 tầng, biến magic string.
+  2. *Nợ Mã nguồn:* Lồng nhau > 3 tầng, biến magic string.
   3. *Nợ Kiểm thử:* Thiếu test ca lỗi, test assert giả tạo, Mutation score $< 80\%$.
   4. *Nợ Tài liệu:* SRS hoặc Swagger bị lệch so với code thực tế.
 - **Quy tắc trả nợ:** Dành 15–20% dung lượng (capacity) của mỗi Sprint để trả nợ.

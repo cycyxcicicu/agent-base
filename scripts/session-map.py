@@ -33,7 +33,7 @@ MAX_OUTPUT_CHARS = 9500
 MAX_TOKEN_BUDGET = 1500
 
 TASK_TYPE_MAPPING = (
-    ("Sửa lỗi nhỏ / Fast-Path (≤ 2 file Leaf)", ("Miễn trừ skill thừa",), "Bóc anchor -> sửa -> test xanh < 5 phút"),
+    ("Sửa lỗi nhỏ / Fast-Path (1 chức năng Leaf)",("Miễn trừ skill thừa",), "Bóc anchor -> sửa -> test xanh < 5 phút"),
     ("Thiết kế & Triển khai REST API", ("api-design", "springboot-patterns"), "Resource naming, status codes, DTO, pagination"),
     ("DB & Liquibase Migration", ("database-migrations", "postgres-patterns"), "Author ducnvh, expand-contract, N+1 query"),
     ("Vẽ sơ đồ kiến trúc & luồng dữ liệu", ("ve-so-do-gdt", "archify"), "Viết <tên>.spec.json -> python3 ve-so-do.py"),
@@ -159,10 +159,10 @@ def build_skills_by_task_type_table(available_skills: List[str]) -> str:
 def generate_session_map(root_dir: Path) -> str:
     """Sinh nội dung bản đồ ngữ cảnh đầu phiên (gọn dưới 1.500 tokens)."""
     role, is_role_set = read_current_role(root_dir)
-    effective_role = role if is_role_set else "lead"
+    effective_role = role if is_role_set else "dev"
     available_skills = discover_available_skills(root_dir)
     skills_table = build_skills_by_task_type_table(available_skills)
-    role_status = f"`{role}`" if is_role_set else "`lead` *(mặc định điều phối — chưa đặt `.local/role`)*"
+    role_status = f"`{role}`" if is_role_set else "`dev` *(mặc định làm thẳng — chưa đặt `.local/role`)*"
     profile_line = _load_role_profile(effective_role, True)
     project_docs_block = _detect_project_docs_section(root_dir)
     q_role = effective_role
@@ -186,7 +186,7 @@ def generate_session_map(root_dir: Path) -> str:
         "- XERJ AST: `prefix=\"gdt\"` (dự án gdt), `prefix=\"agentbase\"` (hub); text UI: `python3 scripts/safe-search.py -q \"<chuỗi>\" -d <dir>`",
         f"## 2. Kỹ Năng Theo Loại Việc\n{skills_table}",
         "## 3. Quy Tắc Cứng Tóm Tắt\n"
-        "- ⚡ **Fast-Path Tự Động**: Fix bug / ≤ 2 file Leaf -> miễn card/doc, sửa & test xanh < 5 phút.\n"
+        "- ⚡ **Fast-Path Tự Động**: Fix bug / sửa cục bộ 1 chức năng Leaf -> miễn card/doc, sửa & test xanh < 5 phút.\n"
         "- 🛡️ **Bảo Mật Bắt Buộc**: Cấm đọc/ghi/commit `.env*`, token, khoá, mật khẩu.\n"
         "- 🚫 **Khóa Lệnh Nguy Hiểm**: Cấm `git push` nhánh chung; cấm `grep`/`find`/`cat` (dùng `read_file`/`safe-search`/`xerj`).\n"
         "- 📐 **Sơ Đồ Bắt Buộc JSON-First**: `<tên>.spec.json` -> `python3 scripts/ve-so-do.py <spec>`.\n"

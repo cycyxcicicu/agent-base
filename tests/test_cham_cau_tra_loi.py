@@ -14,7 +14,7 @@ from pathlib import Path
 
 # Import module từ cùng thư mục
 import sys
-HERE = Path(__file__).resolve().parent.parent / "scripts"  # script ở scripts/, test ở tests/
+HERE = Path(__file__).resolve().parent.parent / "tools" / "evals"  # tool ở tools/evals/, test ở tests/
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 

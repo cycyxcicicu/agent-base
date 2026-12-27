@@ -25,12 +25,14 @@ Khuôn mẫu prompt: xem [delegation-prompt.md](file:///Users/ducnvh/Documents/a
 Hạn mức của `agy` không phải tiêu chí chọn model.
 | Loại việc | Model |
 |---|---|
-| Đơn giản, rõ ràng (sửa chữ, đổi tên, tài liệu ngắn) | `gemini-3.8-flash-medium` |
-| Viết mã, test, sơ đồ, plan nhiều ràng buộc | `gemini-3.8-flash-high` |
-| Khó về an ninh/logic, review | Model mạnh nhất có trong `agy`, suy luận cao ngay từ đầu. Đã dùng cho review: `gemini-4-argon-medium` |
+| Đơn giản, rõ ràng (sửa chữ, đổi tên, tài liệu ngắn) | tầng `fast` |
+| Viết mã, test, sơ đồ, plan nhiều ràng buộc | tầng `standard` |
+| Khó về an ninh/logic, review | tầng `strong`, suy luận cao ngay từ đầu |
+
+Id model của từng tầng nằm ở khoá `agy` trong `agents/model-theo-tang.json`; đối chiếu với `agy models` trước khi ghi `--model` tay.
 - Review luôn dùng phiên mới và model khác model đã viết.
 - Thất bại hai lần ở một tầng: nâng tầng, không thử lại cùng model.
-- **Chưa kiểm chứng**: có model mạnh hơn `gemini-4-argon-medium` hay không; chưa đo chất lượng giữa các model. Xem danh sách thật bằng `agy --help`.
+- **Chưa kiểm chứng**: chưa đo chất lượng giữa các model. Xem danh sách thật bằng `agy models`.
 
 ## 4. Quyền của agy
 Mặc định cho phép; chỉ chặn nhóm nguy hiểm. Agy không bị dừng giữa phiên vì thiếu quyền: lệnh bị chặn được báo lại kèm lý do để agy tự đổi cách (tối đa 3 lần), STATUS `warn`.
@@ -72,7 +74,7 @@ Mặc định cho phép; chỉ chặn nhóm nguy hiểm. Agy không bị dừng 
 ## 7a. Gọi agy như một agent
 `agy` được khai báo là executor (agent bọc, không phải vai) ở `agents/executors/agy.md`, quyền khai ở mục `executors` của `agents/quyen-theo-vai.json`, subagent sinh ra ở `.claude/agents/agy.md` (Haiku, chỉ chạy lệnh giao việc, không sửa file, không web). Bảng model `agy` trong `agents/model-theo-tang.json` do `scripts/agy-giao.py` đọc, thay cho việc tự nhớ id ở mục 3.
 1. Người giao viết brief như mục 2, rồi gọi `Agent(subagent_type="agy", prompt=<brief + tham số>)`. Hook giao việc (`kiem-giao-viec.py`) chỉ cho `lead`, `architect`, `reviewer` giao `agy`; các vai khác phải nhờ `@lead`.
-2. Agent bọc chạy MỘT lệnh: `python3 scripts/agy-giao.py --vai <vai>|--tier strong|standard|fast --task-file <brief> --dir <repo> [--allow-write <đường dẫn>]... [--worktree] [--seed <file>]... [--apply]`. Model chọn theo `model_tier` của vai hoặc tầng chỉ định; id sai mẫu `gemini-*|claude-*|gpt-*`, chứa model bị cấm, hoặc vai `dba`, `devops`, `sre`, `security`, `researcher` bị từ chối (mã thoát 1). `--dry-run` chỉ in kế hoạch, không chạy cầu nối.
+2. Agent bọc chạy MỘT lệnh: `python3 scripts/agy-giao.py --vai <vai>|--tier strong|standard|fast --task-file <brief> --dir <repo> [--allow-write <đường dẫn>]... [--worktree] [--seed <file>]... [--apply]`. Model chọn theo `model_tier` của vai hoặc tầng chỉ định; id sai mẫu `gemini-*|claude-*|gpt-*`, chứa model bị cấm, hoặc vai `dba`, `devops`, `sre`, `security` bị từ chối (mã thoát 1). Có `--vai` thì nội dung `.agents/agents/<vai>.md` được chèn vào đầu brief (qua file tạm, xoá sau khi chạy); vai `researcher` kèm luật cấm đưa thông tin dự án vào truy vấn web. `--dry-run` chỉ in kế hoạch, không chạy cầu nối.
 3. Kết quả: các dòng `EVENT HH:MM:SS ...` ở mốc, ba dòng `STATUS`/`FILES`/`REPORT` và mã thoát giữ nguyên của cầu nối, thêm `MODEL: yeu_cau=<id> thuc_te=<id|khong-doc-duoc>`. Báo cáo `.md` của cầu nối được nối thêm mục model yêu cầu/thực tế, `agy --version`, token cầu nối và token trong `.db`.
 4. Model thực tế đọc từ `~/.gemini/antigravity-cli/conversations/<session>.db` chỉ đọc (bảng `gen_metadata`, trường 1.19). Không đọc được thì ghi `khong-doc-duoc`, lượt không bị fail.
 - **Giới hạn:** chưa theo dõi trực tiếp lúc chạy (cầu nối chỉ in ba dòng khi xong, nên `EVENT` chỉ có mốc bắt đầu/kết thúc); token trong `.db` (trường 1.4.2/1.4.3/1.4.5) là suy luận chưa có tài liệu xác nhận và có thể lệch số của cầu nối; định dạng `.db` là nội bộ của agy và đổi theo phiên bản.

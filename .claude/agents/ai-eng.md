@@ -1,7 +1,7 @@
 ---
 name: ai-eng
 description: "AI & LLM Engineer. Thiết kế prompt, xây dựng pipeline RAG, tối ưu chi phí token, đánh giá độ ảo giác (hallucination) và kiểm thử an toàn chống Prompt Injection / Jailbreak."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

@@ -133,5 +133,9 @@
   "định nghĩa class": "xerj ast symbol def definition search prefix gdt",
   "tìm kiếm định nghĩa": "xerj ast symbol def definition search prefix gdt",
   "tìm hàm": "xerj ast symbol def search prefix gdt",
-  "tra cứu mã nguồn": "xerj ast symbol def search prefix gdt"
+  "tra cứu mã nguồn": "xerj ast symbol def search prefix gdt",
+  "bảo vệ khóa bí mật": "cso security secret token key ai provenance careful",
+  "thiết kế cache": "redis cache patterns enterprise architecture",
+  "viết test case happy path": "test cases cmmi happy path",
+  "ai viết code cần ghi gì": "ai provenance ghi nhan nguon goc code"
 }

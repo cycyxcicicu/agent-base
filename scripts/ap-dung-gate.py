@@ -424,7 +424,8 @@ def resolve_requirements_from_task(
     t_lower = task_desc.lower()
 
     if any(k in t_lower for k in ("liquibase", "changeset", "migration", "database schema")):
-        skills.append("liquibase-gdt")
+        is_gdt = (project_root / ".agents" / "skills" / "liquibase-gdt").is_dir()
+        skills.append("liquibase-gdt" if is_gdt else "database-migrations")
         nodes.append("Design:chuan-sql-va-loi")
 
     if any(k in t_lower for k in ("jpa", "hibernate", "n+1", "entity")):
@@ -498,12 +499,9 @@ def main() -> int:
         state_dir_env = os.environ.get("AGENT_BASE_STATE_DIR", "").strip()
         if state_dir_env:
             sdir = Path(state_dir_env).expanduser().resolve()
-            candidates.extend([sdir / "knowledge-usage.jsonl", sdir / "knowledge-push.jsonl"])
+            candidates.append(sdir / "knowledge-usage.jsonl")
         candidates.extend([
             project_root / ".local" / "knowledge-usage.jsonl",
-            project_root / ".local" / "knowledge-push.jsonl",
-            Path.cwd() / ".local" / "knowledge-usage.jsonl",
-            Path.home() / "Documents" / "agent-base" / ".local" / "knowledge-usage.jsonl",
         ])
         for c in candidates:
             if c.is_file():

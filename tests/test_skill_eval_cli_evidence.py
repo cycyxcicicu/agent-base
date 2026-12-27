@@ -44,7 +44,7 @@ class TestSkillEvalCliEvidence(unittest.TestCase):
         report_file = self.tmp / "report.md"
         cmd = [
             sys.executable,
-            str(ROOT / "scripts" / "skill-eval.py"),
+            str(ROOT / "tools" / "evals" / "skill-eval.py"),
             "run",
             "--skill", str(self.tmp / "SKILL.md"),
             "--rubric", str(self.tmp / "rubric.json"),

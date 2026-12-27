@@ -1,7 +1,7 @@
 ---
 name: analyst
 description: "Project Analyst. Phân tích và phân tích lại tài liệu cùng hiện trạng dự án: đối chiếu tài liệu với code và với nhau, phát hiện thiếu, mâu thuẫn, lỗi thời. Không sửa tài liệu gốc hay code."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

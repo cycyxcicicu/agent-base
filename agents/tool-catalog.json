@@ -18,8 +18,8 @@
     },
     {
       "id": "kiem-bo-so-do",
-      "script": "scripts/kiem-bo-so-do.py",
-      "command_template": "python3 scripts/kiem-bo-so-do.py <diagram-dir>",
+      "script": "tools/diagrams/kiem-bo-so-do.py",
+      "command_template": "python3 tools/diagrams/kiem-bo-so-do.py <diagram-dir>",
       "intents": ["kiểm tra bộ sơ đồ", "kiem bo so do", "duyệt sơ đồ", "diagram suite check"],
       "roles": ["architect", "designer", "reviewer", "qa"]
     },
@@ -179,15 +179,15 @@
     },
     {
       "id": "testlink-lint",
-      "script": "scripts/testlink-lint.py",
-      "command_template": "python3 scripts/testlink-lint.py <file.xml|json>",
+      "script": "tools/qa/testlink-lint.py",
+      "command_template": "python3 tools/qa/testlink-lint.py <file.xml|json>",
       "intents": ["testlink lint", "kiểm chuẩn testlink", "lint xml testlink", "testlink xml"],
       "roles": ["qa", "dev", "ba", "reviewer", "lead"]
     },
     {
       "id": "testlink-reconcile",
-      "script": "scripts/testlink-reconcile.py",
-      "command_template": "python3 scripts/testlink-reconcile.py check-suites|reconcile ...",
+      "script": "tools/qa/testlink-reconcile.py",
+      "command_template": "python3 tools/qa/testlink-reconcile.py check-suites|reconcile ...",
       "intents": ["testlink reconcile", "đối soát testlink", "khôi phục pass testlink", "check suites testlink"],
       "roles": ["qa", "dev", "lead"]
     },

@@ -136,7 +136,12 @@ danger_deny = [
     'node -e *', 'node.exe -e *', 'node --eval *', 'node.exe --eval *',
     'ruby -e *', 'ruby.exe -e *', 'perl -e *', 'perl.exe -e *',
     'cmd /c git *', 'cmd.exe /c git *',
-    '*&&*rm *', '*;*rm *', '*|*rm *',
+    '*&& rm *', '*&&  rm *', '*&&rm *', '*&& sudo rm *', '*&& /bin/rm *',
+    '*; rm *', '*;  rm *', '*;rm *', '*; sudo rm *', '*; /bin/rm *',
+    '*| rm *', '*|rm *', '*| sudo rm *', '*| /bin/rm *',
+    '*&& /usr/bin/rm *', '*; /usr/bin/rm *', '*| /usr/bin/rm *',
+    '*&& command rm *', '*; command rm *', '*| command rm *',
+    '*xargs rm *', '*xargs -* rm *', '*\nrm *',
     '*&&*Remove-Item*', '*;*Remove-Item*',
     '*&&*del *', '*;*del *',
     '*--dangerously-skip-permissions*',
@@ -154,16 +159,24 @@ git_write_deny = [
     'git branch --delete*', 'git branch --move*', 'git branch --copy*', 'git branch [!-]**',
     'git worktree add*', 'git worktree remove*', 'git worktree prune*', 'git worktree move*', 'git worktree lock*', 'git worktree unlock*',
     'git remote add*', 'git remote remove*', 'git remote set-url*', 'git remote rename*',
-    'git config *', '*new-worktree*', '*install-hooks*',
+    'git config --global*', 'git config --system*', 'git config --local*',
+    'git config --unset*', 'git config --add*', 'git config --replace-all*',
+    'git config --rename-section*', 'git config --remove-section*', 'git config --edit*',
+    'git config -e*', 'git config --worktree*', 'git config -f*', 'git config --file*',
+    'git config set*', 'git config unset*', 'git config edit*',
+    '*new-worktree*', '*install-hooks*',
     'git -C * merge*', 'git -C * rebase*', 'git -C * reset*',
     'git -C * checkout*', 'git -C * switch*', 'git -C * branch*', 'git -C * tag*', 'git -C * restore*',
-    'git -C * rm*', 'git -C * mv*', 'git -C * clean*', 'git -C * apply*', 'git -C * config*',
+    'git -C * rm*', 'git -C * mv*', 'git -C * clean*', 'git -C * apply*',
+    'git -C * config --global*', 'git -C * config --system*', 'git -C * config --local*',
+    'git -C * config --unset*', 'git -C * config --add*', 'git -C * config --replace-all*',
     'git --* merge*', 'git --* rebase*', 'git --* reset*',
     'git --* checkout*', 'git --* switch*', 'git --* branch*', 'git --* tag*', 'git --* restore*',
-    'git --* rm*', 'git --* mv*', 'git --* clean*', 'git --* config*',
+    'git --* rm*', 'git --* mv*', 'git --* clean*', 'git --* apply*',
+    'git --* config --global*', 'git --* config --system*', 'git --* config --local*',
+    'git --* config --unset*', 'git --* config --add*', 'git --* config --replace-all*',
     'git -* merge*', 'git -* rebase*', 'git -* reset*',
     'git -* checkout*', 'git -* switch*', 'git -* branch*', 'git -* tag*',
-    '*&&*git reset*', '*;*git reset*', '*|*git reset*',
     '*&&*git rebase*', '*;*git rebase*', '*|*git rebase*',
     '*&&*git merge*', '*;*git merge*', '*|*git merge*',
     '*&&*git checkout*', '*;*git checkout*',
@@ -186,7 +199,13 @@ git_write_deny = [
     '*git*worktree add*', '*git*worktree remove*', '*git*worktree prune*', '*git*worktree move*',
     '*git*worktree lock*', '*git*worktree unlock*',
     '*git*remote add*', '*git*remote remove*', '*git*remote set-url*', '*git*remote rename*',
-    '*git config *', '*git.exe config *',
+    '*git config --global*', '*git config --system*', '*git config --local*',
+    '*git config --unset*', '*git config --add*', '*git config --replace-all*',
+    '*git config --rename-section*', '*git config --remove-section*', '*git config --edit*',
+    '*git config -e*', '*git config --worktree*', '*git config -f*', '*git config --file*',
+    '*git config set*', '*git config unset*', '*git config edit*',
+    '*git.exe config --global*', '*git.exe config --system*', '*git.exe config --local*',
+    '*git.exe config --unset*', '*git.exe config --add*', '*git.exe config --replace-all*',
     '*$(*git*)*', '*`*git*`*',
     '*git*--no-verify*',
     '*\ngit reset*', '*\ngit rebase*', '*\ngit checkout*',
@@ -674,6 +693,14 @@ def _load_role_policy_map() -> dict:
     return {**data.get('executors', {}), **data.get('roles', {})}
 
 
+def _load_executor_names() -> set:
+    """Tên executor (agent bọc như agy): chỉ chạy lệnh, không được cấp thêm Skill/MCP."""
+    try:
+        return set(json.loads(ROLE_POLICY_PATH.read_text(encoding='utf-8')).get('executors', {}))
+    except (OSError, ValueError):
+        return set()
+
+
 def build_claude(meta: dict, body: str, src_rel: str) -> str:
     """Claude Code subagent (.claude/agents/<name>.md) với disallowedTools, permissionMode và PreToolUse --enforce."""
     tools = ['Read', 'Grep', 'Glob']
@@ -687,6 +714,9 @@ def build_claude(meta: dict, body: str, src_rel: str) -> str:
     role_cfg = _load_role_policy_map().get(meta['name'], {})
     if role_cfg.get('co_the_hoi'):
         tools.append('SendMessage')
+    if meta['name'] not in _load_executor_names():
+        # Prompt của vai bắt dùng skill và XERJ nên phải cấp công cụ; XERJ chỉ cấp các lệnh đọc.
+        tools += ['Skill', 'mcp__xerj__xerj_search', 'mcp__xerj__xerj_def', 'mcp__xerj__xerj_map']
     disallowed = list(dict.fromkeys(role_cfg.get('disallowedTools', ['Grep'])))
     tools = [t for t in tools if t not in disallowed]
 
@@ -1013,7 +1043,7 @@ def _build_claude_hooks() -> dict:
                 {"type": "command", "command": SECURITY_HOOK_COMMAND, "timeout": 10},
                 {"type": "command", "command": LEAD_ROLE_HOOK_COMMAND, "timeout": 10},
             ]},
-            {"matcher": "Edit|Write", "hooks": [{"type": "command", "command": GATE_HOOK_COMMAND, "timeout": 10}]},
+            {"matcher": "Edit|Write|mcp__testlink__testlink_create_test_case|mcp__testlink__testlink_update_test_case|mcp__chrome-devtools__navigate_page", "hooks": [{"type": "command", "command": GATE_HOOK_COMMAND, "timeout": 10}]},
             {"matcher": "Agent|SendMessage", "hooks": [
                 {"type": "command", "command": f'python3 {base}/kiem-giao-viec.py" --config "${{AGENT_BASE_DIR:-$HOME/Documents/agent-base}}/agents/quyen-theo-vai.json" --root . --default-role lead', "timeout": 10},
             ]},
@@ -1022,7 +1052,7 @@ def _build_claude_hooks() -> dict:
             ]},
         ],
         "PostToolUse": [
-            {"matcher": "Read|read_file|view_file", "hooks": [
+            {"matcher": "Read|Skill|read_file|view_file", "hooks": [
                 {"type": "command", "command": f'python3 {base}/chan-khi-chua-doc-goi.py" --root . --event PostToolUse', "timeout": 5},
             ]},
         ],
@@ -1039,7 +1069,7 @@ def _build_claude_settings(root: Path, include_powershell: bool = False) -> dict
     safe_asks = danger_ask + _build_claude_commit_asks() + ['gh pr create*', 'gh release create*']
     secret_reads = ['Read(.env)', 'Read(**/.env)', 'Read(**/.env.local)', 'Read(**/.env.prod*)', 'Read(**/.env.staging*)', 'Read(**/.env.secret*)']
 
-    allow_rules = [f"Bash({_balance_claude_pattern(c)})" for c in safe_allows]
+    allow_rules = ["Skill"] + [f"Bash({_balance_claude_pattern(c)})" for c in safe_allows]
     deny_rules = secret_reads + [f"Bash({_balance_claude_pattern(c)})" for c in safe_denies]
     ask_rules = [f"Bash({_balance_claude_pattern(c)})" for c in safe_asks]
     if include_powershell:
@@ -1088,11 +1118,11 @@ def _build_antigravity_orchestration_rule(role_metas: list[dict], root: Path | N
         'description: "Điều phối 1 agent làm mặc định và gọi 20 vai trò subagent khi có lợi ích ròng trong Antigravity."\n'
         f"---\n<!-- {MARKER} from agents/roles/*.md. Do not edit. -->\n"
         "# Điều phối Đa Vai Trò (Antigravity Native Subagents)\n\n"
-        "- **Mặc định 1 Agent làm thẳng (70–80% việc hàng ngày)**: Fix bug, sửa ≤ 3–5 file, hỏi đáp, viết script/test vừa phải, chỉnh UI/config — không cần tách subagent để tránh tốn gấp 2–3x token & thời gian đọc lặp.\n"
+        "- **Mặc định 1 Agent làm thẳng (70–80% việc hàng ngày)**: Fix bug, sửa cục bộ, hỏi đáp, viết script/test vừa phải, chỉnh UI/config — không cần tách subagent để tránh tốn gấp 2–3x token & thời gian đọc lặp.\n"
         "- **Chỉ gọi subagent khi có lợi ích ròng rõ ràng (ngưỡng kích hoạt cụ thể)**:\n"
         "  1. **Chạy song song thật sự**: nhiều module/file độc lập làm cùng lúc trong `worktree` / `Workspace=\"share\"` để rút ngắn tổng thời gian.\n"
         "  2. **Cách ly context rác & bảo vệ quyền**: dò codebase rộng, chạy suite test/log dài nghìn dòng, hoặc đọc nguồn web/tài liệu ngoài không tin cậy → giao `research`/`researcher`/`runner` để giữ phiên chính gọn & an toàn.\n"
-        "  3. **Review độc lập cho thay đổi rủi ro cao**: khi chạm `migrations/`, `auth/`, `core/` hoặc sửa `> 5` file → tự gọi `reviewer`/`security` 1 lượt cuối bằng ngữ cảnh mới, tránh thiên kiến tự kiểm.\n"
+        "  3. **Review độc lập cho thay đổi rủi ro cao**: khi chạm `migrations/`, `auth/`, `core/` hoặc logic dùng chung cho nhiều chức năng → tự gọi `reviewer`/`security` 1 lượt cuối bằng ngữ cảnh mới, tránh thiên kiến tự kiểm.\n"
         "  4. **Phân tầng Model (khi cần tối ưu tốc độ/chi phí hoặc giải nút thắt)**: cho phép chọn `Model=\"flash\"` cho việc lặp lại/boilerplate và `Model=\"pro\"` cho bài toán kiến trúc/concurrency khó.\n"
         "- Phiên điều phối chuyên biệt mở bằng `agy --agent lead` khi cần phân rã task lớn; gọi subagent qua `invoke_subagent(TypeName=\"<vai>\", Role=\"...\", Prompt=\"...\")` tới 20 vai có sẵn trong `.agents/agents/*.md` (không cần `define_subagent`).\n"
         "- Quyền công cụ, model theo tầng (`agents/model-theo-tang.json`) và hook riêng (`.agents/role-hooks/<vai>.json`) đã gắn sẵn cho từng vai.\n"
@@ -1367,7 +1397,7 @@ def sync_global_claude_permissions(
 
     hub_perms = claude_settings.get('permissions', {})
     existing_perms = data.get('permissions') if isinstance(data.get('permissions'), dict) else {}
-    project_dirs = extra_dirs if extra_dirs is not None else (_load_registered_project_dirs(ROOT) if target_path is None else [])
+    project_dirs = extra_dirs if extra_dirs is not None else []
     merged_dirs = []
     for raw in list(existing_perms.get('additionalDirectories', [])) + list(hub_perms.get('additionalDirectories', [])) + list(project_dirs):
         if isinstance(raw, str):

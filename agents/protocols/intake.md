@@ -42,3 +42,9 @@ Chuyển sang md **không chuẩn hóa được 100%**. Quy trình này có mụ
 ```
 R-003 | Người dùng đăng nhập bằng email và mật khẩu | nguồn: spec.pdf, trang 4, mục 2.1 | mức: bắt buộc
 ```
+
+## Lưu nguyên văn Prompt gốc (task từ cỡ vừa trở lên)
+
+Khi yêu cầu đến qua hội thoại/prompt (không phải file `.docx`/`.pdf` sẵn có), lưu một tệp `docs/source/prompt-<slug>.md` (hoặc nối tiếp kèm ngày khi bổ sung yêu cầu) gồm **2 phần tách biệt**:
+1. **Yêu cầu nguyên văn**: giữ nguyên chữ người dùng, không tự viết lại hay lược bỏ.
+2. **Cách hiểu / Quyết định đã chốt**: phạm vi trong/ngoài, bảng DB/tài liệu liên quan, giả định và câu hỏi mở đã được duyệt.

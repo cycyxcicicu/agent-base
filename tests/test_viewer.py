@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _generate(project: Path, out: Path):
     env = dict(os.environ, VIEWER_ROOT=str(project), VIEWER_OUT=str(out), PYTHONIOENCODING='utf-8')
-    return subprocess.run([sys.executable, str(ROOT / 'scripts' / 'generate-dashboard.py')],
+    return subprocess.run([sys.executable, str(ROOT / 'tools' / 'dashboard' / 'generate-dashboard.py')],
                           env=env, capture_output=True, text=True, encoding='utf-8', timeout=120)
 
 
@@ -58,7 +58,7 @@ class TestViewerSite(unittest.TestCase):
 
 class TestMonitorStatic(unittest.TestCase):
     def test_static_whitelist_blocks_secrets_and_traversal(self):
-        spec = importlib.util.spec_from_file_location('watch_swarm_under_test', ROOT / 'scripts' / 'watch-swarm.py')
+        spec = importlib.util.spec_from_file_location('watch_swarm_under_test', ROOT / 'tools' / 'dashboard' / 'watch-swarm.py')
         ws = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(ws)
         for url in ('/.env', '/AGENTS.md', '/scripts/watch-swarm.py', '/viewer/../../.env',

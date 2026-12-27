@@ -19,17 +19,17 @@ Tài liệu này tổng hợp cách dùng ba công cụ CLI trong `scripts/` đ�
 
 | Nguồn tài liệu | Công cụ dùng | Điều kiện áp dụng |
 | :--- | :--- | :--- |
-| Trang web công khai | `scripts/fetch-web-text.py` | Không cần đăng nhập, HTML tĩnh hoặc có nội dung trong DOM ban đầu |
-| Google Drive (Docs, Sheets, file nhị phân) | Công cụ Drive + `scripts/save-drive-result.py` | Tài khoản đã có quyền đọc file trên Drive |
-| Video YouTube riêng tư / không công khai | Trình duyệt đã đăng nhập + `scripts/youtube-transcript.py` | Tài khoản trình duyệt có quyền xem video và video có bản chép lời |
+| Trang web công khai | `tools/media/fetch-web-text.py` | Không cần đăng nhập, HTML tĩnh hoặc có nội dung trong DOM ban đầu |
+| Google Drive (Docs, Sheets, file nhị phân) | Công cụ Drive + `tools/media/save-drive-result.py` | Tài khoản đã có quyền đọc file trên Drive |
+| Video YouTube riêng tư / không công khai | Trình duyệt đã đăng nhập + `tools/media/youtube-transcript.py` | Tài khoản trình duyệt có quyền xem video và video có bản chép lời |
 
 ---
 
-## 2. Trang web công khai (`scripts/fetch-web-text.py`)
+## 2. Trang web công khai (`tools/media/fetch-web-text.py`)
 
 ### Cách dùng
 ```bash
-python3 scripts/fetch-web-text.py <url> <file-dich.txt> [--giu-menu]
+python3 tools/media/fetch-web-text.py <url> <file-dich.txt> [--giu-menu]
 ```
 - Mặc định bỏ `script`, `style`, `noscript`, `nav`, `header`, `footer`, `svg`, `form`, `iframe`. Thêm `--giu-menu` khi cần giữ phần điều hướng (`nav`, `header`).
 - Dùng `curl` thay cho thư viện HTTP chuẩn của Python vì bản Python từ python.org trên macOS thường thiếu kho chứng chỉ SSL.
@@ -41,16 +41,16 @@ python3 scripts/fetch-web-text.py <url> <file-dich.txt> [--giu-menu]
 
 ---
 
-## 3. Google Drive (`scripts/save-drive-result.py`)
+## 3. Google Drive (`tools/media/save-drive-result.py`)
 
 Khi gọi công cụ đọc/tải Drive trả về kết quả quá lớn, hệ thống lưu tạm thành file JSON. Dùng `save-drive-result.py` để chuyển thành file thật:
 
 ```bash
 # Kết quả read_file_content: JSON {fileContent, title, viewUrl} -> Markdown
-python3 scripts/save-drive-result.py doc <file-json-ket-qua> <duong-dan-dich.md>
+python3 tools/media/save-drive-result.py doc <file-json-ket-qua> <duong-dan-dich.md>
 
 # Kết quả download_file_content: JSON chứa chuỗi base64 -> file gốc (xlsx, pdf...)
-python3 scripts/save-drive-result.py tai <file-json-ket-qua> <duong-dan-dich.xlsx>
+python3 tools/media/save-drive-result.py tai <file-json-ket-qua> <duong-dan-dich.xlsx>
 ```
 
 ### Giới hạn đã gặp
@@ -61,7 +61,7 @@ python3 scripts/save-drive-result.py tai <file-json-ket-qua> <duong-dan-dich.xls
 
 ---
 
-## 4. Video YouTube riêng tư / không công khai (`scripts/youtube-transcript.py`)
+## 4. Video YouTube riêng tư / không công khai (`tools/media/youtube-transcript.py`)
 
 ### Vì sao cần quy trình riêng
 - Video riêng tư hoặc không công khai khiến NotebookLM và Gemini web không đọc được.
@@ -71,13 +71,13 @@ python3 scripts/save-drive-result.py tai <file-json-ket-qua> <duong-dan-dich.xls
 ### Quy trình 4 bước
 1. In đoạn JavaScript chuẩn bị sẵn:
    ```bash
-   python3 scripts/youtube-transcript.py snippet
+   python3 tools/media/youtube-transcript.py snippet
    ```
 2. Chạy đoạn JS trên tab trình duyệt đang mở video (đã đăng nhập). Đoạn JS tự mở mô tả (`#description-inline-expander #expand`), bấm mở Bản chép lời (`ytd-video-description-transcript-section-renderer`), gom các `transcript-segment-view-model`, bỏ phần thời lượng lặp lại (như `4 giây`, `1 tiếng, 17 phút, 59 giây`) thành dạng `[0:04] Nội dung`, đưa vào `<textarea>` và chọn sẵn.
 3. Gõ `Cmd+C` (macOS) hoặc `Ctrl+C` (Linux/Windows) trên trang để chép nội dung từ `<textarea>` vào bộ nhớ tạm.
 4. Lưu từ bộ nhớ tạm ra file Markdown:
    ```bash
-   python3 scripts/youtube-transcript.py luu <duong-dan-dich.md> --link <URL> --tieu-de "<Tiêu đề>"
+   python3 tools/media/youtube-transcript.py luu <duong-dan-dich.md> --link <URL> --tieu-de "<Tiêu đề>"
    ```
    - Hỗ trợ `pbpaste` (macOS), `wl-paste` / `xclip` / `xsel` (Linux), `powershell Get-Clipboard` (Windows).
    - Từ chối ghi nếu nội dung rỗng hoặc dưới **500 ký tự**.

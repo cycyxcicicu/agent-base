@@ -1,7 +1,7 @@
 ---
 name: writer
 description: "Tech Writer. Sau mỗi merge, cập nhật README, tài liệu, CHANGELOG và gộp ghi chú của các agent vào sổ tay dự án (docs/PROJECT-NOTES.md). Không sửa src."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

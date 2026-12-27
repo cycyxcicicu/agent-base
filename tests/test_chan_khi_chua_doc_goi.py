@@ -119,30 +119,39 @@ Mô tả nghiệp vụ...
                 os.environ.pop("AGENT_BASE_NO_GATE", None)
 
     def test_04_no_task_card_allows_modification(self):
-        """Ca 4: Khi chưa có Task Card hoặc card không có khối gói tri thức -> không chặn."""
+        """Ca 4: Khi chưa có Task Card: file không khớp map -> allow; file khớp file_knowledge_map -> warn (không chặn)."""
         (self.state_dir / "current-task").unlink(missing_ok=True)
         self.card_file.unlink(missing_ok=True)
 
-        res = check_knowledge_gate("src/OrderService.java", "Edit", self.root)
-        self.assertEqual(res["decision"], "allow")
-        self.assertIn("Chưa có task card", res["reason"])
+        res_unmatched = check_knowledge_gate("src/main.rb", "Edit", self.root)
+        self.assertEqual(res_unmatched["decision"], "allow")
+        self.assertIn("Chưa có task card", res_unmatched["reason"])
+
+        res_java = check_knowledge_gate("src/OrderService.java", "Edit", self.root, enforce=True)
+        self.assertEqual(res_java["decision"], "warn")
+        self.assertIn("CẢNH BÁO FILE MAP", res_java["reason"])
 
     def test_05_all_knowledge_and_skills_read_allows(self):
-        """Ca 5: Đã tra cứu đầy đủ tri thức và kỹ năng trong knowledge-usage và knowledge-push -> cho phép sửa."""
-        usage_log = self.state_dir / "knowledge-usage.jsonl"
-        entry_nodes = {
-            "ts": "2026-11-29T00:00:00Z",
-            "hits": ["Node:quy-trinh-13-buoc-tdd", "Requirement:baccm-and-cr"],
-        }
-        usage_log.write_text(json.dumps(entry_nodes) + "\n", encoding="utf-8")
-
+        """Ca 5: Đã tra cứu đầy đủ tri thức và kỹ năng trong knowledge-usage.jsonl -> cho phép sửa; push log không mở cổng."""
         push_log = self.state_dir / "knowledge-push.jsonl"
-        entry_skills = {
+        push_log.write_text(json.dumps({
             "ts": "2026-11-29T00:00:00Z",
-            "pushed_nodes": [],
+            "pushed_nodes": ["Node:quy-trinh-13-buoc-tdd", "Requirement:baccm-and-cr"],
             "pushed_skills": ["database-migrations"],
+        }) + "\n", encoding="utf-8")
+
+        # Chỉ có push log -> vẫn phải bị chặn (không tự chứng nhận)
+        res_push_only = check_knowledge_gate("src/OrderService.java", "Edit", self.root, enforce=True)
+        self.assertEqual(res_push_only["decision"], "deny")
+
+        usage_log = self.state_dir / "knowledge-usage.jsonl"
+        entry_read = {
+            "ts": "2026-11-29T00:00:00Z",
+            "source": "post_read",
+            "hits": ["Node:quy-trinh-13-buoc-tdd", "Requirement:baccm-and-cr"],
+            "skills": ["database-migrations"],
         }
-        push_log.write_text(json.dumps(entry_skills) + "\n", encoding="utf-8")
+        usage_log.write_text(json.dumps(entry_read) + "\n", encoding="utf-8")
 
         res = check_knowledge_gate("src/OrderService.java", "Edit", self.root, enforce=True)
         self.assertEqual(res["decision"], "allow")
@@ -234,15 +243,25 @@ Mô tả nghiệp vụ...
         card_t02.write_text("\n".join(card_content) + "\n", encoding="utf-8")
         (self.state_dir / "current-task").write_text(str(card_t02), encoding="utf-8")
 
-        # Giả lập nhật ký tra cứu tri thức cho các node yêu cầu (nếu có)
-        if pushed_nodes:
-            usage_log = self.state_dir / "knowledge-usage.jsonl"
-            usage_log.write_text(json.dumps({"ts": "2026-11-29T00:00:00Z", "hits": pushed_nodes}) + "\n", encoding="utf-8")
+        # 3. Chỉ mới có push log từ hook -> cổng vẫn chặn (deny)
+        res_push_only = check_knowledge_gate("src/InvoiceService.java", "Edit", self.root, enforce=True, session_id="real-test-session")
+        self.assertEqual(res_push_only["decision"], "deny")
 
-        # 3. Cổng kiểm tra -> phải nhìn thấy dấu vết từ hook thật và cho phép sửa
-        res_after = check_knowledge_gate("src/InvoiceService.java", "Edit", self.root, enforce=True)
+        # 4. Agent đọc thật tri thức và gọi Skill trong cùng session -> mở cổng
+        usage_log = self.state_dir / "knowledge-usage.jsonl"
+        usage_entries = [
+            json.dumps({"source": "post_read", "session_id": "real-test-session", "hits": pushed_nodes, "skills": []}),
+            json.dumps({"source": "post_skill", "session_id": "real-test-session", "hits": [], "skills": pushed_skills}),
+        ]
+        usage_log.write_text("\n".join(usage_entries) + "\n", encoding="utf-8")
+
+        res_after = check_knowledge_gate("src/InvoiceService.java", "Edit", self.root, enforce=True, session_id="real-test-session")
         self.assertEqual(res_after["decision"], "allow")
         self.assertIn("Đã tra cứu đầy đủ", res_after["reason"])
+
+        # 5. Session khác không được kế thừa bằng chứng của session cũ
+        res_other_sess = check_knowledge_gate("src/InvoiceService.java", "Edit", self.root, enforce=True, session_id="other-new-session")
+        self.assertEqual(res_other_sess["decision"], "deny")
 
     def test_09_cli_subprocess_output_json_format(self):
         """Ca 9: Kiểm tra CLI chạy qua subprocess nhận stdin và xuất JSON đúng định dạng Claude Code hook."""
@@ -308,6 +327,105 @@ Mô tả nghiệp vụ...
         )
         self.assertEqual(proc_ok.returncode, 0)
         self.assertEqual(json.loads(proc_ok.stdout)["hookSpecificOutput"]["permissionDecision"], "allow")
+
+    def test_11_post_tool_skill_and_session_scoping(self):
+        """Ca 11: PostToolUse Skill ghi nhận đúng theo session_id và mở khóa chỉ cho session đó."""
+        for ev in (
+            {"hook_event_name": "PostToolUse", "session_id": "sess-1", "tool_name": "Skill", "tool_input": {"skill": "database-migrations"}, "cwd": str(self.root)},
+            {"hook_event_name": "PostToolUse", "session_id": "sess-1", "tool_name": "Read", "tool_input": {"file_path": "agents/knowledge/quy-trinh/quy-trinh-13-buoc-tdd.md"}, "cwd": str(self.root)},
+            {"hook_event_name": "PostToolUse", "session_id": "sess-1", "tool_name": "Read", "tool_input": {"file_path": "agents/knowledge/nghiep-vu/baccm-and-cr.md"}, "cwd": str(self.root)},
+        ):
+            r = subprocess.run([sys.executable, str(SCRIPT_PATH), "--root", str(self.root), "--event", "PostToolUse"], input=json.dumps(ev), capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 0)
+
+        ok_s1 = subprocess.run([sys.executable, str(SCRIPT_PATH), "--root", str(self.root), "--enforce"], input=json.dumps({"hookEventName": "PreToolUse", "session_id": "sess-1", "tool_name": "Edit", "tool_input": {"file_path": "src/OrderService.java"}, "cwd": str(self.root)}), capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(json.loads(ok_s1.stdout)["hookSpecificOutput"]["permissionDecision"], "allow")
+
+        deny_s2 = subprocess.run([sys.executable, str(SCRIPT_PATH), "--root", str(self.root), "--enforce"], input=json.dumps({"hookEventName": "PreToolUse", "session_id": "sess-2", "tool_name": "Edit", "tool_input": {"file_path": "src/OrderService.java"}, "cwd": str(self.root)}), capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(json.loads(deny_s2.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+
+    def test_12_tiered_mode_and_lay_doan_session_scoping(self):
+        """Ca 12: --mode tiered không crash NameError và lay-doan.py ghi đúng session_id + project state."""
+        res_t = check_knowledge_gate("src/OrderService.java", "Edit", self.root, mode="tiered", session_id="sess-t")
+        self.assertEqual(res_t["decision"], "deny")
+
+        # Empty session_id trong log không được mở khóa phiên có session_id
+        (self.state_dir / "knowledge-usage.jsonl").write_text(
+            json.dumps({"source": "lay_doan", "session_id": "", "hits": ["Node:quy-trinh-13-buoc-tdd", "Requirement:baccm-and-cr"], "skills": ["database-migrations"]}) + "\n",
+            encoding="utf-8",
+        )
+        res_empty = check_knowledge_gate("src/OrderService.java", "Edit", self.root, enforce=True, session_id="sess-t")
+        self.assertEqual(res_empty["decision"], "deny")
+
+        # lay-doan.py với --session-id ghi đúng vào state_dir của dự án và mở khóa đúng session
+        kdoc = self.root / "agents" / "knowledge" / "quy-trinh" / "quy-trinh-13-buoc-tdd.md"
+        kdoc.parent.mkdir(parents=True, exist_ok=True)
+        kdoc.write_text("# TDD\nLine 2\n", encoding="utf-8")
+        lay_doan = SCRIPTS_DIR / "lay-doan.py"
+        r = subprocess.run([sys.executable, str(lay_doan), f"{kdoc}:1-2", "--root", str(self.root), "--session-id", "sess-lay"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entries = [json.loads(x) for x in (self.state_dir / "knowledge-usage.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        self.assertTrue(any(e.get("source") == "lay_doan" and e.get("session_id") == "sess-lay" and "quy-trinh-13-buoc-tdd" in e.get("hits", []) for e in entries))
+
+    def test_13_search_only_log_blocked_and_claude_code_session_env_works(self):
+        """Ca 13: Log tìm kiếm (không có source) không mở cổng; CLAUDE_CODE_SESSION_ID qua lay-doan.py mở đúng cổng."""
+        (self.state_dir / "knowledge-usage.jsonl").write_text(
+            json.dumps({"q": "tdd", "hits": ["Node:quy-trinh-13-buoc-tdd", "Requirement:baccm-and-cr"], "related": []}) + "\n",
+            encoding="utf-8",
+        )
+        res_search_only = check_knowledge_gate("src/OrderService.java", "Edit", self.root, enforce=True, session_id="cc-env-1")
+        self.assertEqual(res_search_only["decision"], "deny")
+
+        kdoc = self.root / "agents" / "knowledge" / "quy-trinh" / "quy-trinh-13-buoc-tdd.md"
+        kdoc.parent.mkdir(parents=True, exist_ok=True)
+        kdoc.write_text("# TDD\nLine 2\n", encoding="utf-8")
+        lay_doan = SCRIPTS_DIR / "lay-doan.py"
+        env = dict(os.environ, CLAUDE_CODE_SESSION_ID="cc-env-1")
+        r = subprocess.run([sys.executable, str(lay_doan), f"{kdoc}:1-2", "--root", str(self.root)], env=env, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        entries = [json.loads(x) for x in (self.state_dir / "knowledge-usage.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        self.assertTrue(any(e.get("source") == "lay_doan" and e.get("session_id") == "cc-env-1" for e in entries))
+
+    def test_14_mcp_testlink_guard_blocks_until_skill_invoked(self):
+        """Ca 14: MCP TestLink bị chặn khi chưa gọi Skill trong session; Chrome DevTools chỉ cảnh báo."""
+        tl_tool = "mcp__testlink__testlink_create_test_case"
+        res_block = check_knowledge_gate("", tl_tool, self.root, enforce=True, session_id="mcp-s1")
+        self.assertEqual(res_block["decision"], "deny")
+        self.assertIn("testlink-qa-writing", res_block["reason"])
+
+        # Gọi Skill trong mcp-s1 -> mở khóa đúng phiên mcp-s1, vẫn chặn mcp-s2 và phiên rỗng ""
+        mod.record_skill_usage("testlink-qa-writing", self.root, session_id="mcp-s1")
+        res_ok = check_knowledge_gate("", tl_tool, self.root, enforce=True, session_id="mcp-s1")
+        self.assertEqual(res_ok["decision"], "allow")
+        res_upd = check_knowledge_gate("", "mcp__testlink__testlink_update_test_case", self.root, enforce=True, session_id="mcp-s1")
+        self.assertEqual(res_upd["decision"], "allow")
+        res_other = check_knowledge_gate("", tl_tool, self.root, enforce=True, session_id="mcp-s2")
+        self.assertEqual(res_other["decision"], "deny")
+        res_empty = check_knowledge_gate("", tl_tool, self.root, enforce=True, session_id="")
+        self.assertEqual(res_empty["decision"], "deny")
+
+        # enforce=False -> warn; bypass=True -> allow
+        res_warn = check_knowledge_gate("", tl_tool, self.root, enforce=False, session_id="mcp-s2")
+        self.assertEqual(res_warn["decision"], "warn")
+        res_bypass = check_knowledge_gate("", tl_tool, self.root, enforce=True, bypass=True, session_id="mcp-s2")
+        self.assertEqual(res_bypass["decision"], "allow")
+
+        # Chrome DevTools chỉ cảnh báo (warn), không deny
+        res_chrome = check_knowledge_gate("", "mcp__chrome-devtools__navigate_page", self.root, enforce=True, session_id="mcp-s1")
+        self.assertEqual(res_chrome["decision"], "warn")
+
+    def test_15_post_tool_use_falls_back_to_claude_code_session_env(self):
+        """Ca 15: PostToolUse Skill & Read ghi đúng session_id từ CLAUDE_CODE_SESSION_ID khi payload thiếu session_id."""
+        env = dict(os.environ, CLAUDE_CODE_SESSION_ID="cc-post-99")
+        for ev in (
+            {"hook_event_name": "PostToolUse", "tool_name": "Skill", "tool_input": {"skill": "database-migrations"}, "cwd": str(self.root)},
+            {"hook_event_name": "PostToolUse", "tool_name": "Read", "tool_input": {"file_path": "agents/knowledge/quy-trinh/quy-trinh-13-buoc-tdd.md"}, "cwd": str(self.root)},
+        ):
+            r = subprocess.run([sys.executable, str(SCRIPT_PATH), "--root", str(self.root), "--event", "PostToolUse"], input=json.dumps(ev), env=env, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(r.returncode, 0, r.stderr)
+        entries = [json.loads(x) for x in (self.state_dir / "knowledge-usage.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        self.assertTrue(any(e.get("source") == "post_skill" and e.get("session_id") == "cc-post-99" for e in entries))
+        self.assertTrue(any(e.get("source") == "post_read" and e.get("session_id") == "cc-post-99" for e in entries))
 
 
 if __name__ == "__main__":

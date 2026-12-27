@@ -13,7 +13,7 @@ Giao thức này quy chuẩn hóa cơ chế quản lý cửa sổ ngữ cảnh (
 | Chủ thể | Trần token hoạt động | Phạm vi nạp ngữ cảnh | Nguyên tắc kiểm soát |
 |---|---|---|---|
 | **Lead (Orchestrator)** | ≤ 50.000 tokens | `PROJECT.md`, `BOARD.md`, Task Cards mục tiêu, `INDEX.md`, tóm tắt 3 dòng từ Subagents | **Zero-Execution Leaks**: Cấm Lead đọc raw logs, test outputs hàng nghìn dòng, hoặc diff chi tiết. Lead chỉ nhìn thấy trạng thái và đồ thị nhiệm vụ (DAG). |
-| **Fast-Path Bug-Fix (Sửa lỗi $\le 2$ file)** | ≤ 15.000 tokens | 1 file điểm lỗi (≤ 50 dòng) + 1 test file | **Micro-Budget**: Tối đa 2 calls đọc (`read_file`), 1 call sửa (`edit_file`), 1 lệnh test (`-Dtest=...`). CẤM cascade read, cấm gọi Xerj toàn cục. |
+| **Fast-Path Bug-Fix (Sửa lỗi cục bộ 1 chức năng)** | ≤ 15.000 tokens | Đoạn code điểm lỗi + test liên quan | **Micro-Budget**: đọc đủ để ra nguyên nhân gốc, chạy đúng test liên quan (`-Dtest=...`). Không đọc lan theo `import` khi không cần. |
 | **Subagent (Worker/Specialist)** | ≤ 30.000 tokens (cho 1 Subtask) | Task card con, `scope_edit`, 1-2 file liên quan trực tiếp, test suite tương ứng | **Fresh & Ephemeral**: Mỗi Subtask chạy trong một instance/context riêng biệt. Hoàn thành xong thì thoát và trả kết quả, không giữ phiên lâu. |
 | **JIT Knowledge (Tra cứu)** | ≤ 1.200 tokens (mỗi truy vấn) | Kết quả từ `python scripts/knowledge.py query -q "<chủ đề>" --role <vai>` | **Just-In-Time Injection**: Cấm đọc toàn bộ tài liệu dự án vào ngữ cảnh; chỉ nạp đúng node tri thức cần thiết cho bước hiện tại. |
 

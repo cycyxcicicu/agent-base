@@ -40,7 +40,7 @@ Business flow (mọi nhánh) → Happy path (một đường thuận lợi nhấ
 - Đối chiếu AC/BR để đủ case nhưng không chép thuật ngữ không có trên UI.
 
 ## Cập nhật qua MCP bảo toàn `PASS` & Linter
-- Trước khi đẩy lên TestLink (XML hoặc MCP), bắt buộc chạy `python3 ~/Documents/agent-base/scripts/testlink-lint.py` đạt `0` lỗi.
+- Trước khi đẩy lên TestLink (XML hoặc MCP), bắt buộc chạy `python3 ~/Documents/agent-base/tools/qa/testlink-lint.py` đạt `0` lỗi.
 - Với suite đã có lượt chạy `PASS`: cập nhật trực tiếp trên **`version=1`** (`testlink_update_test_case`), giữ nguyên `name` của ca đã `PASS`, chạy thử 1 ca Canary kiểm tra giữ nguyên `tcversion_id` và `testlink_get_plan_totals` trước khi chạy hàng loạt.
 
 ### An toàn trước khi Xóa trên TestLink (Pre-Delete Safety Gate)
@@ -49,9 +49,9 @@ Business flow (mọi nhánh) → Happy path (một đường thuận lợi nhấ
 - **Tránh lỗi `DB Access Error — testcase->_blind_delete()` (TestLink 1.9.20):** API TestLink không có lệnh xóa ca/suite (và không dùng Chrome/DB tự xóa). Khi nhắc người dùng xóa tay trên TestLink Web UI, lưu ý **không xóa trực tiếp cây suite chứa ca đang gắn Test Plan hoặc đã có lịch sử chạy** — phải gỡ ca khỏi Test Plan (`Add / Remove Test Cases`) trước **hoặc** giữ nguyên vỏ suite cha và chỉ cập nhật/tạo lại sub-suite bên trong.
 
 ### Quy trình Đồng bộ Hàng loạt & Khôi phục `PASS` (Idempotent Reconcile)
-1. **Lint trước khi đẩy:** Chạy `python3 ~/Documents/agent-base/scripts/testlink-lint.py --json <file> --plan-map <plan_map> --strict-names` đạt `errors=0`.
+1. **Lint trước khi đẩy:** Chạy `python3 ~/Documents/agent-base/tools/qa/testlink-lint.py --json <file> --plan-map <plan_map> --strict-names` đạt `errors=0`.
 2. **Đẩy MCP đúng schema:** `testlink_create_test_case` chỉ nhận 7 tham số (`project_id`, `testsuite_id`, `name`, `author_login`, `summary`, `preconditions`, `steps` — **không truyền `importance`/`version`**). Lô nhỏ gọi `call_mcp_tool` trực tiếp; lô lớn qua `run_workflow` dùng `agent(..., model="flash")` (không dùng `call_tool` vì không tồn tại trong runtime workflow).
-3. **Kiểm live & đối soát 2 chiều:** Quét `testlink_list_test_suites(project_id=...)` và `testlink_list_test_cases(deep=true, details="simple", ...)`, rồi chạy `python3 ~/Documents/agent-base/scripts/testlink-reconcile.py` kiểm `100%` suite khớp `--plan-map`, `within_subsuite_dup=0` theo Natural Key `(parent_id, name)`, `ext_dup=0`, `unmatched=0`, và xuất file `*_mapping.json`.
+3. **Kiểm live & đối soát 2 chiều:** Quét `testlink_list_test_suites(project_id=...)` và `testlink_list_test_cases(deep=true, details="simple", ...)`, rồi chạy `python3 ~/Documents/agent-base/tools/qa/testlink-reconcile.py` kiểm `100%` suite khớp `--plan-map`, `within_subsuite_dup=0` theo Natural Key `(parent_id, name)`, `ext_dup=0`, `unmatched=0`, và xuất file `*_mapping.json`.
 4. **Gắn Test Plan & khôi phục `PASS`:** Đảm bảo các ca mới đã gắn vào Test Plan rồi mới chạy batch `testlink_report_tc_result` theo đúng `old_build_id` từ `*_mapping.json`.
 
 ## XML TestLink

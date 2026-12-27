@@ -1,7 +1,7 @@
 ---
 name: qa
 description: "Viết và chạy test, xác nhận từng tiêu chí xong của task, báo lỗi có cách tái hiện. Không sửa src."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

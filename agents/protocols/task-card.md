@@ -134,8 +134,8 @@ Mã số không nói được việc gì. Mã `T-<số>` chỉ là **khóa ổn 
 - Task viết tài liệu phải liệt kê **từng file** trong `outputs` (không dùng `**`). Mỗi file tài liệu đó mở đầu bằng dòng:
   `> Task: T-<n> · Epic: E<n> · Vai: <vai>`
   để từ tài liệu tra ngược được về card.
-- Sau khi tạo card hoặc đổi `status`, chạy `python scripts/task-board.py` để cập nhật `tasks/BOARD.md` và `python scripts/generate-dashboard.py` để cập nhật bảng điều khiển ở `build/viewer/` (thư mục sinh ra, đã `.gitignore`). **Không sửa `BOARD.md` và `build/viewer/` bằng tay.**
-- Muốn biết đang ở đâu, việc gì làm được ngay: đọc `tasks/BOARD.md` hoặc mở `build/viewer/index.html` trên trình duyệt (hoặc chạy `python scripts/watch-swarm.py` rồi vào http://localhost:4200/dashboard.html).
+- Sau khi tạo card hoặc đổi `status`, chạy `python scripts/task-board.py` để cập nhật `tasks/BOARD.md` và `python tools/dashboard/generate-dashboard.py` để cập nhật bảng điều khiển ở `build/viewer/` (thư mục sinh ra, đã `.gitignore`). **Không sửa `BOARD.md` và `build/viewer/` bằng tay.**
+- Muốn biết đang ở đâu, việc gì làm được ngay: đọc `tasks/BOARD.md` hoặc mở `build/viewer/index.html` trên trình duyệt (hoặc chạy `python tools/dashboard/watch-swarm.py` rồi vào http://localhost:4200/dashboard.html).
 - Card chỉ được chuyển `done` khi mọi file trong `outputs` đã tồn tại (script báo lỗi nếu thiếu).
 
 Card của chính task (`tasks/<id>.md`) luôn được phép sửa, không cần khai báo.

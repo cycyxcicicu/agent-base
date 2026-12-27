@@ -23,8 +23,8 @@ Hệ thống tách biệt rạch ròi hai tầng kiểm soát:
    - `SessionStart`: chạy `scripts/session-map.py` cung cấp bản đồ vai và kỹ năng đầu phiên.
    - `UserPromptSubmit`: chạy `scripts/knowledge-hook.py` xuất JSON chuẩn `hookSpecificOutput.additionalContext` khi câu hỏi khớp chủ đề kỹ thuật/nghiệp vụ, và **im lặng tuyệt đối** với hội thoại thường ngày.
    - `PreToolUse`:
-     - `Edit|Write|Bash`: chạy `ep-quyen-theo-vai.py --enforce --default-role lead` (nếu thiếu `agent_type` và `.local/role`, mặc định vào `lead` để không lấn quyền Dev/Architect).
-     - `Read|Grep|Glob|Bash|mcp__xerj__.*|mcp__graphify__.*`: chạy `kiem-vung-tri-thuc.py --enforce`.
+     - `Edit|Write|Bash`: chạy `ep-quyen-theo-vai.py --enforce --default-role dev` (nếu thiếu `agent_type` và `.local/role`, phiên chính là `dev` và làm thẳng; muốn chỉ điều phối thì ghi `lead` vào `.local/role`).
+     - `Read|Grep|Glob|Bash|mcp__xerj__.*|mcp__graphify__.*`: chạy `kiem-vung-tri-thuc.py --warn-only`.
      - `Agent|SendMessage`: chạy `kiem-giao-viec.py` (mặc định chỉ cảnh báo; thêm `--enforce` để chặn bằng exit 2). Xem mục 5.4.
    - `SubagentStart` / `SubagentStop`: ghi nhận ngữ cảnh vai và kiểm bàn giao Micro-Summary khi subagent kết thúc.
    - `Stop`: chạy `scripts/verify-gate.py hook --root .`.

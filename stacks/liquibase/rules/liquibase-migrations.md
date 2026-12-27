@@ -1,0 +1,11 @@
+---
+paths:
+  - "**/changelog/**"
+  - "**/liquibase/**"
+  - "**/db/changelog/**"
+---
+- Tuân thủ `author` khai báo trong `.agentbase/project.json` (nếu có); **tuyệt đối không sửa** changeset đã tồn tại.
+- Mọi thay đổi DDL bắt buộc có khối `--rollback` / `<rollback>`.
+- Tạo index trên bảng lớn dùng `CONCURRENTLY` (PostgreSQL); đổi tên cột/bảng theo Expand-Contract.
+- Cấm `DROP TABLE` / `TRUNCATE` không có phiếu rủi ro được duyệt.
+- Skill chuẩn cần nạp khi viết/review migration: `database-migrations` (và `liquibase-gdt` nếu thuộc profile GDT).

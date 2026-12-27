@@ -19,7 +19,7 @@ flowchart TD
     B5 --> B6["Bước 6: Chạy Unit Test -> Pass 100%"]
     B6 --> B7["Bước 7: Viết & Chạy Integration Test -> Pass 100%"]
     B7 --> B8["Bước 8: Xuất Báo cáo Test vào Task Card"]
-    B8 --> B9["Bước 9: Chạy scripts/rtm.py đối soát liên kết yêu cầu"]
+    B8 --> B9["Bước 9: Chạy tools/qa/rtm.py đối soát liên kết yêu cầu"]
     B9 --> B10["Bước 10: Viết Kế hoạch Commit (commit-plan.md)"]
     B10 --> B11{"Bước 11: BÁO XONG & DỪNG LẠI (Card = Chờ xác nhận)"}
     B11 -->|Con người duyệt UAT| B12["Bước 12: Con người duyệt Merge Gate & Ký Hoàn thành"]
@@ -37,7 +37,7 @@ flowchart TD
 - **Bước 6 — Hoàn thiện Unit Test:** Chạy test suite và sửa code cho đến khi **Pass 100%**, độ phủ dòng và nhánh đạt yêu cầu.
 - **Bước 7 — Chạy Integration Test:** Kết nối cơ sở dữ liệu thật hoặc môi trường mô phỏng để kiểm tra luồng end-to-end $\rightarrow$ **Pass 100%**.
 - **Bước 8 — Xuất Báo cáo Kiểm thử:** Ghi nhận kết quả test (thời gian chạy, số lượng test case, tỷ lệ thành công) vào mục Nghiệm thu của task card.
-- **Bước 9 — Cập nhật Ma trận Truy vết:** Chạy `python scripts/rtm.py` để cập nhật ma trận truy vết yêu cầu `build/rtm/RTM.md` và kiểm tra độ phủ.
+- **Bước 9 — Cập nhật Ma trận Truy vết:** Chạy `python tools/qa/rtm.py` để cập nhật ma trận truy vết yêu cầu `build/rtm/RTM.md` và kiểm tra độ phủ.
 - **Bước 10 — Lập Kế hoạch Commit:** Viết kế hoạch commit chi tiết vào task card theo chuẩn `agents/protocols/commit-plan.md` (không tự ý chạy git commit trừ khi người dùng yêu cầu rõ).
 - **Bước 11 — DỪNG LẠI BẮT BUỘC:** 
   > [!IMPORTANT]

@@ -6,7 +6,7 @@ Dùng cho mọi báo lỗi (người dùng, QA, Reviewer, giám sát). Lỗi đa
 
 ## 0. Làn Sửa Lỗi Tự Trị Siêu Tốc (Fast-Path Autonomous Bug-Fix — $\le 5$ phút)
 
-Khi nhận ảnh chụp màn hình lỗi, stack trace hoặc báo lỗi cụ thể $\le 2$ file từ người dùng:
+Khi nhận ảnh chụp màn hình lỗi, stack trace hoặc báo lỗi cụ thể của 1 chức năng từ người dùng:
 - **TỰ ĐỘNG KÍCH HOẠT FAST-PATH**: Miễn trừ toàn bộ thủ tục hành chính ghi phiếu (Bước 1), Feature Map (Bước 2), và không đọc `BOARD.md` hay `doc-preflight`.
 - **Chốt chặn tìm kiếm (Search Ceiling & Anti-Exploratory)**:
   - Trần tìm kiếm = 1 call: Thấy file đích là DỪNG NGAY. Nếu lần 1 không ra: DỪNG LẠI và HỎI NGƯỜI DÙNG tọa độ, cấm xoay vòng thử nhiều tool khác.

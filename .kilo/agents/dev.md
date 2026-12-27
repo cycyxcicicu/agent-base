@@ -93,18 +93,40 @@ permission:
     "git remote remove*": deny
     "git remote set-url*": deny
     "git remote rename*": deny
-    "git config *": deny
+    "git config --global*": deny
+    "git config --system*": deny
+    "git config --local*": deny
+    "git config --unset*": deny
+    "git config --add*": deny
+    "git config --replace-all*": deny
+    "git config --rename-section*": deny
+    "git config --remove-section*": deny
+    "git config --edit*": deny
+    "git config -e*": deny
+    "git config --worktree*": deny
+    "git config -f*": deny
+    "git config --file*": deny
+    "git config set*": deny
+    "git config unset*": deny
+    "git config edit*": deny
     "*install-hooks*": deny
     "git -C * reset*": deny
     "git -C * clean*": deny
-    "git -C * config*": deny
+    "git -C * config --global*": deny
+    "git -C * config --system*": deny
+    "git -C * config --local*": deny
+    "git -C * config --unset*": deny
+    "git -C * config --add*": deny
+    "git -C * config --replace-all*": deny
     "git --* reset*": deny
     "git --* clean*": deny
-    "git --* config*": deny
+    "git --* config --global*": deny
+    "git --* config --system*": deny
+    "git --* config --local*": deny
+    "git --* config --unset*": deny
+    "git --* config --add*": deny
+    "git --* config --replace-all*": deny
     "git -* reset*": deny
-    "*&&*git reset*": deny
-    "*;*git reset*": deny
-    "*|*git reset*": deny
     "git push --force*": deny
     "git push -f*": deny
     "git reset --hard*": deny
@@ -134,8 +156,28 @@ permission:
     "*git*remote remove*": deny
     "*git*remote set-url*": deny
     "*git*remote rename*": deny
-    "*git config *": deny
-    "*git.exe config *": deny
+    "*git config --global*": deny
+    "*git config --system*": deny
+    "*git config --local*": deny
+    "*git config --unset*": deny
+    "*git config --add*": deny
+    "*git config --replace-all*": deny
+    "*git config --rename-section*": deny
+    "*git config --remove-section*": deny
+    "*git config --edit*": deny
+    "*git config -e*": deny
+    "*git config --worktree*": deny
+    "*git config -f*": deny
+    "*git config --file*": deny
+    "*git config set*": deny
+    "*git config unset*": deny
+    "*git config edit*": deny
+    "*git.exe config --global*": deny
+    "*git.exe config --system*": deny
+    "*git.exe config --local*": deny
+    "*git.exe config --unset*": deny
+    "*git.exe config --add*": deny
+    "*git.exe config --replace-all*": deny
     "*$(*git*)*": deny
     "*`*git*`*": deny
     "*git*--no-verify*": deny
@@ -473,9 +515,29 @@ permission:
     "perl.exe -e *": deny
     "cmd /c git *": deny
     "cmd.exe /c git *": deny
-    "*&&*rm *": deny
-    "*;*rm *": deny
-    "*|*rm *": deny
+    "*&& rm *": deny
+    "*&&  rm *": deny
+    "*&&rm *": deny
+    "*&& sudo rm *": deny
+    "*&& /bin/rm *": deny
+    "*; rm *": deny
+    "*;  rm *": deny
+    "*;rm *": deny
+    "*; sudo rm *": deny
+    "*; /bin/rm *": deny
+    "*| rm *": deny
+    "*|rm *": deny
+    "*| sudo rm *": deny
+    "*| /bin/rm *": deny
+    "*&& /usr/bin/rm *": deny
+    "*; /usr/bin/rm *": deny
+    "*| /usr/bin/rm *": deny
+    "*&& command rm *": deny
+    "*; command rm *": deny
+    "*| command rm *": deny
+    "*xargs rm *": deny
+    "*xargs -* rm *": deny
+    "*\nrm *": deny
     "*&&*Remove-Item*": deny
     "*;*Remove-Item*": deny
     "*&&*del *": deny

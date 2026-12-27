@@ -245,7 +245,7 @@ def build_rtm_data(requirements_dir: Path | str, tasks_dir: Path | str) -> RTMRe
 def render_rtm_markdown(report: RTMReport) -> str:
     """Sinh tài liệu Markdown RTM.md chuẩn."""
     lines: List[str] = [
-        "> Bản sinh tự động bởi scripts/rtm.py, không sửa tay.",
+        "> Bản sinh tự động bởi tools/qa/rtm.py, không sửa tay.",
         "",
         "# Ma trận truy vết yêu cầu phần mềm (Function_RTM)",
         "",

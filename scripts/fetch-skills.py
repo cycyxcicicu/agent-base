@@ -125,9 +125,11 @@ SUBFOLDER_MAP = {
     "api-design": "skills/api-design",
     "security-scan": "skills/security-scan",
     "test-value": ".agents/skills/test-value",
-    "retro": "skills/retro",
-    "wayfinder": "skills/wayfinder",
+    "retro": "skills/engineering/retro",
+    "wayfinder": "skills/engineering/wayfinder",
     "ub-mode": "",
+    "diagram-design": "skills/diagram-design",
+    "ui-ux-pro-max": ".claude/skills/ui-ux-pro-max",
     "xerj": "skills/xerj",
     "xerj-hub": "skills/xerj-hub",
     "archify-tuning": ".agents/skills/archify-tuning",
@@ -359,10 +361,17 @@ def save_skills_config(quarantine_dir: Path, skills_dir: Optional[Path] = None) 
     print(f"💾 Đã lưu cấu hình máy cục bộ vào: {target_file.relative_to(ROOT_DIR)} (file này nằm trong .gitignore)")
 
 
+def thu_muc_repo(quarantine_dir: Path) -> Path:
+    """Nơi chứa các repo nguồn: thư mục con repos/ nếu có, không thì chính quarantine_dir."""
+    con = quarantine_dir / "repos"
+    return con if con.is_dir() else quarantine_dir
+
+
 def get_quarantine_map(quarantine_dir: Path) -> Dict[str, Path]:
     """Xây dựng bản đồ ánh xạ các skill từ thư mục quarantine."""
+    quarantine_dir = thu_muc_repo(quarantine_dir)
     return {
-        "diagram-design": quarantine_dir / "diagram-design",
+        "diagram-design": quarantine_dir / "diagram-design/skills/diagram-design",
         "grilling": quarantine_dir / "pocock-skills/skills/engineering/grilling",
         "writing-for-agents": quarantine_dir / "pocock-skills/skills/productivity/writing-for-agents",
         "domain-modeling": quarantine_dir / "pocock-skills/skills/engineering/domain-modeling",
@@ -373,7 +382,7 @@ def get_quarantine_map(quarantine_dir: Path) -> Dict[str, Path]:
         "architecture-decision-records": quarantine_dir / "ECC/skills/architecture-decision-records",
         "subagent-driven-development": quarantine_dir / "superpowers/skills/subagent-driven-development",
         "systematic-debugging": quarantine_dir / "superpowers/skills/systematic-debugging",
-        "ui-ux-pro-max": quarantine_dir / "ui-ux-pro-max-skill",
+        "ui-ux-pro-max": quarantine_dir / "ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max",
         "open-code-review": quarantine_dir / "open-code-review/skills/open-code-review",
         "i-have-adhd": quarantine_dir / "i-have-adhd/skills/i-have-adhd",
         "plan-ceo-review": quarantine_dir / "gstack/plan-ceo-review",
@@ -397,8 +406,8 @@ def get_quarantine_map(quarantine_dir: Path) -> Dict[str, Path]:
         "api-design": quarantine_dir / "ECC/skills/api-design",
         "security-scan": quarantine_dir / "ECC/skills/security-scan",
         "test-value": quarantine_dir / "archify/.agents/skills/test-value",
-        "retro": quarantine_dir / "pocock-skills/skills/retro",
-        "wayfinder": quarantine_dir / "pocock-skills/skills/wayfinder",
+        "retro": quarantine_dir / "pocock-skills/skills/engineering/retro",
+        "wayfinder": quarantine_dir / "pocock-skills/skills/engineering/wayfinder",
         "ub-mode": quarantine_dir / "ub-mode",
         "harness2": quarantine_dir / "harness2",
         "xerj": quarantine_dir / "xerj/skills/xerj",
@@ -595,7 +604,7 @@ def run_interactive(quarantine_dir: Optional[Path], skills_dir: Path) -> None:
     print("-" * 80)
     missing_repos = []
     for r_name, r_info in QUARANTINE_REPOS.items():
-        r_path = quarantine_dir / r_name
+        r_path = thu_muc_repo(quarantine_dir) / r_name
         has_it = r_path.exists()
         status_label = "🟢 ĐÃ CÓ" if has_it else "🔴 CHƯA CÓ"
         print(f"  {status_label}  {r_name:22} : {r_info['desc']}")
@@ -613,7 +622,7 @@ def run_interactive(quarantine_dir: Optional[Path], skills_dir: Path) -> None:
         if choice == "1":
             print("\n🚀 Đang clone tất cả các repo còn thiếu...")
             for r_name in missing_repos:
-                clone_repo(r_name, QUARANTINE_REPOS[r_name]["url"], quarantine_dir / r_name)
+                clone_repo(r_name, QUARANTINE_REPOS[r_name]["url"], thu_muc_repo(quarantine_dir) / r_name)
         elif choice == "2":
             print("\nChọn các repo cần tải (phân cách bằng dấu phẩy, ví dụ: 1,3,4):")
             for idx, r_name in enumerate(missing_repos, 1):
@@ -624,7 +633,7 @@ def run_interactive(quarantine_dir: Optional[Path], skills_dir: Path) -> None:
                     p = part.strip()
                     if p.isdigit() and 1 <= int(p) <= len(missing_repos):
                         picked = missing_repos[int(p) - 1]
-                        clone_repo(picked, QUARANTINE_REPOS[picked]["url"], quarantine_dir / picked)
+                        clone_repo(picked, QUARANTINE_REPOS[picked]["url"], thu_muc_repo(quarantine_dir) / picked)
         else:
             print("  ⚪ Đã bỏ qua tải kho quarantine.")
     else:
@@ -698,7 +707,7 @@ def print_status(quarantine_dir: Optional[Path], skills_dir: Path) -> None:
     for r_name, r_info in QUARANTINE_REPOS.items():
         has_it = False
         detail = ""
-        if quarantine_dir and (quarantine_dir / r_name).exists():
+        if quarantine_dir and (thu_muc_repo(quarantine_dir) / r_name).exists():
             has_it = True
         elif r_name == "graphify" and (shutil.which("graphify") or shutil.which("graphify-mcp") or (Path.home() / ".local" / "bin" / "graphify").is_file()):
             has_it = True
@@ -764,7 +773,7 @@ def main():
         quarantine_dir.mkdir(parents=True, exist_ok=True)
         print(f"\n🚀 Đang clone toàn bộ {len(QUARANTINE_REPOS)} repo quarantine về {quarantine_dir} (repo đã có thì bỏ qua)...")
         for r_name, r_info in QUARANTINE_REPOS.items():
-            clone_repo(r_name, r_info["url"], quarantine_dir / r_name)
+            clone_repo(r_name, r_info["url"], thu_muc_repo(quarantine_dir) / r_name)
         save_skills_config(quarantine_dir, skills_dir)
         print("✨ Hoàn tất clone kho quarantine!\n")
         return

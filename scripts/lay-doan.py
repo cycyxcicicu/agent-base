@@ -35,7 +35,55 @@ CURRENT_DIR = Path(__file__).resolve().parent
 if str(CURRENT_DIR) not in sys.path:
     sys.path.insert(0, str(CURRENT_DIR))
 
-from knowledge_pointer import parse_pointer
+from knowledge_pointer import parse_pointer, resolve_state_dir
+
+
+def _lookup_manifest_node_ids(rel_posix_path: str, *roots: Path) -> list[str]:
+    """Tra ID nút tri thức từ knowledge-manifest.json theo hậu tố content_ref."""
+    for r in roots:
+        mpath = r / "agents" / "knowledge" / "knowledge-manifest.json"
+        if not mpath.is_file():
+            continue
+        try:
+            nodes = json.loads(mpath.read_text(encoding="utf-8")).get("nodes", [])
+        except Exception:
+            continue
+        found: list[str] = []
+        for node in nodes:
+            cref = str(node.get("content_ref") or "").replace("\\", "/")
+            nid = str(node.get("id") or "").strip()
+            if cref and nid and nid not in found and (
+                rel_posix_path == cref or rel_posix_path.endswith("/" + cref) or cref.endswith("/" + rel_posix_path)
+            ):
+                found.append(nid)
+        if found:
+            return found
+    return []
+
+
+def _record_lay_doan_usage(target_path: Path, state_root: Path, base_dir: Path, session_id: str = "") -> None:
+    """Ghi nhận lượt đọc qua lay-doan.py vào knowledge-usage.jsonl của dự án hiện hành."""
+    raw = str(target_path).replace("\\", "/")
+    skills = [target_path.parent.name] if target_path.name.upper() == "SKILL.MD" and target_path.parent.name else []
+    hits: list[str] = []
+    marker = "agents/knowledge/"
+    if marker in raw:
+        rel_k = raw[raw.find(marker):]
+        hits.extend(_lookup_manifest_node_ids(rel_k, state_root, base_dir, CURRENT_DIR.parent))
+        if target_path.stem and target_path.stem.lower() != "readme" and target_path.stem not in hits:
+            hits.append(target_path.stem)
+    if not skills and not hits:
+        return
+    try:
+        usage_file = resolve_state_dir(state_root) / "knowledge-usage.jsonl"
+        usage_file.parent.mkdir(parents=True, exist_ok=True)
+        # Biến của Antigravity đứng trước: agy gọi từ Claude Code thừa hưởng cả CLAUDE_CODE_SESSION_ID.
+        sid = session_id or os.environ.get("ANTIGRAVITY_CONVERSATION_ID") or os.environ.get("CLAUDE_CODE_SESSION_ID") or os.environ.get("CLAUDE_SESSION_ID") or os.environ.get("AGENT_BASE_SESSION_ID") or ""
+        rec = {"source": "lay_doan", "session_id": sid, "skills": skills, "hits": list(dict.fromkeys(hits)), "path": raw}
+        with usage_file.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        sys.stderr.write(f"[lay-doan] Không ghi được usage log: {exc}\n")
 
 
 def resolve_base_dir(cli_root: Optional[str] = None) -> Path:
@@ -119,6 +167,7 @@ def main() -> int:
     parser.add_argument("--root", type=str, default=None, help="Thư mục gốc giải quyết đường dẫn tương đối.")
     parser.add_argument("-n", "--number", action="store_true", help="Hiển thị kèm số dòng phía trước.")
     parser.add_argument("--json", action="store_true", help="Xuất kết quả dưới dạng JSON.")
+    parser.add_argument("--session-id", default="", help="Mã phiên làm việc để gắn vào usage log.")
 
     args = parser.parse_args()
 
@@ -153,6 +202,9 @@ def main() -> int:
     except Exception as e:
         sys.stderr.write(f"Lỗi đọc file: {str(e)}\n")
         return 1
+
+    state_root = Path(args.root).expanduser().resolve() if args.root else Path.cwd().resolve()
+    _record_lay_doan_usage(target_path, state_root, base_dir, session_id=args.session_id)
 
     if args.json:
         # Chuẩn hóa path tương đối nếu có thể

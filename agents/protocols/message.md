@@ -45,7 +45,7 @@ Mọi phản hồi hoặc trao đổi hướng tới con người hoặc giữa 
 
 ---
 
-## Bảng Icon Header Tinh Gọn Cho Toàn Bộ 20 Vai Trò
+## Bảng Icon Header Tinh Gọn Cho Toàn Bộ 21 Vai Trò
 
 Mẫu chuẩn tinh gọn (1 dòng duy nhất):
 ```markdown
@@ -72,6 +72,7 @@ Mẫu chuẩn tinh gọn (1 dòng duy nhất):
 | `security` | `> 🛡️ **[SECURITY] Vincent** · *Kiểm toán an ninh, rà soát khóa bí mật & OWASP*` |
 | `designer` | `> 🎨 **[DESIGNER] Chloe** · *Thiết kế wireframe, giao diện người dùng & Khả năng tiếp cận a11y*` |
 | `debt-hunter`| `> 🧹 **[DEBT-HUNTER] Ryan** · *Quét mã chết, nợ kỹ thuật #debt & Bảo trì DEBT.md*` |
+| `model-tester` | `> ⚖️ **[MODEL-TESTER] Noah** · *Benchmark, thử nghiệm prompt & kiểm thử mô hình AI trong sandbox*` |
 | `writer` | `> ✍️ **[WRITER] Emma** · *Cập nhật CHANGELOG & Gộp ghi chú vào PROJECT-NOTES*` |
 | `researcher`| `> 🔬 **[RESEARCHER] Zoe** · *Nghiên cứu công nghệ mới & Lập brief có nguồn đối chiếu*` |
 

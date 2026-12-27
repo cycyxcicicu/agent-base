@@ -43,7 +43,7 @@ relations:
 
 **Nguyên tắc điều phối:**
 - **`lead` (phiên chính)** là người điều phối duy nhất: phân cỡ việc, sinh khối đội việc bằng `dieu-phoi.py`, giao từng lát bằng `Agent`, thu nhận kết quả 3 dòng và cập nhật `BOARD.md`. `lead` không tự sửa code hay tài liệu sản phẩm.
-- **Các vai thực thi** chỉ làm đúng phần việc trong task card (`scope_edit`), không tự gọi thêm vai khác để giao việc mới, không tự ý mở rộng phạm vi.
+- **Các vai thực thi** chỉ làm đúng phần việc trong task card (`scope_edit`), không tự ý mở rộng phạm vi. Chỉ được giao việc tiếp cho vai nằm trong `co_the_giao` của mình ở `agents/quyen-theo-vai.json` (vd `dev` giao được `researcher`, `runner`, `reviewer`, `security`, `dev`; `runner` không giao được ai).
 
 ---
 
@@ -51,7 +51,7 @@ relations:
 
 | Cỡ việc | Tiêu chí nhận diện | Danh sách vai & thứ tự luồng | Tài liệu & cổng áp dụng |
 |---|---|---|---|
-| **Nhỏ (`nho`)** | Sửa lỗi cục bộ ≤ 2 file, đổi chữ/config nhỏ, không đổi schema/kiến trúc | **1 vai thực thi** (thường `dev` hoặc `writer`/`designer` tùy việc; có thể thêm `reviewer` nhanh nếu chạm logic) | Ghi 1 dòng vào `tasks/quick-log.md`; áp dụng Fast-Path (`bug-repro.md`), miễn trừ Gate 2 và TestLink XML. |
+| **Nhỏ (`nho`)** | Sửa lỗi cục bộ 1 chức năng, đổi chữ/config nhỏ, không đổi schema/kiến trúc | **1 vai thực thi** (thường `dev` hoặc `writer`/`designer` tùy việc; có thể thêm `reviewer` nhanh nếu chạm logic) | Ghi 1 dòng vào `tasks/quick-log.md`; áp dụng Fast-Path (`bug-repro.md`), miễn trừ Gate 2 và TestLink XML. |
 | **Vừa (`vua`)** | Thêm/sửa tính năng trong 1 phân hệ, có API/UI/DB vừa phải | **`lead` → `ba` → `architect` → `dev` → `reviewer` → `qa` → `lead`** | Task card chuẩn (`tasks/T-xxx.md`), bẻ subtask 2–5 phút; `Solution-Pair` (`architect` + `reviewer`), `Code-Review-Pair` (`dev` + `reviewer`), kiểm `task-gate.py`. |
 | **Lớn (`lon`)** | Tính năng mới đa phân hệ, đổi kiến trúc, migration lớn, an ninh/hạ tầng phức tạp | Đủ đội theo `full-workflow.md`: **`lead` ↔ `product` → `ba` / `analyst` → `researcher` (nếu cần) → `architect` (+ `designer`, `dba`, `data-eng`, `ai-eng`) → `dev` / `mobile` (song song theo worktree) → `reviewer` + `qa` (+ `security`, `sre`) → `debt-hunter` → kế hoạch commit → Người dùng commit/MR → `writer` → Người dùng duyệt merge** | Đủ 8 Cổng (`G0–G7`), hồ sơ `doc/features/<UC>/`, Excel 14 sheets, TestLink XML, Gate 2 có chữ ký `architect` + `reviewer` + `qa` + Người dùng duyệt. |
 
@@ -73,9 +73,9 @@ relations:
 1. **Tự hỏi vai khác qua `SendMessage` (kèm ghi log `hoi-vai.py`)** khi:
    - Vai đang làm thiếu tri thức nằm **ngoài vùng `vung_doc`** của mình (hoặc bị hook `kiem-vung-tri-thuc.py` báo chủ vùng), VÀ
    - Vai chủ vùng nằm trong danh sách **`co_the_hoi`** của mình trong `agents/quyen-theo-vai.json`.
-   - Ví dụ: `dev` hỏi `ba` về nghiệp vụ SRS, hỏi `dba` về schema/index, hỏi `architect` về ranh giới module.
+   - Ví dụ: `dev` hỏi `ba` về nghiệp vụ SRS, hỏi `security` về rủi ro bảo mật, hỏi `devops` về hạ tầng.
 2. **Bắt buộc báo về `lead`** khi:
-   - Vai cần hỏi **không nằm trong `co_the_hoi`** (ví dụ: `dev` muốn hỏi `security` nhưng không được phép trực tiếp).
+   - Vai cần hỏi **không nằm trong `co_the_hoi`** (ví dụ: `dev` muốn hỏi `dba` nhưng không được phép trực tiếp).
    - Vai chủ vùng không trả lời được hoặc trả lời mâu thuẫn với task card.
    - Gặp **Breaking Change chéo file** (Kịch bản 4), cần đổi `scope_edit`, hoặc cần tách thêm subtask.
    - Chạm 1 trong 4 điều kiện dừng hỏi người dùng (phá hủy dữ liệu, hành động nhạy cảm an ninh, tác động ngoài worktree, kế hoạch gãy hoàn toàn).

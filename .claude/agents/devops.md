@@ -1,7 +1,7 @@
 ---
 name: devops
 description: "Xây và giữ CI/CD, môi trường chạy, đóng gói và quy trình deploy. Không deploy lên môi trường thật khi chưa được người dùng duyệt. Không sửa code ứng dụng."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

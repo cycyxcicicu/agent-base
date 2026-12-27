@@ -195,7 +195,7 @@ def audit_task(
     errors = 0
 
     if fast_path:
-        lines.append("⚡ CHẾ ĐỘ FAST-PATH: Miễn trừ 3 phương án phản biện & Gate 2 cho fix bug / sửa cục bộ <= 2 file Leaf.")
+        lines.append("⚡ CHẾ ĐỘ FAST-PATH: Miễn trừ 3 phương án phản biện & Gate 2 cho fix bug / sửa cục bộ 1 chức năng Leaf.")
         require_challenge = False
 
     card_text = ""
@@ -294,7 +294,7 @@ def main() -> int:
     p_audit.add_argument("--changed-against", default=None, metavar="REF", help="So sánh diff với nhánh gốc (vd: develop)")
     p_audit.add_argument("--strict-ac", action="store_true", help="Thất bại (exit 1) nếu còn mục `- [ ]` chưa đánh dấu")
     p_audit.add_argument("--require-challenge", action="store_true", help="Bắt buộc có bằng chứng Phản biện 3 phương án / Plan Approved")
-    p_audit.add_argument("--fast-path", action="store_true", help="Kích hoạt làn nhanh cho fix bug <= 2 file Leaf: miễn trừ 3 phương án phản biện & Gate 2")
+    p_audit.add_argument("--fast-path", action="store_true", help="Kích hoạt làn nhanh cho fix bug cục bộ 1 chức năng Leaf: miễn trừ 3 phương án phản biện & Gate 2")
 
     p_set = sub.add_parser("set-scope", help="Khóa phạm vi Edit/Write theo pha Plan hoặc Implement")
     p_set.add_argument("--root", default=".", help="Thư mục gốc áp dụng scope lock")

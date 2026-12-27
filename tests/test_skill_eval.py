@@ -98,7 +98,7 @@ class TestCli(SkillEvalCase):
             "print(json.dumps({'scores':{i['id']:10 for i in r['items']}}))\n", encoding="utf-8")
 
     def cli(self, action, *extra):
-        cmd = [sys.executable, str(ROOT / "scripts" / "skill-eval.py"), action,
+        cmd = [sys.executable, str(ROOT / "tools" / "evals" / "skill-eval.py"), action,
                "--skill", str(self.tmp / "SKILL.md"), "--rubric", str(self.tmp / "rubric.json"),
                "--tasks", str(self.tmp / "tasks.json"), *extra]
         return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
@@ -155,7 +155,7 @@ class TestExamplesAndDisguise(SkillEvalCase):
         return f'"{Path(sys.executable).as_posix()}" "{(self.EX / name).as_posix()}"'
 
     def run_cli(self, *argv):
-        return subprocess.run([sys.executable, str(ROOT / "scripts" / "skill-eval.py"), *argv],
+        return subprocess.run([sys.executable, str(ROOT / "tools" / "evals" / "skill-eval.py"), *argv],
                               capture_output=True, text=True, encoding="utf-8")
 
     def test_example_files_are_valid(self):
@@ -184,7 +184,7 @@ class TestExamplesAndDisguise(SkillEvalCase):
         """Lệnh trong README dùng đường dẫn tương đối; runner chạy trong thư mục tạm nên script phải đổi sang đường dẫn tuyệt đối."""
         py = f'"{Path(sys.executable).as_posix()}"'
         r = subprocess.run(
-            [sys.executable, "scripts/skill-eval.py", "run", "--skill", "examples/skill-eval/SKILL.example.md",
+            [sys.executable, "tools/evals/skill-eval.py", "run", "--skill", "examples/skill-eval/SKILL.example.md",
              "--rubric", "examples/skill-eval/rubric.example.json", "--tasks", "examples/skill-eval/tasks.example.json",
              "--models", "claude-a,gpt-b", "--judge", "gemini-c",
              "--runner-cmd", py + " examples/skill-eval/demo_runner.py {model} {skill_file} {prompt_file}",
@@ -235,7 +235,7 @@ class TestCommandTemplate(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import importlib.util
-        spec = importlib.util.spec_from_file_location("skill_eval_cli", ROOT / "scripts" / "skill-eval.py")
+        spec = importlib.util.spec_from_file_location("skill_eval_cli", ROOT / "tools" / "evals" / "skill-eval.py")
         cls.cli = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.cli)
 

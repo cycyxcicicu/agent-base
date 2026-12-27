@@ -1,7 +1,7 @@
 ---
 name: mobile
 description: "Mobile Engineer. Phát triển ứng dụng di động đa nền tảng (Flutter, React Native, SwiftUI, Kotlin), tối ưu hiệu năng mượt mà 60/120 FPS, xử lý lưu trữ offline và đồng bộ dữ liệu."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

@@ -56,7 +56,7 @@ Một lệnh in JSON mẫu; chạy `--check-only` kiểm hình thức; chạy kh
 ## 7. VÒNG LẶP bắt buộc: agent vẽ, kiểm, sửa, xem
 1. **Agent vẽ** (Gemini, Claude, Codex...) theo mục 1 tới 5: phiếu phân tích, JSON, sinh, xem ảnh.
 2. **Kiểm cả bộ** bằng công cụ thứ hai:
-   `python3 ~/Documents/agent-base/scripts/kiem-bo-so-do.py doc/features/<UC>/hinh [--xerj] [--doc <UC>.md] [--ghi báo-cáo.md]`
+   `python3 ~/Documents/agent-base/tools/diagrams/kiem-bo-so-do.py doc/features/<UC>/hinh [--xerj] [--doc <UC>.md] [--ghi báo-cáo.md]`
    Công cụ này kiểm thứ `ve-so-do.py` không bắt: đủ bộ (bundle bốn tab và use case), ảnh có cũ hơn spec, `.drawio` có bị sửa tay, làn activity là "Nhánh lỗi" hay gộp Người dùng với Giao diện, điểm kết thúc chưa ghi kết quả, tác nhân là thành phần nội bộ hoặc nằm trong tên hệ thống hoặc gộp hai vai, tên lớp ở sequence và activity không có trong sơ đồ lớp, các con số trên hình cần nguồn, tên lớp chưa thấy trong XERJ (`--xerj`).
 3. **Đọc báo cáo ba mức:**
    - **LỖI:** bắt buộc sửa, mã thoát 1.

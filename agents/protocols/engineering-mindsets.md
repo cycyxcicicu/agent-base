@@ -16,4 +16,4 @@ Tài liệu chi tiết bổ trợ cho `AGENTS.md` §0, giúp giữ `AGENTS.md` g
 2. **Data-Shape First (Linus Torvalds):** Khóa Data Contract, Schema và cấu trúc dữ liệu chuẩn trước khi viết logic; cấm chắp vá flag tạm bợ.
 3. **Subtraction First / Occam's Razor:** Code súc tích nhất giải quyết trọn vẹn vấn đề; một quyết định logic chỉ sống ở một nơi duy nhất (Single Source of Truth).
 4. **Inversion / Pre-Mortem:** Luôn hỏi *"Tính năng này sẽ chết/sập ở đâu khi chạy thật?"* (Null, Concurrency, Timeout, OOM, Leak) trước khi gõ code.
-5. **Make it Work → Make it Right → Make it Fast:** Sau khi test xanh, bắt buộc refactor sạch: áp dụng Strategy Pattern/Polymorphism, hàm $\le 45$ dòng, lồng nhau $\le 3$ tầng.
+5. **Make it Work → Make it Right → Make it Fast:** Sau khi test xanh, bắt buộc refactor sạch: áp dụng Strategy Pattern/Polymorphism, lồng nhau $\le 3$ tầng.

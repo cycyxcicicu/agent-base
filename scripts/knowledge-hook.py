@@ -50,12 +50,14 @@ except ImportError:
 
     _kp_resolve_state_dir = None
 
-MAX_KNOWLEDGE_HITS = 3
+MAX_KNOWLEDGE_HITS = 2
 MAX_SKILL_HITS = 2
 MAX_BUDGET_TOKENS = 1200
 MAX_OUTPUT_CHARS = 1380
-MIN_KNOWLEDGE_SCORE = 180
+MIN_KNOWLEDGE_SCORE = 300  # đo bằng tools/evals/do-goi-y.py trước khi đổi
+MIN_FALLBACK_SCORE = 180  # thang điểm của đường dự phòng (không có agent_core) khác đường chính
 MIN_STRONG_TOKENS = 2
+KNOWLEDGE_RELATIVE_SCORE = 0.5
 MIN_SKILL_SCORE = 0.5
 SESSION_WINDOW_SEC = 7200
 STRONG_FIELDS = ("id", "title", "keywords", "headings", "summary")
@@ -333,7 +335,7 @@ def _score_fallback_node(node: Dict[str, Any], prompt_toks: Set[str], hint_toks:
     cref = node.get("content_ref", "")
     if zone_globs and _is_in_allowed_zone(cref, zone_globs):
         score += 30.0
-    if score < MIN_KNOWLEDGE_SCORE:
+    if score < MIN_FALLBACK_SCORE:
         return None
     summary, headings, default_ptr, digest = _extract_node_outline(hub_root, cref, node.get("summary", ""))
     return (score, {"id": nid, "title": node.get("title", ""), "summary": summary, "content_ref": cref, "headings": headings, "default_pointer": default_ptr, "digest": digest, "score": score})
@@ -397,19 +399,46 @@ def _search_project_active_docs(project_root: Path, prompt: str, limit: int = 2)
     return active, _check_doc_index_stale(idx_path)
 
 
+def _load_merged_catalog_tools(hub_root: Path, project_root: Path) -> List[Tuple[Dict[str, Any], bool]]:
+    """Gộp agents/tool-catalog.json của hub và dự án con theo id (dự án con ghi đè nếu trùng id)."""
+    merged: Dict[str, Tuple[Dict[str, Any], bool]] = {}
+    sources: List[Tuple[Path, bool]] = [(hub_root / "agents" / "tool-catalog.json", True)]
+    if project_root.resolve() != hub_root.resolve():
+        sources.append((project_root / "agents" / "tool-catalog.json", False))
+    for cat_path, from_hub in sources:
+        if not cat_path.is_file():
+            continue
+        try:
+            items = json.loads(cat_path.read_text(encoding="utf-8")).get("tools", [])
+        except Exception:
+            continue
+        for item in items:
+            if isinstance(item, dict) and item.get("id"):
+                merged[str(item["id"])] = (item, from_hub)
+    return list(merged.values())
+
+
+def _resolve_hub_cmd_template(cmd: str, from_hub: bool, is_downstream: bool) -> str:
+    """Resolve đường dẫn script hub khi chạy ở dự án con để copy-paste chạy được ngay."""
+    if not (from_hub and is_downstream) or "${AGENT_BASE_DIR" in cmd:
+        return cmd
+    for prefix in ("scripts/", "tools/"):
+        if cmd.startswith(prefix):
+            return f'"${{AGENT_BASE_DIR:-$HOME/Documents/agent-base}}/{cmd}"'
+        cmd = cmd.replace(f" {prefix}", f' "${{AGENT_BASE_DIR:-$HOME/Documents/agent-base}}/{prefix}')
+    return cmd
+
+
 def _match_cli_tools(hub_root: Path, project_root: Path, prompt: str, role: str, limit: int = 2) -> List[Dict[str, str]]:
-    """So khớp agents/tool-catalog.json để gợi ý tối đa 1-2 lệnh CLI sẵn dùng."""
-    cat_path = next((p for p in (project_root / "agents" / "tool-catalog.json", hub_root / "agents" / "tool-catalog.json") if p.is_file()), None)
-    if not cat_path:
+    """So khớp agents/tool-catalog.json (gộp hub + dự án con) để gợi ý tối đa 1-2 lệnh CLI sẵn dùng."""
+    catalog_entries = _load_merged_catalog_tools(hub_root, project_root)
+    if not catalog_entries:
         return []
-    try:
-        tools = json.loads(cat_path.read_text(encoding="utf-8")).get("tools", [])
-    except Exception:
-        return []
+    is_downstream = project_root.resolve() != hub_root.resolve()
     norm_p = " " + " ".join(tokens_of(prompt)) + " "
     p_toks = set(tokens_of(prompt)) - FALLBACK_GENERIC_TOKENS
     scored: List[Tuple[int, Dict[str, str]]] = []
-    for t in tools:
+    for t, from_hub in catalog_entries:
         intents = t.get("intents") or []
         hits = sum(2 if (" " + " ".join(tokens_of(i)) + " ") in norm_p and len(tokens_of(i)) >= 2 else 0 for i in intents)
         intent_toks = {tok for i in intents for tok in tokens_of(i) if tok not in FALLBACK_GENERIC_TOKENS}
@@ -417,7 +446,8 @@ def _match_cli_tools(hub_root: Path, project_root: Path, prompt: str, role: str,
         total = hits + (tok_hits if tok_hits >= 2 else 0)
         if total >= 2:
             bonus = 1 if (not role or role in (t.get("roles") or [])) else 0
-            scored.append((total + bonus, {"id": t["id"], "cmd": t["command_template"]}))
+            cmd = _resolve_hub_cmd_template(str(t["command_template"]), from_hub, is_downstream)
+            scored.append((total + bonus, {"id": t["id"], "cmd": cmd}))
     scored.sort(key=lambda kv: -kv[0])
     return [item for _, item in scored[:limit]]
 
@@ -436,8 +466,11 @@ def _resolve_skill_path(hub_root: Path, name: str, rel_source: str = "") -> str:
     return str(candidates[0])
 
 
-def _match_hot_cold_skills(hub_root: Path, prompt: str, req_skills: List[str], existing: List[Dict[str, Any]], max_skills: int) -> List[Dict[str, Any]]:
-    """Bổ sung Hot skills_bat_buoc và Cold skills từ skill-graph.json khớp ngữ cảnh."""
+def _match_required_skills(hub_root: Path, prompt: str, req_skills: List[str], existing: List[Dict[str, Any]], max_skills: int) -> List[Dict[str, Any]]:
+    """Bổ sung skills_bat_buoc của vai khi câu hỏi nhắc tới.
+
+    Không lấy từ skill-graph.json: kho đó gồm cả skill chưa cài, công cụ Skill không gọi được.
+    """
     merged = list(existing)
     seen = {s["name"] for s in merged}
     p_toks = set(tokens_of(prompt)) - FALLBACK_GENERIC_TOKENS
@@ -445,24 +478,6 @@ def _match_hot_cold_skills(hub_root: Path, prompt: str, req_skills: List[str], e
         if sk not in seen and any(t in sk for t in p_toks):
             seen.add(sk)
             merged.append({"name": sk, "path": _resolve_skill_path(hub_root, sk), "desc": "Skill bắt buộc của vai", "score": 2.0})
-    sg_path = hub_root / "agents" / "knowledge" / "skill-graph.json"
-    if not sg_path.is_file() or len(merged) >= max_skills or not p_toks:
-        return merged[:max_skills]
-    try:
-        nodes = json.loads(sg_path.read_text(encoding="utf-8")).get("nodes", [])
-    except Exception:
-        return merged[:max_skills]
-    for n in nodes:
-        name = n.get("name", "")
-        if not name or name in seen:
-            continue
-        pool = set(tokens_of(f"{name} {n.get('description', '')}")) - FALLBACK_GENERIC_TOKENS
-        if len(p_toks & pool) >= 2:
-            rel_src = (n.get("primary_source") or {}).get("rel_path", "")
-            seen.add(name)
-            merged.append({"name": name, "path": _resolve_skill_path(hub_root, name, rel_src), "desc": str(n.get("description", ""))[:90], "score": 1.0})
-            if len(merged) >= max_skills:
-                break
     return merged[:max_skills]
 
 
@@ -490,7 +505,7 @@ def _route_matching_skills(hub_root: Path, prompt: str, max_skills: int) -> List
 
 def _node_passes_threshold(node: Any, score: float, top_score: float, meaningful_q: List[str], hint_toks: List[str], S_mod: Any, hub_root: Path) -> bool:
     """Kiểm tra node có đủ độ khớp trực tiếp hoặc khớp gợi ý song ngữ không."""
-    if score < MIN_KNOWLEDGE_SCORE or score < 0.5 * top_score:
+    if score < MIN_KNOWLEDGE_SCORE or score < KNOWLEDGE_RELATIVE_SCORE * top_score:
         return False
     cand_sets, _ = S_mod._field_sets(node, str(hub_root))
     direct_hits = sum(1 for t in meaningful_q if any(S_mod._has(t, cand_sets[f]) for f in STRONG_FIELDS))
@@ -545,10 +560,9 @@ def _format_bundle(
             lines.append(f"  - {d.get('locator', d.get('path', ''))} ({d.get('section', '')[:45]})")
     if nodes_to_push:
         lines.append("• Tri thức:")
-        for idx, n in enumerate(nodes_to_push):
+        for n in nodes_to_push:
             ptr = n.get("default_pointer") or n.get("content_ref") or ""
-            digest = f" | Ý chính: {n['digest']}" if (not compact and idx < 2 and n.get("digest")) else ""
-            lines.append(f"  - [{n['id']}] {n['title']}. Đọc: python3 scripts/lay-doan.py {ptr}{digest}")
+            lines.append(f"  - [{n['id']}] {n['title']}. Đọc: python3 scripts/lay-doan.py {ptr}")
     if skills_to_push and not compact and any(s.get("desc") for s in skills_to_push):
         lines.append("• Skill gợi ý: " + ", ".join(f"`{s['name']}` ({s['path']})" for s in skills_to_push[:2]))
     if cli_tools and not compact:
@@ -640,7 +654,7 @@ def suggest(
     zone_globs = _load_allowed_zone_globs(hub_root, allowed_zones)
 
     project_docs, stale_doc_idx = _search_project_active_docs(project_root, prompt, limit=2)
-    matched_skills = _match_hot_cold_skills(hub_root, prompt, req_skills, _route_matching_skills(hub_root, prompt, max_skills), max_skills)
+    matched_skills = _match_required_skills(hub_root,prompt, req_skills, _route_matching_skills(hub_root, prompt, max_skills), max_skills)
     used_core, matched_nodes = _search_core_nodes(hub_root, prompt, max_knowledge, zone_globs)
     if not used_core and not matched_nodes:
         matched_nodes = _fallback_search_nodes(hub_root, prompt, max_hits=max_knowledge, zone_globs=zone_globs)
@@ -754,7 +768,8 @@ def main() -> int:
     args = _parse_cli_args()
     state_path = Path(args.state_file).resolve() if args.state_file else None
     log_path = Path(args.log_file).resolve() if args.log_file else None
-    prompt, session_id, payload_cwd, is_agy = _read_hook_stdin(args.prompt, args.session_id or os.environ.get("CLAUDE_SESSION_ID"))
+    env_sid = os.environ.get("CLAUDE_CODE_SESSION_ID") or os.environ.get("CLAUDE_SESSION_ID")
+    prompt, session_id, payload_cwd, is_agy = _read_hook_stdin(args.prompt, args.session_id or env_sid)
     root_path = resolve_root(args.root or payload_cwd or None)
     cwd = payload_cwd or os.getcwd()
 

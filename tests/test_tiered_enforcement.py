@@ -217,21 +217,21 @@ class TestTieredEnforcement(unittest.TestCase):
 
         # 3. PostToolUse đọc SKILL.md ngoài repo (/Users/.../Documents/skill/...) -> mở khóa
         ext_skill_read = {
-            "conversationId": "g3",
+            "conversationId": "g2",
             "cwd": str(self.tmp_dir),
             "toolCall": {"name": "read_file", "args": {"Path": "/external/skill/database-migrations/SKILL.md"}},
         }
         _run_json_hook(CHAN_GOI, ext_skill_read, ["--event", "PostToolUse"], self.env, self.tmp_dir)
         _run_json_hook(
             CHAN_GOI,
-            {"conversationId": "g4", "cwd": str(self.tmp_dir), "toolCall": {"name": "read_file", "args": {"Path": "/external/skill/postgres-patterns/SKILL.md"}}},
+            {"conversationId": "g2", "cwd": str(self.tmp_dir), "toolCall": {"name": "read_file", "args": {"Path": "/external/skill/postgres-patterns/SKILL.md"}}},
             ["--event", "PostToolUse"],
             self.env,
             self.tmp_dir,
         )
         _run_json_hook(
             CHAN_GOI,
-            {"conversationId": "g5", "cwd": str(self.tmp_dir), "toolCall": {"name": "read_file", "args": {"Path": "agents/knowledge/zero-downtime-migrations.md"}}},
+            {"conversationId": "g2", "cwd": str(self.tmp_dir), "toolCall": {"name": "read_file", "args": {"Path": "agents/knowledge/zero-downtime-migrations.md"}}},
             ["--event", "PostToolUse"],
             self.env,
             self.tmp_dir,

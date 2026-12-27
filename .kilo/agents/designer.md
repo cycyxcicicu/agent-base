@@ -89,7 +89,22 @@ permission:
     "git remote remove*": deny
     "git remote set-url*": deny
     "git remote rename*": deny
-    "git config *": deny
+    "git config --global*": deny
+    "git config --system*": deny
+    "git config --local*": deny
+    "git config --unset*": deny
+    "git config --add*": deny
+    "git config --replace-all*": deny
+    "git config --rename-section*": deny
+    "git config --remove-section*": deny
+    "git config --edit*": deny
+    "git config -e*": deny
+    "git config --worktree*": deny
+    "git config -f*": deny
+    "git config --file*": deny
+    "git config set*": deny
+    "git config unset*": deny
+    "git config edit*": deny
     "*new-worktree*": deny
     "*install-hooks*": deny
     "git -C * merge*": deny
@@ -104,7 +119,12 @@ permission:
     "git -C * mv*": deny
     "git -C * clean*": deny
     "git -C * apply*": deny
-    "git -C * config*": deny
+    "git -C * config --global*": deny
+    "git -C * config --system*": deny
+    "git -C * config --local*": deny
+    "git -C * config --unset*": deny
+    "git -C * config --add*": deny
+    "git -C * config --replace-all*": deny
     "git --* merge*": deny
     "git --* rebase*": deny
     "git --* reset*": deny
@@ -116,7 +136,13 @@ permission:
     "git --* rm*": deny
     "git --* mv*": deny
     "git --* clean*": deny
-    "git --* config*": deny
+    "git --* apply*": deny
+    "git --* config --global*": deny
+    "git --* config --system*": deny
+    "git --* config --local*": deny
+    "git --* config --unset*": deny
+    "git --* config --add*": deny
+    "git --* config --replace-all*": deny
     "git -* merge*": deny
     "git -* rebase*": deny
     "git -* reset*": deny
@@ -124,9 +150,6 @@ permission:
     "git -* switch*": deny
     "git -* branch*": deny
     "git -* tag*": deny
-    "*&&*git reset*": deny
-    "*;*git reset*": deny
-    "*|*git reset*": deny
     "*&&*git rebase*": deny
     "*;*git rebase*": deny
     "*|*git rebase*": deny
@@ -209,8 +232,28 @@ permission:
     "*git*remote remove*": deny
     "*git*remote set-url*": deny
     "*git*remote rename*": deny
-    "*git config *": deny
-    "*git.exe config *": deny
+    "*git config --global*": deny
+    "*git config --system*": deny
+    "*git config --local*": deny
+    "*git config --unset*": deny
+    "*git config --add*": deny
+    "*git config --replace-all*": deny
+    "*git config --rename-section*": deny
+    "*git config --remove-section*": deny
+    "*git config --edit*": deny
+    "*git config -e*": deny
+    "*git config --worktree*": deny
+    "*git config -f*": deny
+    "*git config --file*": deny
+    "*git config set*": deny
+    "*git config unset*": deny
+    "*git config edit*": deny
+    "*git.exe config --global*": deny
+    "*git.exe config --system*": deny
+    "*git.exe config --local*": deny
+    "*git.exe config --unset*": deny
+    "*git.exe config --add*": deny
+    "*git.exe config --replace-all*": deny
     "*$(*git*)*": deny
     "*`*git*`*": deny
     "*git*--no-verify*": deny
@@ -555,9 +598,29 @@ permission:
     "perl.exe -e *": deny
     "cmd /c git *": deny
     "cmd.exe /c git *": deny
-    "*&&*rm *": deny
-    "*;*rm *": deny
-    "*|*rm *": deny
+    "*&& rm *": deny
+    "*&&  rm *": deny
+    "*&&rm *": deny
+    "*&& sudo rm *": deny
+    "*&& /bin/rm *": deny
+    "*; rm *": deny
+    "*;  rm *": deny
+    "*;rm *": deny
+    "*; sudo rm *": deny
+    "*; /bin/rm *": deny
+    "*| rm *": deny
+    "*|rm *": deny
+    "*| sudo rm *": deny
+    "*| /bin/rm *": deny
+    "*&& /usr/bin/rm *": deny
+    "*; /usr/bin/rm *": deny
+    "*| /usr/bin/rm *": deny
+    "*&& command rm *": deny
+    "*; command rm *": deny
+    "*| command rm *": deny
+    "*xargs rm *": deny
+    "*xargs -* rm *": deny
+    "*\nrm *": deny
     "*&&*Remove-Item*": deny
     "*;*Remove-Item*": deny
     "*&&*del *": deny
@@ -912,6 +975,13 @@ Trong `docs/design/`:
   * [ ] Độ tương phản văn bản đạt chuẩn WCAG AA ≥ 4.5:1 cả Light và Dark Mode.
   * [ ] Hỗ trợ `prefers-reduced-motion` tắt chuyển động cho người dùng nhạy cảm thị giác.
 - Mỗi màn hình ghi rõ thực hiện R-xxx nào.
+
+## Chuẩn Prototype HTML tĩnh (duyệt nghiệp vụ trước khi code)
+Khi cần dựng mockup chạy trực tiếp trên trình duyệt (không cần build) để Lead/QA duyệt nghiệp vụ:
+- **Khung data-driven**: 1 vỏ chung (`workflowhomepage.html` + `assets/wbs_data.js` sinh menu từ WBS/site-map) và mỗi màn hình 1 tệp `pages/<slug>.html` dùng chung `app.css`/`app.js`; hỗ trợ 2 chế độ **Giao diện ↔ Use-case (WBS)**. Không nhồi tất cả màn hình vào 1 tệp HTML lớn.
+- **Bộ chọn vai trò test**: truyền `?role=<ROLE>` qua query string vào `iframe` (tránh lỗi tách `localStorage` khi mở `file://`), kèm dropdown đổi vai trò ngay trong trang con khi mở lẻ, thể hiện đúng ký hiệu `F/M/E/V/O/-` từ `site-map`.
+- **Nhãn bảng DB & kiểm chứng dữ liệu**: đầu mỗi trang gắn chip bảng DB đã có và `+` bảng cần thêm migration; với form phức tạp, thêm nút xem payload JSON sẽ gửi API.
+- **Ranh giới**: HTML/CSS/JS tĩnh và `localStorage` chỉ dùng để mô phỏng nghiệp vụ/UX; **cấm** copy sang repo FE production (code thật dựng lại bằng framework chuẩn và MSW).
 
 ## Quyền hạn
 - Được sửa: `docs/design/**`, `docs/diagrams/**`, `tasks/**`, `docs/notes/inbox/**`.

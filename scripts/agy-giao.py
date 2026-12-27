@@ -22,6 +22,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -33,7 +34,11 @@ ROOT = Path(__file__).resolve().parent.parent
 BRIDGE = Path(__file__).resolve().parent / "agy-acp-bridge.py"
 DB_DIR = Path.home() / ".gemini" / "antigravity-cli" / "conversations"
 TIERS = ("strong", "standard", "fast")
-TRUNK_CAM = frozenset({"dba", "devops", "sre", "security", "researcher"})  # nhóm lõi: không giao agy
+TRUNK_CAM = frozenset({"dba", "devops", "sre", "security"})  # nhóm lõi: không giao agy
+RANG_BUOC_VAI = {
+    "researcher": "Khi tìm kiếm trên web: KHÔNG đưa tên dự án, tên người, email, mã nguồn, đường dẫn nội bộ "
+                  "hay dữ liệu lấy từ repo vào truy vấn hoặc URL. Chỉ ghi vào file trong --allow-write.",
+}
 MODEL_RE = re.compile(r"^(gemini|claude|gpt)-[A-Za-z0-9][A-Za-z0-9._-]*$")
 TEN_MODEL_RE = re.compile(r"^[A-Za-z0-9._-]{3,80}$")
 SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{1,80}$")
@@ -149,6 +154,28 @@ def kiem_tham_so(args: argparse.Namespace, root: Path) -> None:
     if args.allow_write:
         args.allow_write = kiem_allow_write(base, root, args.allow_write)
     args.dir = str(base)
+
+
+# ---------- gắn vai vào brief ----------
+
+def noi_dung_vai(root: Path, vai: str) -> str:
+    """Phần thân .agents/agents/<vai>.md (bỏ frontmatter) kèm ràng buộc riêng của vai."""
+    f = root / ".agents" / "agents" / f"{vai}.md"
+    if not f.is_file():
+        raise GiaoLoi(f"không có định nghĩa vai {vai!r} cho agy: {f}")
+    than = re.sub(r"\A---\n.*?\n---\n", "", f.read_text(encoding="utf-8"), flags=re.S).strip()
+    rang_buoc = RANG_BUOC_VAI.get(vai)
+    them = f"\n\n## Ràng buộc khi nhận việc từ agy-giao\n{rang_buoc}" if rang_buoc else ""
+    return f"# Vai của bạn trong lượt này: {vai}\nLàm đúng vai dưới đây.\n\n{than}{them}"
+
+
+def brief_kem_vai(task_file: str, phan_vai: str) -> str:
+    """Ghi brief đã gắn vai thành file tạm cạnh brief gốc (cầu nối cần brief nằm trong repo khi dùng worktree)."""
+    goc = Path(task_file)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=goc.parent, prefix=f"{goc.stem}.vai-",
+                                     suffix=".md", delete=False) as f:
+        f.write(f"{phan_vai}\n\n---\n\n# Việc được giao\n\n{goc.read_text(encoding='utf-8')}")
+    return f.name
 
 
 # ---------- bộ giải protobuf tối thiểu (varint + length-delimited) ----------
@@ -334,7 +361,7 @@ def _ghi_vao_bao_cao(report: Path, yeu_cau: str, thuc_te: str, db: dict | None, 
 def _parse(argv: list[str] | None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Giao việc cho agy qua agy-acp-bridge, chọn model theo tầng.")
     ap.add_argument("--vai", default=None, help="Vai đang hưởng việc agy (chọn tầng từ model_tier của vai; "
-                    "chuẩn hóa chữ thường, chỉ a-z0-9-; vai lõi bị từ chối)")
+                    "chuẩn hóa chữ thường, chỉ a-z0-9-; vai lõi bị từ chối; nội dung vai được chèn vào brief)")
     ap.add_argument("--tier", default=None, choices=TIERS,
                     help="Tầng chỉ định khi không có --vai. LƯU Ý: --tier không có danh tính vai nên KHÔNG kiểm nhóm "
                     "lõi (Trunk); người gọi chịu trách nhiệm không giao việc Trunk")
@@ -354,16 +381,25 @@ def main(argv: list[str] | None = None) -> int:
     try:
         tier, model = chon_model(ROOT, vai=args.vai, tier=args.tier)
         kiem_tham_so(args, ROOT)
+        phan_vai = noi_dung_vai(ROOT, chuan_hoa_vai(args.vai)) if args.vai else None
     except GiaoLoi as exc:
         print(f"[agy-giao] TỪ CHỐI: {exc}", file=sys.stderr)
         return 1
     cau_noi = dung_argv_cau_noi(args, model)
     if args.dry_run:
-        print(json.dumps({"tier": tier, "model": model, "argv": [sys.executable, str(BRIDGE), *cau_noi]},
-                         ensure_ascii=False), flush=True)
+        print(json.dumps({"tier": tier, "model": model, "vai": args.vai and chuan_hoa_vai(args.vai),
+                          "argv": [sys.executable, str(BRIDGE), *cau_noi]}, ensure_ascii=False), flush=True)
         return 0
     _event(f"bat-dau tier={tier} model={model}")
-    ma, dong = _chay_cau_noi(cau_noi)
+    tam = None
+    if phan_vai:
+        tam = brief_kem_vai(args.task_file, phan_vai)
+        cau_noi[cau_noi.index("--task-file") + 1] = tam
+    try:
+        ma, dong = _chay_cau_noi(cau_noi)
+    finally:
+        if tam:
+            Path(tam).unlink(missing_ok=True)
     session = _tim(dong, r"session=(\S+)")
     db = doc_db_phien(duong_dan_db(session, DB_DIR))
     thuc_te = ",".join(db["models"]) if db else KHONG_DOC_DUOC

@@ -1,7 +1,7 @@
 ---
 name: sre
 description: "Site Reliability Engineer. Điều tra sự cố chỉ đọc (Read-Only Forensics), phân tích log/metrics, đo benchmark hiệu năng, tìm điểm nghẽn chịu tải (SPOF) và lập báo cáo Post-Mortem."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

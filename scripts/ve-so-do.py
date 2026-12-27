@@ -210,6 +210,8 @@ COLORS = {"green": GREEN, "red": RED, "blue": BLUE, "black": INK, None: INK}
 class Doc:
     def __init__(self, spec, width, height):
         self.n = 0
+        self._used_ports = {}
+        self._used_channels = {}
         self.mxf = ET.Element("mxfile", host="app.diagrams.net")
         d = ET.SubElement(self.mxf, "diagram", id="d1", name=spec.get("page", "Diagram"))
         gm = ET.SubElement(d, "mxGraphModel", dx="1000", dy="800", grid="1", gridSize="10", guides="1", tooltips="1",
@@ -234,17 +236,64 @@ class Doc:
     def anchor(self, x, y):
         return self.vertex(x - 2, y - 2, 4, 4, "", "ellipse;fillColor=none;strokeColor=none;")
 
+    def _allocate_port(self, cell_id, frac_x, frac_y):
+        """Rải đều cổng nối trên mỗi mặt của ô để nhiều cạnh không chụm vào 1 điểm."""
+        if abs(frac_y - 0.0) < 1e-6 or abs(frac_y - 1.0) < 1e-6:
+            side = "top" if abs(frac_y - 0.0) < 1e-6 else "bottom"
+            val, fixed_x = frac_x, False
+        elif abs(frac_x - 0.0) < 1e-6 or abs(frac_x - 1.0) < 1e-6:
+            side = "left" if abs(frac_x - 0.0) < 1e-6 else "right"
+            val, fixed_x = frac_y, True
+        else:
+            return frac_x, frac_y
+        key = (cell_id, side)
+        used = self._used_ports.setdefault(key, [])
+        chosen = val
+        for step in range(1, 10):
+            if all(abs(chosen - u) >= 0.08 for u in used):
+                break
+            delta = ((step + 1) // 2) * 0.14 * (1 if step % 2 == 1 else -1)
+            chosen = min(0.85, max(0.15, val + delta))
+        used.append(chosen)
+        return (frac_x, chosen) if fixed_x else (chosen, frac_y)
+
+    def _separate_channel_waypoints(self, pts):
+        """Tách các đoạn nối song song thật sự giao nhau trên cùng hành lang ra cách nhau 14px."""
+        if len(pts) < 3:
+            return pts
+        out = [list(p) for p in pts]
+        for idx in range(1, len(out) - 2):
+            p1, p2 = out[idx], out[idx + 1]
+            if p1[0] == p2[0]:
+                axis, coord = "v", int(p1[0])
+                span = (min(p1[1], p2[1]), max(p1[1], p2[1]))
+            elif p1[1] == p2[1]:
+                axis, coord = "h", int(p1[1])
+                span = (min(p1[0], p2[0]), max(p1[0], p2[0]))
+            else:
+                continue
+            spans = self._used_channels.setdefault((axis, coord), [])
+            overlaps = sum(1 for a, b in spans if not (span[1] < a or span[0] > b))
+            spans.append(span)
+            if overlaps > 0:
+                shift = ((overlaps + 1) // 2) * 14 * (1 if overlaps % 2 == 1 else -1)
+                pos_idx = 0 if axis == "v" else 1
+                out[idx][pos_idx] += shift
+                out[idx + 1][pos_idx] += shift
+        return [tuple(p) for p in out]
+
     def edge(self, pts, label="", color=INK, extra="", dashed=False, labelstyle="labelBackgroundColor=#ffffff;", eid=None,
              src=None, dst=None, ra=None, rb=None, lab_x=None):
         """Nối bằng điểm neo; nếu có src, dst (mã ô) và ra, rb (hình chữ nhật) thì nối thẳng vào ô, đường đi theo ô khi người dùng kéo."""
+        pts = self._separate_channel_waypoints(pts)
         if src and dst and ra and rb:
             ida, idb = src, dst
 
             def frac(pt, r):
                 x1, y1, x2, y2 = r
                 return (min(1, max(0, (pt[0] - x1) / max(x2 - x1, 1))), min(1, max(0, (pt[1] - y1) / max(y2 - y1, 1))))
-            ex, ey = frac(pts[0], ra)
-            nx, ny = frac(pts[-1], rb)
+            ex, ey = self._allocate_port(ida, *frac(pts[0], ra))
+            nx, ny = self._allocate_port(idb, *frac(pts[-1], rb))
             extra += f"exitX={ex:.3f};exitY={ey:.3f};exitDx=0;exitDy=0;entryX={nx:.3f};entryY={ny:.3f};entryDx=0;entryDy=0;"
         else:
             ida, idb = self.anchor(*pts[0]), self.anchor(*pts[-1])

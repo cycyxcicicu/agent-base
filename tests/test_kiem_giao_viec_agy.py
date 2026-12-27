@@ -71,25 +71,25 @@ class TestKiemGiaoViecAgy(unittest.TestCase):
         self.assertIn('"dich": "dev"', log_text)
         self.assertNotIn("SECRET_PROMPT_TEXT", log_text)
 
-    def test_dev_invoke_reviewer_warns_then_denies_with_enforce(self) -> None:
+    def test_dev_invoke_qa_warns_then_denies_with_enforce(self) -> None:
         payload = {
             "conversationId": "conv-dev-1",
             "hookEventName": "PreToolUse",
             "toolCall": {
                 "name": "invoke_subagent",
-                "args": {"TypeName": "reviewer", "Role": "Code Reviewer", "Prompt": "Review this"},
+                "args": {"TypeName": "qa", "Role": "QA", "Prompt": "Test this"},
             },
         }
         code, out, err = self._run(payload, role="dev", enforce=False)
         self.assertEqual(code, 0)
         self.assertEqual(json.loads(out)["decision"], "allow")
-        self.assertIn("reviewer", err)
+        self.assertIn("co_the_giao", err)
 
         code, out, _ = self._run(payload, role="dev", enforce=True)
         self.assertEqual(code, 0)
         data = json.loads(out)
         self.assertEqual(data["decision"], "deny")
-        self.assertIn("reviewer", data["reason"])
+        self.assertIn("co_the_giao", data["reason"])
 
     def test_forbidden_model_fable_denied_even_without_enforce(self) -> None:
         for bad_model in ("fable", "claude-fable"):

@@ -36,7 +36,7 @@
 | Feature Map (4 nhóm trường) | Đã làm (mẫu 7 trường, bao trùm 4 nhóm) | `agents/protocols/feature-map.md` |
 | `create`/`maintain verification skill` | Đã làm cho Feature Map | skill `feature-map` |
 | Bản đồ bị lệch mã | Đã làm, là ràng buộc cứng | `scripts/feature-map-check.py`, CI |
-| Eval playbook (rubric, cô lập, trọng tài khác, nhiều model, leo núi) | Đã làm, **chưa chạy với model thật** | `agents/protocols/skill-eval.md`, `scripts/skill-eval.py` |
+| Eval playbook (rubric, cô lập, trọng tài khác, nhiều model, leo núi) | Đã làm, **chưa chạy với model thật** | `agents/protocols/skill-eval.md`, `tools/evals/skill-eval.py` |
 | Nhận xét review lặp lại thành luật cứng | Đã làm | `agents/protocols/hard-rules.md`, `scripts/hard-check.py`, `docs/HARD-RULES.json` |
 | PR nguyên tử | Đã làm, **chỉ cảnh báo** (bài không có trần cứng) | `agents/protocols/atomic-changes.md`, `scripts/merge-gate.py` |
 | Tái hiện lỗi trước khi sửa | Đã làm bản cục bộ | `agents/protocols/bug-repro.md` |

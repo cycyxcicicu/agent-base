@@ -1,7 +1,7 @@
 ---
 name: architect
 description: "Viết spec, chia module, khai báo file sở hữu cho từng task để chạy song song không xung đột, ghi ADR. Không sửa src."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

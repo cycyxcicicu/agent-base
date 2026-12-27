@@ -1,7 +1,7 @@
 ---
 name: dev
 description: "Cài đặt đúng một task trong worktree riêng, chỉ sửa file thuộc phạm vi của card, lập kế hoạch commit đúng mẫu, chạy test và ghi bàn giao. Không tự commit."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

@@ -179,6 +179,30 @@ def _is_agent_base_hub(project_root: Path) -> bool:
     return (resolved / "agent_core").is_dir() and (resolved / "agents" / "quyen-theo-vai.json").is_file()
 
 
+def _is_hub_synced_script(rel_path: str, project_root: Path) -> bool:
+    """Kiểm tra rel_path có phải script do hub agent-base đồng bộ sang dự án con hay không (case-insensitive)."""
+    norm = rel_path.replace("\\", "/").lstrip("./").casefold()
+    if not norm.startswith("scripts/"):
+        return False
+    for meta_name in (".agent-base.json", ".agentbase.json"):
+        meta_path = project_root / meta_name
+        if meta_path.is_file():
+            try:
+                data = json.loads(meta_path.read_text(encoding="utf-8"))
+                files_map = data.get("files") if isinstance(data, dict) else None
+                if isinstance(files_map, dict) and files_map:
+                    return norm in {str(k).replace("\\", "/").lstrip("./").casefold() for k in files_map}
+            except Exception:
+                pass
+    hub_scripts_dir = Path(__file__).resolve().parent.parent / "scripts"
+    if hub_scripts_dir.is_dir():
+        rel_sub = norm[len("scripts/"):]
+        for f in hub_scripts_dir.rglob("*"):
+            if f.is_file() and f.relative_to(hub_scripts_dir).as_posix().casefold() == rel_sub:
+                return True
+    return False
+
+
 def _effective_edit_deny(role_cfg: dict, project_root: Path) -> list[str]:
     """Trả về danh sách edit_deny hiệu lực (chỉ áp downstream_edit_deny ngoài repo hub agent-base)."""
     deny = list(role_cfg.get("edit_deny", []))
@@ -282,6 +306,8 @@ def _check_path_write(
         deny_list = [d for d in deny_list if d.casefold() not in policy_low]
     for d_pat in deny_list:
         if _match_path_glob(rel_path, d_pat):
+            if d_pat == "scripts/**" and not _is_agent_base_hub(project_root) and not _is_hub_synced_script(rel_path, project_root):
+                continue
             return False, _format_edit_deny_reason(role, tool_name, rel_path, f"khớp edit_deny: '{d_pat}'", policy)
     allow_list = role_cfg.get("edit_allow", [])
     if not allow_list:

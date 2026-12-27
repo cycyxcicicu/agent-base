@@ -21,7 +21,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-CURRENT_DIR = Path(__file__).resolve().parent.parent / "scripts"  # script nằm ở scripts/, test ở tests/
+CURRENT_DIR = Path(__file__).resolve().parent.parent / "tools" / "evals"  # tool nằm ở tools/evals/, test ở tests/
 if str(CURRENT_DIR) not in sys.path:
     sys.path.insert(0, str(CURRENT_DIR))
 

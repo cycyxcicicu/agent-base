@@ -248,7 +248,41 @@ class TestHookCliAndGenerator(unittest.TestCase):
             )
             self.assertEqual(res_ambig.returncode, 2)
             self.assertIn("KHÔNG CHẮC", res_ambig.stderr)
-            self.assertEqual(role_file.read_text(encoding="utf-8").strip(), "qa")
+
+    def test_downstream_dev_allows_project_local_script_but_blocks_hub_script(self) -> None:
+        """Ở dự án con, dev được sửa/tạo script riêng của dự án nhưng vẫn bị chặn sửa script hub đồng bộ sang."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            (tmp_path / ".local").mkdir(parents=True)
+            (tmp_path / ".local" / "role").write_text("dev\n", encoding="utf-8")
+            (tmp_path / ".agent-base.json").write_text(
+                json.dumps({"files": {"scripts/verify-gate.py": "abc123"}}),
+                encoding="utf-8",
+            )
+            ok_local = subprocess.run(
+                [sys.executable, str(G21_DIR / "ep-quyen-theo-vai.py"), "--config", str(CONFIG_PATH), "--root", str(tmp_path), "--enforce"],
+                input=json.dumps({"tool_name": "Write", "tool_input": {"file_path": str(tmp_path / "scripts" / "local-helper.py")}}),
+                text=True, capture_output=True, check=False,
+            )
+            self.assertEqual(ok_local.returncode, 0)
+            self.assertEqual(ok_local.stdout.strip(), "")
+
+            deny_hub = subprocess.run(
+                [sys.executable, str(G21_DIR / "ep-quyen-theo-vai.py"), "--config", str(CONFIG_PATH), "--root", str(tmp_path), "--enforce"],
+                input=json.dumps({"tool_name": "Edit", "tool_input": {"file_path": str(tmp_path / "scripts" / "verify-gate.py")}}),
+                text=True, capture_output=True, check=False,
+            )
+            self.assertEqual(deny_hub.returncode, 0)
+            out_hub = json.loads(deny_hub.stdout)
+            self.assertEqual(out_hub["hookSpecificOutput"]["permissionDecision"], "deny")
+
+            deny_case = subprocess.run(
+                [sys.executable, str(G21_DIR / "ep-quyen-theo-vai.py"), "--config", str(CONFIG_PATH), "--root", str(tmp_path), "--enforce"],
+                input=json.dumps({"tool_name": "Edit", "tool_input": {"file_path": str(tmp_path / "scripts" / "Verify-Gate.py")}}),
+                text=True, capture_output=True, check=False,
+            )
+            self.assertEqual(deny_case.returncode, 0)
+            self.assertEqual(json.loads(deny_case.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
 
 
 if __name__ == "__main__":

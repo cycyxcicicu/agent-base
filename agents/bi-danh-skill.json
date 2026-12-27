@@ -773,6 +773,41 @@
       "lập bản đồ tính năng feature map"
     ]
   },
+  "claude-orchestrator": {
+    "mo_ta_vi": "Gọi Claude CLI khi người dùng yêu cầu rõ, chọn model, mức suy luận và ngân sách tiết kiệm token, theo dõi tiến độ và lấy kết quả.",
+    "bi_danh": [
+      "gọi claude làm việc này",
+      "goi claude lam viec nay",
+      "nhờ claude review",
+      "nho claude review",
+      "hỏi claude cli",
+      "hoi claude cli",
+      "claude làm đến đâu rồi",
+      "claude lam den dau roi",
+      "theo dõi tiến độ claude"
+    ],
+    "khong_dung_khi": [
+      "người dùng không yêu cầu gọi claude",
+      "tích hợp claude api vào ứng dụng"
+    ]
+  },
+  "delivery-handover-gdt": {
+    "mo_ta_vi": "Bàn giao một lượt cho tính năng hoặc bản sửa đa repo của gdt-workspace: tra Planning, chạy test, chia commit, MantisBT, TestLink, GitLab Work Item và cập nhật merge request.",
+    "bi_danh": [
+      "bàn giao trọn bộ một lượt gdt",
+      "ban giao tron bo mot luot gdt",
+      "đẩy bàn giao mantis testlink gitlab",
+      "day ban giao mantis testlink gitlab",
+      "tạo work item và cập nhật mr",
+      "tao work item va cap nhat mr",
+      "chuẩn hóa bàn giao đa repo",
+      "chuan hoa ban giao da repo"
+    ],
+    "khong_dung_khi": [
+      "chỉ viết test case testlink",
+      "chỉ sửa code chưa bàn giao"
+    ]
+  },
   "ve-so-do-gdt": {
     "mo_ta_vi": "Vẽ sơ đồ hoạt động (activity), tuần tự (sequence), trường hợp sử dụng (use case) bằng script ve-so-do.py từ tệp mô tả spec.json xuất ra draw.io và PNG cho gdt-workspace.",
     "bi_danh": [
@@ -1543,6 +1578,18 @@
     ],
     "khong_dung_khi": [
       "sửa code hoặc tài liệu dự án"
+    ]
+  },
+  "cap-nhat-skill": {
+    "mo_ta_vi": "Cập nhật skill đã cài theo repo nguồn, chỉ chép skill chưa ai sửa tay.",
+    "bi_danh": [
+      "cập nhật skill từ các repo nguồn",
+      "cap nhat skill tu cac repo nguon",
+      "repo skill có code mới thì đồng bộ về",
+      "kiểm tra skill tải về đã bản mới chưa"
+    ],
+    "khong_dung_khi": [
+      "viết skill mới"
     ]
   },
   "testlink-qa-writing": {

@@ -1,7 +1,7 @@
 ---
 name: product
 description: "Product Manager / Lead. Đánh giá giá trị kinh doanh, phân tích người dùng, rà soát tính khả thi (Plan CEO Review), định hình phạm vi MVP và bẻ bài toán thành Spec."
-tools: Read, Glob, Edit, Write, Bash, SendMessage
+tools: Read, Glob, Edit, Write, Bash, SendMessage, Skill, mcp__xerj__xerj_search, mcp__xerj__xerj_def, mcp__xerj__xerj_map
 disallowedTools: Grep, WebFetch, WebSearch
 permissionMode: default
 model: sonnet

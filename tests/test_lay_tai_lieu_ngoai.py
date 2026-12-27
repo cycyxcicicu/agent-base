@@ -14,7 +14,7 @@ from types import SimpleNamespace
 
 def load_module(filename, module_name):
     """Nạp module Python từ file có dấu gạch ngang cùng thư mục."""
-    path = Path(__file__).resolve().parent.parent / "scripts" / filename
+    path = Path(__file__).resolve().parent.parent / "tools" / "media" / filename
     spec = importlib.util.spec_from_file_location(module_name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

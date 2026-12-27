@@ -172,7 +172,8 @@ class TestQoderAdapters(unittest.TestCase):
         claude_agents_dir = ROOT / ".claude" / "agents"
         agent_files = list(claude_agents_dir.glob("*.md"))
         self.assertEqual(len(agent_files), 21)  # 20 vai subagent + executor agy (agents/executors/)
-        allowed_tools = {"Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "SendMessage"}
+        allowed_tools = {"Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch", "SendMessage",
+                         "Skill", "mcp__xerj__xerj_search", "mcp__xerj__xerj_def", "mcp__xerj__xerj_map"}
 
         for f in agent_files:
             content = f.read_text(encoding="utf-8")
