@@ -208,6 +208,7 @@
       "vung_chung": false,
       "globs": [
         "agents/knowledge/frontend-patterns.md",
+        "agents/knowledge/frontend/**",
         "agents/knowledge/mobile/**",
         "agents/knowledge/ky-thuat/modern-frontend-architecture.md",
         "agents/knowledge/ky-thuat/nextjs-app-router-rsc-streaming.md",

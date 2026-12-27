@@ -8,3 +8,4 @@ paths:
 - Tách bạch Server vs Client Component (nếu dùng App Router), không rò rỉ secret ra client bundle.
 - Dùng kiểu dữ liệu rõ ràng (`tsc --noEmit`), validate payload tại biên API.
 - Chạy typecheck, lint và unit/component test trước khi báo xong.
+- Trước khi viết giao diện, đọc đúng file khớp việc trong `agents/knowledge/frontend/` của agent-base: `html-a11y.md`, `css-tailwind.md`, `js-ts-react.md`.

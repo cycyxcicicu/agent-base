@@ -612,6 +612,69 @@
       "provenance": []
     },
     {
+      "id": "Design:frontend-html-a11y",
+      "kind": "Design",
+      "title": "HTML ngữ nghĩa, form và truy cập (a11y)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/frontend/html-a11y.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:frontend-patterns"
+        }
+      ],
+      "content_sha256": "8a71e9d29f69b20ab6da16011a0a283b6818fd1462ffb748336c08b710ade089",
+      "provenance": []
+    },
+    {
+      "id": "Design:frontend-css-tailwind",
+      "kind": "Design",
+      "title": "CSS layout và Tailwind 3/4",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/frontend/css-tailwind.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:frontend-patterns"
+        }
+      ],
+      "content_sha256": "9836f8695352e674a94533985b6385149507403917d51c77182086f2767a1c87",
+      "provenance": []
+    },
+    {
+      "id": "Design:frontend-js-ts-react",
+      "kind": "Design",
+      "title": "JavaScript, TypeScript, React 19, TanStack Query 5",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/frontend/js-ts-react.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:frontend-patterns"
+        }
+      ],
+      "content_sha256": "50335bbe18dd9999a0d782359bc14a59d57673b10c08f2eea22e5a0adcfe2c8e",
+      "provenance": []
+    },
+    {
       "id": "Design:chuan-ve-so-do",
       "kind": "Design",
       "title": "Chuẩn Vẽ Sơ đồ Kỹ thuật và Kiến trúc",

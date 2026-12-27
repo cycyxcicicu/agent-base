@@ -186,6 +186,9 @@ Bắt đầu từ ba file đầu: chuẩn dự án đi trước, công cụ bổ
 | Chọn công nghệ, xem công nghệ đã duyệt | `tech-radar.md` |
 | Đổi schema không gián đoạn (expand-contract) | `zero-downtime-migrations.md` |
 | Frontend: RSC, store, compound component | `frontend-patterns.md` |
+| Viết HTML, form, a11y | `frontend/html-a11y.md` |
+| Viết CSS, Tailwind 3/4 | `frontend/css-tailwind.md` |
+| Viết JS/TS, React 19, TanStack Query 5 | `frontend/js-ts-react.md` |
 | Hạ tầng đám mây | `cloud-recipes.md` |
 | Kiểm toán bảo mật, lệnh nguy hiểm | `cso-security-framework.md` |
 | Kiểm thử ứng dụng AI/LLM | `llm-redteam-taxonomy.md` |
