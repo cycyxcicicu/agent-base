@@ -19,6 +19,34 @@
       "bằng ast"
     ]
   },
+  "fixing-metadata": {
+    "mo_ta_vi": "Rà và sửa metadata trang web: tiêu đề trang, mô tả meta, canonical, Open Graph, thẻ xem trước khi chia sẻ link, favicon, dữ liệu cấu trúc JSON-LD, robots.",
+    "bi_danh": [
+      "thẻ open graph",
+      "the open graph",
+      "xem trước khi chia sẻ link",
+      "meta description",
+      "thẻ canonical",
+      "dữ liệu cấu trúc json-ld"
+    ],
+    "khong_dung_khi": [
+      "thiết kế api backend",
+      "metadata của cơ sở dữ liệu"
+    ]
+  },
+  "create-design-md": {
+    "mo_ta_vi": "Tạo hoặc cập nhật file DESIGN.md ghi lại ngôn ngữ thiết kế (màu, chữ, khoảng cách, thành phần) từ repo sản phẩm hoặc website công khai.",
+    "bi_danh": [
+      "tạo design.md",
+      "tao design.md",
+      "tài liệu hóa design system",
+      "rút design token từ giao diện"
+    ],
+    "khong_dung_khi": [
+      "tài liệu thiết kế hệ thống backend",
+      "vẽ sơ đồ kiến trúc"
+    ]
+  },
   "api-design": {
     "mo_ta_vi": "Thiết kế và chuẩn hóa RESTful API gồm quy tắc đặt tên endpoint, mã trạng thái HTTP, phân trang, lọc dữ liệu, cấu trúc lỗi và phân phiên bản API.",
     "bi_danh": [
@@ -228,7 +256,7 @@
     ],
     "khong_dung_khi": [
       "sửa câu chữ văn bản cho mượt",
-      "yêu cầu nhỏ hiển nhiên dưới 2 file",
+      "yêu cầu nhỏ hiển nhiên trong đúng một chức năng",
       "tự động chạy lệnh không cần hỏi"
     ]
   },
@@ -264,6 +292,23 @@
       "lập bản đồ thư mục mã nguồn backend",
       "kiểm thử e2e tự động",
       "thiết kế bảng cơ sở dữ liệu"
+    ]
+  },
+  "fixing-accessibility": {
+    "mo_ta_vi": "Rà và sửa lỗi khả năng tiếp cận của giao diện HTML: nhãn ARIA, điều hướng bàn phím, quản lý focus, độ tương phản màu và thông báo lỗi trên form.",
+    "bi_danh": [
+      "kiểm tra khả năng tiếp cận",
+      "kiem tra kha nang tiep can",
+      "sửa lỗi accessibility",
+      "sua loi accessibility",
+      "điều hướng bằng bàn phím",
+      "trình đọc màn hình",
+      "độ tương phản màu chữ",
+      "rà chuẩn wcag"
+    ],
+    "khong_dung_khi": [
+      "thiết kế api backend",
+      "tối ưu truy vấn cơ sở dữ liệu"
     ]
   },
   "grilling": {

@@ -111,7 +111,7 @@ def chon_co_viec(mo_ta: str) -> Tuple[str, str]:
     ]
     tu_khoa_nho = [
         "sua loi nho", "loi nho", "typo", "chinh ta", "doi ten",
-        "1 file", "mot file", "2 file", "hai file", "fast-path",
+        "fast-path",
         "quick-log", "cuc bo", "cap nhat nhan", "sua chu", "bo sung chu thich",
         "kiem tra nhanh", "sua config nho",
     ]
@@ -122,7 +122,7 @@ def chon_co_viec(mo_ta: str) -> Tuple[str, str]:
 
     hit_nho = [kw for kw in tu_khoa_nho if kw in text]
     if hit_nho:
-        return "nho", f"Phạm vi cục bộ, ít file ({', '.join(hit_nho[:3])})"
+        return "nho", f"Phạm vi cục bộ ({', '.join(hit_nho[:3])})"
 
     # Việc có từ "sửa lỗi" ngắn không nhắc API/DB/nhiều module -> nhỏ
     if ("sua loi" in text or "fix bug" in text) and not any(

@@ -63,3 +63,6 @@ Chỉ **người dùng** duyệt và ghi vào sổ này. Chưa có dòng nào ng
 
 | cap-nhat-skill | Tự viết (nội bộ agent-base) | local | 2026-12-26 | User | mọi vai | Không (dùng `scripts/cap-nhat-skill.py`) | So skill đã cài với repo nguồn, chỉ chép skill chưa ai sửa tay. |
 | claude-orchestrator | Nội bộ (chưa rõ nguồn) | local | — | CHỜ DUYỆT | chưa gán vai (chỉ gọi khi người dùng yêu cầu) | Có (`scripts/claude-runner.py`) | Gọi Claude CLI, chọn model/effort/budget và theo dõi tiến độ. Dòng khai báo để cổng kiểm; người dùng chưa duyệt. |
+| fixing-metadata | Kho skill ngoài trên máy (`skill/fixing-metadata`, chưa rõ URL gốc) | local | — | CHỜ DUYỆT | designer, dev | Không | Đã đọc toàn bộ SKILL.md. Rà metadata HTML, Open Graph, SEO. |
+| create-design-md | Kho skill ngoài trên máy (`skill/create-design-md`, chưa rõ URL gốc) | local | — | CHỜ DUYỆT | designer, dev | Không (hướng dẫn chạy `npx @google/design.md`, gói npm bên thứ ba) | Đã đọc toàn bộ SKILL.md. Chỉ ghi `DESIGN.md`. Phải xin người dùng duyệt trước khi chạy `npx`. |
+| fixing-accessibility | Kho skill ngoài trên máy (`skill/fixing-accessibility`, chưa rõ URL gốc) | local | — | CHỜ DUYỆT | designer, dev | Không | Đã đọc toàn bộ SKILL.md (137 dòng). `check-skills` cảnh báo 9 comment HTML trong ví dụ mã (dòng 118–128), không phải chỉ dẫn ẩn. |

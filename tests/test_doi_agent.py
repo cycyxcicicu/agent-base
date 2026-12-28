@@ -78,6 +78,10 @@ class TestDoiAgent(unittest.TestCase):
         )
         cls.hoi_vai_script = _tim_hoi_vai_script()
 
+    def test_so_file_khong_quyet_dinh_co_viec(self) -> None:
+        co, _ = self.dieu_phoi.chon_co_viec("Thêm endpoint API xuất báo cáo, chỉ sửa 2 file")
+        self.assertEqual(co, "vua")
+
     def test_1_phan_co_va_chon_vai_cho_6_viec_that(self) -> None:
         """Phủ ít nhất 6 mô tả việc thật của dự án (tham chiếu tasks/BOARD.md và quy trình)."""
         cac_viec = [

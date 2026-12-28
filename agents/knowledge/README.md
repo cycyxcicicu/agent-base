@@ -100,6 +100,7 @@ Nguồn: dự án gdt-workspace, đã dùng thật. Còn nhắc Mantis, TestLink
 | Phân loại lỗi đợt UAT (Bug vs Clarification vs CR) và quy trình hotfix hỏa tốc | `quy-trinh/uat-defect-triage-va-hotfix.md` |
 | Cổng phát hành 20% Launch-Ready, diễn tập Kill-switch runtime và Rollback CSDL | `quy-trinh/launch-gate-va-rollback-drill.md` |
 | Sổ quản trị nợ kỹ thuật DEBT.md, chuẩn ponytail và chu trình refactor an toàn | `quy-trinh/tech-debt-va-safe-refactoring.md` |
+| Kinh nghiệm khi sửa luật, hook, script sinh và từ khóa tri thức của bộ khung agent | `quy-trinh/doi-agent/kinh-nghiem-sua-luat-agent.md` |
 | Kiến trúc sạch, Tối ưu CSDL & 4 Giải thuật tinh hoa (RepoMap, Diff compression, JPA Concurrency, ArchUnit) | `architecture/clean-architecture-and-db-patterns.md` |
 | 16 Bản thiết kế kiến trúc tinh hoa Big Tech (Figma 100x Postgres, Shopify Resilient Payments, Zero-Copy Kafka) | `architecture/system-design-elite-patterns.md` |
 | Kiểm thử hợp đồng vi dịch vụ Consumer-Driven Contract Testing (Pact / Spring Cloud Contract) | `architecture/microservices-contract-testing.md` |

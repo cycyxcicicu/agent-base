@@ -41,4 +41,4 @@ Khi phát hiện bug mức S1 hoặc S2 trong phiên UAT:
 ## 4. Quy tắc Chặn Phình Phạm Vi (Anti-Scope Creep Rule)
 
 - Bất kỳ yêu cầu nào thay đổi Data Schema, thêm cột DB, hoặc thay đổi luồng thanh toán/hạch toán trong lúc UAT đều bị **từ chối sửa hỏa tốc**.
-- Mọi thay đổi vượt quá 2 file hoặc ảnh hưởng Trunk code bắt buộc qua CCB (Change Control Board) phê duyệt trước khi chạm vào mã nguồn.
+- Mọi thay đổi ảnh hưởng từ 2 chức năng trở lên hoặc ảnh hưởng Trunk code bắt buộc qua CCB (Change Control Board) phê duyệt trước khi chạm vào mã nguồn.

@@ -27,9 +27,8 @@ Khi buộc phải đi đường tắt (shortcut) để kịp hotfix, kỹ sư b�
 ## 3. Kỹ Thuật Đưa Mã Nguồn Về Chuẩn Sạch (Clean Code Rules)
 
 Cổng kiểm tra tự động `code-craft-check.py` chặn cứng các lỗi sau:
-1. **Hàm dài quá 45 dòng:** Bắt buộc áp dụng *Extract Method* để tách nhỏ các bước logic tuần tự.
-2. **Lồng nhau quá 3 tầng (`if-for-while`):**
+1. **Lồng nhau quá 3 tầng (`if-for-while`):**
    - *Áp dụng Early Return (Guard Clauses):* Kiểm tra điều kiện biên và thoát hàm ngay ở đầu, làm phẳng toàn bộ khối code chính.
-3. **Chuỗi `if-else` hoặc `switch-case` $\ge 4$ nhánh:**
+2. **Chuỗi `if-else` hoặc `switch-case` $\ge 4$ nhánh:**
    - *Áp dụng Strategy Pattern / Factory:* Thay thế cấu trúc điều kiện bằng cách nạp danh sách Spring Bean implementing Interface chung.
-4. **Trùng lặp logic (Duplicate Code):** Trừu tượng hóa thành hàm Generic `<T>` hoặc đưa vào thư viện dùng chung `ws-library`.
+3. **Trùng lặp logic (Duplicate Code):** Trừu tượng hóa thành hàm Generic `<T>` hoặc đưa vào thư viện dùng chung `ws-library`.

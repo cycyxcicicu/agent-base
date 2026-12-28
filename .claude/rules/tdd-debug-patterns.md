@@ -26,4 +26,4 @@ paths:
    - Sai cùng lỗi $\ge 2$ lần liên tiếp → dừng ngay, chạy `task-checkpoint.py rollback` + `harness-reflect.py` rút bài học trước khi thử lại.
 4. **Design Check 5 dòng & Pattern chuẩn (trước khi code tính năng mới/vừa):**
    - Chốt rõ pattern sẽ dùng (`Deep Module`, `Guard Clause`, `Strategy/Factory`, `DTO tách Entity`, `@Transactional(readOnly=true)`, `Expand-Contract`, `Idempotency`) và lý do; tránh over-engineering cho bài toán đơn giản.
-   - Giữ hàm $\le 45$ dòng, lồng $\le 3$ tầng, không N+1 query, không magic string. Skill liên quan: `codebase-design`, `springboot-patterns`, `jpa-patterns`, `api-design`.
+   - Giữ lồng $\le 3$ tầng, không N+1 query, không magic string. Skill liên quan: `codebase-design`, `springboot-patterns`, `jpa-patterns`, `api-design`.

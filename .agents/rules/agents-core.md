@@ -13,9 +13,9 @@ Việc hoàn tác được trong phạm vi được giao thì cứ làm. **Hỏi
 - **Anti-Loop & Fail-Fast**: Không lặp câu chữ; thiếu dữ kiện thì DỪNG HỎI NGAY. Lệnh/mạng/test treo quá 10–15s thử tối đa 3 lần rồi DỪNG. Sai cùng lỗi hoặc fail $\ge 2\text{–}3$ lần liên tiếp: ngữ cảnh đã rác → BẮT BUỘC `task-checkpoint.py rollback`, chia nhỏ việc và làm lại ở phiên sạch.
 - **Tree Model & Feature Gating** (`agents/protocols/engineering-mindsets.md`): **Trunk Code** (Core, Infra, Auth, DB Schema, Common Libs) bắt buộc *Deep Inspection*, cấm bỏ qua review; **Leaf Code** (UI/Endpoint/Worker độc lập) bọc Feature Flag / Kill-switch (`default = OFF`) và review *Fast-Skim*.
 - **Zero-Step Dynamic Triage**:
-  - **Làn Nhanh (Fast-Path — Fix Bug / Ảnh lỗi / $\le 2$ file Leaf)**: Miễn 100% Pre-Code Doc Gate (`doc-preflight`, `BOARD.md`), 3 phương án và Gate 2. Luồng $\le 5$ phút: bóc Unique Anchor → 1 lần `safe-search` thư mục hẹp → đọc $\le 2$ file ($\le 50$ dòng quanh điểm gãy, cấm cascade read) → test tái hiện (Red) → `edit_file` + test xanh (Green) + `git diff`.
+  - **Làn Nhanh (Fast-Path — Fix Bug / Ảnh lỗi / một chức năng Leaf độc lập, không đụng logic dùng chung, API, DB, phân quyền)**: Miễn 100% Pre-Code Doc Gate (`doc-preflight`, `BOARD.md`), 3 phương án và Gate 2. Luồng $\le 5$ phút: bóc Unique Anchor → 1 lần `safe-search` thư mục hẹp → đọc $\le 50$ dòng quanh điểm gãy (cấm cascade read) → test tái hiện (Red) → `edit_file` + test xanh (Green) + `git diff`.
   - **Làn Đầy Đủ (Full-Workflow — Tính năng mới / Đổi Trunk, Schema, API chung)**: Đủ 5 bước TDD/ATDD, sơ đồ JSON-first, 3 phương án phản biện và Gate 2.
-- **Chất lượng & Phản biện**: Cấm Dev tự review code mình (`agents/protocols/challenger.md` — Reviewer chạy ngữ cảnh mới, bỏ nits). Task mới/vừa/lớn bắt buộc 3 phương án: (A) cũ/cục bộ + điểm nghẽn, (B) over-engineering + rủi ro, (C) **Khuyến nghị** + lý do + cách khắc phục rủi ro *(miễn cho Fast-Path)*. Kế thừa nền ổn định, trừu tượng hóa Generic `<T>`, hàm $\le 45$ dòng, lồng $\le 3$ tầng.
+- **Chất lượng & Phản biện**: Cấm Dev tự review code mình (`agents/protocols/challenger.md` — Reviewer chạy ngữ cảnh mới, bỏ nits). Task mới/vừa/lớn bắt buộc 3 phương án: (A) cũ/cục bộ + điểm nghẽn, (B) over-engineering + rủi ro, (C) **Khuyến nghị** + lý do + cách khắc phục rủi ro *(miễn cho Fast-Path)*. Kế thừa nền ổn định, trừu tượng hóa Generic `<T>`, lồng $\le 3$ tầng.
 - **Chống chiều lòng & Chuẩn hóa Spec/Test** *(bắt buộc cho tính năng mới / đổi nghiệp vụ / DB / API; miễn Fast-Path bug nhỏ)*: Trước khi viết Spec/Code, mở đầu bằng đúng 3 dòng ngắn:
   1. `⚠️ Phản biện / Điểm dễ vỡ:` nêu thẳng $\ge 1$ rủi ro, ca biên hoặc giả định có thể sai (cấm khen/đồng ý suông).
   2. `❓ Giả định cần chốt:` hỏi thẳng nếu thiếu dữ kiện, cấm tự đoán nghiệp vụ.
@@ -39,11 +39,11 @@ Chưa rõ thì hỏi, không có nguồn không khẳng định.
 
 | Cỡ | Ví dụ | Ai làm | Bắt buộc |
 |---|---|---|---|
-| nhỏ | fix bug, sửa chữ, $\le 2$ file, có ảnh/log | 1 Agent (Dev mặc định) | Fast-Path (< 5 phút): anchor → test tái hiện → sửa code → test xanh → diff |
+| nhỏ | fix bug, sửa chữ, một chức năng độc lập, có ảnh/log | 1 Agent (Dev mặc định) | Fast-Path (< 5 phút): anchor → test tái hiện → sửa code → test xanh → diff |
 | vừa | thêm chức năng nhỏ | 1 Agent chính + Reviewer/QA khi cần | Task card đầy đủ, `AC-xx` checklist |
 | lớn | tính năng mới, nhiều service | Đội theo `full-workflow.md` | Toàn bộ quy trình & Gate 2 |
 
-Tự nâng lên từ "vừa" khi đụng file chung, đổi API/DB, bảo mật hoặc sửa nhiều file. Chi tiết vai trò: `agents/protocols/full-workflow.md` §3.
+Tự nâng lên từ "vừa" khi đụng file chung, đổi API/DB, bảo mật hoặc ảnh hưởng từ 2 chức năng trở lên; không chắc có đụng phần dùng chung hay không thì tính là "vừa". Chi tiết vai trò: `agents/protocols/full-workflow.md` §3.
 
 ## 4. Quy định sửa file, Worktree và Git
 

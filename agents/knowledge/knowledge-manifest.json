@@ -10,7 +10,7 @@
       "content_ref": "agents/roles/dev.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "e254820fe1779397c0d0aa2f1115a06b63083a3ec8c81a278bc7f5c592b609ce",
+      "content_sha256": "b1e95fc2173f225307426d973c23abd1306920cb0baaf46b3422b7a9ab9957c1",
       "provenance": []
     },
     {
@@ -82,7 +82,7 @@
       "content_ref": "agents/roles/lead.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "df9051a2784c97c797ab2e8c43c8d3e4355f043febfee0fef5d237b455d91670",
+      "content_sha256": "67123f5a43ec2f5223b586b5df52bca0bd6bbcfb6f33a2ab1eb1a54a9fa71b87",
       "provenance": []
     },
     {
@@ -505,7 +505,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "af137d24d3de4736598f96a1a54ca99f9271667145d27678d6cd34d22f6382a1",
+      "content_sha256": "a32961820e6122630d359dbab69e52b70d9d46794005df335b493ace1ac89e8e",
       "provenance": []
     },
     {
@@ -2131,7 +2131,8 @@
         }
       ],
       "content_sha256": "d4f701aacb57601523c435f00b89d75d2626643e6990484f7b01b17169e197ad",
-      "provenance": []
+      "provenance": [],
+      "keywords": "saga compensating idempotent receiver idempotency dead letter queue dlq rabbitmq kafka claim check"
     },
     {
       "id": "Design:sonarqube-vault-and-terraform",
@@ -3272,7 +3273,8 @@
         }
       ],
       "content_sha256": "5a9a9a5b45c2ca633adbae5c244decf2444c6e99586e578393c6fbcfdc1dd304",
-      "provenance": []
+      "provenance": [],
+      "keywords": "idempotency idempotency-key double payment reconciliation cache avalanche stampede penetration consistent hashing sharding"
     },
     {
       "id": "Design:ma-tran-loai-so-do",
@@ -3780,7 +3782,8 @@
         }
       ],
       "content_sha256": "8fc31c8c48e1c116091a2e78fdb619c3a29aab57f2c75562ccc412459792bc2c",
-      "provenance": []
+      "provenance": [],
+      "keywords": "circuit breaker bulkhead retry backoff jitter timeout resilience4j cascading failure"
     },
     {
       "id": "Design:secops-fintech-security",
@@ -3864,7 +3867,8 @@
         }
       ],
       "content_sha256": "d9164f5d17b5a9886ae5635b46b76d3a408422270bc55a8940db67416948fe8f",
-      "provenance": []
+      "provenance": [],
+      "keywords": "outbox cdc debezium dual-write kafka"
     },
     {
       "id": "Design:mobile-offline-first-and-sync",
@@ -5695,6 +5699,29 @@
       "provenance": []
     },
     {
+      "id": "Design:kinh-nghiem-sua-luat-agent",
+      "kind": "Design",
+      "title": "Kinh nghiệm sửa luật, hook và tri thức của bộ khung agent",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/doi-agent/kinh-nghiem-sua-luat-agent.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:to-chuc-doi-agent"
+        }
+      ],
+      "keywords": "sửa luật agent đổi rule hook gợi ý AGENTS.md roles bản sinh chép lại luật cũ build catalog diff manifest đo gợi ý lạc",
+      "summary": "Bốn kinh nghiệm khi đổi luật, script sinh hoặc tri thức của bộ khung agent: chặn bằng hook hay test, sửa mọi bản chép, đọc diff sau khi sinh, đo cả trường hợp phải im.",
+      "content_sha256": "db778bb162d2a68caad40882243f89dc641957d5bca9ac48ee067b84a1223116",
+      "provenance": []
+    },
+    {
       "id": "Design:to-chuc-doi-agent",
       "kind": "Design",
       "title": "Tổ chức đội agent: điều phối, giao tiếp giữa các vai, nạp tri thức",
@@ -5991,7 +6018,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "83bd1d34f113ec1101411ff786fd5665b0782961f9db24db4f7e50225ba86543",
+      "content_sha256": "ceaacefdaf9da16b6ad2fb7f288ca5f23e4be1230b4054b1759d5dd442025902",
       "provenance": []
     },
     {
@@ -6306,7 +6333,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "668613741085180fceab022018bb539022ea3df0a3a195e253d407d835006c1a",
+      "content_sha256": "d1b78aa78e02c0d6df5b7c15bd4b0fecb34321ad8ab15430236d5a4bdd7d2605",
       "provenance": []
     },
     {
@@ -7048,6 +7075,31 @@
       "provenance": []
     },
     {
+      "id": "Skill:create-design-md",
+      "kind": "Skill",
+      "title": "create-design-md: Create or update a DESIGN.md from an existing product repository or public website. Use wh",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/create-design-md/SKILL.md",
+      "owner_role": "designer",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:designer"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "92cf4846b981d731c8f7093cc74b045bc60b1ac59313e17972e8346ab0eda5ee",
+      "provenance": []
+    },
+    {
       "id": "Skill:cso",
       "kind": "Skill",
       "title": "cso: Chief Security Officer audit. Enforces evidence before assurance, finds exploitable vulner",
@@ -7253,6 +7305,56 @@
         }
       ],
       "content_sha256": "29e54720da6b54e6c484e316b32711bb685ab4f54a560425eaf8d4dab953d861",
+      "provenance": []
+    },
+    {
+      "id": "Skill:fixing-accessibility",
+      "kind": "Skill",
+      "title": "fixing-accessibility: Audit and fix HTML accessibility issues including ARIA labels, keyboard navigation, focus ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/fixing-accessibility/SKILL.md",
+      "owner_role": "designer",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:designer"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "df8193266d8d5763e7b510cfd6671f81b01bfc98184e2d8981113d66a0380665",
+      "provenance": []
+    },
+    {
+      "id": "Skill:fixing-metadata",
+      "kind": "Skill",
+      "title": "fixing-metadata: >",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/fixing-metadata/SKILL.md",
+      "owner_role": "designer",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:designer"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "b8315ff95a92dcfa48c33e2b4838a31d9448bd46252aab45726549ce865d6547",
       "provenance": []
     },
     {
@@ -8416,7 +8518,7 @@
           "target": "Skill:skills-registry"
         }
       ],
-      "content_sha256": "4a9142d734037dd525d5fbc9845ae0f99d1577bdd746e4ee3a87cdc82e955511",
+      "content_sha256": "1fa2eb1def88e1e3e9761c4a03adef5eac07e110aacdd05fc8835ebfbdda2926",
       "provenance": []
     },
     {

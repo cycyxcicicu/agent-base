@@ -2,13 +2,13 @@ Loại việc: code · Model gợi ý: gemini-3.8-flash-medium
 Xem luật chung tại [delegation-prompt.md](file:///Users/ducnvh/Documents/agent-base/agents/protocols/delegation-prompt.md). Cấm git commit/push/reset.
 
 ## 1. Mục tiêu và Tiêu chí xong
-- Mục tiêu: <Cài đặt hoặc sửa lỗi cho tính năng/bug X trong tối đa 2 file>.
+- Mục tiêu: <Cài đặt hoặc sửa lỗi cho đúng một tính năng/bug X>.
 - Tiêu chí xong: Viết test trước (Red) rồi sửa code (Green); đạt <AC-xx>; 0 lỗi hồi quy.
 - Tên giao thức, đường dẫn, cờ, mã thoát: chép nguyên văn từ `--help` hoặc mã nguồn, không diễn đạt lại; chưa chắc thì ghi chưa kiểm chứng.
 
 ## 2. Phạm vi
-- File được sửa (tối đa 2 file): `<path/to/source_file>`, `<path/to/test_file>`. Cấm dùng glob.
-- File cấm chạm: Mọi file ngoài 2 file trên, file cấu hình, DB migration, package lockfile.
+- File được sửa (liệt kê đủ từng file): `<path/to/source_file>`, `<path/to/test_file>`. Cấm dùng glob.
+- File cấm chạm: Mọi file ngoài danh sách trên, file cấu hình, DB migration, package lockfile.
 
 ## 3. Định vị
 - Điểm can thiệp: Tên hàm `<function_name>`, lớp `<ClassName>`, interface `<InterfaceName>`. Cấm dùng số dòng.

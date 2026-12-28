@@ -307,6 +307,26 @@ RAW_NODES = [
             {"type": "owned_by", "target": "Role:architect"},
         ],
     },
+    *[
+        {
+            "id": f"Design:frontend-{stem}",
+            "kind": "Design",
+            "title": title,
+            "state": "draft",
+            "version": 1,
+            "content_ref": f"agents/knowledge/frontend/{stem}.md",
+            "owner_role": "architect",
+            "relations": [
+                {"type": "owned_by", "target": "Role:architect"},
+                {"type": "related_to", "target": "Design:frontend-patterns"},
+            ],
+        }
+        for stem, title in (
+            ("html-a11y", "HTML ngữ nghĩa, form và truy cập (a11y)"),
+            ("css-tailwind", "CSS layout và Tailwind 3/4"),
+            ("js-ts-react", "JavaScript, TypeScript, React 19, TanStack Query 5"),
+        )
+    ],
     {
         "id": "Design:chuan-ve-so-do",
         "kind": "Design",
@@ -1023,6 +1043,10 @@ KEYWORDS = {
     "Design:ho-so-hoan-chinh-khung-bat-buoc": "hồ sơ hoàn chỉnh khung bắt buộc nhật ký thay đổi hạng mục thiết kế use-case chi tiết tiền điều kiện luồng chính luồng thay thế ngoại lệ câu hỏi chờ xác nhận srs-check full bàn giao thiếu mục template 16 mục",
     "Design:diagram-bai-hoc-thiet-ke-chua-code-va-ban-giao-tai-lieu": "vẽ xong xem lại sửa vòng lặp không xem được ảnh chưa kiểm tra bằng mắt sửa tại chỗ drawio người dùng chỉnh tay hàng đợi consumer làn queue thiết kế chưa code webhook tên api đối tác chưa kiểm chứng câu hỏi chờ xác nhận link tab draw.io tải lên drive google doc bàn giao tài liệu sơ đồ",
     "Design:md-to-office-fidelity": "md sang docx google docs google doc pandoc bảng chữ trần bảng dính mục lục rỗng cột bị bẻ chữ ảnh trang trống a4 md_to_docx lên drive format lỗi",
+    "Design:system-design-elite-patterns": "idempotency idempotency-key double payment reconciliation cache avalanche stampede penetration consistent hashing sharding",
+    "Design:transactional-outbox-and-cdc": "outbox cdc debezium dual-write kafka",
+    "Design:enterprise-integration-and-microservices-patterns": "saga compensating idempotent receiver idempotency dead letter queue dlq rabbitmq kafka claim check",
+    "Design:resilience4j-fault-tolerance": "circuit breaker bulkhead retry backoff jitter timeout resilience4j cascading failure",
 }
 
 # Cụm kiến thức liên quan: "clique" nối mọi cặp, "star" nối phần tử đầu (hub) với các phần tử còn lại.

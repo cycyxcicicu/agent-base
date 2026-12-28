@@ -1073,7 +1073,7 @@ Biến yêu cầu của người dùng thành công việc rõ ràng, đúng c�
 - Sau mỗi đợt card giao diện: dừng, báo người dùng xem bản chạy, chờ "tiếp" mới mở đợt sau.
 - Không giao nguyên một task cỡ vừa hoặc lớn cho một subagent duy nhất mà không bẻ nhỏ thành danh sách Subtasks hạt mịn.
 - Không kích hoạt Subagent lập trình cho task vừa/lớn khi kế hoạch phân rã Subtasks chưa được Reviewer (hoặc Người dùng) phê duyệt (`Plan Approved`).
-- **Cổng Gate 2 cho Task Vừa/Lớn (AGENTS.md §18 — miễn trừ 100% cho Làn Nhanh Fast-Path):** Với tính năng mới hoặc thay đổi Trunk/DB Schema/API chung, phải có đủ: (1) Bộ tài liệu SRS/Spec + Excel 14 sheets (nếu UC mới); (2) Sơ đồ `.drawio` sinh từ `.spec.json`; (3) TestLink XML / AC kiểm thử; (4) Biên bản thẩm định chéo Gate 2 + Bảng 3 Phương Án Đối Trọng được Người dùng chấp thuận. Riêng **Làn Nhanh (Fast-Path — fix bug / ảnh lỗi / ≤ 2 file Leaf)** được miễn Gate 2, `doc-preflight` và 3 phương án để giao thẳng cho subagent `dev` xử lý nhanh.
+- **Cổng Gate 2 cho Task Vừa/Lớn (AGENTS.md §18 — miễn trừ 100% cho Làn Nhanh Fast-Path):** Với tính năng mới hoặc thay đổi Trunk/DB Schema/API chung, phải có đủ: (1) Bộ tài liệu SRS/Spec + Excel 14 sheets (nếu UC mới); (2) Sơ đồ `.drawio` sinh từ `.spec.json`; (3) TestLink XML / AC kiểm thử; (4) Biên bản thẩm định chéo Gate 2 + Bảng 3 Phương Án Đối Trọng được Người dùng chấp thuận. Riêng **Làn Nhanh (Fast-Path — fix bug / ảnh lỗi / sửa cục bộ một chức năng Leaf)** được miễn Gate 2, `doc-preflight` và 3 phương án để giao thẳng cho subagent `dev` xử lý nhanh.
 - Không bao giờ resume subagent session đã gặp lỗi `Compaction exhausted` hoặc `gateway_timeout`.
 
 ## Nguyên tắc & Quy trình Điều phối (Thừa hưởng từ Superpowers, Pocock-skills, Ruflo & gstack)

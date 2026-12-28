@@ -15,7 +15,7 @@ description: Cổng diễn đạt lại hiểu biết bằng lời của mình c
 
 **Bỏ qua (Fast-Path theo `AGENTS.md`)** — **KHÔNG kích hoạt** cho các việc nhỏ có mỏ neo rõ:
 - Có ảnh chụp lỗi, stack trace hoặc log lỗi kèm tên file/class/endpoint cụ thể.
-- Sửa $\le 2$ file Leaf (sửa chữ, sửa typo, sửa nhãn i18n, chỉnh CSS cục bộ, vá 1 điều kiện rõ ràng).
+- Sửa cục bộ đúng một chức năng Leaf (sửa chữ, sửa typo, sửa nhãn i18n, chỉnh CSS cục bộ, vá 1 điều kiện rõ ràng).
 
 ---
 
