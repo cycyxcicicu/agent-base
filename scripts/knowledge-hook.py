@@ -82,6 +82,106 @@ FALLBACK_GENERIC_TOKENS = GENERIC_SKILL_FILTER_TOKENS | {
 }
 CORRECTION_SIGNALS = ("lần sau đừng", "lan sau dung", "cứ phải nhắc", "cu phai nhac", "sai rồi", "sai roi", "tại sao không dùng", "tai sao khong dung", "nhớ là phải", "nho la phai")
 
+_PLAYBOOK_BUG_RE = re.compile(
+    r"\b(?:bug|fix|crash|exception|stacktrace|500|400|fail|lỗi(?!\s+chính\s+tả)|loi(?!\s+chinh\s+ta))\b",
+    re.IGNORECASE,
+)
+_PLAYBOOK_ANALYZE_RE = re.compile(
+    r"\b(?:phân\s+tích|phan\s+tich|thiết\s+kế|thiet\s+ke|review|đối\s+chiếu|doi\s+chieu|spec|schema|kiến\s+trúc|kien\s+truc)\b",
+    re.IGNORECASE,
+)
+_PLAYBOOK_CODE_RE = re.compile(
+    r"\b(?:implement|migration|liquibase|thêm\s+chức\s+năng|them\s+chuc\s+nang|viết\s+api|viet\s+api|sửa\s+code|sua\s+code)\b",
+    re.IGNORECASE,
+)
+_PLAYBOOK_QA_RE = re.compile(
+    r"\b(?:test\s*case|testlink|uat|kiểm\s+thử|kiem\s+thu|e2e|integration\s+test|unit\s+test|qa\s+(?:test|check|verify|soi|kiểm))\b",
+    re.IGNORECASE,
+)
+_PLAYBOOK_REVIEW_RE = re.compile(
+    r"\b(?:code\s+review|review\s+(?:code|pr|mr|diff|nhánh|nhanh)|duyệt\s+(?:code|pr|mr)|duyet\s+(?:code|pr|mr))\b",
+    re.IGNORECASE,
+)
+_PLAYBOOK_REFACTOR_RE = re.compile(
+    r"\b(?:refactor|dọn\s+nợ|don\s+no|tối\s+giản|toi\s+gian|simplify|mã\s+chết|ma\s+chet)\b",
+    re.IGNORECASE,
+)
+_PLAYBOOK_RELEASE_RE = re.compile(
+    r"\b(?:bàn\s+giao|ban\s+giao|release|phát\s+hành|phat\s+hanh|tạo\s+mr|tao\s+mr|mantis|launch\s+gate)\b",
+    re.IGNORECASE,
+)
+
+
+def _read_project_xerj_prefix(project_root: Path) -> str:
+    """Đọc XERJ prefix từ .agentbase/project.json (nếu có)."""
+    cfg_path = project_root / ".agentbase" / "project.json"
+    if not cfg_path.is_file():
+        return ""
+    try:
+        data = json.loads(cfg_path.read_text(encoding="utf-8"))
+        return str(data.get("prefix") or "").strip()
+    except Exception:
+        return ""
+
+
+def _detect_workflow_playbook(prompt: str, project_root: Path) -> str:
+    """Trả về playbook bắt buộc phối hợp XERJ + Graphify + Architecture Graph cho Bug / Phân tích / Code."""
+    prefix = _read_project_xerj_prefix(project_root) or "<prefix>"
+    has_arch_graph = (project_root / "engineering-knowledge" / "scripts" / "graph.py").is_file()
+    has_proj_graph = any(
+        (project_root / rel).is_file()
+        for rel in ("doc/architecture/project-graph.json", "docs/architecture/project-graph.json")
+    )
+    if has_arch_graph:
+        arch_hint = "; liên service->graph.py impact/check-seams"
+    elif has_proj_graph:
+        arch_hint = "; API/Entity/Feign->project-graph.json"
+    else:
+        arch_hint = ""
+    if _PLAYBOOK_BUG_RE.search(prompt):
+        return (
+            f"[PLAYBOOK BUG] 1) Symbol/dòng code->xerj_def/xerj_search(prefix={prefix}); "
+            f"luồng gọi hàm->graphify(neighbors/path){arch_hint}; "
+            "2) Đọc code/SQL/log thật (TRUTH.md); 3) Red->Root cause->Fix->Green."
+        )
+    if _PLAYBOOK_QA_RE.search(prompt):
+        return (
+            "[PLAYBOOK QA] 1) Đọc skill khớp việc (testlink-qa-writing/qa-web/springboot-tdd) + `knowledge.py query --role qa`; "
+            f"2) Kiểm 3 lớp: DB/API thật -> đối chiếu TRUTH.md/User -> Chrome DevTools (Console=0); "
+            "3) Sai lệch -> sinh phiếu `lesson-draft.py`."
+        )
+    if _PLAYBOOK_REVIEW_RE.search(prompt):
+        return (
+            "[PLAYBOOK REVIEW] 1) Đọc skill open-code-review + luật ngôn ngữ (agents/knowledge/review-rules/); "
+            f"2) Dùng graphify(get_pr_impact/neighbors) + xerj(prefix={prefix}) soi ảnh hưởng; "
+            "3) Phân loại Blocking vs Non-Blocking, cấm tự review code mình."
+        )
+    if _PLAYBOOK_REFACTOR_RE.search(prompt):
+        return (
+            "[PLAYBOOK REFACTOR] 1) Đọc skill simplify-codebase + ub-mode + ponytail-debt; "
+            f"2) Dùng graphify(god_nodes/impact) + xerj(prefix={prefix}) kiểm chứng không xóa nhầm symbol; "
+            "3) Test xanh trước & sau khi rút gọn."
+        )
+    if _PLAYBOOK_RELEASE_RE.search(prompt):
+        return (
+            "[PLAYBOOK RELEASE/HANDOVER] 1) Đọc skill delivery-handover-gdt / ship-gdt + careful; "
+            "2) Chạy verify-gate / check-workspace-gates / launch-gate.py; "
+            "3) Đủ bằng chứng QA 3 lớp & TestLink trước khi chốt Mantis/MR."
+        )
+    if _PLAYBOOK_ANALYZE_RE.search(prompt):
+        return (
+            "[PLAYBOOK PHÂN TÍCH] 1) Đọc TRUTH.md + Code/SQL/Ảnh gốc; "
+            f"2) Reuse-first (graphify+xerj prefix={prefix}{arch_hint}), thiếu tri thức thì search web hệ thống lớn; "
+            "3) Chốt tài liệu/phương án phải có phản biện đa vai (BA/User + Architect/DB + QA soi UAT & lỗi tài liệu) + `signoff-gate.py`."
+        )
+    if _PLAYBOOK_CODE_RE.search(prompt):
+        return (
+            f"[PLAYBOOK CODE] 1) Reuse-first: tra xerj(prefix={prefix})+graphify(impact){arch_hint} & đọc Skill khớp loại file "
+            "(SQL->liquibase-gdt, Entity/Repo->jpa-patterns, FE->ui-ux-pro-max); "
+            "2) Khóa Contract/Schema; 3) Test + verify-gate."
+        )
+    return ""
+
 
 def estimate_tokens(content: bytes | str) -> int:
     """Ước lượng bảo thủ số lượng tokens: max(bytes/3, words*1.3)."""
@@ -405,6 +505,7 @@ def _load_merged_catalog_tools(hub_root: Path, project_root: Path) -> List[Tuple
     sources: List[Tuple[Path, bool]] = [(hub_root / "agents" / "tool-catalog.json", True)]
     if project_root.resolve() != hub_root.resolve():
         sources.append((project_root / "agents" / "tool-catalog.json", False))
+        sources.append((project_root / ".agentbase" / "tool-catalog.json", False))
     for cat_path, from_hub in sources:
         if not cat_path.is_file():
             continue
@@ -659,16 +760,24 @@ def suggest(
     if not used_core and not matched_nodes:
         matched_nodes = _fallback_search_nodes(hub_root, prompt, max_hits=max_knowledge, zone_globs=zone_globs)
     cli_tools = _match_cli_tools(hub_root, project_root, prompt, role, limit=2)
-    if not matched_nodes and not matched_skills and not project_docs and not cli_tools:
+    playbook_line = _detect_workflow_playbook(prompt, project_root)
+    if not matched_nodes and not matched_skills and not project_docs and not cli_tools and not playbook_line:
         return empty_result
 
     now_ts = datetime.now(timezone.utc).timestamp()
     state_dir = resolve_state_dir(project_root)
     eff_state, eff_log = state_file or (state_dir / "knowledge-session-state.json"), log_file or (state_dir / "knowledge-push.jsonl")
     s_key, state, nodes_push, skills_push = _apply_session_dedup(matched_nodes, matched_skills, session_id, cwd or str(Path.cwd()), bypass_dedup, eff_state, now_ts)
-    if not nodes_push and not skills_push and not project_docs and not cli_tools:
+    if not nodes_push and not skills_push and not project_docs and not cli_tools and not playbook_line:
         return empty_result
-    output_text, tokens = _trim_bundle_to_budget(nodes_push, skills_push, project_docs, stale_doc_idx, cli_tools)
+    if nodes_push or skills_push or project_docs or cli_tools:
+        output_text, tokens = _trim_bundle_to_budget(nodes_push, skills_push, project_docs, stale_doc_idx, cli_tools)
+        if playbook_line:
+            output_text = f"{playbook_line}\n{output_text}"[:MAX_OUTPUT_CHARS]
+            tokens = estimate_tokens(output_text)
+    else:
+        output_text = playbook_line[:MAX_OUTPUT_CHARS]
+        tokens = estimate_tokens(output_text)
     if not bypass_dedup:
         _record_push_state(prompt, nodes_push, skills_push, tokens, session_id, s_key, state, eff_state, eff_log, now_ts)
     return {"output": output_text, "nodes": nodes_push, "skills": skills_push, "project_docs": project_docs, "tools": cli_tools, "tokens": tokens}

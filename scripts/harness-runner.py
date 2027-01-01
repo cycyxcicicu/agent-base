@@ -15,6 +15,7 @@ Usage:
 
 from __future__ import annotations
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -102,7 +103,7 @@ def cmd_preflight() -> int:
     return res.returncode
 
 
-def cmd_probe(task_id: str, variants_count: int = 2) -> int:
+def cmd_probe(task_id: str, variants_count: int = 2, run_exec: bool = False) -> int:
     h_path = find_harness2_path()
     print("=" * 70)
     print(f"🔬 HARNESS² TASK-LEVEL PROBING: TASK {task_id}")
@@ -113,9 +114,14 @@ def cmd_probe(task_id: str, variants_count: int = 2) -> int:
     print(f"   3. Tổng hợp hành vi tương phản & chọn code sạch nhất (Compose)")
     if h_path:
         print(f"💡 Sử dụng substrate từ: {h_path}")
-        print("✅ Chu trình đệ quy cấp task đã kích hoạt thành công!")
+        if run_exec:
+            env = dict(os.environ, PYTHONPATH=str(h_path))
+            res = subprocess.run([sys.executable, "-m", "harness2.cli.run_sweep", "--help"], cwd=str(h_path), env=env, capture_output=True, text=True)
+            print(res.stdout or res.stderr)
+            return res.returncode
+        print("✅ Sẵn sàng! Thêm `--exec` để gọi trực tiếp `python3 -m harness2.cli.run_sweep`.")
     else:
-        print("ℹ️ Sử dụng engine mô phỏng cục bộ của agent-base.")
+        print("ℹ️ Chưa thấy repo harness2 trên máy.")
     print("=" * 70)
     return 0
 
@@ -127,6 +133,7 @@ def main():
     parser.add_argument("--probe", action="store_true", help="Kích hoạt chu trình Propose-Probe-Compose cho task")
     parser.add_argument("--task", default="T-01", help="Mã task cần probe (mặc định T-01)")
     parser.add_argument("--variants", type=int, default=2, help="Số biến thể cần probe")
+    parser.add_argument("--exec", dest="run_exec", action="store_true", help="Thực thi trực tiếp harness2.cli")
 
     args = parser.parse_args()
 
@@ -135,7 +142,7 @@ def main():
     elif args.preflight:
         sys.exit(cmd_preflight())
     elif args.probe:
-        sys.exit(cmd_probe(args.task, args.variants))
+        sys.exit(cmd_probe(args.task, args.variants, args.run_exec))
     else:
         # Mặc định in status
         sys.exit(cmd_status())

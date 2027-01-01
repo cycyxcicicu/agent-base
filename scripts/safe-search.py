@@ -15,9 +15,40 @@ Bảo vệ Context Window tuyệt đối:
 """
 import sys
 import os
+import re
+import json
 import argparse
 import unicodedata
 from pathlib import Path
+
+_PASCAL_SYMBOL_RE = re.compile(r"^[A-Z][a-z0-9]+[A-Z][A-Za-z0-9]*$")
+_CAMEL_SYMBOL_RE = re.compile(r"^[a-z][a-z0-9]+[A-Z][A-Za-z0-9]*$")
+
+
+def _is_code_symbol_query(query: str) -> bool:
+    """Nhận diện truy vấn dạng tên symbol code (PascalCase/camelCase >= 5 ký tự)."""
+    q = (query or "").strip()
+    if len(q) < 5 or not q.isascii():
+        return False
+    return bool(_PASCAL_SYMBOL_RE.match(q) or _CAMEL_SYMBOL_RE.match(q))
+
+
+def _detect_xerj_prefix(start_dir: Path) -> str:
+    """Tìm prefix XERJ từ .agentbase/project.json gần nhất (tối đa 6 cấp cha)."""
+    cur = start_dir if start_dir.is_dir() else start_dir.parent
+    for _ in range(7):
+        cfg = cur / ".agentbase" / "project.json"
+        if cfg.is_file():
+            try:
+                pref = str(json.loads(cfg.read_text(encoding="utf-8")).get("prefix") or "").strip()
+                if pref:
+                    return pref
+            except Exception:
+                pass
+        if cur.parent == cur:
+            break
+        cur = cur.parent
+    return "<prefix>"
 
 IGNORED_DIRS = {
     "node_modules", "target", "dist", ".git", ".idea",
@@ -109,12 +140,29 @@ def main():
     parser.add_argument("-d", "--dir", default=".", help="Thư mục bắt đầu tìm (mặc định: .)")
     parser.add_argument("-e", "--ext", help="Danh sách đuôi mở rộng, cách nhau bởi dấu phẩy (vd: .tsx,.ts)")
     parser.add_argument("-l", "--limit", type=int, default=10, help="Số dòng kết quả tối đa (mặc định: 10, max: 20)")
+    parser.add_argument("--allow-symbol", action="store_true", help="Van thoát hiểm khi XERJ tắt hoặc cần tìm chữ thô cho symbol")
 
     args = parser.parse_args()
 
     limit = min(max(1, args.limit), 20)
     exts = _normalize_exts(args.ext)
     root_dir = Path(os.path.expanduser(args.dir)).resolve()
+
+    if (
+        not args.allow_symbol
+        and not root_dir.is_file()
+        and "worktrees" not in root_dir.parts
+        and _is_code_symbol_query(args.query)
+    ):
+        prefix = _detect_xerj_prefix(root_dir)
+        print(
+            f"[BỊ CHẶN - AST SYMBOL GUARD] '{args.query}' là tên symbol code (PascalCase/camelCase). "
+            f"Hãy dùng MCP `xerj_def(symbol={args.query!r}, prefix={prefix!r})` / `xerj_search` "
+            "hoặc `graphify:query_graph` thay cho `safe-search.py`.\n"
+            "(Nếu XERJ không khả dụng hoặc cần tìm chuỗi thô ngoài worktree, thêm cờ `--allow-symbol`.)",
+            file=sys.stderr,
+        )
+        return 2
 
     return search_text(args.query, root_dir, exts, limit)
 

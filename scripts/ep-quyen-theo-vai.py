@@ -52,7 +52,7 @@ def _resolve_in_additional_dirs(resolved: Path, root_resolved: Path, add_dirs: l
     for raw_d in add_dirs:
         if not isinstance(raw_d, str) or not raw_d.strip():
             continue
-        add_dir = (root_resolved / raw_d).resolve()
+        add_dir = (root_resolved / Path(raw_d).expanduser()).resolve()
         if not resolved.is_relative_to(add_dir):
             continue
         sub = resolved.relative_to(add_dir).as_posix()

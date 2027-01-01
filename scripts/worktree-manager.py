@@ -699,6 +699,40 @@ def cmd_list(args):
     print("=" * 105)
 
 
+def _sanitize_wt_prefix(wt_name: str) -> str:
+    """Chuẩn hóa tên prefix XERJ cho worktree: chỉ giữ chữ thường, số và gạch ngang."""
+    slug = re.sub(r"[^a-z0-9-]+", "-", wt_name.lower()).strip("-")
+    return f"wt-{slug or 'worktree'}"
+
+
+def _index_worktree(target_path: Path, wt_name: str) -> None:
+    """Best-effort build Graphify & XERJ index cho worktree mới."""
+    if shutil.which("graphify"):
+        rc, _, err = run_cmd(f"graphify update {target_path}", cwd=target_path)
+        if rc == 0:
+            print(f"[OK] Đã build Graphify cho worktree '{wt_name}'.")
+        else:
+            print(f"[WARN] Graphify update thất bại cho '{wt_name}': {err[:200]}")
+    if shutil.which("xerj"):
+        prefix = _sanitize_wt_prefix(wt_name)
+        rc, _, err = run_cmd(f"xerj autoindex {target_path} --prefix {prefix} --yes", cwd=target_path)
+        if rc in (0, 3):
+            print(f"[OK] Đã index XERJ (prefix={prefix}) cho worktree '{wt_name}'.")
+        else:
+            print(f"[WARN] XERJ autoindex thất bại cho '{wt_name}': {err[:200]}")
+
+
+def _deindex_worktree(wt_name: str) -> None:
+    """Best-effort xóa XERJ index tạm của worktree khi gỡ bỏ."""
+    if shutil.which("xerj"):
+        prefix = _sanitize_wt_prefix(wt_name)
+        rc, _, err = run_cmd(f"xerj autoindex remove --prefix {prefix} --yes")
+        if rc == 0:
+            print(f"[OK] Đã xóa XERJ index (prefix={prefix}).")
+        else:
+            print(f"[WARN] Không xóa được XERJ index '{prefix}': {err[:200]}")
+
+
 def cmd_add(args):
     svc_dir = resolve_service_dir(args.service)
     if not svc_dir or not svc_dir.exists():
@@ -753,6 +787,8 @@ def cmd_add(args):
     }
     save_registry(reg)
     sync_all()
+    if not getattr(args, "no_index", False):
+        _index_worktree(target_path, wt_name)
     print(f"[OK] Đã ghi nhận worktree '{wt_name}' vào {REGISTRY_JSON}")
 
 
@@ -791,6 +827,7 @@ def cmd_remove(args):
         save_registry(reg)
 
     sync_all()
+    _deindex_worktree(wt_name)
     print(f"[OK] Đã xóa worktree '{wt_name}' và cập nhật registry.")
 
 
@@ -1025,6 +1062,7 @@ def main():
     p_add.add_argument("--task", default="N/A", help="Mã Task/Use Case (vd: UC-04, UC-05)")
     p_add.add_argument("--purpose", default="", help="Mục đích của worktree")
     p_add.add_argument("--new-branch", action="store_true", help="Tạo nhánh mới với cờ -b")
+    p_add.add_argument("--no-index", action="store_true", help="Bỏ qua tự động build Graphify và XERJ index cho worktree")
 
     # remove
     p_rm = subparsers.add_parser("remove", help="Xóa worktree an toàn và dọn registry")

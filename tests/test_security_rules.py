@@ -330,7 +330,8 @@ class TestExtraHardeningRules(unittest.TestCase):
         for role in readonly_roles:
             rules = load_kilo_bash_rules(role)
             for cmd in chained + HARDENED_MUST_BLOCK:
-                self.assertEqual(kilo_decision(rules, cmd), "deny", f"{role} lọt: {cmd!r}")
+                # Vai đã nới bash=full: được hỏi người dùng, tuyệt đối không tự chạy
+                self.assertIn(kilo_decision(rules, cmd), ("ask", "deny"), f"{role} lọt: {cmd!r}")
             self.assertEqual(kilo_decision(rules, "git status"), "allow", role)
             self.assertEqual(kilo_decision(rules, "git diff --name-only develop...HEAD"), "allow", role)
 
@@ -461,7 +462,10 @@ class TestUserRequestedGitWrites(unittest.TestCase):
         )
         for role in readonly_roles:
             rules = load_kilo_bash_rules(role)
-            for cmd in GIT_WRITE_NEEDS_APPROVAL + GIT_WRITE_ALWAYS_DENIED:
+            # Vai phụ được ghi git khi người dùng duyệt; lệnh phá lịch sử/nhánh chung vẫn cấm
+            for cmd in GIT_WRITE_NEEDS_APPROVAL:
+                self.assertIn(kilo_decision(rules, cmd), ("ask", "deny"), f"{role}: {cmd!r}")
+            for cmd in GIT_WRITE_ALWAYS_DENIED:
                 self.assertEqual(kilo_decision(rules, cmd), "deny", f"{role}: {cmd!r}")
 
     def test_other_dangerous_commands_are_asked_in_claude_too(self):

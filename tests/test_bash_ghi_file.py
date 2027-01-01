@@ -240,12 +240,12 @@ class TestLoHongVaBanVa(unittest.TestCase):
             )
 
         # 5. SAU BẢN VÁ: vai qa vẫn được ghi vào vùng edit_allow (tests/**) và chạy lệnh đọc/test
-        # qa đã hạ về bash_mode=readonly: chạy test thì được, còn ghi file phải dùng công cụ Write/Edit (bị khóa theo tests/**)
+        # qa bash_mode=full: chạy test được, ghi qua Bash được trong edit_allow (tests/**)
         res_ok = self._chay_hook("pytest tests/ -q", enforce=True, role="qa")
         self.assertEqual(res_ok.returncode, 0)
         self.assertEqual(res_ok.stdout.strip(), "", f"Lệnh chạy test của qa bị chặn nhầm: {res_ok.stdout}")
         res_qa_ghi = self._chay_hook("echo 'assert True' > tests/test_ok.py", enforce=True, role="qa")
-        self.assertEqual(json.loads(res_qa_ghi.stdout)["hookSpecificOutput"]["permissionDecision"], "deny")
+        self.assertEqual(res_qa_ghi.stdout.strip(), "", f"qa ghi vào tests/** bị chặn nhầm: {res_qa_ghi.stdout}")
         # dev (bash_mode=full, edit_allow=*) vẫn ghi được vào tests/ và chạy lệnh đọc qua Bash
         for cmd_hop_le in ("echo 'assert True' > tests/test_ok.py", 'echo "a > b"'):
             res_dev_ok = self._chay_hook(cmd_hop_le, enforce=True, role="dev")

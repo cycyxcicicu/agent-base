@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Đọc phiên Claude Code của một dự án, che bí mật, nhờ model chắt lọc và ghi ĐỀ XUẤT chờ người duyệt.
+"""Đọc phiên Claude Code và agy của một dự án, che bí mật, ghi ĐỀ XUẤT chờ người duyệt và BÁO CÁO soát lỗ hổng.
 
-Không tự sửa tri thức, luật hay PROJECT-NOTES. Đề xuất và mốc nằm trong .local/ (không commit).
+Không tự sửa tri thức, luật hay PROJECT-NOTES. Đề xuất, báo cáo (.local/hoc-bao-cao/) và mốc nằm trong .local/.
 
   python3 scripts/hoc-dem.py --dry-run          # chỉ đếm, không gọi model
   python3 scripts/hoc-dem.py                    # từ mốc lần trước (lần đầu: từ 0 giờ hôm nay)
@@ -20,7 +20,13 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RA = ROOT / ".local" / "hoc-de-xuat"
+sys.path.insert(0, str(ROOT / "scripts"))
+import hoc_dem_soat as soat  # noqa: E402
+
+BAO_CAO = ROOT / ".local" / "hoc-bao-cao"
+SO_LOI = ROOT / ".local" / "hoc-dem-loi.jsonl"
+PHI: list[float] = []  # USD của từng lần gọi model trong lượt chạy
+RA =ROOT / ".local" / "hoc-de-xuat"
 MOC = ROOT / ".local" / "hoc-dem-moc.json"
 BO_QUA_DAU = ("<", "This session is being continued", "Another Claude session", "[SYSTEM NOTIFICATION", "Caveat:")
 
@@ -136,7 +142,7 @@ def chia_lo(tin: list[dict], tran: int, toi_da: int) -> tuple[list[str], datetim
     return lo, moc
 
 
-def loc_de_xuat(tra_loi: str, nguon: str) -> list[dict] | None:
+def loc_de_xuat(tra_loi: str, nguon: str, khoa=("tieu_de", "noi_dung", "trich")) -> list[dict] | None:
     """None: model trả sai dạng. Đề xuất không có câu gốc trong nguồn thì bỏ."""
     khop = re.search(r"\[.*\]", tra_loi, re.S)
     try:
@@ -150,7 +156,7 @@ def loc_de_xuat(tra_loi: str, nguon: str) -> list[dict] | None:
         return " ".join(str(s).split()).lower()
 
     nguon_gon = gon(nguon)
-    return [{k: che(str(d.get(k, ""))) for k in ("tieu_de", "noi_dung", "trich")}
+    return [{k: che(str(d.get(k, ""))) for k in khoa}
             for d in ds[:5] if isinstance(d, dict) and len(gon(d.get("trich", ""))) >= 8
             and gon(d["trich"]) in nguon_gon]
 
@@ -182,18 +188,63 @@ def loai_trung(de_xuat: list[dict], da_co: list[str]) -> list[dict]:
     return giu
 
 
-def goi_model(lo: str, model: str, da_co: list[str]) -> str | None:
-    luat = LUAT + ("\nĐã ghi nhận trước đó, đừng nhắc lại:\n- " + "\n- ".join(da_co[-150:]) if da_co else "")
+def goi_claude(lo: str, model: str, luat: str) -> str | None:
     lenh = ["claude", "-p", "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
             "--model", model, "--max-budget-usd", "0.50", "--output-format", "json", "--system-prompt", luat]
     with tempfile.TemporaryDirectory() as trong:
-        kq = subprocess.run(lenh, input=lo, cwd=trong, capture_output=True, text=True, timeout=300)
+        try:
+            kq = subprocess.run(lenh, input=lo, cwd=trong, capture_output=True, text=True, timeout=300)
+        except subprocess.TimeoutExpired:
+            print("claude quá 300 giây", file=sys.stderr)
+            return None
     if kq.returncode != 0:
         print(f"claude lỗi (mã {kq.returncode}): {che(kq.stderr or kq.stdout)[:300]}", file=sys.stderr)
         return None
     chu, dung = doc_tra_loi(kq.stdout)
     print(f"  {dung}", flush=True)
+    phi = re.search(r"([\d.]+) USD", dung)
+    PHI.append(float(phi.group(1)) if phi else 0.0)
     return chu
+
+
+def goi_model(lo: str, model: str, da_co: list[str]) -> str | None:
+    luat = LUAT + ("\nĐã ghi nhận trước đó, đừng nhắc lại:\n- " + "\n- ".join(da_co[-150:]) if da_co else "")
+    return goi_claude(lo, model, luat)
+
+
+def soat_lo_hong(thu_muc: Path, tu: datetime, den: datetime, a) -> Path | None:
+    """Soát việc đã làm trong khoảng. --dry-run: chỉ đếm bằng code, không gọi model, không ghi."""
+    agy = Path.home() / ".gemini" / "antigravity-cli"
+    log_agy = {ma: agy / "brain" / ma / ".system_generated" / "logs" / "transcript.jsonl"
+               for ma in phien_agy(agy, ROOT)}
+    ds, token = soat.doc_hanh_dong(thu_muc, log_agy, tu, den, _chu_cua)
+    loi = soat.loi_may_dem(ds)
+    print(f"Soát: {len(ds)} việc trong {len(token)} phiên, {len(loi)} lỗi máy đếm được.")
+    if a.dry_run:
+        return None
+
+    dong, chat = soat.dong_theo_phien(ds)
+    lo_viec, _ = chia_lo(dong, a.tran, a.toi_da_lo)
+    lo_chat, _ = chia_lo(chat, a.tran, a.toi_da_lo)
+    hook = soat.hook_chan(ROOT / ".local" / "vi-pham-vai.jsonl", tu, den)
+    phat_hien, ghi_chu = soat.chay_buoc(
+        lo_chat, lo_viec, che("\n".join(hook)), lambda doan, luat: goi_claude(doan, a.model, luat),
+        loc_de_xuat, lambda: sum(PHI) < a.tran_usd)
+    for ten, goc, lo_da in (("việc đã làm", dong, lo_viec), ("trò chuyện", chat, lo_chat)):
+        da_lay = sum(x.count("\n\n") for x in lo_da)
+        if da_lay < len(goc):
+            ghi_chu.append(f"Phần {ten} chỉ gửi model {da_lay}/{len(goc)} dòng.")
+    ghi_chu.append(f"Chi phí model cả lượt: {sum(PHI):.3f} USD (trần {a.tran_usd}).")
+
+    van = soat.viet_bao_cao(
+        f"{tu.astimezone():%d/%m %H:%M} đến {den.astimezone():%d/%m %H:%M}", phat_hien, loi,
+        soat.lap_qua_dem(SO_LOI, f"{den.astimezone():%Y-%m-%d}", [x["ma"] for x in loi]),
+        soat.viec_lap(ds), soat.chi_phi(ds, token), hook, ghi_chu, che)
+    BAO_CAO.mkdir(parents=True, exist_ok=True)
+    file = BAO_CAO / f"{datetime.now():%Y-%m-%d-%H%M%S}.md"
+    file.write_text(van, encoding="utf-8")
+    print(f"Báo cáo soát: {file}")
+    return file
 
 
 def gan_giong(tieu_de: str) -> str:
@@ -248,6 +299,7 @@ def main() -> int:
     p.add_argument("--model", default="sonnet")
     p.add_argument("--tran", type=int, default=40000, help="số ký tự mỗi lô")
     p.add_argument("--toi-da-lo", type=int, default=3)
+    p.add_argument("--tran-usd", type=float, default=2.0, help="trần chi phí cả lượt, tính theo lần gọi đã xong")
     a = p.parse_args()
     thu_muc = Path.home() / ".claude" / "projects" / re.sub(r"[^A-Za-z0-9]", "-", str(ROOT))
     tu, den = khoang_doc(a.ngay, a.tu)
@@ -259,9 +311,13 @@ def main() -> int:
     da_lay = sum(1 for t in tin if moc and t["gio"] <= moc)
     print(f"Từ {tu.astimezone():%d/%m %H:%M}: {len(tin)} tin, lấy {da_lay} tin trong {len(lo)} lô, "
           f"{sum(len(x) for x in lo)} ký tự, {sum(x.count('[ĐÃ CHE') for x in lo)} chỗ đã che.")
-    if a.dry_run or not lo:
+    if a.dry_run:
+        soat_lo_hong(thu_muc, tu, moc or den, a)
+        return 0
+    if not lo:
         return 0
     de_xuat = chat_loc(lo, a.model)
+    soat_lo_hong(thu_muc, tu, moc, a)
     if de_xuat is None:
         print("Không chắt lọc được, giữ nguyên mốc.", file=sys.stderr)
         return 1

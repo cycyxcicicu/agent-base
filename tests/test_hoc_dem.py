@@ -1,6 +1,7 @@
 """Test cho scripts/hoc-dem.py: lọc theo giờ từng tin, che bí mật, chỉ giữ đề xuất có câu gốc thật."""
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -122,3 +123,102 @@ class TestTrungVaToken(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+sys.path.insert(0, str(ROOT / "scripts"))
+import hoc_dem_soat as soat  # noqa: E402
+
+GIO = "2026-12-27T01:00:00Z"
+TU, DEN = luc("2026-12-27T00:00:00"), luc("2026-12-28T00:00:00")
+
+
+def su_kien(loai, chi, phien="claude:a", phut=0):
+    return {"gio": luc(f"2026-12-27T01:{phut:02d}:00"), "phien": phien, "loai": loai, "chi": chi}
+
+
+class TestDocHanhDong(unittest.TestCase):
+    def test_doc_ca_claude_subagent_va_agy(self):
+        dung = {"input_tokens": 10, "cache_creation_input_tokens": 5, "output_tokens": 1, "cache_read_input_tokens": 999}
+        goi = {"type": "assistant", "timestamp": GIO, "message": {"id": "m1", "usage": dung, "content": [
+            {"type": "tool_use", "name": "Bash", "input": {"command": "find . -name x"}}]}}
+        phu = {"type": "assistant", "timestamp": GIO, "isSidechain": True, "message": {"id": "m2", "content": [
+            {"type": "tool_use", "name": "Edit", "input": {"file_path": "/a/b.py"}}]}}
+        agy = {"type": "PLANNER_RESPONSE", "created_at": GIO, "input_tokens": 7, "output_tokens": 2,
+               "tool_calls": [{"name": "run_command", "args": {"CommandLine": '"cat a.py"'}}]}
+        with tempfile.TemporaryDirectory() as d:
+            claude = Path(d) / "claude"
+            (claude / "abc" / "subagents").mkdir(parents=True)
+            (claude / "abc.jsonl").write_text(json.dumps(goi) + "\n" + json.dumps(goi), encoding="utf-8")
+            (claude / "abc" / "subagents" / "agent-z.jsonl").write_text(json.dumps(phu), encoding="utf-8")
+            log = Path(d) / "agy.jsonl"
+            log.write_text(json.dumps(agy), encoding="utf-8")
+            ds, token = soat.doc_hanh_dong(claude, {"xyz": log}, TU, DEN, hd._chu_cua)
+        self.assertEqual({(s["loai"], s["chi"]) for s in ds},
+                         {("lenh", "find . -name x"), ("sua", "/a/b.py"), ("lenh", "cat a.py")})
+        self.assertEqual(token["claude:abc"], 16)
+        self.assertEqual(token["agy:xyz"], 9)
+
+
+class TestLoiMayDem(unittest.TestCase):
+    def ma(self, lenh):
+        return [x["ma"] for x in soat.loi_may_dem([su_kien("lenh", lenh)])]
+
+    def test_bat_lenh_cam(self):
+        for lenh, ma in [("cd x && find . -name a", "lenh-cam"), ("cat scripts/a.py", "lenh-cam"),
+                         ("grep -rn foo src", "lenh-cam"), ("grep foo a.java", "lenh-cam"),
+                         ("python3 - <<'EOF'\nprint(1)\nEOF", "python-inline"), ("python3 -c 'print(1)'", "python-inline"),
+                         ("sed -i '' s/a/b/ f", "sua-bang-sed"), ("git reset --hard", "git-cam")]:
+            with self.subTest(lenh):
+                self.assertIn(ma, self.ma(lenh))
+
+    def test_khong_bat_oan(self):
+        for lenh in ["ls | grep -i hoc", "grep foo PROJECT.md", "python3 scripts/a.py", "git status",
+                     "cat <<'EOF' > f\nfind me\nEOF", "git commit -m 'bỏ find và cat'"]:
+            with self.subTest(lenh):
+                self.assertEqual(self.ma(lenh), [])
+
+    def test_bao_xong_ma_khong_chay_test(self):
+        sua = [su_kien("sua", "/a/b.py", phut=1), su_kien("noi", "Đã sửa xong.", phut=3)]
+        self.assertEqual([x["ma"] for x in soat.loi_may_dem(sua)], ["bao-xong-khong-test"])
+        co_test = sua + [su_kien("lenh", "python3 -m unittest tests.test_a", phut=2)]
+        self.assertEqual(soat.loi_may_dem(co_test), [])
+        nhap = [su_kien("sua", "/private/tmp/x/scratchpad/a.py", phut=1), su_kien("noi", "Đã sửa xong.", phut=3)]
+        self.assertEqual(soat.loi_may_dem(nhap), [])
+
+
+class TestLapVaBaoCao(unittest.TestCase):
+    def test_viec_lap_tu_hai_lan(self):
+        lenh = "python3 scripts/worktree-manager.py sync --quiet --x"
+        ds = [su_kien("lenh", lenh), su_kien("lenh", lenh, "agy:b"), su_kien("lenh", "git status")]
+        self.assertEqual(soat.viec_lap(ds), [(lenh, 2)])
+
+    def test_dong_gui_model_co_nhan_phien_va_bo_de_bai_subagent_khoi_chat(self):
+        ds = [su_kien("user", "sửa\n\nhộ", "claude:a"), su_kien("lenh", "ls", "claude:a"),
+              su_kien("user", "đề bài của lead", "claude:a/agent-1"), su_kien("cong-cu", "Skill", "claude:a")]
+        viec, chat = soat.dong_theo_phien(ds)
+        self.assertEqual([d["chu"] for d in chat], ["claude:a: sửa hộ"])
+        self.assertEqual([d["vai"] for d in viec], ["user", "lenh", "user"])
+
+    def test_loi_lap_qua_dem_tinh_theo_ngay_khac_nhau(self):
+        with tempfile.TemporaryDirectory() as d:
+            so = Path(d) / "so.jsonl"
+            self.assertEqual(soat.lap_qua_dem(so, "2026-12-27", ["lenh-cam"]), {})
+            self.assertEqual(soat.lap_qua_dem(so, "2026-12-27", ["lenh-cam"]), {})
+            self.assertEqual(soat.lap_qua_dem(so, "2026-12-28", ["lenh-cam", "git-cam"]), {"lenh-cam": 2})
+
+    def test_chay_tung_buoc_mot_buoc_hong_van_giu_buoc_khac(self):
+        def goi(doan, luat):
+            if "sửa hoặc nhắc lại" in luat:
+                return None
+            return '[{"tieu_de":"T","noi_dung":"n","muc":"cao","trich":"chưa chạy test"},' \
+                   '{"tieu_de":"bịa","noi_dung":"n","muc":"cao","trich":"không có trong nguồn"}]'
+        phat_hien, ghi_chu = soat.chay_buoc(["[user] sao chưa chạy test"], ["a: lệnh: ls"], "", goi, hd.loc_de_xuat,
+                                           lambda: True)
+        self.assertEqual({p["tieu_de"] for p in phat_hien}, {"T"})
+        self.assertTrue(any("lỗi" in g for g in ghi_chu))
+
+    def test_het_tien_thi_dung_goi(self):
+        phat_hien, ghi_chu = soat.chay_buoc(["x"], ["y"], "", lambda *a: self.fail("không được gọi"),
+                                           hd.loc_de_xuat, lambda: False)
+        self.assertEqual(phat_hien, [])
+        self.assertTrue(any("trần chi phí" in g for g in ghi_chu))

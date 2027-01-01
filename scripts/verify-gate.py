@@ -24,6 +24,7 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -104,6 +105,90 @@ def _build_security_and_craft_steps(changed_against: str | None) -> list[tuple[s
     return res
 
 
+def _detect_changed_files(root: Path, changed_against: str | None) -> list[str]:
+    """Lấy danh sách file thay đổi (working tree + diff với changed_against); trả [] nếu không phải git repo."""
+    if not (root / ".git").exists():
+        return []
+    files: set[str] = set()
+    cmds: list[list[str]] = [["git", "status", "--porcelain"]]
+    if changed_against:
+        cmds.append(["git", "diff", "--name-only", f"{changed_against}...HEAD"])
+    for cmd in cmds:
+        try:
+            proc = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True, encoding="utf-8", timeout=5)
+        except Exception:
+            continue
+        if proc.returncode != 0:
+            continue
+        for line in proc.stdout.splitlines():
+            if not line.strip():
+                continue
+            if cmd[1] == "status":
+                entry = line[3:].strip()
+                if " -> " in entry:
+                    entry = entry.split(" -> ", 1)[1].strip()
+                files.add(entry.strip('"'))
+            else:
+                files.add(line.strip())
+    return sorted(files)
+
+
+def _build_conditional_skill_steps(root: Path, changed_files: list[str]) -> list[tuple[str, list[str]]]:
+    """Chỉ chạy check-skills.py cho các thư mục skill có thay đổi trong .agents/skills/."""
+    touched: set[str] = set()
+    for rel in changed_files:
+        norm = rel.replace("\\", "/")
+        if norm.startswith(".agents/skills/"):
+            parts = norm.split("/")
+            if len(parts) >= 3 and parts[2]:
+                touched.add(parts[2])
+    steps: list[tuple[str, list[str]]] = []
+    check_script = SCRIPTS_DIR / "check-skills.py"
+    if not check_script.is_file():
+        return steps
+    for name in sorted(touched):
+        skill_dir = root / ".agents" / "skills" / name
+        if (skill_dir / "SKILL.md").is_file():
+            steps.append((f"check-skills:{name}", [sys.executable, str(check_script), "--path", str(skill_dir)]))
+    return steps
+
+
+def _check_changed_bpmn_files(root: Path, changed_files: list[str]) -> int:
+    """Chỉ kiểm tra các file *.bpmn có thay đổi bằng review_bpmn.py (0ms overhead khi không sửa BPMN)."""
+    bpmn_files = [root / rel for rel in changed_files if rel.lower().endswith(".bpmn") and (root / rel).is_file()]
+    if not bpmn_files:
+        return 0
+    review_script = root / ".agents" / "skills" / "bpmn-assistant" / "scripts" / "review_bpmn.py"
+    if not review_script.is_file():
+        review_script = ROOT / ".agents" / "skills" / "bpmn-assistant" / "scripts" / "review_bpmn.py"
+    if not review_script.is_file():
+        return 0
+
+    print("=== [bpmn-check] ===")
+    rc = 0
+    with tempfile.TemporaryDirectory(prefix="verify-bpmn-") as tmp:
+        for idx, path in enumerate(bpmn_files):
+            html_out = Path(tmp) / f"review-{idx}.html"
+            proc = subprocess.run(
+                [sys.executable, str(review_script), str(path), str(html_out)],
+                cwd=str(root),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+            )
+            if proc.stdout:
+                print(f"  {path.name}: {proc.stdout.strip()}")
+            if proc.stderr:
+                print(f"  {path.name}: {proc.stderr.strip()}", file=sys.stderr)
+            m_err = re.search(r"errors=(\d+)", proc.stdout)
+            m_lay = re.search(r"layout=(\d+)", proc.stdout)
+            errors = int(m_err.group(1)) if m_err else 1
+            layout = int(m_lay.group(1)) if m_lay else 1
+            if proc.returncode != 0 or errors > 0 or layout > 0:
+                rc = 1
+    return rc
+
+
 def _build_all_gate_steps(
     root: Path,
     changed_against: str | None,
@@ -126,6 +211,9 @@ def _build_all_gate_steps(
     steps.append(("glossary-check", gc_cmd))
 
     steps.extend(_build_security_and_craft_steps(changed_against))
+
+    changed_files = _detect_changed_files(root, changed_against)
+    steps.extend(_build_conditional_skill_steps(root, changed_files))
 
     if not fast_path:
         tg_cmd = [sys.executable, str(SCRIPTS_DIR / "task-gate.py"), "audit", "--root", str(root)]
@@ -187,6 +275,9 @@ def run_bundle(
         res = subprocess.run(cmd, cwd=str(root), text=True, encoding="utf-8")
         if res.returncode != 0 and overall_rc == 0:
             overall_rc = res.returncode
+    changed_files = _detect_changed_files(root, changed_against)
+    if _check_changed_bpmn_files(root, changed_files) != 0 and overall_rc == 0:
+        overall_rc = 1
     if test_cmd:
         test_rc = run_tests_and_record(root, test_cmd)
         if test_rc != 0 and overall_rc == 0:

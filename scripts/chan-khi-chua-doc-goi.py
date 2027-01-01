@@ -98,6 +98,14 @@ MCP_SKILL_GUARD_MAP: Dict[str, Dict[str, Any]] = {
         "any_of": ("chrome-devtools", "browse", "qa-web"),
         "enforce_allowed": False,
     },
+    "mcp__mantisbt__create_issue": {
+        "any_of": ("delivery-handover-gdt",),
+        "enforce_allowed": True,
+    },
+    "mcp__mantisbt__update_issue": {
+        "any_of": ("delivery-handover-gdt",),
+        "enforce_allowed": True,
+    },
 }
 DEFAULT_TRUNK_PATHS = (
     "AGENTS.md", "agents/**", "scripts/**", "agent_core/**",
@@ -624,6 +632,14 @@ def check_knowledge_gate(
         return mcp_res
     if tool_name not in EDIT_TOOL_NAMES:
         return {"decision": "allow", "reason": f"Công cụ '{tool_name}' không thuộc đối tượng kiểm soát sửa mã nguồn."}
+    if Path(target_file).suffix.lower() == ".drawio":
+        return {
+            "decision": "deny",
+            "reason": (
+                "BỊ CHẶN (Diagram Gate): Cấm viết/sửa XML `.drawio` bằng tay. "
+                "Hãy sửa file `.spec.json` và sinh bằng `python3 ~/Documents/agent-base/scripts/ve-so-do.py <spec.json>`."
+            ),
+        }
     if mode == "tiered":
         return _check_tiered_gate(target_file, root_dir, cli_card, role_hint, session_id=session_id)
     if not is_source_code_file(target_file):
@@ -803,6 +819,11 @@ def main() -> int:
     tool_input = hook_input.get("tool_input") if isinstance(hook_input.get("tool_input"), dict) else (
         tool_call.get("args") if isinstance(tool_call.get("args"), dict) else {}
     )
+    if tool_name == "call_mcp_tool":
+        srv = str(tool_input.get("ServerName") or tool_input.get("server_name") or "").strip()
+        tname = str(tool_input.get("ToolName") or tool_input.get("tool_name") or "").strip()
+        if srv and tname:
+            tool_name = f"mcp__{srv}__{tname}"
     file_path = args.file or tool_input.get("file_path", "") or tool_input.get("path", "") or tool_input.get("Path", "") or tool_input.get("TargetFile", "")
     ws_paths = hook_input.get("workspacePaths") if isinstance(hook_input.get("workspacePaths"), list) else []
     hook_cwd = hook_input.get("cwd") or (ws_paths[0] if ws_paths else None)
@@ -824,7 +845,7 @@ def main() -> int:
     role_hint = str(hook_input.get("agent_type") or hook_input.get("role") or "")
     res = check_knowledge_gate(
         file_path, tool_name, root_dir, cli_card=args.card,
-        enforce=(eff_mode == "enforce"), bypass=args.bypass, mode=eff_mode, role_hint=role_hint,
+        enforce=(eff_mode in ("enforce", "tiered")), bypass=args.bypass, mode=eff_mode, role_hint=role_hint,
         session_id=session_id,
     )
     _emit_gate_output(res, engine=("antigravity" if is_agy else "claude"))
