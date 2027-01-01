@@ -1,4 +1,306 @@
 {
+  "security-review": {
+    "mo_ta_vi": "Checklist kiểm tra bảo mật mã nguồn và API: xác thực, phân quyền IDOR, SQLi, XSS, SSRF, secrets và cấu hình bảo mật trước khi merge.",
+    "bi_danh": [
+      "kiểm tra bảo mật code",
+      "kiem tra bao mat code",
+      "rà soát lỗ hổng bảo mật pr",
+      "ra soat lo hong bao mat pr",
+      "security checklist"
+    ],
+    "khong_dung_khi": [
+      "tối ưu sql",
+      "vẽ sơ đồ"
+    ]
+  },
+  "backend-patterns": {
+    "mo_ta_vi": "Mẫu thiết kế backend bền vững: phân tầng service/repository, caching, rate limiting, retry/idempotency và xử lý lỗi chuẩn.",
+    "bi_danh": [
+      "mẫu thiết kế backend",
+      "mau thiet ke backend",
+      "caching rate limiting backend",
+      "xử lý lỗi service backend"
+    ],
+    "khong_dung_khi": [
+      "giao diện react",
+      "flutter mobile"
+    ]
+  },
+  "frontend-patterns": {
+    "mo_ta_vi": "Mẫu thiết kế frontend React/Next.js: cấu trúc component, quản lý state, data fetching và tối ưu hiệu năng render.",
+    "bi_danh": [
+      "mẫu thiết kế frontend",
+      "mau thiet ke frontend",
+      "tối ưu component react nextjs",
+      "toi uu component react nextjs"
+    ],
+    "khong_dung_khi": [
+      "spring boot backend",
+      "migration sql"
+    ]
+  },
+  "using-dbt-for-analytics-engineering": {
+    "mo_ta_vi": "Chuẩn analytics engineering với dbt: mô hình hóa dữ liệu dùng ref/source, incremental models, table contracts và viết data tests.",
+    "bi_danh": [
+      "viết model dbt",
+      "viet model dbt",
+      "xây dựng pipeline etl dbt",
+      "xay dung pipeline etl dbt",
+      "incremental model dbt",
+      "dbt data test"
+    ],
+    "khong_dung_khi": [
+      "migration jpa liquibase",
+      "tối ưu truy vấn hibernate"
+    ]
+  },
+  "clickhouse-best-practices": {
+    "mo_ta_vi": "Thiết kế bảng và tối ưu truy vấn OLAP trên ClickHouse: chọn primary key ORDER BY, kiểu dữ liệu, JOIN, batch ingestion và materialized views.",
+    "bi_danh": [
+      "tối ưu bảng clickhouse",
+      "toi uu bang clickhouse",
+      "thiết kế schema olap clickhouse",
+      "thiet ke schema olap clickhouse",
+      "materialized view clickhouse",
+      "order by primary key clickhouse"
+    ],
+    "khong_dung_khi": [
+      "tối ưu postgres oltp",
+      "jpa hibernate"
+    ]
+  },
+  "prioritization-frameworks": {
+    "mo_ta_vi": "Đánh giá và sắp xếp thứ tự ưu tiên tính năng/roadmap theo RICE, ICE, Opportunity Scoring và Value vs Effort.",
+    "bi_danh": [
+      "chấm điểm ưu tiên rice",
+      "cham diem uu tien rice",
+      "xếp hạng backlog sản phẩm",
+      "xep hang backlog san pham",
+      "prioritization framework",
+      "sắp xếp ưu tiên tính năng roadmap"
+    ],
+    "khong_dung_khi": [
+      "viết user story chi tiết",
+      "chia task dev"
+    ]
+  },
+  "ab-test-analysis": {
+    "mo_ta_vi": "Thiết kế và phân tích thí nghiệm A/B: chọn North Star/guardrail metrics, cỡ mẫu, kiểm định ý nghĩa thống kê và ra quyết định rollout.",
+    "bi_danh": [
+      "phân tích thí nghiệm a/b",
+      "phan tich thi nghiem ab",
+      "chỉ số sản phẩm north star",
+      "chi so san pham north star",
+      "đo lường funnel cohort",
+      "ab test metrics"
+    ],
+    "khong_dung_khi": [
+      "unit test backend",
+      "testlink manual qa"
+    ]
+  },
+  "context-optimization": {
+    "mo_ta_vi": "Tối ưu cửa sổ ngữ cảnh cho AI agent: compaction, masking kết quả tool dài, giảm tiêu hao token và tránh mất thông tin giữa ngữ cảnh.",
+    "bi_danh": [
+      "tối ưu context window llm",
+      "toi uu context window llm",
+      "giảm tiêu hao token agent",
+      "giam tieu hao token agent",
+      "context compaction"
+    ],
+    "khong_dung_khi": [
+      "tối ưu câu lệnh sql",
+      "tối ưu giao diện react"
+    ]
+  },
+  "evaluation": {
+    "mo_ta_vi": "Thiết kế hệ thống đánh giá LLM/Agent: rubric chấm điểm, LLM-as-a-judge, giảm thiên lệch và chấm điểm offline có đối chứng.",
+    "bi_danh": [
+      "đánh giá chất lượng llm agent",
+      "danh gia chat luong llm agent",
+      "llm as a judge",
+      "xây dựng rubric chấm điểm ai",
+      "benchmark độ chính xác mô hình"
+    ],
+    "khong_dung_khi": [
+      "kiểm thử giao diện web",
+      "unit test spring boot"
+    ]
+  },
+  "eval-harness": {
+    "mo_ta_vi": "Xây dựng bộ kiểm thử hồi quy (evaluation harness) cho pipeline AI/LLM để theo dõi độ chính xác, chi phí và độ trễ qua từng phiên bản.",
+    "bi_danh": [
+      "eval harness cho ai",
+      "kiểm thử hồi quy pipeline llm",
+      "kiem thu hoi quy pipeline llm"
+    ],
+    "khong_dung_khi": [
+      "e2e playwright",
+      "testlink qa"
+    ]
+  },
+  "prompt-optimizer": {
+    "mo_ta_vi": "Cải tiến cấu trúc prompt, giảm mơ hồ, kiểm soát định dạng đầu ra và tối ưu chi phí token cho tác vụ LLM.",
+    "bi_danh": [
+      "tối ưu prompt llm",
+      "toi uu prompt llm",
+      "viết system prompt chuẩn",
+      "viet system prompt chuan"
+    ],
+    "khong_dung_khi": [
+      "viết tài liệu cho người dùng"
+    ]
+  },
+  "opentelemetry": {
+    "mo_ta_vi": "Cấu hình và truy vết OpenTelemetry (traces, metrics, logs) để giám sát hiệu năng và điều tra sự cố hệ thống phân tán.",
+    "bi_danh": [
+      "cấu hình opentelemetry",
+      "cau hinh opentelemetry",
+      "truy vết distributed tracing",
+      "truy vet distributed tracing",
+      "observability metrics logs traces"
+    ],
+    "khong_dung_khi": [
+      "vẽ sơ đồ bpmn",
+      "viết sql"
+    ]
+  },
+  "kubernetes-patterns": {
+    "mo_ta_vi": "Mẫu triển khai và vận hành Kubernetes an toàn: Deployment, liveness/readiness probes, HPA, resource limits và network policy.",
+    "bi_danh": [
+      "triển khai kubernetes k8s",
+      "trien khai kubernetes k8s",
+      "chẩn đoán lỗi pod kubernetes",
+      "chan doan loi pod kubernetes",
+      "cấu hình helm deployment k8s"
+    ],
+    "khong_dung_khi": [
+      "chạy docker compose local"
+    ]
+  },
+  "terraform-patterns": {
+    "mo_ta_vi": "Chuẩn viết module Terraform/IaC, quản lý remote state locking, tách môi trường và kiểm thử hạ tầng đám mây an toàn.",
+    "bi_danh": [
+      "viết module terraform",
+      "viet module terraform",
+      "hạ tầng iac terraform",
+      "ha tang iac terraform"
+    ],
+    "khong_dung_khi": [
+      "migration cơ sở dữ liệu"
+    ]
+  },
+  "dart-flutter-patterns": {
+    "mo_ta_vi": "Chuẩn phát triển ứng dụng di động Flutter/Dart: kiến trúc phân lớp, quản lý state, tối ưu 60/120 FPS và widget test.",
+    "bi_danh": [
+      "phát triển app flutter dart",
+      "phat trien app flutter dart",
+      "tối ưu hiệu năng flutter",
+      "state management flutter"
+    ],
+    "khong_dung_khi": [
+      "react native",
+      "nextjs web"
+    ]
+  },
+  "react-native-patterns": {
+    "mo_ta_vi": "Chuẩn phát triển ứng dụng di động React Native: tối ưu danh sách, navigation, bridge/native module và giữ mượt FPS.",
+    "bi_danh": [
+      "phát triển app react native",
+      "phat trien app react native",
+      "tối ưu hiệu năng react native",
+      "mobile react native"
+    ],
+    "khong_dung_khi": [
+      "flutter dart",
+      "nextjs web"
+    ]
+  },
+  "bpmn-assistant": {
+    "mo_ta_vi": "Vẽ và kiểm chuẩn sơ đồ quy trình nghiệp vụ BPMN 2.0 (OMG/Camunda) từ mô tả tiếng Việt: chốt Pool/Lane, vẽ preview SVG, rà 10 lỗ hổng nghiệp vụ và xuất đồng thời .bpmn, .drawio, .svg, .png, .review.html.",
+    "bi_danh": [
+      "vẽ bpmn",
+      "ve bpmn",
+      "vẽ quy trình nghiệp vụ",
+      "ve quy trinh nghiep vu",
+      "vẽ luồng phê duyệt",
+      "ve luong phe duyet",
+      "mô hình hóa quy trình",
+      "mo hinh hoa quy trinh",
+      "xuất file bpmn",
+      "xuat file bpmn",
+      "rà lỗ hổng quy trình",
+      "camunda modeler",
+      "swimlane pool lane"
+    ],
+    "khong_dung_khi": [
+      "sơ đồ kiến trúc aws",
+      "erd",
+      "sequence diagram",
+      "class diagram",
+      "wireframe màn hình"
+    ]
+  },
+  "ask-why-ba": {
+    "mo_ta_vi": "Khai thác yêu cầu BA/PM chuyên sâu trước khi chốt giải pháp: nhận diện 10 loại intent, chống Solution Bias, rà 5 tầng BABOK, hỏi Ask Why 3-5 câu mỗi lượt và xuất báo cáo discovery tiếng Việt.",
+    "bi_danh": [
+      "phân tích yêu cầu mới",
+      "phan tich yeu cau moi",
+      "hỏi why",
+      "hoi why",
+      "khai thác yêu cầu",
+      "khai thac yeu cau",
+      "chống solution bias",
+      "5 tầng babok",
+      "product discovery",
+      "tìm nguyên nhân nghiệp vụ",
+      "tim nguyen nhan nghiep vu"
+    ],
+    "khong_dung_khi": [
+      "gỡ lỗi bug code",
+      "stacktrace",
+      "viết unit test",
+      "sửa lỗi hibernate"
+    ]
+  },
+  "use-case-writer": {
+    "mo_ta_vi": "Phân tích phạm vi (Coffee-break test, tách feature thành danh sách UC) và viết/review đặc tả Use Case tiếng Việt theo chuẩn dự án 14-sheet hoặc 13 trường IIBA kèm checklist 20 điểm C1-C20.",
+    "bi_danh": [
+      "viết use case",
+      "viet use case",
+      "viết đặc tả use case",
+      "viet dac ta use case",
+      "tách use case",
+      "tach use case",
+      "review use case",
+      "luồng chính luồng thay thế ngoại lệ",
+      "luong chinh luong thay the ngoai le",
+      "coffee break test"
+    ],
+    "khong_dung_khi": [
+      "viết user story agile",
+      "vẽ sơ đồ"
+    ]
+  },
+  "user-story-ac-writer": {
+    "mo_ta_vi": "Viết mới, refine hoặc bổ sung Acceptance Criteria cho User Story tiếng Việt chuẩn INVEST + bảng AC Khi-thì (chuẩn 14-sheet) hoặc Given-When-Then, liên thông dien-ho-so khi xuất Excel.",
+    "bi_danh": [
+      "viết user story",
+      "viet user story",
+      "viết ac",
+      "viet ac",
+      "user story chuẩn invest",
+      "user story chuan invest",
+      "tiêu chí nghiệm thu",
+      "tieu chi nghiem thu",
+      "tách user story",
+      "refine user story"
+    ],
+    "khong_dung_khi": [
+      "viết test case kỹ thuật",
+      "viết đặc tả use case"
+    ]
+  },
   "accounting-service-gdt": {
     "mo_ta_vi": "Xử lý logic nghiệp vụ phân hệ kế toán và hóa đơn của gdt-workspace như đơn hàng, trạng thái OrderStage, lọc blacklist HNL, xuất đơn J&T, đồng bộ Pancake và đối soát doanh thu.",
     "bi_danh": [

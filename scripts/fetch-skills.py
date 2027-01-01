@@ -102,6 +102,42 @@ QUARANTINE_REPOS = {
     "xerj": {
         "url": "https://github.com/xerj-org/xerj.git",
         "desc": "XERJ Engine & Corpus Hub (Tìm kiếm mã nguồn AST & Hybrid)"
+    },
+    "bpmn-process-modeler": {
+        "url": "https://github.com/phucnt-bazone-vietnam/bpmn-process-modeler.git",
+        "desc": "BA Zone BPMN Assistant (Vẽ BPMN 2.0 OMG/Camunda, xuất .bpmn/.drawio/.svg, kiểm XSD & 10 lỗ hổng)"
+    },
+    "product-discovery": {
+        "url": "https://github.com/phucnt-bazone-vietnam/product-discovery.git",
+        "desc": "BA Zone Ask Why BA (Elicitation 5 tầng BABOK, 10 intent, chống Solution Bias)"
+    },
+    "ba-zone-user-story-ac-writer": {
+        "url": "https://github.com/phucnt-bazone-vietnam/ba-zone-user-story-ac-writer.git",
+        "desc": "BA Zone User Story & AC Writer (User Story chuẩn INVEST + AC Given-When-Then / Khi-thì)"
+    },
+    "use-case-writer": {
+        "url": "https://github.com/phucnt-bazone-vietnam/use-case-writer.git",
+        "desc": "BA Zone Use Case Writer (Đặc tả Use Case 13 trường Karl Wiegers/IIBA + Cockburn + checklist 20 điểm)"
+    },
+    "dbt-agent-skills": {
+        "url": "https://github.com/dbt-labs/dbt-agent-skills.git",
+        "desc": "dbt Labs Agent Skills (Analytics engineering dbt: ref/source, incremental, contracts, data tests)"
+    },
+    "clickhouse-agent-skills": {
+        "url": "https://github.com/ClickHouse/agent-skills.git",
+        "desc": "ClickHouse Agent Skills (OLAP best practices, primary key ORDER BY, materialized views)"
+    },
+    "pm-skills": {
+        "url": "https://github.com/phuryn/pm-skills.git",
+        "desc": "Product Compass PM Skills (RICE/ICE prioritization, A/B testing, product metrics)"
+    },
+    "context-engineering-skills": {
+        "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering.git",
+        "desc": "Agent Skills for Context Engineering (Context optimization, compaction, LLM evaluation)"
+    },
+    "grafana-skills": {
+        "url": "https://github.com/grafana/skills.git",
+        "desc": "Grafana Labs Skills (OpenTelemetry, LGTM observability, PromQL, dashboards)"
     }
 }
 
@@ -139,6 +175,26 @@ SUBFOLDER_MAP = {
     "docker-patterns": "skills/docker-patterns",
     "springboot-security": "skills/springboot-security",
     "deep-research": "skills/deep-research",
+    "bpmn-assistant": "",
+    "ask-why-ba": "",
+    "user-story-ac-writer": "",
+    "use-case-writer": "",
+    "using-dbt-for-analytics-engineering": "skills/dbt/skills/using-dbt-for-analytics-engineering",
+    "clickhouse-best-practices": "skills/clickhouse-best-practices",
+    "prioritization-frameworks": "pm-execution/skills/prioritization-frameworks",
+    "ab-test-analysis": "pm-data-analytics/skills/ab-test-analysis",
+    "context-optimization": "skills/context-optimization",
+    "evaluation": "skills/evaluation",
+    "eval-harness": "skills/eval-harness",
+    "prompt-optimizer": "skills/prompt-optimizer",
+    "opentelemetry": "skills/grafana-core/opentelemetry",
+    "kubernetes-patterns": "skills/kubernetes-patterns",
+    "terraform-patterns": "skills/terraform-patterns",
+    "dart-flutter-patterns": "skills/dart-flutter-patterns",
+    "react-native-patterns": "skills/react-native-patterns",
+    "security-review": "skills/security-review",
+    "backend-patterns": "skills/backend-patterns",
+    "frontend-patterns": "skills/frontend-patterns",
 }
 
 
@@ -419,6 +475,26 @@ def get_quarantine_map(quarantine_dir: Path) -> Dict[str, Path]:
         "docker-patterns": quarantine_dir / "ECC/skills/docker-patterns",
         "springboot-security": quarantine_dir / "ECC/skills/springboot-security",
         "deep-research": quarantine_dir / "ECC/skills/deep-research",
+        "bpmn-assistant": quarantine_dir / "bpmn-process-modeler",
+        "ask-why-ba": quarantine_dir / "product-discovery",
+        "user-story-ac-writer": quarantine_dir / "ba-zone-user-story-ac-writer",
+        "use-case-writer": quarantine_dir / "use-case-writer",
+        "using-dbt-for-analytics-engineering": quarantine_dir / "dbt-agent-skills/skills/dbt/skills/using-dbt-for-analytics-engineering",
+        "clickhouse-best-practices": quarantine_dir / "clickhouse-agent-skills/skills/clickhouse-best-practices",
+        "prioritization-frameworks": quarantine_dir / "pm-skills/pm-execution/skills/prioritization-frameworks",
+        "ab-test-analysis": quarantine_dir / "pm-skills/pm-data-analytics/skills/ab-test-analysis",
+        "context-optimization": quarantine_dir / "context-engineering-skills/skills/context-optimization",
+        "evaluation": quarantine_dir / "context-engineering-skills/skills/evaluation",
+        "eval-harness": quarantine_dir / "ECC/skills/eval-harness",
+        "prompt-optimizer": quarantine_dir / "ECC/skills/prompt-optimizer",
+        "opentelemetry": quarantine_dir / "grafana-skills/skills/grafana-core/opentelemetry",
+        "kubernetes-patterns": quarantine_dir / "ECC/skills/kubernetes-patterns",
+        "terraform-patterns": quarantine_dir / "ECC/skills/terraform-patterns",
+        "dart-flutter-patterns": quarantine_dir / "ECC/skills/dart-flutter-patterns",
+        "react-native-patterns": quarantine_dir / "ECC/skills/react-native-patterns",
+        "security-review": quarantine_dir / "ECC/skills/security-review",
+        "backend-patterns": quarantine_dir / "ECC/skills/backend-patterns",
+        "frontend-patterns": quarantine_dir / "ECC/skills/frontend-patterns",
     }
 
 
