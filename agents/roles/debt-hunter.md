@@ -3,7 +3,7 @@ name: debt-hunter
 description: Tech Debt Hunter. Chuyên viên rà soát mã chết, quét comment nợ kỹ thuật (# debt:), duy trì sổ nợ DEBT.md và đề xuất kế hoạch dọn rác, tối giản hóa mã nguồn.
 mode: all
 model_tier: standard
-bash: readonly
+bash: full
 edit_allow:
   - docs/notes/inbox/**
   - docs/DEBT.md

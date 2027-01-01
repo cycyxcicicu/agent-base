@@ -21,82 +21,65 @@ permission:
     "tasks\\**": allow
     ".env*": deny
   bash:
-    "*": deny
-    "git status*": allow
-    "git diff*": allow
-    "git log*": allow
-    "git show*": allow
-    "git blame*": allow
-    "git ls-files*": allow
-    "git rev-parse*": allow
-    "git branch --list*": allow
-    "git branch -a*": allow
-    "git branch -v*": allow
-    "git merge-base*": allow
-    "git rev-list*": allow
-    "git shortlog*": allow
-    "git grep*": allow
-    "docker build*": allow
-    "docker compose config*": allow
-    "docker compose build*": allow
-    "helm lint*": allow
-    "helm template*": allow
-    "terraform validate*": allow
-    "terraform plan*": allow
-    "kubectl diff*": allow
-    "python *merge-gate.py*": allow
-    "python3 *merge-gate.py*": allow
-    "python *sync-adapters.py*": allow
-    "python3 *sync-adapters.py*": allow
-    "*;*": deny
-    "*&&*": deny
-    "*||*": deny
-    "*|*": deny
-    "*\n*": deny
-    "*\\n*": deny
-    "git pull*": deny
-    "git fetch*": deny
-    "git merge *": deny
-    "git rebase*": deny
+    "*": allow
+    "npm publish*": ask
+    "docker push*": ask
+    "twine upload*": ask
+    "terraform apply*": ask
+    "kubectl apply*": ask
+    "kubectl delete*": ask
+    "docker system prune*": ask
+    "git checkout .": ask
+    "git restore .": ask
+    "*drop table*": ask
+    "*drop database*": ask
+    "*truncate*": ask
+    "terraform destroy*": ask
+    "helm install*": ask
+    "helm upgrade*": ask
+    "helm uninstall*": ask
+    "npm unpublish*": ask
+    "yarn publish*": ask
+    "pnpm publish*": ask
+    "cargo publish*": ask
+    "dotnet nuget push*": ask
+    "aws s3 rm*": ask
+    "aws s3 sync*": ask
+    "gcloud * delete*": ask
+    "az * delete*": ask
+    "git add*": ask
+    "git.exe add*": ask
+    "*git add*": ask
+    "*git.exe add*": ask
+    "git -C * add*": ask
+    "git --* add*": ask
+    "git -* add*": ask
+    "git commit*": ask
+    "git.exe commit*": ask
+    "*git commit*": ask
+    "*git.exe commit*": ask
+    "git -C * commit*": ask
+    "git --* commit*": ask
+    "git -* commit*": ask
+    "git push*": ask
+    "git.exe push*": ask
+    "*git push*": ask
+    "*git.exe push*": ask
+    "git -C * push*": ask
+    "git --* push*": ask
+    "git -* push*": ask
     "git reset*": deny
-    "git checkout*": deny
-    "git switch*": deny
-    "git restore*": deny
-    "git stash push*": deny
-    "git stash pop*": deny
     "git stash drop*": deny
     "git stash clear*": deny
-    "git stash apply*": deny
-    "git stash branch*": deny
-    "git tag -a*": deny
     "git tag -d*": deny
     "git tag -f*": deny
-    "git tag -m*": deny
     "git tag --delete*": deny
-    "git tag [a-zA-Z0-9]*": deny
-    "git cherry-pick*": deny
-    "git revert*": deny
-    "git rm*": deny
-    "git mv*": deny
     "git clean*": deny
-    "git apply*": deny
-    "git am*": deny
     "git init*": deny
     "git clone*": deny
-    "git branch -d*": deny
     "git branch -D*": deny
-    "git branch -m*": deny
-    "git branch -M*": deny
-    "git branch -c*": deny
-    "git branch -C*": deny
     "git branch --delete*": deny
-    "git branch --move*": deny
-    "git branch --copy*": deny
-    "git branch [!-]**": deny
-    "git worktree add*": deny
-    "git worktree remove*": deny
     "git worktree prune*": deny
-    "git worktree move*": deny
     "git worktree lock*": deny
     "git worktree unlock*": deny
     "git remote add*": deny
@@ -119,63 +102,24 @@ permission:
     "git config set*": deny
     "git config unset*": deny
     "git config edit*": deny
-    "*new-worktree*": deny
     "*install-hooks*": deny
-    "git -C * merge*": deny
-    "git -C * rebase*": deny
     "git -C * reset*": deny
-    "git -C * checkout*": deny
-    "git -C * switch*": deny
-    "git -C * branch*": deny
-    "git -C * tag*": deny
-    "git -C * restore*": deny
-    "git -C * rm*": deny
-    "git -C * mv*": deny
     "git -C * clean*": deny
-    "git -C * apply*": deny
     "git -C * config --global*": deny
     "git -C * config --system*": deny
     "git -C * config --local*": deny
     "git -C * config --unset*": deny
     "git -C * config --add*": deny
     "git -C * config --replace-all*": deny
-    "git --* merge*": deny
-    "git --* rebase*": deny
     "git --* reset*": deny
-    "git --* checkout*": deny
-    "git --* switch*": deny
-    "git --* branch*": deny
-    "git --* tag*": deny
-    "git --* restore*": deny
-    "git --* rm*": deny
-    "git --* mv*": deny
     "git --* clean*": deny
-    "git --* apply*": deny
     "git --* config --global*": deny
     "git --* config --system*": deny
     "git --* config --local*": deny
     "git --* config --unset*": deny
     "git --* config --add*": deny
     "git --* config --replace-all*": deny
-    "git -* merge*": deny
-    "git -* rebase*": deny
     "git -* reset*": deny
-    "git -* checkout*": deny
-    "git -* switch*": deny
-    "git -* branch*": deny
-    "git -* tag*": deny
-    "*&&*git rebase*": deny
-    "*;*git rebase*": deny
-    "*|*git rebase*": deny
-    "*&&*git merge*": deny
-    "*;*git merge*": deny
-    "*|*git merge*": deny
-    "*&&*git checkout*": deny
-    "*;*git checkout*": deny
-    "*&&*git switch*": deny
-    "*;*git switch*": deny
-    "*&&*git branch*": deny
-    "*;*git branch*": deny
     "git push --force*": deny
     "git push -f*": deny
     "git reset --hard*": deny
@@ -185,61 +129,20 @@ permission:
     "'git' *": deny
     "*git reset*": deny
     "*git.exe reset*": deny
-    "*git rebase*": deny
-    "*git.exe rebase*": deny
-    "*git merge *": deny
-    "*git.exe merge *": deny
-    "*git checkout*": deny
-    "*git.exe checkout*": deny
-    "*git switch*": deny
-    "*git.exe switch*": deny
-    "*git restore*": deny
-    "*git.exe restore*": deny
-    "*git*stash push*": deny
-    "*git*stash pop*": deny
     "*git*stash drop*": deny
     "*git*stash clear*": deny
-    "*git*stash apply*": deny
-    "*git*tag -a*": deny
     "*git*tag -d*": deny
     "*git*tag -f*": deny
-    "*git*tag -m*": deny
     "*git*tag --delete*": deny
-    "*git*tag [a-zA-Z0-9]*": deny
-    "*git cherry-pick*": deny
-    "*git.exe cherry-pick*": deny
-    "*git revert*": deny
-    "*git.exe revert*": deny
-    "*git rm *": deny
-    "*git.exe rm *": deny
-    "*git mv *": deny
-    "*git.exe mv *": deny
     "*git clean*": deny
     "*git.exe clean*": deny
-    "*git apply*": deny
-    "*git.exe apply*": deny
-    "*git am *": deny
-    "*git am": deny
-    "*git.exe am *": deny
-    "*git.exe am": deny
     "*git init*": deny
     "*git.exe init*": deny
     "*git clone*": deny
     "*git.exe clone*": deny
-    "*git*branch -d*": deny
     "*git*branch -D*": deny
-    "*git*branch -m*": deny
-    "*git*branch -M*": deny
-    "*git*branch -c*": deny
-    "*git*branch -C*": deny
     "*git*branch --delete*": deny
-    "*git*branch --move*": deny
-    "*git*branch --copy*": deny
-    "*git*branch [!-]**": deny
-    "*git*worktree add*": deny
-    "*git*worktree remove*": deny
     "*git*worktree prune*": deny
-    "*git*worktree move*": deny
     "*git*worktree lock*": deny
     "*git*worktree unlock*": deny
     "*git*remote add*": deny
@@ -272,9 +175,6 @@ permission:
     "*`*git*`*": deny
     "*git*--no-verify*": deny
     "*\ngit reset*": deny
-    "*\ngit rebase*": deny
-    "*\ngit checkout*": deny
-    "*\ngit merge*": deny
     "git add -A*": deny
     "git add --all*": deny
     "git add .": deny
@@ -315,8 +215,6 @@ permission:
     "git push* develop": deny
     "git push* develop *": deny
     "git push* release/*": deny
-    "git checkout -B*": deny
-    "git switch -C*": deny
     "*git add -A*": deny
     "*git add --all*": deny
     "*git add .": deny
@@ -357,8 +255,6 @@ permission:
     "*git push* develop": deny
     "*git push* develop *": deny
     "*git push* release/*": deny
-    "*git checkout -B*": deny
-    "*git switch -C*": deny
     "git -c alias.*": deny
     "*git -c alias.*": deny
     "git.exe -c alias.*": deny
@@ -941,6 +837,17 @@ permission:
     "find * -name '*.cs*'": deny
     "find * -name '*.kt*'": deny
     "find * -name '*.swift*'": deny
+    "*scripts/gemini-research*": deny
+    "git branch --list*": allow
+    "git branch -a*": allow
+    "git branch -v*": allow
+    "git branch --show-current*": allow
+    "git worktree list*": allow
+    "git tag -l*": allow
+    "git tag --list*": allow
+    "git stash list*": allow
+    "git config --get*": allow
+    "git config --list*": allow
   webfetch: deny
   websearch: deny
   codesearch: deny
@@ -959,11 +866,14 @@ permission:
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
 - **Skills bắt buộc**: `careful`, `ship`, `docker-patterns` (`writing_audience: mixed`).
-- **Skills khuyến nghị**: `git-workflow`, `springboot-verification`, `verification-loop`.
+- **Skills khuyến nghị**: `git-workflow`, `springboot-verification`, `verification-loop`, `kubernetes-patterns`, `terraform-patterns`, `opentelemetry`.
 - **`ship`** (`.agents/skills/ship/SKILL.md`): Quy trình release sản xuất: pre-flight checks, bump version, changelog, PR gate.
 - **`careful`** (`.agents/skills/careful/SKILL.md`): Rào chắn an toàn, cảnh báo và dừng lại trước các thao tác shell hủy hoại dữ liệu.
 - **`docker-patterns`** (`.agents/skills/docker-patterns/SKILL.md`): Chuẩn hóa Dockerfile, Compose bảo mật, volume và build đa nền tảng.
 - **`git-workflow`** / **`springboot-verification`** / **`verification-loop`**: Kiểm soát nhánh/lịch sử sạch và chạy đủ cổng xác minh CI trước khi mở phát hành.
+- **`kubernetes-patterns`** (`.agents/skills/kubernetes-patterns/SKILL.md`): Chuẩn hóa Deployment, liveness/readiness probes, HPA và network policy Kubernetes.
+- **`terraform-patterns`** (`.agents/skills/terraform-patterns/SKILL.md`): Chuẩn module Terraform, state locking và kiểm thử hạ tầng IaC.
+- **`opentelemetry`** (`.agents/skills/opentelemetry/SKILL.md`): Cấu hình thu thập telemetry (traces, metrics, logs) cho dịch vụ khi triển khai.
 - **`cloud-recipes`** (`agents/knowledge/cloud-recipes.md`): Cẩm nang kiến trúc điện toán đám mây: Least Privilege IAM, Exponential Backoff kèm Full Jitter, Graceful Shutdown cho stateless containers.
 - **`cso-security-framework`** (`agents/knowledge/cso-security-framework.md`): Áp dụng chuẩn kiểm toán an ninh CI/CD, cô lập bí mật môi trường (Secrets Scanning), và thiết lập các cổng kiểm tra an toàn tự động.
 - **`zero-downtime-migrations`** (`agents/knowledge/zero-downtime-migrations.md`): Tách rời pha chạy database migration khỏi pha rollout container để bảo đảm tính tương thích ngược hai chiều.

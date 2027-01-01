@@ -18,6 +18,8 @@ Việc hoàn tác được trong phạm vi được giao thì cứ làm. **Hỏi
   2. `❓ Giả định cần chốt:` hỏi thẳng nếu thiếu dữ kiện, cấm tự đoán nghiệp vụ.
   3. `📐 File mẫu & Cách kiểm:` mở 1 **Golden Example** trong `PROJECT.md` làm khuôn + chốt AC dạng *Given → When → Then* đo được + test có ca biên/ca lỗi thật (Red → Green, cấm mock rỗng chỉ test happy-path).
 
+- **Tài liệu tham khảo (BẮT BUỘC, kể cả Fast-Path)**: Word/Excel/PowerPoint/PDF phải chuyển sang Markdown bằng `scripts/convert-docs.py` → xem `.report.md`, đối chiếu bảng/số liệu/ảnh với bản gốc → rồi mới phân tích, trích dẫn theo `file.md:dòng`. Không đọc thẳng file gốc. **Khi phân tích bắt buộc theo `agents/protocols/intake.md` mục "Chuẩn phân tích chữ kèm ảnh"**: ghi nguồn từng kết luận; mở ảnh và kê ảnh đã/chưa mở; đối chiếu số liệu, công thức, điều kiện với bản gốc; chỗ không chắc thì hỏi, không đoán.
+
 ## 1. Đọc gì trước khi làm (Pre-Code Doc Gate)
 
 > **Miễn trừ Fast-Path:** Task nhỏ / Fix Bug có ảnh hoặc log miễn toàn bộ mục 1 này (trừ Hard Search Policy và UI CDP).

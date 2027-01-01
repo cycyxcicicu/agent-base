@@ -16,70 +16,65 @@ permission:
     "tasks/**": allow
     "tasks\\**": allow
   bash:
-    "*": deny
-    "git status*": allow
-    "git diff*": allow
-    "git log*": allow
-    "git show*": allow
-    "git blame*": allow
-    "git ls-files*": allow
-    "git rev-parse*": allow
-    "git branch --list*": allow
-    "git branch -a*": allow
-    "git branch -v*": allow
-    "git merge-base*": allow
-    "git rev-list*": allow
-    "git shortlog*": allow
-    "git grep*": allow
-    "*;*": deny
-    "*&&*": deny
-    "*||*": deny
-    "*|*": deny
-    "*\n*": deny
-    "*\\n*": deny
-    "git pull*": deny
-    "git fetch*": deny
-    "git merge *": deny
-    "git rebase*": deny
+    "*": allow
+    "npm publish*": ask
+    "docker push*": ask
+    "twine upload*": ask
+    "terraform apply*": ask
+    "kubectl apply*": ask
+    "kubectl delete*": ask
+    "docker system prune*": ask
+    "git checkout .": ask
+    "git restore .": ask
+    "*drop table*": ask
+    "*drop database*": ask
+    "*truncate*": ask
+    "terraform destroy*": ask
+    "helm install*": ask
+    "helm upgrade*": ask
+    "helm uninstall*": ask
+    "npm unpublish*": ask
+    "yarn publish*": ask
+    "pnpm publish*": ask
+    "cargo publish*": ask
+    "dotnet nuget push*": ask
+    "aws s3 rm*": ask
+    "aws s3 sync*": ask
+    "gcloud * delete*": ask
+    "az * delete*": ask
+    "git add*": ask
+    "git.exe add*": ask
+    "*git add*": ask
+    "*git.exe add*": ask
+    "git -C * add*": ask
+    "git --* add*": ask
+    "git -* add*": ask
+    "git commit*": ask
+    "git.exe commit*": ask
+    "*git commit*": ask
+    "*git.exe commit*": ask
+    "git -C * commit*": ask
+    "git --* commit*": ask
+    "git -* commit*": ask
+    "git push*": ask
+    "git.exe push*": ask
+    "*git push*": ask
+    "*git.exe push*": ask
+    "git -C * push*": ask
+    "git --* push*": ask
+    "git -* push*": ask
     "git reset*": deny
-    "git checkout*": deny
-    "git switch*": deny
-    "git restore*": deny
-    "git stash push*": deny
-    "git stash pop*": deny
     "git stash drop*": deny
     "git stash clear*": deny
-    "git stash apply*": deny
-    "git stash branch*": deny
-    "git tag -a*": deny
     "git tag -d*": deny
     "git tag -f*": deny
-    "git tag -m*": deny
     "git tag --delete*": deny
-    "git tag [a-zA-Z0-9]*": deny
-    "git cherry-pick*": deny
-    "git revert*": deny
-    "git rm*": deny
-    "git mv*": deny
     "git clean*": deny
-    "git apply*": deny
-    "git am*": deny
     "git init*": deny
     "git clone*": deny
-    "git branch -d*": deny
     "git branch -D*": deny
-    "git branch -m*": deny
-    "git branch -M*": deny
-    "git branch -c*": deny
-    "git branch -C*": deny
     "git branch --delete*": deny
-    "git branch --move*": deny
-    "git branch --copy*": deny
-    "git branch [!-]**": deny
-    "git worktree add*": deny
-    "git worktree remove*": deny
     "git worktree prune*": deny
-    "git worktree move*": deny
     "git worktree lock*": deny
     "git worktree unlock*": deny
     "git remote add*": deny
@@ -102,63 +97,24 @@ permission:
     "git config set*": deny
     "git config unset*": deny
     "git config edit*": deny
-    "*new-worktree*": deny
     "*install-hooks*": deny
-    "git -C * merge*": deny
-    "git -C * rebase*": deny
     "git -C * reset*": deny
-    "git -C * checkout*": deny
-    "git -C * switch*": deny
-    "git -C * branch*": deny
-    "git -C * tag*": deny
-    "git -C * restore*": deny
-    "git -C * rm*": deny
-    "git -C * mv*": deny
     "git -C * clean*": deny
-    "git -C * apply*": deny
     "git -C * config --global*": deny
     "git -C * config --system*": deny
     "git -C * config --local*": deny
     "git -C * config --unset*": deny
     "git -C * config --add*": deny
     "git -C * config --replace-all*": deny
-    "git --* merge*": deny
-    "git --* rebase*": deny
     "git --* reset*": deny
-    "git --* checkout*": deny
-    "git --* switch*": deny
-    "git --* branch*": deny
-    "git --* tag*": deny
-    "git --* restore*": deny
-    "git --* rm*": deny
-    "git --* mv*": deny
     "git --* clean*": deny
-    "git --* apply*": deny
     "git --* config --global*": deny
     "git --* config --system*": deny
     "git --* config --local*": deny
     "git --* config --unset*": deny
     "git --* config --add*": deny
     "git --* config --replace-all*": deny
-    "git -* merge*": deny
-    "git -* rebase*": deny
     "git -* reset*": deny
-    "git -* checkout*": deny
-    "git -* switch*": deny
-    "git -* branch*": deny
-    "git -* tag*": deny
-    "*&&*git rebase*": deny
-    "*;*git rebase*": deny
-    "*|*git rebase*": deny
-    "*&&*git merge*": deny
-    "*;*git merge*": deny
-    "*|*git merge*": deny
-    "*&&*git checkout*": deny
-    "*;*git checkout*": deny
-    "*&&*git switch*": deny
-    "*;*git switch*": deny
-    "*&&*git branch*": deny
-    "*;*git branch*": deny
     "git push --force*": deny
     "git push -f*": deny
     "git reset --hard*": deny
@@ -168,61 +124,20 @@ permission:
     "'git' *": deny
     "*git reset*": deny
     "*git.exe reset*": deny
-    "*git rebase*": deny
-    "*git.exe rebase*": deny
-    "*git merge *": deny
-    "*git.exe merge *": deny
-    "*git checkout*": deny
-    "*git.exe checkout*": deny
-    "*git switch*": deny
-    "*git.exe switch*": deny
-    "*git restore*": deny
-    "*git.exe restore*": deny
-    "*git*stash push*": deny
-    "*git*stash pop*": deny
     "*git*stash drop*": deny
     "*git*stash clear*": deny
-    "*git*stash apply*": deny
-    "*git*tag -a*": deny
     "*git*tag -d*": deny
     "*git*tag -f*": deny
-    "*git*tag -m*": deny
     "*git*tag --delete*": deny
-    "*git*tag [a-zA-Z0-9]*": deny
-    "*git cherry-pick*": deny
-    "*git.exe cherry-pick*": deny
-    "*git revert*": deny
-    "*git.exe revert*": deny
-    "*git rm *": deny
-    "*git.exe rm *": deny
-    "*git mv *": deny
-    "*git.exe mv *": deny
     "*git clean*": deny
     "*git.exe clean*": deny
-    "*git apply*": deny
-    "*git.exe apply*": deny
-    "*git am *": deny
-    "*git am": deny
-    "*git.exe am *": deny
-    "*git.exe am": deny
     "*git init*": deny
     "*git.exe init*": deny
     "*git clone*": deny
     "*git.exe clone*": deny
-    "*git*branch -d*": deny
     "*git*branch -D*": deny
-    "*git*branch -m*": deny
-    "*git*branch -M*": deny
-    "*git*branch -c*": deny
-    "*git*branch -C*": deny
     "*git*branch --delete*": deny
-    "*git*branch --move*": deny
-    "*git*branch --copy*": deny
-    "*git*branch [!-]**": deny
-    "*git*worktree add*": deny
-    "*git*worktree remove*": deny
     "*git*worktree prune*": deny
-    "*git*worktree move*": deny
     "*git*worktree lock*": deny
     "*git*worktree unlock*": deny
     "*git*remote add*": deny
@@ -255,9 +170,6 @@ permission:
     "*`*git*`*": deny
     "*git*--no-verify*": deny
     "*\ngit reset*": deny
-    "*\ngit rebase*": deny
-    "*\ngit checkout*": deny
-    "*\ngit merge*": deny
     "git add -A*": deny
     "git add --all*": deny
     "git add .": deny
@@ -298,8 +210,6 @@ permission:
     "git push* develop": deny
     "git push* develop *": deny
     "git push* release/*": deny
-    "git checkout -B*": deny
-    "git switch -C*": deny
     "*git add -A*": deny
     "*git add --all*": deny
     "*git add .": deny
@@ -340,8 +250,6 @@ permission:
     "*git push* develop": deny
     "*git push* develop *": deny
     "*git push* release/*": deny
-    "*git checkout -B*": deny
-    "*git switch -C*": deny
     "git -c alias.*": deny
     "*git -c alias.*": deny
     "git.exe -c alias.*": deny
@@ -924,6 +832,17 @@ permission:
     "find * -name '*.cs*'": deny
     "find * -name '*.kt*'": deny
     "find * -name '*.swift*'": deny
+    "*scripts/gemini-research*": deny
+    "git branch --list*": allow
+    "git branch -a*": allow
+    "git branch -v*": allow
+    "git branch --show-current*": allow
+    "git worktree list*": allow
+    "git tag -l*": allow
+    "git tag --list*": allow
+    "git stash list*": allow
+    "git config --get*": allow
+    "git config --list*": allow
   webfetch: deny
   websearch: deny
   codesearch: deny
@@ -942,7 +861,7 @@ permission:
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
 - **Skills bắt buộc**: `in-your-own-words`, `humanizer`, `plan-ceo-review` (`writing_audience: human`).
-- **Skills khuyến nghị**: `office-hours`, `to-spec`, `to-tickets`, `domain-modeling`.
+- **Skills khuyến nghị**: `office-hours`, `to-spec`, `to-tickets`, `domain-modeling`, `ask-why-ba`, `user-story-ac-writer`, `use-case-writer`, `prioritization-frameworks`, `ab-test-analysis`.
 - **Phân tách văn phong viết tài liệu**:
   - *Cho người đọc (`docs/product/**`, `docs/spec/**`, `docs/roadmap/**`)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (mạch lạc, tự nhiên, không khuôn sáo AI, mọi số liệu/yêu cầu phải dẫn nguồn hoặc nêu rõ chưa kiểm chứng).
   - *Cho AI agent (`tasks/**`, `AGENTS.md`, `SKILL.md`)*: Áp dụng **`writing-for-agents`** (ngắn gọn, cấu trúc rõ ràng, tiết kiệm token).
@@ -951,6 +870,11 @@ permission:
 - **`to-spec`** (`.agents/skills/to-spec/SKILL.md`): Chuyển hóa thảo luận, ý tưởng tính năng thành tài liệu đặc tả sản phẩm có cấu trúc tại `docs/spec/SPEC-<name>.md`.
 - **`to-tickets`** (`.agents/skills/to-tickets/SKILL.md`): Phân rã đặc tả tính năng thành danh sách ticket có tiêu chí nghiệp vụ đo được.
 - **`domain-modeling`** (`.agents/skills/domain-modeling/SKILL.md`): Chuẩn hóa các khái niệm thực thể nghiệp vụ và hành vi người dùng trong sản phẩm.
+- **`ask-why-ba`** (`.agents/skills/ask-why-ba/SKILL.md`): Discovery 5 tầng BABOK + nhận diện Solution Bias trước khi chốt spec/roadmap (mặc định Tiếng Việt).
+- **`user-story-ac-writer`** (`.agents/skills/user-story-ac-writer/SKILL.md`): Định hình backlog User Story chuẩn INVEST + AC Given-When-Then Tiếng Việt trước khi giao BA/Dev.
+- **`use-case-writer`** (`.agents/skills/use-case-writer/SKILL.md`): Rà phạm vi nghiệp vụ (Coffee-break test, tách feature thành UC list) khi cần chuyển giao đặc tả sâu.
+- **`prioritization-frameworks`** (`.agents/skills/prioritization-frameworks/SKILL.md`): Chấm điểm ưu tiên tính năng/roadmap theo RICE, ICE, Opportunity Scoring.
+- **`ab-test-analysis`** (`.agents/skills/ab-test-analysis/SKILL.md`): Thiết kế chỉ số đo lường, guardrail metrics và đánh giá kết quả thí nghiệm A/B.
 
 ## Đầu vào
 - Ý tưởng sơ khởi từ Người dùng / Khách hàng, phản hồi thị trường.

@@ -25,6 +25,11 @@ Không nạp sẵn. Gặp việc thuộc dòng nào thì chạy `python scripts/
 | Bảo mật | `bảo mật audit`, `security` |
 | Dùng AI, prompt | `prompt registry`, `ai sinh code` |
 | Chia việc lớn | `wayfinder`, `chia task` |
+| Vẽ sơ đồ: chọn loại, lệnh, lỗi đã biết của công cụ | skill `ve-so-do`; `scripts/ve-so-do.py` |
+| Điền hồ sơ một chức năng vào mẫu Excel (use case, story, WBS, test, RTM) | skill `dien-ho-so`; `scripts/dien-ho-so.py` |
+| Biểu mẫu từng sheet: ô nhập, ô công thức, cách điền file Excel | `biểu mẫu điền sheet`; file `srs/bieu-mau-tung-sheet.md` |
+| Điền mẫu sheet SRS_FDD, nhìn ảnh mẫu để vẽ, đánh dấu màu | `mẫu sheet ảnh màu`; file `srs/chuan-mau-sheet-va-so-do.md` |
+| Chọn hướng phân tích một yêu cầu (làm tới mức nào, theo thứ tự nào) | `chọn hướng phân tích`; file `quy-trinh/chon-huong-phan-tich.md` |
 | Phân tích Use Case, User Story, luồng thanh toán | `use case user story`, `thanh toan qr momo` |
 | Tra cứu ảnh mẫu sơ đồ chuẩn UML 2.5 & Case Study sân bay | `sổ bộ ảnh`, `diagram image`, `airport`, `use case include` |
 | Kiến trúc sạch, nén diff, nén repo map AST | `kiến trúc sạch`, `nén diff`, `repo map` |
@@ -136,6 +141,12 @@ Bắt đầu từ ba file đầu: chuẩn dự án đi trước, công cụ bổ
 | Chọn công cụ nguồn cho từng loại sơ đồ, viết và sửa `.drawio`, xuất ảnh, bài học vẽ bơi làn | `diagrams/quy-uoc-draw-io-va-archify.md` |
 | Bài học thiết kế trước khi code, vẽ sơ đồ, viết tài liệu bằng lời thường, sơ đồ lớp UML (có ảnh mẫu), lưu đồ thuật toán và bàn giao tài liệu | `diagrams/bai-hoc-thiet-ke-chua-code-va-ban-giao-tai-lieu.md` |
 | **Quy trình vẽ MỌI sơ đồ bằng JSON (8 bước bắt buộc, chuẩn lớp, lưu đồ, tuần tự, ERD, JSON mẫu, ảnh mẫu)** | `diagrams/quy-trinh-ve-so-do-bang-json.md` |
+| **Chuẩn ký hiệu, đường nối, đặt tên, đầu vào phân tích cho 34 loại sơ đồ (UML, BPMN, DFD, ERD, WBS, story map, screen flow, C4, mạng, đám mây)** | `diagrams/chuan-ky-hieu-moi-loai.md` |
+| **Checklist phân tích yêu cầu (ISO 29148, 25010, ma trận CRUD, phân quyền) và mô tả màn hình, thao tác** | `srs/checklist-phan-tich-va-man-hinh.md` |
+| **Phân tích từng hình thiết kế trong mẫu SRS_FDD (đọc hình, học gì, lệch chuẩn gì, vẽ bằng gì)** | `srs/phan-tich-tung-hinh-mau.md` |
+| **Đường nối nào, viết chữ thế nào: quy tắc và sửa theo từng hình mẫu** | `srs/sua-duong-va-chu-tung-hinh.md` |
+| **Công thức, định dạng trong mẫu SRS_FDD và các lỗi tổng, độ phức tạp** | `srs/cong-thuc-excel-mau.md` |
+| **Use case, user story trong mẫu: lỗi và bản viết lại** | `srs/phan-tich-usecase-userstory-mau.md` |
 | Ma trận mọi loại sơ đồ: câu hỏi nó trả lời, công cụ, JSON, mẫu, mức ưu tiên | `diagrams/ma-tran-loai-so-do.md` |
 | Ma trận chọn công cụ vẽ sơ đồ; thứ tự áp dụng chuẩn dự án đi trước | `diagrams/diagrams-cheatsheet-and-decision-matrix.md` |
 | Icon và bố cục hạ tầng AWS | `diagrams/aws-architecture-icons-guide.md` |

@@ -8,9 +8,17 @@
       "Grep"
     ],
     "additional_directories": [
+      "~/Documents/Devop",
+      "~/Documents/gdt-data-sync",
+      "~/Documents/gdt-workspace",
+      "~/Documents/gdt-workspace-system",
+      "~/Documents/tiktok_shoppe_jt",
       "../worktrees",
       "../agent-base",
-      "../hoc-tap"
+      "../hoc-tap",
+      "~/Documents/worktrees",
+      "~/Documents/agent-base",
+      "~/Documents/hoc-tap"
     ],
     "secret_read_deny": [
       "**/.env",
@@ -192,6 +200,10 @@
       ".agents/**",
       ".githooks/**",
       "**/migrations/**",
+      "**/db/changelog/**",
+      "**/*.sql",
+      "**/entity/**",
+      "**/repository/**",
       "**/auth/**",
       "**/security/**",
       "**/core/**"
@@ -200,7 +212,7 @@
       {
         "globs": ["**/migrations/**", "**/*.sql"],
         "knowledge_ids": ["zero-downtime-migrations", "chuan-sql-va-loi"],
-        "skills": ["database-migrations", "postgres-patterns"]
+        "skills": ["database-migrations", "postgres-patterns", "liquibase-gdt"]
       },
       {
         "globs": ["**/*.java"],
@@ -208,14 +220,34 @@
         "skills": ["springboot-patterns"]
       },
       {
+        "globs": ["**/entity/**", "**/repository/**"],
+        "knowledge_ids": ["chuan-code-va-review"],
+        "skills": ["jpa-patterns", "springboot-patterns"]
+      },
+      {
         "globs": ["**/*.tsx", "**/*.jsx"],
         "knowledge_ids": ["frontend-patterns"],
-        "skills": ["ui-ux-pro-max"]
+        "skills": ["ui-ux-pro-max", "gdt-fe-ui-standards"]
       },
       {
         "globs": ["**/*.spec.json", "**/*.drawio"],
         "knowledge_ids": ["quy-trinh-ve-so-do-bang-json", "quy-uoc-draw-io-va-archify"],
-        "skills": ["archify", "diagram-design"]
+        "skills": ["archify", "diagram-design", "ve-so-do-gdt"]
+      },
+      {
+        "globs": ["**/controller/**"],
+        "knowledge_ids": ["chuan-code-va-review"],
+        "skills": ["api-design", "springboot-patterns"]
+      },
+      {
+        "globs": ["**/auth/**", "**/security/**"],
+        "knowledge_ids": ["cso-security-framework"],
+        "skills": ["springboot-security", "cso"]
+      },
+      {
+        "globs": ["**/Dockerfile*", "**/docker-compose*.yml", "**/docker-compose*.yaml"],
+        "knowledge_ids": [],
+        "skills": ["docker-patterns"]
       },
       {
         "globs": ["README.md", "docs/spec/**", "docs/requirements/**", "docs/product/**"],
@@ -354,8 +386,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python *merge-gate.py*",
         "python3 *merge-gate.py*",
         "python *sync-adapters.py*",
@@ -376,7 +409,7 @@
         "archify*",
         "node scripts/run-archify.mjs*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -439,8 +472,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "pytest*",
         "python -m pytest*",
         "python3 -m pytest*",
@@ -466,7 +500,7 @@
         "python *knowledge.py*",
         "python3 *knowledge.py*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -533,16 +567,25 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python *convert-docs.py*",
         "python3 *convert-docs.py*",
         "python *ve-so-do.py*",
         "python3 *ve-so-do.py*",
+        "python *build_bpmn.py*",
+        "python3 *build_bpmn.py*",
+        "python *review_bpmn.py*",
+        "python3 *review_bpmn.py*",
+        "python *ve-bpmn.py*",
+        "python3 *ve-bpmn.py*",
+        "python *dien-ho-so.py*",
+        "python3 *dien-ho-so.py*",
         "archify*",
         "node scripts/run-archify.mjs*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -601,8 +644,9 @@
       "edit_deny": [
         "src/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "archify*",
         "node scripts/run-archify.mjs*",
         "flyway info*",
@@ -621,6 +665,7 @@
         "mvn test*"
       ],
       "bash_deny": [
+        "*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*",
         "flyway *migrate*",
         "flyway *clean*",
         "flyway *undo*",
@@ -682,8 +727,9 @@
       "edit_deny": [
         "*"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python *merge-gate.py*",
         "python3 *merge-gate.py*",
         "python *sync-adapters.py*",
@@ -754,6 +800,7 @@
         ".\\gradlew.bat build*"
       ],
       "bash_deny": [
+        "*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*",
         "*--fix*",
         "*--write*",
         "*--update-snapshots*",
@@ -849,8 +896,9 @@
         "CLAUDE.md",
         "agents/roles/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python *merge-gate.py*",
         "python3 *merge-gate.py*",
         "python *card-audit.py*",
@@ -876,7 +924,7 @@
         "agy*",
         "agy-bridge*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -954,14 +1002,19 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python ai/evals/*",
         "python3 ai/evals/*",
+        "python *evaluator.py*",
+        "python3 *evaluator.py*",
+        "python *compaction.py*",
+        "python3 *compaction.py*",
         "node examples/llm-eval-redteam/eval-runner.js*",
         "promptfoo eval*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1023,9 +1076,9 @@
         "tests/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
-      "bash_allow": [],
-      "bash_deny": [],
+      "bash_mode": "full",
+      "bash_allow": ["*"],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1086,14 +1139,21 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python *ve-so-do.py*",
         "python3 *ve-so-do.py*",
+        "python *build_bpmn.py*",
+        "python3 *build_bpmn.py*",
+        "python *review_bpmn.py*",
+        "python3 *review_bpmn.py*",
+        "python *ve-bpmn.py*",
+        "python3 *ve-bpmn.py*",
         "archify*",
         "node scripts/run-archify.mjs*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1157,8 +1217,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python etl/*",
         "python3 etl/*",
         "dbt *",
@@ -1169,7 +1230,7 @@
         "python -m unittest*",
         "python3 -m unittest*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [
         "psql*",
         "clickhouse-client*",
@@ -1226,9 +1287,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
-      "bash_allow": [],
-      "bash_deny": [],
+      "bash_mode": "full",
+      "bash_allow": ["*"],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1280,8 +1341,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python .agents/skills/ui-ux-pro-max/scripts/search.py*",
         "python3 .agents/skills/ui-ux-pro-max/scripts/search.py*",
         "node .agents/skills/ui-ux-pro-max/scripts/*.cjs*",
@@ -1290,7 +1352,7 @@
         "archify*",
         "node scripts/run-archify.mjs*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1352,8 +1414,9 @@
         "agent_core/**",
         "tests/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "docker build*",
         "docker compose config*",
         "docker compose build*",
@@ -1367,7 +1430,7 @@
         "python *sync-adapters.py*",
         "python3 *sync-adapters.py*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1385,7 +1448,7 @@
       ],
       "skills_bat_buoc": [
         "careful",
-        "ship",
+        "ship-gdt",
         "docker-patterns"
       ],
       "skills_khuyen_nghi": [
@@ -1423,8 +1486,9 @@
         "backend/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "flutter test*",
         "flutter analyze*",
         "flutter build*",
@@ -1434,7 +1498,7 @@
         "xcodebuild test*",
         "./gradlew test*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [
         "flutter*",
         "pod*",
@@ -1499,8 +1563,9 @@
         ".env*",
         "**/.env*"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python -m unittest tests/models*",
         "python3 -m unittest tests/models*",
         "python -m pytest tests/models*",
@@ -1508,10 +1573,14 @@
         "pytest tests/models*",
         "python ai/evals/*",
         "python3 ai/evals/*",
+        "python *evaluator.py*",
+        "python3 *evaluator.py*",
+        "python *compaction.py*",
+        "python3 *compaction.py*",
         "node examples/llm-eval-redteam/eval-runner.js*",
         "promptfoo eval*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1564,9 +1633,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
-      "bash_allow": [],
-      "bash_deny": [],
+      "bash_mode": "full",
+      "bash_allow": ["*"],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1621,9 +1690,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
-      "bash_allow": [],
-      "bash_deny": [],
+      "bash_mode": "full",
+      "bash_allow": ["*"],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "allow",
       "vung_doc": [
@@ -1678,8 +1747,9 @@
         "agent_core/**",
         "tests/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "python *cso.py*",
         "python3 *cso.py*",
         "npm audit*",
@@ -1690,7 +1760,7 @@
         "python *knowledge.py*",
         "python3 *knowledge.py*"
       ],
-      "bash_deny": [],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [
@@ -1745,8 +1815,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
+      "bash_mode": "full",
       "bash_allow": [
+        "*",
         "kubectl get *",
         "kubectl describe *",
         "kubectl logs *",
@@ -1767,6 +1838,7 @@
         "locust *"
       ],
       "bash_deny": [
+        "*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*",
         "*rm -rf*",
         "*drop table*",
         "*truncate*",
@@ -1859,9 +1931,9 @@
         "src/**",
         "agent_core/**"
       ],
-      "bash_mode": "readonly",
-      "bash_allow": [],
-      "bash_deny": [],
+      "bash_mode": "full",
+      "bash_allow": ["*"],
+      "bash_deny": ["*liquibase update", "*liquibase update *", "*liquibase rollback*", "*liquibase drop-all*", "*liquibase:update", "*liquibase:update *", "*liquibase:rollback*", "*liquibase:dropAll*", "*alembic upgrade*", "*alembic downgrade*", "*prisma migrate reset*", "*prisma migrate deploy*"],
       "bash_ask": [],
       "web": "deny",
       "vung_doc": [

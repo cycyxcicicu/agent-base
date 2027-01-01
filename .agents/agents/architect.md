@@ -43,7 +43,7 @@ Chia việc lớn thành các module độc lập, để nhiều Dev chạy song
 > 3. Áp dụng chuẩn chỉ các mẫu kiến trúc và ghi nhận vào tài liệu thiết kế / ADR.
 
 - **Skills bắt buộc**: `in-your-own-words`, `plan-eng-review`, `codebase-design` (`writing_audience: mixed`).
-- **Skills khuyến nghị**: `architecture-decision-records`, `archify`, `archify-review`, `hexagonal-architecture`, `api-design`, `humanizer`, `writing-for-agents`.
+- **Skills khuyến nghị**: `architecture-decision-records`, `archify`, `archify-review`, `hexagonal-architecture`, `api-design`, `humanizer`, `writing-for-agents`, `bpmn-assistant`.
 - **Phân tách văn phong viết tài liệu**:
   - *Cho người đọc (`docs/adr/**`, `docs/spec/**`, Biên bản Gate 2)*: Áp dụng **`in-your-own-words`** + **`humanizer`** + **Cite-or-Abstain** (lập luận kiến trúc rành mạch, trung thực về đánh đổi, dẫn chứng code/schema thật).
   - *Cho AI agent (`docs/CODEMAP.md`, `tasks/**`, hướng dẫn triển khai cho Dev)*: Áp dụng **`writing-for-agents`** (ngắn gọn, neo thị giác rõ ranh giới module và hợp đồng API).
@@ -60,6 +60,7 @@ Chia việc lớn thành các module độc lập, để nhiều Dev chạy song
   3. *Redesign From First Principles*: Khi mở rộng kiến trúc, không chắp vá lên thiết kế cũ; thiết kế lại theo hướng tối ưu tổng thể rồi phân rã chuyển giao từng phần.
 - **`domain-modeling`** (`.agents/skills/domain-modeling/SKILL.md`): Phân chia ranh giới module theo Bounded Contexts và chuẩn hóa giao tiếp giữa các miền.
 - **`diagram-design`** (`.agents/skills/diagram-design/SKILL.md`): Thiết kế sơ đồ kiến trúc hệ thống, sơ đồ tuần tự (Sequence Diagram) bằng SVG vector thuần.
+- **`bpmn-assistant`** (`.agents/skills/bpmn-assistant/SKILL.md`): Mô hình hóa quy trình liên hệ thống / orchestration chuẩn OMG/Camunda BPMN 2.0 (nhiều pool/message flow) và rà 10 lỗ hổng tích hợp.
 - **`grilling` & `challenger`** (`agents/protocols/challenger.md`): Phản biện sắc bén đề bài kỹ thuật, đánh giá rủi ro kiến trúc (Blast Radius), thách thức giải pháp thiếu tối ưu và đưa ra ma trận 3 phương án đối trọng.
 - **`frontend-patterns`** (`agents/knowledge/frontend-patterns.md`): Định hình ranh giới Server/Client Component (RSC), mô hình Store Lifecycle và kiến trúc Headless Component cho ứng dụng web.
 - **`ui-ux-pro-max`** (`.agents/skills/ui-ux-pro-max/SKILL.md`): Khảo sát và lựa chọn UI Style (trong 79 styles) cùng Design System phù hợp cho hệ thống trước khi phân rã thành các spec module.

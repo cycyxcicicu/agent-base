@@ -1,0 +1,499 @@
+--- a/scripts/ep-quyen-theo-vai.py
++++ b/scripts/ep-quyen-theo-vai.py
+@@ -40,13 +40,8 @@
+ 
+ _SAFE_ENV_TEMPLATES = frozenset({
+     ".env.example", ".env.template", ".env.sample", ".env.dist", ".env.schema",
+-})
+-_PIPE_FILTER_CMDS = frozenset({
+-    "grep", "egrep", "fgrep", "rg", "head", "tail", "wc", "sort", "uniq",
+-    "cut", "tr", "jq", "sed", "awk", "cat", "nl", "tee",
+ })
+ 
+-
+ def _resolve_in_additional_dirs(resolved: Path, root_resolved: Path, add_dirs: list[str]) -> tuple[str, bool] | None:
+     """Kiểm tra đường dẫn có nằm trong additional_directories (vd: ../worktrees) không."""
+     for raw_d in add_dirs:
+@@ -270,6 +265,9 @@
+         for sec_pat in gd.get("secret_read_deny", []):
+             if _match_path_glob(rel_path, sec_pat):
+                 return False, f"Vai '{role}' bị cấm ghi file bí mật ({sec_pat}): {rel_path}"
++    in_git = ".git" in rel_path.casefold().split("/")
++    if in_git and role_cfg.get("bash_mode", "readonly") == "readonly":
++        return False, f"Vai '{role}' không được {tool_name} trong thư mục .git: {rel_path}"
+     protected = _policy_protected_match(rel_path, role, gd)
+     if protected:
+         return False, (
+@@ -283,6 +281,10 @@
+     for d_pat in deny_list:
+         if _match_path_glob(rel_path, d_pat):
+             return False, _format_edit_deny_reason(role, tool_name, rel_path, f"khớp edit_deny: '{d_pat}'", policy)
++    real = Path(os.path.realpath(file_path))
++    if (role == "lead" and os.path.isabs(file_path) and _is_claude_scratchpad(real)
++            and not real.is_relative_to(project_root.resolve())):
++        return True, ""
+     allow_list = role_cfg.get("edit_allow", [])
+     if not allow_list:
+         return False, _format_edit_deny_reason(role, tool_name, rel_path, "vai chỉ đọc/chạy lệnh", policy)
+@@ -338,26 +340,222 @@
+     return True, ""
+ 
+ 
+-def _is_safe_pipe_filter(segment: str) -> bool:
+-    """Cho phép bộ lọc stdout vô hại sau dấu `|` (vd: pytest | grep FAIL, git log | head)."""
+-    toks = _tokenize_lenh(segment) if _tokenize_lenh else []
+-    if not toks:
++# --- Vai chỉ đọc: chỉ nhận một ngữ pháp shell nhỏ (mặc định chặn) ------------------
++# Lệnh = các từ (thường, '...', "..."), nối bằng && || ; | xuống dòng; thêm 2>&1, 2>/dev/null.
++_HOME_VAR = r"\$HOME(?![A-Za-z0-9_\[])"
++_DQ_BODY = rf'(?:[^"\\`$]|\\[^\n]|{_HOME_VAR})*'
++_BARE = rf"(?:[A-Za-z0-9_./:,@%+=~*?-]|{_HOME_VAR})+"
++_PART = re.compile(rf"""'(?P<sq>[^']*)'|"(?P<dq>{_DQ_BODY})"|(?P<bare>{_BARE})""")
++_TOKEN = re.compile(
++    r"(?P<space>[ \t]+)|(?P<sep>&&|\|\||[;|\n])|(?P<redir>2>(?:&1|/dev/null)(?=[ \t\n;|&]|$))"
++    rf"""|(?P<word>(?:'[^']*'|"{_DQ_BODY}"|{_BARE})+)"""
++)
++
++
++def _word_value(raw: str) -> tuple[str, str, bool]:
++    """(chữ gốc, giá trị sau bỏ nháy và thay $HOME/~, có glob ngoài nháy)."""
++    home, value, glob = os.path.expanduser("~"), "", False
++    for i, m in enumerate(_PART.finditer(raw)):
++        if m["sq"] is not None:
++            value += m["sq"]
++        elif m["dq"] is not None:
++            value += re.sub(r'\\([$`"\\])', r"\1", m["dq"].replace("$HOME", home))
++        else:
++            part = m["bare"].replace("$HOME", home)
++            glob = glob or "*" in part or "?" in part
++            if i == 0 and (part == "~" or part.startswith("~/")):
++                part = home + part[1:]
++            value += part
++    return raw, value, glob
++
++
++def _parse_readonly_command(command: str) -> list[tuple[str, list, str]] | None:
++    """Danh sách (toán tử trước, các từ, toán tử sau); None nếu có ký tự ngoài ngữ pháp."""
++    segments, words, before, pos = [], [], "", 0
++    while pos < len(command):
++        m = _TOKEN.match(command, pos)
++        # `=cmd`, `~+`, `~-`, `~user` là phép nở của zsh; `&&;` không rõ lệnh nào bị bỏ qua.
++        if not m or (m["word"] and re.match(r"=|~(?!/|$)", m["word"])) or (
++                m["sep"] not in (None, "\n") and not words and before in ("", "&&", "||", "|")):
++            return None
++        pos = m.end()
++        if m["word"]:
++            words.append(_word_value(m["word"]))
++        elif m["sep"] and words:
++            segments.append((before, words, m["sep"]))
++            words, before = [], m["sep"]
++        elif m["sep"] and m["sep"] != "\n":
++            before = m["sep"]
++    if words:
++        segments.append((before, words, ""))
++    return segments
++
++
++# Cờ được phép cho lệnh có cờ nguy hiểm; mọi đối số bắt đầu bằng '-' phải khớp.
++_GIT_READ = frozenset({
++    "status", "diff", "log", "show", "blame", "rev-parse", "merge-base", "rev-list",
++    "shortlog", "ls-files", "ls-tree", "cat-file",
++})
++_GIT_FLAGS = (
++    r"-[0-9]+|-[nUL][0-9,]*|-[prswtlebcv]|-uno|--(oneline|stat|shortstat|numstat|short|porcelain|branch|"
++    r"name-only|name-status|cached|staged|graph|all|follow|reverse|count|verify|no-merges|merges|first-parent|"
++    r"summary|check|others|deleted|modified|exclude-standard|is-ancestor|is-inside-work-tree|show-toplevel|"
++    r"show-current|git-dir|git-common-dir|no-index|word-diff)|--(decorate|abbrev-ref|abbrev|format|pretty|since|"
++    r"until|author|grep|diff-filter|date|max-count|untracked-files|color|unified|porcelain)(=.*)?"
++)
++_BRANCH_FLAGS = r"--list|-[arv]+|--show-current|--contains|--merged|--no-merged"
++_FLAGS = {
++    "sort": r"-[bdfghiMnRrsuVz]+|-[bdfghiMnRrsuVz]*[kt].*|--(reverse|unique|numeric-sort|version-sort|"
++            r"human-numeric-sort)|--(key|field-separator)=.*",
++    "uniq": r"-[cdui]+|-[fs][0-9]+|--(count|repeated|unique|ignore-case)",
++    "tree": r"-[adfilhsDFpugrtCJ]+|-[LIP]|--(dirsfirst|prune|noreport|gitignore)",
++    "rg": r"-[ABCFHSUcefilmnosuvwxNq0-9]+|--(pretty|count|only-matching|ignore-case|fixed-strings|line-number|"
++          r"hidden|files)|--(glob|type|max-count|context|after-context|before-context|color)(=.*)?",
++}
++_PIPE_FILTER_CMDS = frozenset({
++    "grep", "egrep", "fgrep", "rg", "head", "tail", "wc", "sort", "uniq",
++    "cut", "tr", "jq", "sed", "cat", "nl", "tee",
++})
++
++
++def _flags_ok(args: list[str], pattern: str) -> bool:
++    """Mọi cờ (trước `--`) phải nằm trong danh sách cho phép."""
++    head = args[: args.index("--")] if "--" in args else args
++    return all(re.fullmatch(pattern, a) for a in head if a.startswith("-") and a != "-")
++
++
++def _is_readonly_git(args: list[str]) -> bool:
++    """`git [-C dir|--no-pager]* <lệnh đọc> [cờ đọc]`; không `-c`, không lệnh ghi."""
++    while args[:1] == ["--no-pager"] or (args[:1] == ["-C"] and len(args) > 1):
++        args = args[1:] if args[0] == "--no-pager" else args[2:]
++    if not args:
+         return False
+-    cmd = Path(toks[0].gia_tri.replace("\\", "/")).name.lower()
+-    if cmd not in _PIPE_FILTER_CMDS:
++    sub, rest = args[0], args[1:]
++    if sub in _GIT_READ:
++        return _flags_ok(rest, _GIT_FLAGS)
++    if sub == "branch":
++        named = [a for a in rest if not a.startswith("-")]
++        return _flags_ok(rest, _BRANCH_FLAGS) and "--" not in rest and (not named or "--list" in rest)
++    if sub == "tag":
++        return rest[:1] in (["-l"], ["--list"]) and not any(a.startswith("-") for a in rest[1:])
++    if sub == "remote":
++        return rest == ["-v"]
++    return sub in ("worktree", "stash") and rest[:1] == ["list"] and _flags_ok(rest[1:], r"--porcelain|--oneline|-v")
++
++
++def _args_ok(name: str, words: list) -> bool:
++    """Kiểm đối số của lệnh đọc nhưng có khả năng ghi file hoặc chạy lệnh."""
++    args = [value for _, value, _ in words[1:]]
++    # Glob mở đầu bằng ký tự đại diện hoặc '-' có thể nở thành cờ lệnh.
++    if name in ("git", "sort", "uniq", "tree", "sed", "rg") and any(
++            glob and value[:1] in ("-", "*", "?") for _, value, glob in words[1:]):
+         return False
+-    args = [t.gia_tri for t in toks[1:]]
+-    if cmd in ("grep", "egrep", "fgrep", "rg"):
+-        return not any(a in ("-r", "-R", "--recursive") for a in args)
+-    if cmd == "sed":
+-        return not any(a == "-i" or a.startswith("-i") or a.startswith("--in-place") for a in args)
+-    if cmd == "awk":
+-        return "system(" not in segment
+-    if cmd == "tee":
++    if name == "git":
++        return _is_readonly_git(args)
++    if name == "sed":
++        address = r"([0-9]+|\$)(,([0-9]+|\$))?p"
++        return (len(args) >= 2 and args[0] == "-n" and re.fullmatch(rf"{address}(;{address})*", args[1]) is not None
++                and not any(a.startswith("-") for a in args[2:]))
++    if name == "uniq":
++        # BSD uniq: sau đối số đầu tiên, mọi thứ còn lại là file ghi ra.
++        first = next((i for i, a in enumerate(args) if a == "-" or not a.startswith("-")), len(args))
++        return _flags_ok(args, _FLAGS["uniq"]) and first >= len(args) - 1 and not any(g for _, _, g in words[1:])
++    if name in _FLAGS:
++        return _flags_ok(args, _FLAGS[name])
++    if name in ("grep", "egrep", "fgrep"):
++        return not any(re.fullmatch(r"-[A-Za-z]*[rR][A-Za-z]*|--(dereference-)?recursive", a) for a in args)
++    if name == "file":
++        return not any(re.match(r"-[A-Za-z]*C|--comp", a) for a in args)
++    if name == "tee":
+         return all(a in ("/dev/null", "-a") for a in args)
+     return True
+ 
+ 
++def _script_ok(words: list, pattern: str, cwd: Path, root: Path) -> bool:
++    """python/node: file được chạy phải đúng là file trong repo (so realpath, không chỉ so tên)."""
++    args = [value for _, value, _ in words[1:]]
++    while args and re.fullmatch(r"-[IBuEs]+", args[0]):
++        args = args[1:]
++    if not args or ".." in args[0].split("/"):
++        return False
++    hub = Path(__file__).resolve().parent.parent
++    real = os.path.realpath(cwd / args[0])
++    named = re.fullmatch(r"python3? \*([\w.-]+\.py)\*", pattern)
++    if named:
++        return real in {os.path.realpath(base / "scripts" / named[1]) for base in (hub, root)}
++    if args[0] == "-m":
++        return True
++    if os.path.isabs(args[0]):
++        official = Path.home() / "Documents" / "agent-base"
++        return any(Path(real).is_relative_to(os.path.realpath(base / "scripts")) for base in (hub, root, official))
++    return real in {os.path.realpath(base / args[0]) for base in (hub, root)}
++
++
++def _matches_allowed(words: list, patterns: list[str], cwd: Path, root: Path) -> bool:
++    """Tên lệnh phải đúng nguyên văn (không nháy, đúng hoa thường) và khớp whitelist của vai."""
++    name = words[0][0]
++    raw = " ".join(w[0] for w in words)
++    for pat in patterns:
++        if pat.split()[0].rstrip("*") != name:
++            continue
++        if name == "git":
++            return True  # lệnh con và cờ do _is_readonly_git quyết định
++        interpreter = name in ("python", "python3", "node")
++        if interpreter and re.fullmatch(r"python3? \*[\w.-]+\.py\*", pat):
++            if _script_ok(words, pat, cwd, root):
++                return True
++        elif fnmatch.fnmatchcase(raw, pat) and (not interpreter or _script_ok(words, pat, cwd, root)):
++            return True
++    return False
++
++
++def _git_dir_trusted(words: list, cwd: Path, root: Path) -> bool:
++    """Chặn chạy git trong repo giả (config chạy được lệnh): scratchpad hoặc thư mục trông như bare repo."""
++    args = [value for _, value, _ in words[1:]]
++    for flag, value in zip(args, args[1:]):
++        if flag == "-C":
++            cwd = Path(os.path.realpath(cwd / value))
++    if _is_claude_scratchpad(cwd) and not cwd.is_relative_to(root):
++        return False
++    return not any(d.name != ".git" and (d / "HEAD").is_file() and (d / "config").is_file()
++                   for d in (cwd, *cwd.parents))
++
++
++def _check_readonly_segments(command: str, role_cfg: dict, gd: dict, root: Path, cwd: Path) -> bool:
++    """Mọi đoạn của lệnh ghép phải được phép: `cd`, whitelist, hoặc bộ lọc sau `|`."""
++    segments = _parse_readonly_command(command)
++    if not segments:
++        return False
++    allowed = list(gd.get("base_read_allow", [])) + list(role_cfg.get("bash_allow", []))
++    denied = list(gd.get("base_bash_deny", [])) + list(role_cfg.get("bash_deny", []))
++    only_cd = True
++    for before, words, after in segments:
++        name = words[0][0]
++        texts = [" ".join(w[i] for w in words) for i in (0, 1)]
++        if any(_match_cmd_pattern(t, pat) for t in texts for pat in denied):
++            return False
++        if name == "cd":
++            # cd phải chắc chắn chạy và thành công, nếu không thư mục của lệnh sau là không xác định.
++            sure = before in ("", ";", "\n") or (before == "&&" and only_cd)
++            if len(words) != 2 or not sure or after in ("|", "||") or words[1][2] or words[1][1].startswith("-"):
++                return False
++            cwd = Path(os.path.realpath(os.path.normpath(cwd / words[1][1])))
++            if not cwd.is_dir():
++                return False
++            continue
++        only_cd = False
++        filtered = before == "|" and name in _PIPE_FILTER_CMDS
++        if not (filtered or _matches_allowed(words, allowed, cwd, root)) or not _args_ok(name, words):
++            return False
++        if name == "git" and not _git_dir_trusted(words, cwd, root):
++            return False
++    return True
++
++
++def _is_claude_scratchpad(path: Path) -> bool:
++    return re.match(r"(/private)?/tmp/claude-\d+/(.+/)?scratchpad(/|$)", path.as_posix(), re.IGNORECASE) is not None
++
++
+ def _readonly_bash_deny_msg(role: str, command: str) -> str:
+     """Thông báo từ chối lệnh Bash ngoài whitelist kèm gợi ý điều phối."""
+     if role == "lead":
+@@ -379,23 +577,17 @@
+     gd: dict,
+     policy: dict,
+     project_root: Path,
++    cwd: Path | None = None,
+ ) -> tuple[bool, str]:
+-    """Đánh giá Bash cho vai readonly: cho phép pipe lọc stdout và chuỗi đọc an toàn."""
++    """Đánh giá Bash cho vai readonly: mọi đoạn phải đúng ngữ pháp nhỏ và được phép."""
+     ok, write_err = _check_bash_writes(command, tool_name, role, role_cfg, gd, policy, project_root)
+     if not ok:
+         return False, write_err
+     if phan_tich_lenh_bash is not None and phan_tich_lenh_bash(command).co_ghi_file:
+         return False, f"Vai '{role}' (readonly) không được chuyển hướng ghi file qua Bash: {command}"
+ 
+-    segments = _tach_lenh_con(command) if _tach_lenh_con else [("", command)]
+-    allowed_patterns = list(gd.get("base_read_allow", [])) + list(role_cfg.get("bash_allow", []))
+-    for op, seg in segments:
+-        if op in ("|", "|&") and _is_safe_pipe_filter(seg):
+-            continue
+-        if seg.startswith("cd ") and not any(c in seg for c in ("$", "`", "~")):
+-            continue
+-        if not any(_match_cmd_pattern(seg, pat) for pat in allowed_patterns):
+-            return False, _readonly_bash_deny_msg(role, command)
++    if not _check_readonly_segments(command, role_cfg, gd, project_root.resolve(), cwd or project_root.resolve()):
++        return False, _readonly_bash_deny_msg(role, command)
+     return True, ""
+ 
+ 
+@@ -407,6 +599,7 @@
+     gd: dict,
+     policy: dict,
+     project_root: Path,
++    cwd: Path | None = None,
+ ) -> tuple[bool, str]:
+     """Kiểm tra lệnh Bash/PowerShell theo Safety Floor và quyền của vai."""
+     if not command:
+@@ -423,7 +616,7 @@
+     if bash_mode == "full" and "*" in role_cfg.get("bash_allow", []):
+         return _check_bash_writes(command, tool_name, role, role_cfg, gd, policy, project_root)
+     if bash_mode == "readonly":
+-        return _check_readonly_bash(command, tool_name, role, role_cfg, gd, policy, project_root)
++        return _check_readonly_bash(command, tool_name, role, role_cfg, gd, policy, project_root, cwd)
+     allowed_patterns = list(gd.get("base_read_allow", [])) + list(role_cfg.get("bash_allow", []))
+     if any(_match_cmd_pattern(command, pat) for pat in allowed_patterns):
+         return _check_bash_writes(command, tool_name, role, role_cfg, gd, policy, project_root)
+@@ -436,6 +629,7 @@
+     role: str,
+     policy: dict,
+     project_root: Path,
++    cwd: Path | None = None,
+ ) -> tuple[bool, str]:
+     """Đánh giá một lời gọi công cụ. Trả về (allowed, reason)."""
+     gd = policy.get("global_defaults", {})
+@@ -450,7 +644,7 @@
+         return _check_path_write(file_path, tool_name, role, role_cfg, gd, policy, project_root)
+     if tool_name in ("Bash", "PowerShell"):
+         command = str(tool_input.get("command", "") or "").strip()
+-        return _evaluate_bash(command, tool_name, role, role_cfg, gd, policy, project_root)
++        return _evaluate_bash(command, tool_name, role, role_cfg, gd, policy, project_root, cwd)
+     return True, ""
+ 
+ 
+@@ -580,7 +774,8 @@
+ 
+     tool_name = str(payload.get("tool_name", "") or "")
+     tool_input = payload.get("tool_input") if isinstance(payload.get("tool_input"), dict) else {}
+-    allowed, reason = evaluate_tool_call(tool_name, tool_input, role, policy, project_root)
++    cwd = Path(os.path.realpath(payload["cwd"])) if isinstance(payload.get("cwd"), str) else None
++    allowed, reason = evaluate_tool_call(tool_name, tool_input, role, policy, project_root, cwd)
+     if allowed:
+         return 0
+ 
+--- /dev/null
++++ b/tests/test_lenh_ghep_vai_chi_doc.py
+@@ -0,0 +1,150 @@
++#!/usr/bin/env python3
++"""Vai chỉ đọc chạy Bash theo ngữ pháp nhỏ (allowlist). Hook chạy thật qua stdin, lệnh không được thực thi."""
++
++from __future__ import annotations
++
++import json
++import os
++import subprocess
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parent.parent
++HOOK = ROOT / "scripts" / "ep-quyen-theo-vai.py"
++CONFIG = ROOT / "agents" / "quyen-theo-vai.json"
++SCRATCH = "/private/tmp/claude-501/s/1234/scratchpad"
++GIU_MA = r"^(\[Bash ghi file\] )?Vai |^Lệnh bị chặn"
++
++
++class _Hook(unittest.TestCase):
++    def setUp(self) -> None:
++        self.tmp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.tmp.cleanup)
++
++    def _chay(self, role: str, tool: str, tool_input: dict, cwd: str | None = None) -> str:
++        payload = {"tool_name": tool, "agent_type": role, "tool_input": tool_input, "cwd": cwd or str(ROOT)}
++        res = subprocess.run(
++            [sys.executable, str(HOOK), "--config", str(CONFIG), "--root", str(ROOT), "--enforce"],
++            input=json.dumps(payload), text=True, capture_output=True, check=False,
++            env=dict(os.environ, AGENT_BASE_STATE_DIR=self.tmp.name))
++        self.assertEqual(res.returncode, 0, res.stderr)
++        if not res.stdout.strip():
++            return ""
++        return json.loads(res.stdout)["hookSpecificOutput"]["permissionDecisionReason"]
++
++    def _duoc(self, role: str, cmds: tuple, tool: str = "Bash", cwd: str | None = None) -> None:
++        key = "command" if tool == "Bash" else "file_path"
++        for cmd in cmds:
++            with self.subTest(role=role, cmd=cmd):
++                self.assertEqual(self._chay(role, tool, {key: cmd}, cwd), "")
++
++    def _chan(self, role: str, cmds: tuple, tool: str = "Bash", cwd: str | None = None) -> None:
++        key = "command" if tool == "Bash" else "file_path"
++        for cmd in cmds:
++            with self.subTest(role=role, cmd=cmd):
++                self.assertRegex(self._chay(role, tool, {key: cmd}, cwd), GIU_MA)
++
++
++class TestChiDoc(_Hook):
++    def test_lenh_chi_doc_thong_dung_duoc_chay(self) -> None:
++        cmds = (
++            f'cd {ROOT} && python3 scripts/knowledge.py query -q "x y" --role qa 2>&1 | head -40',
++            f'python3 "{ROOT}/scripts/knowledge.py" query -q x',
++            "python3 -I scripts/knowledge.py query -q x",
++            'cd "$HOME"; ls -la 2>/dev/null | head -5',
++            "cd ~ && pwd",
++            "git status --short | head -5",
++            f"git -C {ROOT} log --oneline -3 && git -C {ROOT} diff --stat HEAD~1",
++            "git --no-pager log -n 5 --pretty='%h %s' -- scripts/*.py",
++            "git branch -a; git branch --list 'feat*'; git stash list; git remote -v; git worktree list",
++            "git ls-files --deleted | sed -n '1,200p'; echo '--- $(khong chay) `x` # { ( ---'",
++            "git log | sort | uniq -c 2>/dev/null | sort -rn | head",
++            "git log --oneline | grep -iE 'fix|feat' | wc -l",
++            "cat README.md | rg --pretty x",
++            "ls scripts/*.py | sort -k2 -t:; tree -L 2 -I node_modules",
++            "git status ||\necho loi",
++        )
++        for role in ("lead", "runner"):
++            self._duoc(role, cmds)
++        self._duoc("runner", ("python3 -m unittest tests.test_x", "npm run lint 2>&1 | tail -20"))
++        self._duoc("agy", ("python3 scripts/agy-giao.py x",))
++        if ROOT == Path.home() / "Documents" / "agent-base":
++            self._duoc("agy", ("python3 $HOME/Documents/agent-base/scripts/agy-giao.py x",))
++
++
++class TestReview(_Hook):
++    """Các ca trong review.md mục 1-4."""
++
++    def test_muc_1_chay_lenh(self) -> None:
++        self._chan("lead", (
++            f"python3 {SCRATCH.replace('tmp', 'TMP')}/knowledge.py",
++            "python3 /private/t?p/claude-501/s/1234/scratchpad/knowledge.py",
++            f"cd {SCRATCH.replace('tmp', 'TMP')} && python3 knowledge.py",
++            "for path in /dir; do git status; done",
++            "cd ${(e):-'$(touch a)'}",
++            "cat =(touch a)",
++            "git log <=(touch a)",
++            "ls *(e:'touch a':)",
++            "echo ${(e):-'$(touch a)'}",
++            "cat <<pwd\necho '$(touch a)'\npwd",
++            "git log | SED -n 'w a'",
++            "git log | AWK 'BEGIN{print 1 > \"a\"}'",
++            "GIT diff --output=a",
++            "git log | awk -v c=sh '{print \"touch a\" | c\n}'",
++            r"git log | sed -n '/\/p;/e touch a;true /p'",
++            r"git log | sed -n '/\/p;/w out/p'",
++            "python3 tasks/knowledge.py",
++            "cd tasks && python3 knowledge.py",
++            "git -c core.fsmonitor='touch a' status",
++            "git -C r -c core.fsmonitor=x status",
++            "git -C r push origin status",
++            "git -C r branch -D status",
++        ))
++
++    def test_muc_2_ghi_file(self) -> None:
++        self._chan("lead", (
++            "git diff {--output=a,HEAD}", "git diff ${z:---output=a}", "sort {-o,a} f",
++            "for o in --output=a; do git diff $o; done", "tree -ao out", "git log >&1x",
++            "git log > a", "git diff --output=a", "git diff --outp=a", "git log | sort -o a",
++            "git log | sort -ro a", "git log | uniq - a", "uniq a -c", "uniq scripts/*",
++            "git log | sed 'w a'", "git log | tee a", "file -C -m a", "git diff --ext-diff",
++            "git log & touch a", "git log |& tee a", "git status 2>/dev/nullx",
++        ))
++
++    def test_muc_3_4_lach_khac(self) -> None:
++        self._chan("lead", (
++            "echo $(touch a)", 'echo "$(date)"; touch a', "echo `touch a`", "cat <(touch a)",
++            "echo $'a\\'' ; touch a ; echo '", "echo a # x\ntouch a", "echo a \\\ntouch a",
++            "git status; touch a", "git status || rm a", "cd ~ && touch a", "ls | cd tasks",
++            "ls || cd tasks; python3 scripts/knowledge.py", "cd /khong-co; python3 scripts/knowledge.py",
++            "ls && cd tasks; git status", "PATH=/tmp ls", "'git' status", "lsof", "g?t status",
++            "python3 -c 'print(1)' knowledge.py", "grep -r x .", "git status 'chua dong",
++            "for f in a b; do git status; done",
++            "git -C ~- status", "cat =ls", "ls && ; cd tasks; git status",
++            "node .agents/skills/ui-ux-pro-max/scripts/../x.cjs",
++        ))
++        self._chan("runner", ("mvn test install; echo ok", "mvn test '--fix'",
++                              "python3 -m unittest; python3 evil.py"))
++
++    def test_cwd_cua_phien_la_scratchpad(self) -> None:
++        cmds = ("python3 scripts/knowledge.py query -q x", "git status")
++        self._chan("lead", cmds, cwd=SCRATCH)
++
++
++class TestGhiFile(_Hook):
++    def test_lead_ghi_duoc_scratchpad(self) -> None:
++        self._duoc("lead", (f"{SCRATCH}/a.md",), tool="Write")
++
++    def test_khong_mo_rong_ra_ngoai_scratchpad(self) -> None:
++        self._chan("lead", (
++            "/private/tmp/claude-501/a.md", f"{SCRATCH}/../../a.md", "/private/tmp/a.md", f"{SCRATCH}/.env",
++            f"{SCRATCH}/r/.git/config", str(ROOT / "tasks" / "x" / ".GIT" / "config"),
++            str(ROOT / "scratchpad" / "claude-1" / "scratchpad" / "a.md"), str(ROOT / "src" / "a.py"),
++        ), tool="Write")
++        self._chan("runner", (f"{SCRATCH}/a.md",), tool="Write")
++
++
++if __name__ == "__main__":
++    unittest.main()

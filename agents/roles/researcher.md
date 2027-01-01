@@ -3,7 +3,7 @@ name: researcher
 description: Trả lời một câu hỏi công nghệ cụ thể bằng brief có nguồn và kết quả thử nhanh. Không sửa src, không tự chọn công nghệ.
 mode: all
 model_tier: standard
-bash: readonly
+bash: full
 bash_allow: []
 web: allow
 edit_allow:

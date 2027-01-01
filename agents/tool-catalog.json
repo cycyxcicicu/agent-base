@@ -1,6 +1,6 @@
 {
   "$schema_version": 1,
-  "description": "Danh mục 29 công cụ CLI thực chiến trong scripts/ phục vụ Tool Router 4-trong-1.",
+  "description": "Danh mục 48 công cụ CLI thực chiến trong scripts/ & tools/ phục vụ Tool Router 4-trong-1.",
   "tools": [
     {
       "id": "ve-so-do",
@@ -204,6 +204,146 @@
       "command_template": "python3 scripts/chinh-sach-check.py --root .",
       "intents": ["kiểm chính sách", "chinh-sach-check", "đối chiếu quyền vai", "kiểm bảng model"],
       "roles": ["lead", "dev", "reviewer", "security"]
+    },
+    {
+      "id": "signoff-gate",
+      "script": "scripts/signoff-gate.py",
+      "command_template": "python3 scripts/signoff-gate.py init --root . --size small|feature --slug <slug> --scope \"<glob>\"",
+      "intents": ["signoff", "duyệt đa vai", "phiếu duyệt", "chốt phương án", "gate 2"],
+      "roles": ["lead", "ba", "architect", "qa", "dev"]
+    },
+    {
+      "id": "qa-3layer-gate",
+      "script": "scripts/qa-3layer-gate.py",
+      "command_template": "python3 scripts/qa-3layer-gate.py check|record --root . --layer be_db|fe_browser --status PASS",
+      "intents": ["qa 3 lớp", "bằng chứng qa", "qa-proof", "containerit", "chrome devtools"],
+      "roles": ["qa", "dev", "reviewer"]
+    },
+    {
+      "id": "lesson-draft",
+      "script": "scripts/lesson-draft.py",
+      "command_template": "python3 scripts/lesson-draft.py --root . --slug <slug> --role dev|ba|agent --summary \"<lỗi>\" --cause \"<nguyên nhân>\" --target truth_md",
+      "intents": ["phiếu bài học", "rút bài học", "lesson draft", "dev hiểu sai"],
+      "roles": ["qa", "reviewer", "lead", "analyst"]
+    },
+    {
+      "id": "build-project-graph",
+      "script": "scripts/build-project-graph.py",
+      "command_template": "python3 scripts/build-project-graph.py --root .",
+      "intents": ["project graph", "đồ thị kiến trúc", "gateway routes", "feign clients"],
+      "roles": ["architect", "dev", "analyst", "lead"]
+    },
+    {
+      "id": "merge-gate",
+      "script": "scripts/merge-gate.py",
+      "command_template": "python3 scripts/merge-gate.py --branch <nhánh> --card <card> --base develop",
+      "intents": ["merge gate", "duyệt merge", "trước khi tạo mr", "kiểm tra nhánh"],
+      "roles": ["reviewer", "lead", "dev", "qa"]
+    },
+    {
+      "id": "launch-gate",
+      "script": "scripts/launch-gate.py",
+      "command_template": "python3 scripts/launch-gate.py --card <card>",
+      "intents": ["launch gate", "launch readiness", "mở traffic production", "release production"],
+      "roles": ["devops", "sre", "lead", "qa"]
+    },
+    {
+      "id": "srs-check",
+      "script": "scripts/srs-check.py",
+      "command_template": "python3 scripts/srs-check.py <spec.md> [--strict --full]",
+      "intents": ["kiểm tra srs", "srs-check", "duyệt srs", "chuẩn srs"],
+      "roles": ["ba", "qa", "architect", "writer"]
+    },
+    {
+      "id": "proof-check",
+      "script": "scripts/proof-check.py",
+      "command_template": "python3 scripts/proof-check.py --root .",
+      "intents": ["proof check", "bằng chứng validation", "kiểm tra proof"],
+      "roles": ["qa", "reviewer", "lead"]
+    },
+    {
+      "id": "feature-map-check",
+      "script": "scripts/feature-map-check.py",
+      "command_template": "python3 scripts/feature-map-check.py --changed-against develop",
+      "intents": ["feature map", "kiểm tra feature-map", "bản đồ tính năng ui"],
+      "roles": ["dev", "qa", "designer"]
+    },
+    {
+      "id": "doctor",
+      "script": "scripts/doctor.py",
+      "command_template": "python3 scripts/doctor.py --root .",
+      "intents": ["doctor", "khám sức khỏe repo", "kiểm tra môi trường agent-base"],
+      "roles": ["lead", "dev", "devops"]
+    },
+    {
+      "id": "dien-ho-so",
+      "script": "scripts/dien-ho-so.py",
+      "command_template": "python3 scripts/dien-ho-so.py <bieu-mau.json> --out <out.xlsx>",
+      "intents": ["điền hồ sơ", "dien ho so", "xuất excel srs fdd 14 sheet"],
+      "roles": ["ba", "product", "writer"]
+    },
+    {
+      "id": "ocr",
+      "script": "scripts/ocr.py",
+      "command_template": "python3 scripts/ocr.py <image_or_pdf>",
+      "intents": ["ocr", "đọc chữ từ ảnh", "trích xuất chữ ảnh", "scan pdf"],
+      "roles": ["ba", "analyst", "qa", "dev"]
+    },
+    {
+      "id": "convert-docs",
+      "script": "scripts/convert-docs.py",
+      "command_template": "python3 scripts/convert-docs.py --root .",
+      "intents": ["convert docs", "chuyển đổi docx pdf xlsx sang md", "đọc file office"],
+      "roles": ["ba", "analyst", "writer", "qa"]
+    },
+    {
+      "id": "run-archify",
+      "script": "scripts/run-archify.mjs",
+      "command_template": "node scripts/run-archify.mjs <spec.json>",
+      "intents": ["run archify", "archify html svg", "sinh sơ đồ archify"],
+      "roles": ["architect", "designer", "ba"]
+    },
+    {
+      "id": "rtm",
+      "script": "tools/qa/rtm.py",
+      "command_template": "python3 tools/qa/rtm.py --root .",
+      "intents": ["rtm", "ma trận truy vết", "traceability matrix"],
+      "roles": ["qa", "ba", "lead"]
+    },
+    {
+      "id": "lay-doan",
+      "script": "scripts/lay-doan.py",
+      "command_template": "python3 scripts/lay-doan.py <file>:<start>-<end>",
+      "intents": ["lấy đoạn", "lay-doan", "đọc đoạn tri thức"],
+      "roles": ["dev", "qa", "ba", "architect", "reviewer"]
+    },
+    {
+      "id": "learning-mode",
+      "script": "scripts/learning-mode.py",
+      "command_template": "python3 scripts/learning-mode.py status|due|on|off",
+      "intents": ["ôn nhanh", "learning mode", "sổ tay học tập", "thẻ đến hạn"],
+      "roles": ["lead", "dev", "ba", "qa"]
+    },
+    {
+      "id": "harness-reflect",
+      "script": "scripts/harness-reflect.py",
+      "command_template": "python3 scripts/harness-reflect.py --root .",
+      "intents": ["harness reflect", "phản xạ harness", "cải tiến quy trình"],
+      "roles": ["lead", "analyst", "architect"]
+    },
+    {
+      "id": "skill-eval",
+      "script": "tools/evals/skill-eval.py",
+      "command_template": "python3 tools/evals/skill-eval.py --skill <name>",
+      "intents": ["skill eval", "chấm điểm skill", "benchmark skill"],
+      "roles": ["lead", "analyst", "model-tester"]
+    },
+    {
+      "id": "harness-runner",
+      "script": "scripts/harness-runner.py",
+      "command_template": "python3 scripts/harness-runner.py --status|--preflight|--probe --exec",
+      "intents": ["harness2", "harness-runner", "propose probe compose", "thử nghiệm đa phương án"],
+      "roles": ["architect", "model-tester", "lead", "dev"]
     }
   ]
 }

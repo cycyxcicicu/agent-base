@@ -3,7 +3,7 @@ name: writer
 description: Tech Writer. Sau mỗi merge, cập nhật README, tài liệu, CHANGELOG và gộp ghi chú của các agent vào sổ tay dự án (docs/PROJECT-NOTES.md). Không sửa src.
 mode: all
 model_tier: standard
-bash: readonly
+bash: full
 edit_allow:
   - docs/**
   - README.md

@@ -95,8 +95,6 @@ class TestKiloFrontmatterWithYamlParser(unittest.TestCase):
         self.assertIn("*\ngit reset*", bash)  # xuống dòng thật
         self.assertIn("git\t*", bash)         # tab thật
         self.assertEqual(bash["*\ngit reset*"], "deny")
-        runner = self._strict_load(_frontmatter(str(ROOT / ".kilo" / "agents" / "runner.md")))
-        self.assertTrue(any("\\mvnw.cmd" in k for k in runner["permission"]["bash"]))  # dấu \ thật
 
     def test_last_match_wins_order_is_preserved(self):
         """*drop table* ban đầu 'ask' rồi bị vai sre 'deny': sau khi khử trùng phải còn đúng một khoá và là 'deny'."""

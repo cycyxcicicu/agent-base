@@ -7,6 +7,7 @@ Tài liệu quy chuẩn đầy đủ cho Mục 18 và Mục 20 của `AGENTS.md`
 Mọi chức năng mới hoặc task sửa đổi từ cỡ vừa trở lên bắt buộc đi đủ 5 bước trước khi viết code triển khai:
 
 1. **Khảo sát hiện trạng & Phản biện (Clarification First):**
+   - Với yêu cầu mới hoặc bài toán chưa rõ: kích hoạt `ask-why-ba` (5 tầng BABOK + chống Solution Bias) để chốt bài toán nghiệp vụ trước khi nhảy vào giải pháp.
    - Đọc code và DB thật, đối chiếu với yêu cầu. Chưa rõ thì hỏi ngay trước khi làm, tuyệt đối không đoán mò.
    - **Xác định Vùng Ảnh Hưởng (Blast Radius) & Tree Model**: Xác định rõ thay đổi thuộc **Trunk Code** (Core, Infra, Shared State, Auth, DB - yêu cầu Deep Review) hay **Leaf Code** (Isolated UI/Endpoint - yêu cầu Feature Gating).
    - **Thủ hiểm Feature Gating (DoR)**: Nếu là tính năng mới hoặc Leaf Code, bắt buộc xác định ngay: Tên Feature Flag, trạng thái mặc định (`OFF`), và cơ chế Kill-Switch (tắt flag có lập tức an toàn không).
@@ -17,7 +18,9 @@ Mọi chức năng mới hoặc task sửa đổi từ cỡ vừa trở lên b�
    - Tự chất vấn Generic hóa (`ws-library` / thư viện dùng chung): *"Logic/component này có thể trừu tượng hóa thành Generic `<T>` dùng chung toàn hệ thống không?"*
 2. **Thiết kế Kỹ thuật & Sơ đồ Luồng (Architecture & Diagram):**
    - Xác định class, DTO, entity, repository, ranh giới seam, index DB, rủi ro concurrency (Optimistic/Pessimistic lock, batching).
-   - Kích hoạt skill `diagram-design` / `archify`: đóng gói sơ đồ vào `.drawio` nhiều tab (`doc/features/<UC>/hinh/<UC>.drawio`) từ file `<tên>.spec.json` qua `scripts/ve-so-do.py`, tuân thủ 5 quy tắc: phân làn Swimlane giữa các tầng, đúng 1 điểm bắt đầu và 1 điểm kết thúc (với flow/swimlane), nhánh lỗi màu đỏ, 100% dữ liệu thật từ code/DB, xuất ảnh `.png` nét cao nhúng vào Markdown.
+   - **Sơ đồ nghiệp vụ vs Sơ đồ kỹ thuật (Song song 2 công cụ):**
+     - Quy trình nghiệp vụ nhiều bên / luồng phê duyệt → dùng `bpmn-assistant` (`build_bpmn.py` + `review_bpmn.py` đạt `errors=0 layout=0`, xuất đồng bộ `.bpmn` + `.drawio` + `.svg` + `.png` + `.review.html`, rà 10 lỗ hổng `gap-review.md`).
+     - Sơ đồ kỹ thuật & kiến trúc AWS/Azure (`Use Case`, `Activity`, `Sequence`, `Class`, `ERD`, `Wireframe`) → dùng `diagram-design` / `archify` và `scripts/ve-so-do.py` từ `<tên>.spec.json` (giữ đúng bộ icon `aws:*`/`azure:*`), xuất `.drawio` + `.png` nét cao nhúng vào Markdown.
    - Xem từng ảnh bằng mắt sau khi sinh (nếu không xem được thì ghi rõ `"chưa kiểm tra bằng mắt"`, cấm khen `"đẹp"`). Sơ đồ người dùng chỉnh tay chỉ đồng bộ ngược bằng `--lay-tu-drawio`.
 3. **Thiết kế Kiểm thử Trước (Problem-Driven ATDD/TDD & 3 Tầng Test):**
    - Áp dụng chuẩn 3 tầng (`chuan-form-happy-path-va-test-plan-excel.md`): Cấp 1 Business flow (`HP-00`, cũ gọi Golden Thread), Cấp 2 Happy Path E2E (`HP-01..HP-n`), Cấp 3 Happy Case chức năng (`TC-01..TC-n`, viết trước khi code), kèm Error & Edge Cases.
@@ -27,11 +30,11 @@ Mọi chức năng mới hoặc task sửa đổi từ cỡ vừa trở lên b�
    - **Bảng Lý giải Căn cứ Kỹ thuật (Technique Justification Table)**: Trình bày rõ từng nhóm ca test áp dụng kỹ thuật gì, thuộc lát cắt nào, công thức sizing ra sao.
    - **Kiểm định giá trị test thật (Anti-Mock Rác)**: Tuyệt đối cấm viết mock rỗng để kéo coverage. Test bắt buộc assert đúng nghiệp vụ. Với tính năng có Feature Gating, bắt buộc có test case kiểm chứng luồng hoạt động khi Flag = ON và kiểm chứng fallback khi Flag = OFF.
    - Xuất file TestLink XML (`doc/features/<UC>/<UC>-testlink-cases.xml`) với Keyword chuẩn và cấu trúc 1-1.
-4. **Đóng Gói Bộ Hồ Sơ Chuẩn & File Excel 14 Sheets:**
-   - Bộ hồ sơ tại `doc/features/<UC>/`: Đặc tả (`<UC>-<slug>.md`), Thiết kế kỹ thuật (`<UC>-thiet-ke-ky-thuat.md`), Đối chiếu (`<UC>-doi-chieu.md`), Happy cases (`<UC>-happy-cases.md`), TestLink XML (`<UC>-testlink-cases.xml`), `hinh/`, `tasks/`.
-   - File Excel SRS/FDD 14 sheets (`doc/features/<UC>/SRS_FDD_<UC>.xlsx`) theo mẫu chuẩn dự án.
+4. **Đóng Gói Bộ Hồ Sơ Chuẩn & File Excel 14 Sheets (Markdown trước → Excel sau):**
+   - Luôn viết bản đặc tả Markdown trước bằng `use-case-writer` + `user-story-ac-writer` để người dùng đọc và duyệt tại `doc/features/<UC>/`: Đặc tả (`<UC>-<slug>.md`), Thiết kế kỹ thuật (`<UC>-thiet-ke-ky-thuat.md`), Đối chiếu (`<UC>-doi-chieu.md`), Happy cases (`<UC>-happy-cases.md`), TestLink XML (`<UC>-testlink-cases.xml`), `hinh/`, `tasks/`.
+   - Sau khi người dùng duyệt bản `.md`, chuyển dữ liệu sang JSON và chạy `scripts/dien-ho-so.py` xuất file Excel SRS/FDD 14 sheets (`doc/features/<UC>/SRS_FDD_<UC>.xlsx`) theo mẫu chuẩn dự án.
 5. **Thẩm Định Chéo Swarm Gate 2 & Phê Duyệt Trước Khi Code:**
-   - Lập biên bản Gate 2 (`<UC>-bien-ban-tham-dinh-gate-2.md`): `architect` duyệt kiến trúc/JPA & Generic hóa; `reviewer` duyệt hiệu năng/DB lock/an toàn & **cơ chế Kill-Switch/Feature Gating**; `qa` duyệt ma trận bao phủ ATDD/TestLink, bảng RTM 2 chiều và Bảng Lý giải Căn cứ Kỹ thuật.
+   - Lập biên bản Gate 2 (`<UC>-bien-ban-tham-dinh-gate-2.md`): `ba`/`analyst` xác nhận hồ sơ có quy trình BPMN đạt `review_bpmn.py` (`errors=0 layout=0`) và đã xử lý/ghi nhận các lỗ hổng nghiêm trọng từ `gap-review.md`; `architect` duyệt kiến trúc/JPA & Generic hóa; `reviewer` duyệt hiệu năng/DB lock/an toàn & **cơ chế Kill-Switch/Feature Gating**; `qa` duyệt ma trận bao phủ ATDD/TestLink, bảng RTM 2 chiều và Bảng Lý giải Căn cứ Kỹ thuật.
    - **Chế tài ở Gate 2 đối với Test Suite**: Bác bỏ ngay lập tức nếu test suite thiếu RTM, sinh test cảm tính/mù quáng, trùng lặp phân vùng, thiếu biên, hoặc áp quota cứng mà không có mô hình toán học giải trình.
    - **CẤM CODE KHI CHƯA ĐƯỢC DUYỆT (Áp dụng cho Task Vừa & Lớn / Tính năng mới).** Với việc nhỏ hoặc sửa lỗi cục bộ (1 chức năng, có ảnh/log): tự động kích hoạt làn **Fast-Path** trong `bug-repro.md`, chỉ cần 1 test case tái hiện đơn vị (Red → Green) ngay tại repo bị lỗi, miễn trừ lập TestLink XML và biên bản Gate 2 trước khi sửa code.
    - **Điểm Kiểm Tra & Chống Lỗi Dây Chuyền (Anti-Compounding Errors Checkpoint)**: Trước khi sửa file mã nguồn, BẮT BUỘC tạo checkpoint bằng `python3 scripts/task-checkpoint.py create --task <T-xx>`. Nếu sau 2 lần sửa mà test vẫn đỏ hoặc bế tắc, BẮT BUỘC chạy `python3 scripts/task-checkpoint.py rollback --task <T-xx>` để đưa workspace về trạng thái sạch ban đầu, tuyệt đối không sửa chồng chất lên code hỏng.

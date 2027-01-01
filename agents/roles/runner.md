@@ -2,7 +2,7 @@
 name: runner
 description: Terminal Runner. Chỉ chạy lệnh build, test, lint, kiểm tra và báo kết quả nguyên văn. Không sửa, tạo hay xóa bất kỳ file nào.
 mode: all
-bash: readonly
+bash: full
 bash_allow:
   - "python scripts/merge-gate.py*"
   - "python scripts/sync-adapters.py*"

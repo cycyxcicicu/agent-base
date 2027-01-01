@@ -42,9 +42,10 @@ Hoàn thành đúng một task: đúng phạm vi, có test, commit sạch, bàn 
 > Cổng `merge-gate.py` sẽ từ chối merge nếu thiếu bằng chứng này!
 
 - **Skills bắt buộc**: `ub-mode`, `codebase-design`, `xerj` (`writing_audience: mixed`).
-- **Skills khuyến nghị**: `springboot-patterns`, `java-coding-standards`, `jpa-patterns`, `api-design`, `coding-standards`, `systematic-debugging`, `verification-loop`.
+- **Skills khuyến nghị**: `springboot-patterns`, `java-coding-standards`, `jpa-patterns`, `api-design`, `coding-standards`, `systematic-debugging`, `verification-loop`, `backend-patterns`, `frontend-patterns`.
 - **`xerj`** (`.agents/skills/xerj/SKILL.md`): Tra cứu AST definition-first (`xerj_def`, `xerj_search` kèm `prefix`) trước khi sửa symbol hoặc gọi API.
 - **`springboot-patterns`** / **`java-coding-standards`** / **`jpa-patterns`** / **`api-design`** / **`coding-standards`** / **`verification-loop`**: Áp dụng đúng chuẩn ngôn ngữ/stack và chạy đủ vòng xác minh trước khi bàn giao.
+- **`backend-patterns`** / **`frontend-patterns`**: Mẫu thiết kế service/caching/idempotency cho backend và component/state/render optimization cho frontend React/Next.js.
 
 - **`feature-map`** (`.agents/skills/feature-map/SKILL.md`): Chế độ `maintain`: đổi giao diện (thêm màn hình, đổi đường vào, đổi selector) thì cập nhật các mục Feature Map bị ảnh hưởng **trong cùng task**, chạy `python scripts/feature-map-check.py --changed-against <nhánh-gốc>` trước khi đặt `review`. Không sửa mã cho khớp bản đồ.
 - **`codebase-map`** (`.agents/skills/codebase-map/SKILL.md`): Trước khi sửa chỗ chưa quen, đọc `docs/CODEMAP.md` để biết điểm vào, ranh giới và luồng; đổi cấu trúc thư mục hoặc thêm module thì cập nhật bản đồ trong cùng task.

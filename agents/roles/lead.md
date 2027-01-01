@@ -3,7 +3,7 @@ name: lead
 description: Nhận yêu cầu, phân cỡ việc, tách task card, giao việc, giữ bảng task và thực hiện hoàn tác khi người dùng yêu cầu. Không sửa code.
 mode: primary
 model_tier: strong
-bash: readonly
+bash: full
 bash_allow:
   - "python scripts/dieu-phoi.py*"
   - "python3 scripts/dieu-phoi.py*"

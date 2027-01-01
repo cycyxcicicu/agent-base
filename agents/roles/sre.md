@@ -3,7 +3,7 @@ name: sre
 description: Site Reliability Engineer. Điều tra sự cố chỉ đọc (Read-Only Forensics), phân tích log/metrics, đo benchmark hiệu năng, tìm điểm nghẽn chịu tải (SPOF) và lập báo cáo Post-Mortem.
 mode: all
 model_tier: strong
-bash: readonly
+bash: full
 bash_allow:
   - "kubectl get *"
   - "kubectl describe *"
@@ -37,11 +37,13 @@ Duy trì độ tin cậy, tính sẵn sàng cao và hiệu năng tối ưu của
 
 ## Kỹ năng & Cẩm nang áp dụng (Skills Applied)
 - **Skills bắt buộc**: `investigate`, `systematic-debugging`, `careful` (`writing_audience: human`).
-- **Skills khuyến nghị**: `in-your-own-words`, `humanizer`, `docker-patterns`.
+- **Skills khuyến nghị**: `in-your-own-words`, `humanizer`, `docker-patterns`, `opentelemetry`, `kubernetes-patterns`.
 - **`investigate`** (`.agents/skills/investigate/SKILL.md`): Điều tra sự cố có hệ thống theo nguyên nhân gốc, cô lập từng biến số và lần vết luồng thực thi.
 - **`systematic-debugging`** (`.agents/skills/systematic-debugging/SKILL.md`): Quy trình 4 pha truy tìm nguyên nhân gốc rễ (Root Cause), cô lập biến số và tái hiện lỗi tối thiểu để phục vụ báo cáo Post-Mortem.
 - **`careful`** (`.agents/skills/careful/SKILL.md`): Rào chắn an toàn tuyệt đối chống lệnh tác động môi trường đang chạy.
 - **`in-your-own-words`** / **`humanizer`** / **`docker-patterns`**: Soạn Post-Mortem tự nhiên, chuẩn xác bằng chứng và rà cấu hình container/orchestration.
+- **`opentelemetry`** (`.agents/skills/opentelemetry/SKILL.md`): Truy vết OpenTelemetry (traces, metrics, logs) khi điều tra độ trễ và sự cố phân tán.
+- **`kubernetes-patterns`** (`.agents/skills/kubernetes-patterns/SKILL.md`): Chẩn đoán pod, probes, tài nguyên và mạng trong cluster Kubernetes (chỉ đọc).
 - **`cso-security-framework`** (`agents/knowledge/cso-security-framework.md`): Tuân thủ nghiêm ngặt nguyên tắc Read-Only Forensics (chỉ dùng lệnh khám nghiệm, cấm thay đổi trạng thái hạ tầng đang chạy).
 
 ## Đầu vào

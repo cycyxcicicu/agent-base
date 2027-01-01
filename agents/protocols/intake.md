@@ -28,6 +28,15 @@ Chuyển sang md **không chuẩn hóa được 100%**. Quy trình này có mụ
 8. **Người dùng duyệt**: Người dùng lựa chọn phương án đối trọng, duyệt danh sách R-xxx và trả lời các mục không chắc. Chưa duyệt thì chưa ai bắt tay làm.
 9. **Truy vết**: mỗi task card ghi `requirements: [R-xxx]`.
 
+## Chuẩn phân tích chữ kèm ảnh (BẮT BUỘC với mọi vai)
+
+Áp dụng mỗi khi phân tích tài liệu đã chuyển sang `.md`, kể cả khi file được người khác chuyển sẵn.
+
+1. **Ghi nguồn cho từng kết luận**: `file.md:dòng` hoặc tên file ảnh. Không có nguồn thì không khẳng định.
+2. **Mở ảnh và kê khai**: mở xem các ảnh được link trong `.md`; cuối bài liệt kê ảnh đã mở, ảnh chưa mở và lý do.
+3. **Đối chiếu bản gốc**: số liệu, công thức, điều kiện nghiệp vụ, bảng có ô gộp hoặc vắt trang.
+4. **Không đoán**: chữ mờ, mũi tên sơ đồ không rõ, phần `.report.md` cảnh báo chưa chuyển được thì ghi **"không chắc"** và hỏi người dùng.
+
 ## Lưu ý theo loại tệp
 
 | Loại | Dễ mất | Cách xử lý |

@@ -10,7 +10,7 @@
       "content_ref": "agents/roles/dev.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "b1e95fc2173f225307426d973c23abd1306920cb0baaf46b3422b7a9ab9957c1",
+      "content_sha256": "5545f015fbc8fb5b99f5c3ad679afd8603937de9dc94f5fae97a80618495d4b0",
       "provenance": []
     },
     {
@@ -22,7 +22,7 @@
       "content_ref": "agents/roles/qa.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "87d7596125826d0da3c2f358bae8987aec3886004834ed911859ee1a2a7b5a49",
+      "content_sha256": "e5307bf37e971f49ad7f5c8688ac2bea87d256fa7c50c1bc2d3db3628fc4e2ba",
       "provenance": []
     },
     {
@@ -34,7 +34,7 @@
       "content_ref": "agents/roles/reviewer.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "e74de360dcc3094fa355cdb4e4c832dddc58ce889ed921f791c845c041de58d1",
+      "content_sha256": "870c55822954dec7a9ed5b3c9ac0c5b8e0ef86b0d71d7e53ec599965739cc61b",
       "provenance": []
     },
     {
@@ -46,7 +46,7 @@
       "content_ref": "agents/roles/ba.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "3738683766cdd415a6adee4db53919b33c3ddca672356acee7e05f608ed22f51",
+      "content_sha256": "e378ffbf5fd3928eadb2bacb30a32acd67710b281bb04abd09528d15fd235c1f",
       "provenance": []
     },
     {
@@ -58,7 +58,7 @@
       "content_ref": "agents/roles/architect.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "dd900f5982b06d77276821a1e8139e516f02322178d5da435301d7e3332891bb",
+      "content_sha256": "87c95f8bbc75dcb9eda6a642169f2fc2620226536a02f3731c3218b20c2c9736",
       "provenance": []
     },
     {
@@ -70,7 +70,7 @@
       "content_ref": "agents/roles/ai-eng.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "dfc9bcc6c78dfd84204a8e763a0ac316aacb8244eeaec1e0399afc3e588a9f61",
+      "content_sha256": "0c68d917a64893dedae2fe7c35cf22016847a24f0d4499e3faae1e606a431b5e",
       "provenance": []
     },
     {
@@ -82,7 +82,7 @@
       "content_ref": "agents/roles/lead.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "67123f5a43ec2f5223b586b5df52bca0bd6bbcfb6f33a2ab1eb1a54a9fa71b87",
+      "content_sha256": "0e3b7bed9e0b9560dbf2069076aa6d42b79936ce629155ceb59fb22dc6109600",
       "provenance": []
     },
     {
@@ -94,7 +94,7 @@
       "content_ref": "agents/roles/security.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "35044f11f45c7ed2cf2c73cbdae36afeaa7bd00ddfd0bf50f06bd3ad04efb2f6",
+      "content_sha256": "ab6df3308149cded9bdd38b741e500344cb8f158f44f425eaa345c7b9e218a8b",
       "provenance": []
     },
     {
@@ -505,7 +505,7 @@
           "target": "Role:architect"
         }
       ],
-      "content_sha256": "a32961820e6122630d359dbab69e52b70d9d46794005df335b493ace1ac89e8e",
+      "content_sha256": "ed5d49c95dd3692d571e9b87d3d640cea5d5371b9b89d1ab68b1e087dcc9800b",
       "provenance": []
     },
     {
@@ -1390,7 +1390,7 @@
       "content_ref": "agents/roles/designer.md",
       "owner_role": "catalog",
       "relations": [],
-      "content_sha256": "4f172a6d039c7e238de57831f217d8186c7d411ef52f9687403df6c9af906c66",
+      "content_sha256": "d238b24d904d2b94e854986818b74e5e912df6b3e205f586190b583f1752b643",
       "provenance": []
     },
     {
@@ -2715,7 +2715,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "cb707f5ab0add8c360373f82519bdf14333297325b8badba8af294f481444a47",
+      "content_sha256": "f14cf1e72d45daf1c83703661babb6f1463064e8f74e80c00d2a33102496ac28",
       "provenance": []
     },
     {
@@ -3121,7 +3121,7 @@
           "target": "Rule:task-loop"
         }
       ],
-      "content_sha256": "1d9a5e83f82cadef738c3d4f441d2a4144228b2dd460e8cd5434f9cafb2f958b",
+      "content_sha256": "fbb55c99113967b1e6d76cdfc7a57eac94085b2c4f23ae415025f12bc11cf612",
       "provenance": []
     },
     {
@@ -3277,6 +3277,27 @@
       "keywords": "idempotency idempotency-key double payment reconciliation cache avalanche stampede penetration consistent hashing sharding"
     },
     {
+      "id": "Design:chuan-ky-hieu-moi-loai",
+      "kind": "Design",
+      "title": "Chuẩn ký hiệu và đặt tên cho mọi loại sơ đồ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/diagrams/chuan-ky-hieu-moi-loai.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "bdd3ba1dc0738c74c165c1acbed810d5a0e1d39cf0cb8953cb8ea8bc724c600f",
+      "provenance": []
+    },
+    {
       "id": "Design:ma-tran-loai-so-do",
       "kind": "Design",
       "title": "Ma trận các loại sơ đồ: câu hỏi, công cụ, JSON, mẫu, mức ưu tiên",
@@ -3309,10 +3330,6 @@
         {
           "type": "owned_by",
           "target": "Role:lead"
-        },
-        {
-          "type": "related_to",
-          "target": "Design:chuan-ve-so-do"
         }
       ],
       "content_sha256": "17b896516161364a409e1130fbefe3d45844816ed87f09c1d759c243086c1e87",
@@ -3525,7 +3542,7 @@
           "target": "Design:chuan-ve-so-do"
         }
       ],
-      "content_sha256": "34c353ff8bbccd75e54f959141828098c7010a520553d8dec0ef3baccba3d60f",
+      "content_sha256": "3dfd163fddedb6f3ca73a306dc2de755cecee0f97e16515e0ef76ad0b58af0f4",
       "provenance": []
     },
     {
@@ -3931,6 +3948,33 @@
         }
       ],
       "content_sha256": "4024702b85e57a4e056120717af4e03a116e899d3dd5699f41002e5b4e61dd95",
+      "provenance": []
+    },
+    {
+      "id": "Design:chon-huong-phan-tich",
+      "kind": "Design",
+      "title": "Chọn hướng phân tích yêu cầu (Epic, User Story, AC, BR, Use Case)",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/quy-trinh/chon-huong-phan-tich.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:00-quy-trinh-mot-uc"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:cong-ty-user-story-viet-va-dem"
+        }
+      ],
+      "keywords": "chọn hướng phân tích, thứ tự phân tích, epic, user story, use case, acceptance criteria, business rule, mức tài liệu, as-is, to-be",
+      "summary": "Một đường phân tích duy nhất có ba mức theo dấu hiệu của việc, quan hệ giữa Epic, User Story, AC, BR, Use Case và phần thêm theo từng loại việc.",
+      "content_sha256": "4f46fc45e3ff1c82a9085f771c07f1b2c6af6f004e218b64fea37329f3df174d",
       "provenance": []
     },
     {
@@ -4447,7 +4491,7 @@
       ],
       "keywords": "lay tai lieu, fetch-web-text, save-drive-result, youtube-transcript, google drive, cloudflare, phu de youtube, clipboard",
       "summary": "Hướng dẫn chọn công cụ lấy tài liệu từ web công khai, Google Drive và video YouTube riêng tư/không công khai, kèm các giới hạn thực tế đã gặp.",
-      "content_sha256": "1cecf8fe32c996e77e6f871e857df670136c5688de8b959ad06c4b18713c5348",
+      "content_sha256": "02451f9d83fd4b6fdded8669a79825cee9fca554d07c34ab6e93da544d8ad1e2",
       "provenance": []
     },
     {
@@ -6404,6 +6448,54 @@
       "provenance": []
     },
     {
+      "id": "Design:bieu-mau-tung-sheet",
+      "kind": "Design",
+      "title": "Biểu mẫu điền từng sheet SRS_FDD và thứ tự làm cho một chức năng",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/bieu-mau-tung-sheet.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-mau-sheet-va-so-do"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chon-huong-phan-tich"
+        }
+      ],
+      "keywords": "biểu mẫu form điền sheet excel WBS_Planning Function_RTM Use-Case user story AC TDD_TestCases xlsx-dien-mau",
+      "summary": "Ô nào nhập, ô nào công thức, mỗi sheet một biểu mẫu, điền bằng xlsx-dien-mau.py, vẽ được gì bằng ve-so-do.py và còn thiếu gì.",
+      "content_sha256": "20382cc92da1b8e6ae89004b5146bdb692bcb23b29bf075a4210b6a66f78c8ad",
+      "provenance": []
+    },
+    {
+      "id": "Design:checklist-phan-tich-va-man-hinh",
+      "kind": "Design",
+      "title": "Checklist phân tích yêu cầu và mô tả màn hình, thao tác",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/checklist-phan-tich-va-man-hinh.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "ebb5338c73587951ec32813e7c4e8f2efe0dc899799aa7110d39d6c594f9431c",
+      "provenance": []
+    },
+    {
       "id": "Design:chuan-form-happy-path-va-test-plan-excel",
       "kind": "Design",
       "title": "Chuẩn thiết kế Happy Path, Happy Case & Test Plan Excel (SRS / FDD / UAT)",
@@ -6418,6 +6510,54 @@
         }
       ],
       "content_sha256": "64b9a360c1c745bac59408dc313dab096655f5f9ae9cb9e29a6a5d598b51c6a3",
+      "provenance": []
+    },
+    {
+      "id": "Design:chuan-mau-sheet-va-so-do",
+      "kind": "Design",
+      "title": "Chuẩn đọc mẫu SRS_FDD theo sheet, ảnh mẫu, cách vẽ sơ đồ và đánh dấu phần liên quan",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/chuan-mau-sheet-va-so-do.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chon-huong-phan-tich"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "keywords": "mẫu sheet SRS FDD ảnh mẫu vẽ sơ đồ đánh dấu màu phần liên quan khoan sâu WBS_Planning Function_RTM use-case",
+      "summary": "Mỗi sheet điền gì và vẽ gì, ảnh mẫu nào để nhìn theo, cách mẫu công ty nối và tô màu phần liên quan, phần nào là đề xuất thêm.",
+      "content_sha256": "9b787785ac6d5611d76d6156e5ce77814453c47533017910bdd92b2e016b9b20",
+      "provenance": []
+    },
+    {
+      "id": "Design:cong-thuc-excel-mau",
+      "kind": "Design",
+      "title": "Công thức và định dạng trong mẫu SRS_FDD",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/cong-thuc-excel-mau.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "d522370e39e5d5e8eaa030a669d85930025572daf27d190b56771fb177fbab96",
       "provenance": []
     },
     {
@@ -6500,6 +6640,48 @@
       "content_sha256": "bcf0063800a719f37892c722613043d2276a9ef7819323a5c1ffd69ad2472997",
       "provenance": [],
       "keywords": "md sang docx google docs google doc pandoc bảng chữ trần bảng dính mục lục rỗng cột bị bẻ chữ ảnh trang trống a4 md_to_docx lên drive format lỗi"
+    },
+    {
+      "id": "Design:phan-tich-tung-hinh-mau",
+      "kind": "Design",
+      "title": "Phân tích từng hình thiết kế trong mẫu SRS_FDD",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/phan-tich-tung-hinh-mau.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "ad282b0cdb105fa361e2261e6028302350794f9df35d5905ac3923b31fb75e31",
+      "provenance": []
+    },
+    {
+      "id": "Design:phan-tich-usecase-userstory-mau",
+      "kind": "Design",
+      "title": "Use case và user story trong mẫu: phân tích và bản viết lại",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/phan-tich-usecase-userstory-mau.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "4b0227b02dd9a945c5232bc03e39091a2a79f6799e53532a977c309517205c36",
+      "provenance": []
     },
     {
       "id": "Design:sourcemaking-uml-case-study",
@@ -6754,6 +6936,27 @@
       "provenance": []
     },
     {
+      "id": "Design:sua-duong-va-chu-tung-hinh",
+      "kind": "Design",
+      "title": "Đường nối và chữ: cách viết đúng, sửa theo hình mẫu",
+      "state": "draft",
+      "version": 1,
+      "content_ref": "agents/knowledge/srs/sua-duong-va-chu-tung-hinh.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Design:chuan-ve-so-do"
+        }
+      ],
+      "content_sha256": "eeb4d5ddfaf4677509ac511be2b1760d1ebab57823bb29d880625e09448052ba",
+      "provenance": []
+    },
+    {
       "id": "Design:uml-diagrams-mastery",
       "kind": "Design",
       "title": "Mục tra cứu sơ đồ: khái niệm, cách xây dựng, ảnh mẫu, công cụ",
@@ -6797,6 +7000,31 @@
         }
       ],
       "content_sha256": "4affe8d20a81aea831f951d50888948f4156b49d867cda7ea768630a10e4c466",
+      "provenance": []
+    },
+    {
+      "id": "Skill:ab-test-analysis",
+      "kind": "Skill",
+      "title": "ab-test-analysis: Analyze A/B test results with statistical significance, sample size validation, confidence",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/ab-test-analysis/SKILL.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "9956966671d6d19d42acb6150307fd7954d16d1d150e8fd8277f99eec9a949e0",
       "provenance": []
     },
     {
@@ -6921,6 +7149,81 @@
       "provenance": []
     },
     {
+      "id": "Skill:ask-why-ba",
+      "kind": "Skill",
+      "title": "ask-why-ba: Khai thác yêu cầu BA/PM chuyên sâu trước khi chốt giải pháp (10 intent, 5 tầng BABOK, chốn",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/ask-why-ba/SKILL.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "a0a8ce7c07abb04594baf2c45d90a5f9954ec6eb7112a2a7b8ae33810344b6ea",
+      "provenance": []
+    },
+    {
+      "id": "Skill:backend-patterns",
+      "kind": "Skill",
+      "title": "backend-patterns: Backend architecture patterns, API design, database optimization, and server-side best pra",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/backend-patterns/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:reviewer"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "9b983d0297a983110fdfda8dce55d19b750ca3e53ef155d75a3eff740d3874b8",
+      "provenance": []
+    },
+    {
+      "id": "Skill:bpmn-assistant",
+      "kind": "Skill",
+      "title": "bpmn-assistant: Vẽ và kiểm chuẩn sơ đồ quy trình nghiệp vụ BPMN 2.0 (OMG/Camunda) từ mô tả Tiếng Việt qua ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/bpmn-assistant/SKILL.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "08556f02a25c04b5e3b04ed7ce454e35cf2cd6b455d1c0932f5baacaa24fb1a9",
+      "provenance": []
+    },
+    {
       "id": "Skill:browse",
       "kind": "Skill",
       "title": "browse: Drive a browser to navigate pages, inspect the interactive accessibility tree, click user ",
@@ -7004,6 +7307,27 @@
       "provenance": []
     },
     {
+      "id": "Skill:cavecrew",
+      "kind": "Skill",
+      "title": "cavecrew: >",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/cavecrew/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "b74f374f6aae6e9a31e78e7d876860406fe5833378e9298536edf176c12f379b",
+      "provenance": []
+    },
+    {
       "id": "Skill:claude-orchestrator",
       "kind": "Skill",
       "title": "claude-orchestrator: Điều phối, chọn model tiết kiệm token và theo dõi tiến độ realtime khi gọi claude, điều kh",
@@ -7022,6 +7346,27 @@
         }
       ],
       "content_sha256": "2f0fbeb0b33d39f37b1aa63a8bd7cb8e835c18cf0d009d4504ed87086464d454",
+      "provenance": []
+    },
+    {
+      "id": "Skill:clickhouse-best-practices",
+      "kind": "Skill",
+      "title": "clickhouse-best-practices: MUST USE when reviewing ClickHouse schemas, queries, native full-text search, or configura",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/clickhouse-best-practices/SKILL.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "6853eb24ea887712354bb70bc81700077a9593202214301c5aec6079d72f6882",
       "provenance": []
     },
     {
@@ -7072,6 +7417,27 @@
         }
       ],
       "content_sha256": "3ba1decc7abcb15a1797327893f22bed5ef9cab4acbbd7deb7b9d5eaa417d4bd",
+      "provenance": []
+    },
+    {
+      "id": "Skill:context-optimization",
+      "kind": "Skill",
+      "title": "context-optimization: Reduce token cost, latency or peak context size in an agent trace. Compare masking tool ou",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/context-optimization/SKILL.md",
+      "owner_role": "ai-eng",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "c67e720ff63fb749ffe0c82e6c2d0b95feaee4454094087cc92c8ec2255b37ae",
       "provenance": []
     },
     {
@@ -7126,6 +7492,27 @@
         }
       ],
       "content_sha256": "8c8947f8c6dd20ccb0b72b749629249d639c187b940c37f801df31d9d32a0094",
+      "provenance": []
+    },
+    {
+      "id": "Skill:dart-flutter-patterns",
+      "kind": "Skill",
+      "title": "dart-flutter-patterns: Production-ready Dart and Flutter patterns covering null safety, immutable state with Free",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/dart-flutter-patterns/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "43b6e45cc3f15d8de113ed2aa9884528a9207f83f6bb1901f72a712698705706",
       "provenance": []
     },
     {
@@ -7233,6 +7620,27 @@
       "provenance": []
     },
     {
+      "id": "Skill:dien-ho-so",
+      "kind": "Skill",
+      "title": "dien-ho-so: Điền hồ sơ phân tích một chức năng (use case, story, AC, WBS, test case, RTM) vào mẫu Exce",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/dien-ho-so/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "0cee5a7c56eadc6682e2e2755acca407bf08d5aed4f12d13f3429bc4ffe719a3",
+      "provenance": []
+    },
+    {
       "id": "Skill:docker-patterns",
       "kind": "Skill",
       "title": "docker-patterns: Docker and Docker Compose patterns for local development, hardened CLI installer harnesses",
@@ -7276,6 +7684,77 @@
         }
       ],
       "content_sha256": "52fa37ac49e192742ebb8b58fae5cc32d06f6a634b02ea6ea546afbd704778a3",
+      "provenance": []
+    },
+    {
+      "id": "Skill:e2e-testing",
+      "kind": "Skill",
+      "title": "e2e-testing: Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, arti",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/e2e-testing/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "17ad3a105a38c18ecfb44b576764ee893a44aa0dd9cd74c99d8afe5e46754733",
+      "provenance": []
+    },
+    {
+      "id": "Skill:eval-harness",
+      "kind": "Skill",
+      "title": "eval-harness: Eval-driven development (EDD) framework for AI coding sessions — define capability and reg",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/eval-harness/SKILL.md",
+      "owner_role": "ai-eng",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "3a5339a5a80099a5c9d55da9b6c8e05a690f5befc6f78d779c75dd79d818ca07",
+      "provenance": []
+    },
+    {
+      "id": "Skill:evaluation",
+      "kind": "Skill",
+      "title": "evaluation: Build an agent evaluation suite or scoring rubric. Define weighted criteria, test outcomes",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/evaluation/SKILL.md",
+      "owner_role": "ai-eng",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "89f83389fe35ee7f4348d5a162276b8289d1af382db80bfc388785912a107495",
       "provenance": []
     },
     {
@@ -7355,6 +7834,35 @@
         }
       ],
       "content_sha256": "b8315ff95a92dcfa48c33e2b4838a31d9448bd46252aab45726549ce865d6547",
+      "provenance": []
+    },
+    {
+      "id": "Skill:frontend-patterns",
+      "kind": "Skill",
+      "title": "frontend-patterns: Frontend development patterns for React, Next.js, state management, performance optimizati",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/frontend-patterns/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:designer"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:reviewer"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "a5b971eb9e74cd763c7e3308bfd888e0d9cf69f8b88477659889d77182479740",
       "provenance": []
     },
     {
@@ -7519,6 +8027,27 @@
       "provenance": []
     },
     {
+      "id": "Skill:java-coding-standards",
+      "kind": "Skill",
+      "title": "java-coding-standards: Java coding standards for Spring Boot and Quarkus services: naming, immutability, Optional",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/java-coding-standards/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "c7088a434cd7efb4f3bb449bed2178cf683c1d71bc50f8ae5234a8880d3633f4",
+      "provenance": []
+    },
+    {
       "id": "Skill:jpa-patterns",
       "kind": "Skill",
       "title": "jpa-patterns: Use BEFORE designing or modifying Spring Boot JPA/Hibernate entities, repositories, transa",
@@ -7537,6 +8066,31 @@
         }
       ],
       "content_sha256": "1922cba6d32234358bae0940ce41a80ce28e0e3786b1d2e0a143cf2ce05c9836",
+      "provenance": []
+    },
+    {
+      "id": "Skill:kubernetes-patterns",
+      "kind": "Skill",
+      "title": "kubernetes-patterns: Kubernetes workload patterns, resource management, RBAC, probes, autoscaling, ConfigMap/Se",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/kubernetes-patterns/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "270926ac55c5419e315870769e41b30e1b4e057d557d3cc40eda78c58a409b05",
       "provenance": []
     },
     {
@@ -7608,6 +8162,31 @@
         }
       ],
       "content_sha256": "fa0ee7c7c35b80448c477064f0bf905e940ee33da5cbf9947e575de63f0ce149",
+      "provenance": []
+    },
+    {
+      "id": "Skill:opentelemetry",
+      "kind": "Skill",
+      "title": "opentelemetry: Instrument any app with OpenTelemetry and ship metrics/logs/traces to Grafana Cloud or Mim",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/opentelemetry/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "035ad766f7c6cda01b8de95b31223b8464b103acc6a08437c404c320f7ce83a8",
       "provenance": []
     },
     {
@@ -7751,6 +8330,73 @@
       "provenance": []
     },
     {
+      "id": "Skill:prioritization-frameworks",
+      "kind": "Skill",
+      "title": "prioritization-frameworks: Reference guide to 9 prioritization frameworks with formulas, when-to-use guidance, and te",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/prioritization-frameworks/SKILL.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "a5a5aa5235ea2e9381aafaefc799aa84a9ce27a4f14575c4f1c0cf835db9e7d8",
+      "provenance": []
+    },
+    {
+      "id": "Skill:prompt-optimizer",
+      "kind": "Skill",
+      "title": "prompt-optimizer: Analyze draft prompts, detect missing context, and output a ready-to-paste optimized promp",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/prompt-optimizer/SKILL.md",
+      "owner_role": "ai-eng",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ai-eng"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "41dca0c13f7e02861e19be52a85b21abfabfc7839920bf8aba808a5399a12fd8",
+      "provenance": []
+    },
+    {
+      "id": "Skill:prototype",
+      "kind": "Skill",
+      "title": "prototype: Build a throwaway prototype to answer a design question. Use when the user wants to sanity",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/prototype/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+      "provenance": []
+    },
+    {
       "id": "Skill:qa-web",
       "kind": "Skill",
       "title": "qa-web: Systematically QA test a web application, discover bugs, and verify fixes. Produces health",
@@ -7776,6 +8422,69 @@
       "provenance": []
     },
     {
+      "id": "Skill:react-native-patterns",
+      "kind": "Skill",
+      "title": "react-native-patterns: React Native and Expo app patterns — Expo Router navigation, state separation (server/clie",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/react-native-patterns/SKILL.md",
+      "owner_role": "dev",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:dev"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "caf04da7ea1f20213b010f24dc19a8a20f1939c928156caa2f0482f26c31b12b",
+      "provenance": []
+    },
+    {
+      "id": "Skill:redis-patterns",
+      "kind": "Skill",
+      "title": "redis-patterns: Redis data structure patterns, caching strategies, distributed locks, rate limiting, pub/s",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/redis-patterns/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "6cabb1cd03174a0584ff3538371c780aba90da156db15260691278ed3307d8fe",
+      "provenance": []
+    },
+    {
+      "id": "Skill:research",
+      "kind": "Skill",
+      "title": "research: Investigate a question against high-trust primary sources and capture the findings as a Ma",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/research/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "1f629e18ab899412683bc6a1c4efb4339999e27c2fdac328f26ee10a8c031d33",
+      "provenance": []
+    },
+    {
       "id": "Skill:retro",
       "kind": "Skill",
       "title": "retro: Conduct a retrospective on a coding session.",
@@ -7798,6 +8507,31 @@
         }
       ],
       "content_sha256": "e0d326bca5949ebf7a519a251f532c77263efe17ab4f2d05d24b62a438fce3fe",
+      "provenance": []
+    },
+    {
+      "id": "Skill:security-review",
+      "kind": "Skill",
+      "title": "security-review: Security review checklist and patterns for adding authentication, handling user input, man",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/security-review/SKILL.md",
+      "owner_role": "security",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:security"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:reviewer"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "b9e8fec532aee270df810f980eb9b9f5a929bd5c0150c2b907e363e316252903",
       "provenance": []
     },
     {
@@ -8041,6 +8775,27 @@
       "provenance": []
     },
     {
+      "id": "Skill:springboot-verification",
+      "kind": "Skill",
+      "title": "springboot-verification: Run the full Spring Boot verification loop — Maven or Gradle build, SpotBugs, PMD, and Che",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/springboot-verification/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "d1b427b5cef96634b1a7b72827e326e18fee059baf8939d0e9644afa7fbb520b",
+      "provenance": []
+    },
+    {
       "id": "Skill:subagent-driven-development",
       "kind": "Skill",
       "title": "subagent-driven-development: Use when executing implementation plans with independent tasks in the current session",
@@ -8109,6 +8864,27 @@
         }
       ],
       "content_sha256": "674bd7d1e710d35f1ab2ff1a0bb33932b6b1fcd6f67eb611ab2d77108239a180",
+      "provenance": []
+    },
+    {
+      "id": "Skill:terraform-patterns",
+      "kind": "Skill",
+      "title": "terraform-patterns: Terraform and OpenTofu infrastructure-as-code patterns for project layout, remote state, m",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/terraform-patterns/SKILL.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "9e0639e9b04f66b42dee3ff7255e1486727da8b915f1c350420bd425d62d16e2",
       "provenance": []
     },
     {
@@ -8287,6 +9063,94 @@
         }
       ],
       "content_sha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+      "provenance": []
+    },
+    {
+      "id": "Skill:use-case-writer",
+      "kind": "Skill",
+      "title": "use-case-writer: Phân tích, khoanh phạm vi và viết đặc tả Use Case chuẩn 13 trường (Karl Wiegers / IIBA) + ",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/use-case-writer/SKILL.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "464a280fe965b106994b567dfbe7e40607ea29da1602ac6679041a9fd2fd009d",
+      "provenance": []
+    },
+    {
+      "id": "Skill:user-story-ac-writer",
+      "kind": "Skill",
+      "title": "user-story-ac-writer: Viết mới, refine hoặc bổ sung Acceptance Criteria cho User Story Tiếng Việt chuẩn INVEST (",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/user-story-ac-writer/SKILL.md",
+      "owner_role": "ba",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:ba"
+        },
+        {
+          "type": "owned_by",
+          "target": "Role:qa"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "30571c265bc5a364e460837c3b21a4fb209335474940d1a9abf33dbdcc3c8746",
+      "provenance": []
+    },
+    {
+      "id": "Skill:using-dbt-for-analytics-engineering",
+      "kind": "Skill",
+      "title": "using-dbt-for-analytics-engineering: Builds and modifies dbt models, writes SQL transformations using ref() and source(), creat",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/using-dbt-for-analytics-engineering/SKILL.md",
+      "owner_role": "architect",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:architect"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "bcbf2ea18ff5a6ba5988febf0d8989560cbe05fdf76e61c84ef3f012c5f79a7b",
+      "provenance": []
+    },
+    {
+      "id": "Skill:ve-so-do",
+      "kind": "Skill",
+      "title": "ve-so-do: Vẽ sơ đồ phân tích và thiết kế (kiến trúc có icon AWS/Azure, mạng, cây chức năng, use case",
+      "state": "draft",
+      "version": 1,
+      "content_ref": ".agents/skills/ve-so-do/SKILL.md",
+      "owner_role": "lead",
+      "relations": [
+        {
+          "type": "owned_by",
+          "target": "Role:lead"
+        },
+        {
+          "type": "related_to",
+          "target": "Skill:skills-registry"
+        }
+      ],
+      "content_sha256": "5a363cf866800abf48357db0745409cb453a6e37b5b56b93480eb52421a8150f",
       "provenance": []
     },
     {

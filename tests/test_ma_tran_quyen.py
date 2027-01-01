@@ -52,13 +52,13 @@ class TestMaTranQuyen(unittest.TestCase):
             ("dev", "Bash", "git push --force origin feat", False),
             ("dev", "Bash", "git push origin main", False),
             ("dev", "Bash", "rm -rf /", False),
-            # reviewer: chỉ ghi tasks/** và docs/notes/inbox/**, bash readonly + whitelist
+            # reviewer: chỉ ghi tasks/** và docs/notes/inbox/**, bash full (trừ deny)
             ("reviewer", "Edit", "src/main/java/App.java", False),
             ("reviewer", "Write", "docs/notes/inbox/review.md", True),
             ("reviewer", "Edit", "tasks/T-01.md", True),
             ("reviewer", "Bash", "git status", True),
             ("reviewer", "Bash", "python scripts/merge-gate.py --check", True),
-            ("reviewer", "Bash", "mvn test -Dtest=FooTest", False),
+            ("reviewer", "Bash", "mvn test -Dtest=FooTest", True),
             ("reviewer", "Bash", "git push origin main", False),
             ("reviewer", "Bash", "rm -rf /", False),
             # qa: ghi tests/**, docs/qa/**, inbox/**, tasks/**; cấm src/**; bash full (trừ deny)
@@ -74,7 +74,7 @@ class TestMaTranQuyen(unittest.TestCase):
             ("ba", "Write", "docs/requirements/R-001.md", True),
             ("ba", "Write", "docs/notes/inbox/ba.md", True),
             ("ba", "Bash", "python scripts/convert-docs.py a.docx", True),
-            ("ba", "Bash", "mvn test -Dtest=FooTest", False),
+            ("ba", "Bash", "mvn test -Dtest=FooTest", True),
             ("ba", "Bash", "rm -rf /", False),
             # dba: ghi db/**, migrations/**, docs/db/**, inbox/**; cấm src/**
             ("dba", "Edit", "src/main/java/App.java", False),
