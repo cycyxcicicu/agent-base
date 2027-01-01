@@ -7,10 +7,11 @@ Script tự bố trí, nối đường, ghi .drawio, xuất .png (cần draw.io 
 
   python3 scripts/ve-so-do.py <spec.json>                  # vẽ: ghi .drawio và .png, in kết quả kiểm
   python3 scripts/ve-so-do.py <spec.json> --check-only     # chỉ kiểm, không ghi file
-  python3 scripts/ve-so-do.py --mau class|flow|swimlane|activity|usecase|statemachine|component|deployment|package|sequence|erd|bundle   # in JSON mẫu của loại đó
+  python3 scripts/ve-so-do.py --mau class|flow|swimlane|activity|usecase|wireframe|bpmn|dfd|architecture|statemachine|component|deployment|package|sequence|erd|architecture|bundle   # in JSON mẫu của loại đó
 
 Trường `type` trong JSON: class (sơ đồ lớp), flow (lưu đồ một làn), swimlane (hoạt động làn theo VAI, một đầu một cuối),
-usecase (use case UML, tác nhân theo vai thật), statemachine (trạng thái), component (thành phần), deployment (triển khai), package (gói), activity (hoạt động làn theo LỚP, nhiều đầu nhiều cuối, đen trắng, kiểu anhbv), sequence (tuần tự), erd (bảng dữ liệu),
+usecase (use case UML, tác nhân theo vai thật), statemachine (trạng thái), component (thành phần), deployment (triển khai), package (gói), architecture (khối tự do có icon theo hãng: mạng, tích hợp, bản đồ module, cây chức năng),
+activity (hoạt động làn theo LỚP, nhiều đầu nhiều cuối, đen trắng, kiểu anhbv), sequence (tuần tự), erd (bảng dữ liệu),
 bundle (gộp nhiều spec thành các tab của MỘT file .drawio; mỗi tab một loại sơ đồ).
 Mã thoát: 0 đạt; 1 có LỖI. CẢNH BÁO không làm thất bại nhưng PHẢI sửa hoặc ghi lý do trong báo cáo.
 Quy trình bắt buộc và chuẩn từng loại: agents/knowledge/diagrams/quy-trinh-ve-so-do-bang-json.md
@@ -36,7 +37,7 @@ LINE_H, GAP_X, GAP_Y, MARGIN, TOP = 20, 120, 70, 40, 90
 # ----------------------------------------------------------------------------------------------- JSON mẫu
 MAU = {
     "class": {
-        "type": "class", "title": "Mẫu sơ đồ lớp", "note": "Tam giác rỗng: Extends, implements. Thoi rỗng: chứa. Mũi tên đặc: dùng.",
+        "type": "class", "title": "Mẫu sơ đồ lớp", "note": "Tam giác rỗng nét liền: Extends; nét đứt (impl): implements. Thoi rỗng: chứa. Mũi tên đặc: dùng.",
         "out": "mau-lop.drawio", "png": "mau-lop.png",
         "classes": [
             {"id": "search", "col": 0, "name": "Search", "sub": "tìm kiếm", "stereo": "interface",
@@ -48,7 +49,7 @@ MAU = {
             {"id": "member", "col": 1, "name": "Member", "sub": "độc giả", "attrs": ["- dateOfMembership : date"],
              "methods": ["+ checkoutBookItem(BookItem bookItem) : bool"]}],
         "relations": [
-            {"from": "catalog", "to": "search", "kind": "ext", "label": "implements"},
+            {"from": "catalog", "to": "search", "kind": "impl", "label": "implements"},
             {"from": "member", "to": "user", "kind": "ext", "label": "Extends"},
             {"from": "catalog", "to": "member", "kind": "dep", "label": "dùng"}]},
     "flow": {
@@ -84,7 +85,7 @@ MAU = {
             {"from": "s", "to": "n1"}, {"from": "n1", "to": "d1"},
             {"from": "d1", "to": "e1", "label": "Không", "color": "red"}, {"from": "d1", "to": "n2", "label": "Có", "color": "green"},
             {"from": "n2", "to": "n3"}, {"from": "n3", "to": "n4"}, {"from": "n4", "to": "end"},
-            {"from": "e1", "to": "end", "color": "red"}]},
+            {"from": "e1", "to": "end", "color": "red", "via": 90}]},
     "sequence": {
         "type": "sequence", "title": "Mẫu sơ đồ tuần tự", "out": "mau-seq.drawio", "png": "mau-seq.png",
         "participants": [{"id": "ui", "name": "Trình duyệt", "color": "blue"}, {"id": "api", "name": "Controller\n(OrderController)"},
@@ -133,6 +134,43 @@ MAU = {
         "actors": [{"id": "kt", "label": "Kế toán", "side": "left", "near": "a"}, {"id": "cskh", "label": "CSKH", "side": "right", "near": "c"}],
         "links": [["kt", "a"], ["cskh", "a"], ["cskh", "c"]],
         "relations": [{"from": "a", "to": "b", "type": "include"}, {"from": "c", "to": "a", "type": "extend"}]},
+    "wireframe": {
+        "type": "wireframe", "out": "mau-wireframe.drawio", "png": "mau-wireframe.png", "md": "mau-wireframe.md",
+        "screen": {"code": "M01", "name": "Danh sách đơn", "path": "/orders", "role": "CSKH (ví dụ minh họa)"},
+        "elements": [
+            {"kind": "title", "label": "Đơn hàng", "row": 0, "col": 0, "w": 4},
+            {"kind": "input", "label": "Mã đơn", "row": 1, "col": 0, "w": 3, "rule": "Chữ và số, tối đa 20 ký tự"},
+            {"kind": "select", "label": "Trạng thái", "row": 1, "col": 3, "w": 3, "rule": "Mặc định: Tất cả"},
+            {"kind": "button", "label": "Lọc", "row": 1, "col": 6, "w": 2, "action": "Lọc danh sách theo điều kiện",
+             "api": "GET /orders", "error": "Báo lỗi dưới ô nhập, giữ điều kiện đã nhập"},
+            {"kind": "table", "label": "Mã đơn | Khách | Trạng thái | Ngày tạo", "row": 2, "col": 0, "w": 8, "source": "GET /orders"}],
+        "states": {"loading": "Khung xám trong bảng", "empty": "Dòng chữ không có đơn phù hợp",
+                   "error": "Thông báo lỗi và nút Thử lại", "no_permission": "Không hiện menu"}},
+    "bpmn": {
+        "type": "bpmn", "out": "mau-bpmn.drawio", "png": "mau-bpmn.png",
+        "pools": [{"id": "kh", "name": "Khách", "lanes": [{"id": "khach", "name": "Khách"}]},
+                  {"id": "shop", "name": "Cửa hàng", "lanes": [{"id": "cskh", "name": "CSKH"}, {"id": "kho", "name": "Kho"}]}],
+        "nodes": [
+            {"id": "s0", "kind": "start", "lane": "khach", "col": 0},
+            {"id": "dat", "kind": "task", "label": "Đặt hàng", "lane": "khach", "col": 1},
+            {"id": "e0", "kind": "end", "label": "Đã gửi đơn", "lane": "khach", "col": 2},
+            {"id": "s1", "kind": "start", "label": "Đơn đã nhận", "lane": "cskh", "col": 1},
+            {"id": "kt", "kind": "task", "label": "Kiểm tra đơn", "lane": "cskh", "col": 2},
+            {"id": "x", "kind": "xor", "label": "Đơn hợp lệ?", "lane": "cskh", "col": 3},
+            {"id": "tc", "kind": "task", "label": "Từ chối đơn", "lane": "cskh", "col": 4},
+            {"id": "e1", "kind": "end", "label": "Đơn bị từ chối", "lane": "cskh", "col": 5},
+            {"id": "dg", "kind": "task", "label": "Đóng gói đơn", "lane": "kho", "col": 4},
+            {"id": "e2", "kind": "end", "label": "Đơn đã đóng gói", "lane": "kho", "col": 5}],
+        "flows": [
+            {"from": "s0", "to": "dat"}, {"from": "dat", "to": "e0"}, {"from": "dat", "to": "s1", "kind": "msg", "label": "Đơn hàng"},
+            {"from": "s1", "to": "kt"}, {"from": "kt", "to": "x"}, {"from": "x", "to": "tc", "label": "Không"},
+            {"from": "x", "to": "dg", "label": "Có"}, {"from": "tc", "to": "e1"}, {"from": "dg", "to": "e2"}]},
+    "dfd": {
+        "type": "dfd", "out": "mau-dfd.drawio", "png": "mau-dfd.png",
+        "nodes": [{"id": "kh", "kind": "entity", "label": "Khách hàng", "col": 0, "row": 0},
+                  {"id": "p1", "kind": "process", "label": "1. Nhận đơn", "col": 2, "row": 0},
+                  {"id": "don", "kind": "store", "label": "D1 Đơn hàng", "col": 4, "row": 0}],
+        "flows": [{"from": "kh", "to": "p1", "label": "thông tin đặt hàng"}, {"from": "p1", "to": "don", "label": "đơn mới"}]},
     "statemachine": {
         "type": "statemachine", "title": "Mẫu máy trạng thái: vòng đời một đơn (ví dụ minh họa, không phải dữ liệu thật)",
         "note": "Chuyển ghi: sự_kiện [điều_kiện] / hành_động. Trạng thái lấy từ enum thật, không tự đặt.",
@@ -153,8 +191,8 @@ MAU = {
             {"from": "pack", "to": "ship", "label": "bàn giao đơn vị vận chuyển"},
             {"from": "ship", "to": "done", "label": "vận chuyển báo giao xong / ghi COD"},
             {"from": "conf", "to": "cancel", "label": "khách hủy / hoàn kho"},
-            {"from": "done", "to": "f", "label": "kết thúc vòng đời"},
-            {"from": "cancel", "to": "f", "label": "kết thúc vòng đời"}]},
+            {"from": "done", "to": "f", "label": "kết thúc vòng đời", "via": 1050},
+            {"from": "cancel", "to": "f", "label": "kết thúc vòng đời", "via": 890}]},
     "component": {
         "type": "component", "title": "Mẫu sơ đồ thành phần (ví dụ minh họa, không phải dữ liệu thật)",
         "note": "Chấm tròn là giao diện cung cấp; mũi tên nét đứt «use» là thành phần cần giao diện đó.",
@@ -186,6 +224,17 @@ MAU = {
             {"id": "dom", "label": "domain", "col": 1, "row": 0, "contains": ["Order", "OrderService"]},
             {"id": "db", "label": "persistence", "col": 2, "row": 0, "contains": ["OrderRepository"]}],
         "dependencies": [{"from": "ui", "to": "dom", "kind": "import"}, {"from": "db", "to": "dom", "kind": "access"}]},
+    "architecture": {
+        "type": "architecture", "out": "mau-kien-truc.drawio", "png": "mau-kien-truc.png",
+        "nodes": [
+            {"id": "u", "label": "Người dùng", "icon": "net:user_laptop", "col": 0, "row": 1},
+            {"id": "api", "label": "API Gateway", "icon": "aws:api_gateway", "col": 1, "row": 1, "badge": "1"},
+            {"id": "svc", "label": "Dịch vụ đơn hàng", "icon": "aws:lambda", "col": 2, "row": 1, "badge": "2"},
+            {"id": "q", "label": "Hàng đợi", "icon": "aws:sqs", "col": 3, "row": 0},
+            {"id": "db", "label": "CSDL đơn hàng", "icon": "aws:rds", "col": 3, "row": 2}],
+        "groups": [{"label": "AWS", "members": ["api", "svc", "q", "db"]}],
+        "edges": [{"from": "u", "to": "api", "label": "HTTPS"}, {"from": "api", "to": "svc"},
+                  {"from": "svc", "to": "q", "label": "sự kiện"}, {"from": "svc", "to": "db", "label": "JDBC"}]},
     "bundle": {
         "type": "bundle", "title": "Gộp nhiều sơ đồ thành các tab của MỘT file .drawio", "out": "UC-XX.drawio",
         "pages": [{"name": "ERD Database Schema", "spec": "UC-XX-erd.spec.json"},
@@ -198,6 +247,7 @@ PAL = {"blue": ("#dbeafe", "#2563eb"), "green": ("#dcfce7", "#16a34a"), "purple"
        "amber": ("#fef3c7", "#d97706"), "red": ("#fee2e2", "#dc2626"), "gray": ("#f1f5f9", "#64748b")}
 CLASS_KINDS = {
     "ext": ("endArrow=block;endFill=0;endSize=12;", False),
+    "impl": ("endArrow=block;endFill=0;endSize=12;", True),
     "agg": ("startArrow=diamond;startFill=0;startSize=14;endArrow=none;", False),
     "comp": ("startArrow=diamond;startFill=1;startSize=14;endArrow=none;", False),
     "assoc": ("endArrow=block;endFill=1;endSize=8;", False),
@@ -220,9 +270,10 @@ class Doc:
         self.root = ET.SubElement(gm, "root")
         ET.SubElement(self.root, "mxCell", id="0")
         ET.SubElement(self.root, "mxCell", id="1", parent="0")
-        if spec.get("title"):
+        show = spec.get("show_title")  # mẫu công ty không ghi tiêu đề trên hình; tên nằm ở tài liệu chứa ảnh
+        if show and spec.get("title"):
             self.vertex(MARGIN, 10, width - 80, 30, spec["title"], "text;html=0;whiteSpace=wrap;fontSize=18;fontStyle=1;align=left;")
-        if spec.get("note"):
+        if show and spec.get("note"):
             self.vertex(MARGIN, 42, width - 80, 24, spec["note"], "text;html=0;whiteSpace=wrap;fontSize=12;fontColor=#475569;align=left;")
 
     def vertex(self, x, y, w, h, value, style, vid=None):
@@ -702,7 +753,7 @@ def run_flow(spec):
         k = n["kind"]
         n["_w"], n["_h"] = {"start": (30, 30), "end": (30, 30), "junc": (22, 22), "dec": (380, 110)}.get(k, (360, 90))
         cx = n.get("x") if "x" in n else colx[min(n.get("col", 0), len(colx) - 1)]
-        cy = n.get("y") if "y" in n else y0 + int(n.get("row", 0) * 125)
+        cy = n.get("y") if "y" in n else y0 + int(n.get("row", 0) * 160)
         n["_x"], n["_y"] = cx - n["_w"] // 2, cy - n["_h"] // 2
         if k in ("proc", "ok", "err", "ex", "dec") and not n.get("label"):
             loi.append(f"LỖI: nút '{n['id']}' thiếu label")
@@ -740,8 +791,9 @@ def run_flow(spec):
     doc = Doc(spec, max(max(rect(n)[2] for n in ns) + 340, MARGIN + len(lanes) * lane_w + 100),
               max(rect(n)[3] for n in ns) + 120)
     bottom = max(rect(n)[3] for n in ns) + 60
+    den_trang = spec.get("plain", True)
     for i, ln in enumerate(lanes):
-        fill, stroke = PAL.get(ln.get("color", "gray"), PAL["gray"])
+        fill, stroke = ("#f2f2f2", INK) if den_trang else PAL.get(ln.get("color", "gray"), PAL["gray"])
         lx = MARGIN + i * lane_w
         doc.vertex(lx, 130, lane_w, bottom - 130, "", f"rounded=0;fillColor=none;strokeColor={stroke};strokeWidth=1.5;")
         doc.vertex(lx, 130, lane_w, 44, ln.get("name", ln["id"]),
@@ -750,6 +802,9 @@ def run_flow(spec):
               "err": "rounded=1;arcSize=12;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#991b1b;",
               "ex": "rounded=1;arcSize=12;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#991b1b;",
               "dec": "rhombus;fillColor=#fff7ed;strokeColor=#ea580c;"}
+    if den_trang:  # nhánh lỗi nhận ra bằng viền đậm và nhãn, không bằng màu
+        styles = {k: ("rhombus;" if k == "dec" else "rounded=1;arcSize=12;") + f"fillColor=#ffffff;strokeColor={INK};"
+                  + ("strokeWidth=2.5;" if k in ("err", "ex") else "") for k in styles}
     for n in ns:
         k = n["kind"]
         nid = f"node_{n['id']}"
@@ -763,7 +818,7 @@ def run_flow(spec):
             doc.vertex(n["_x"], n["_y"], n["_w"], n["_h"], n["label"],
                        styles[k] + ("whiteSpace=wrap;html=0;fontSize=12;fontColor=#0f172a;" if k not in ("err", "ex") else "whiteSpace=wrap;html=0;fontSize=12;"), nid)
     for k, (e, (_, _, pts)) in enumerate(zip(es, routes), 1):
-        doc.edge(pts, e.get("label", ""), COLORS.get(e.get("color"), INK), "", e.get("dashed", False), eid=f"edge_{k}",
+        doc.edge(pts, e.get("label", ""), INK if den_trang else COLORS.get(e.get("color"), INK), "", e.get("dashed", False), eid=f"edge_{k}",
                  src=f"node_{e['from']}", dst=f"node_{e['to']}", ra=rect(by[e["from"]]), rb=rect(by[e["to"]]))
     return doc, loi, cb
 
@@ -1279,7 +1334,7 @@ def run_component(spec):
             if not side:                       # chấm tròn đặt phía có thành phần dùng nó, để mũi tên không xuyên qua hộp
                 req = [byid[x["from"]] for x in conns if x["to"] == c["id"] and x.get("kind", "uses") == "uses" and x.get("interface") == name]
                 side = "left" if req and sum(r["_x"] + r["_w"] / 2 for r in req) / len(req) < c["_x"] + c["_w"] / 2 else "right"
-            by_ = c["_y"] + 24 + i * 30
+            by_ = c["_y"] + c["_h"] // 2 - 9 + int((i - (len(c["provides"]) - 1) / 2) * 30)
             bx = c["_x"] + c["_w"] + 38 if side == "right" else c["_x"] - 38 - 18
             balls.append({"id": f"ball_{c['id']}_{name}", "_x": bx, "_y": by_, "_w": 18, "_h": 18, "comp": c["id"], "name": name, "side": side})
     ballmap = {(b["comp"], b["name"]): b for b in balls}
@@ -1315,7 +1370,8 @@ def run_component(spec):
                    f"rounded=0;fillColor=#ffffff;strokeColor={INK};strokeWidth=1.3;html=0;fontSize=12;fontStyle=1;whiteSpace=wrap;", f"cmp_{c['id']}")
     for b in balls:
         cx = b["_x"] + 9
-        edge_x = (b["_x"] - 20) if b["side"] == "right" else (b["_x"] + 18 + 20)
+        chu = byid[b["comp"]]
+        edge_x = chu["_x"] + chu["_w"] if b["side"] == "right" else chu["_x"]
         doc.edge([(edge_x, b["_y"] + 9), (b["_x"] if b["side"] == "right" else b["_x"] + 18, b["_y"] + 9)], "", INK, "endArrow=none;", False, eid=f"stick_{b['comp']}_{b['name']}")
         doc.vertex(b["_x"], b["_y"], 18, 18, "", f"ellipse;fillColor=#ffffff;strokeColor={INK};strokeWidth=1.3;", b["id"])
         doc.vertex(b["_x"] - 26, b["_y"] - 20, 70, 18, b["name"], "text;html=0;fontSize=11;align=center;whiteSpace=nowrap;")
@@ -1490,6 +1546,10 @@ def run_sequence(spec):
     ids = [p["id"] for p in ps]
     loi = [f"LỖI: thông điệp trỏ tới đối tượng không có: '{m[k]}'" for m in ms for k in ("from", "to") if m[k] not in ids]
     loi += [f"LỖI: thông điệp từ '{m['from']}' tới chính nó phải có kind 'self'" for m in ms if m["from"] == m["to"] and m.get("kind") != "self"]
+    kinds_p = {"actor": "shape=umlActor;", "boundary": "shape=umlBoundary;", "control": "ellipse;shape=umlControl;", "entity": "ellipse;shape=umlEntity;"}
+    loi += [f"LỖI: đối tượng '{p['id']}' có kind '{p['kind']}' không hợp lệ ({', '.join(kinds_p)})" for p in ps if p.get("kind") and p["kind"] not in kinds_p]
+    frames = spec.get("frames", [])
+    loi += [f"LỖI: khung '{f.get('label')}' cần 1 <= from <= to <= {len(ms)}" for f in frames if not 1 <= f.get("from", 0) <= f.get("to", 0) <= len(ms)]
     if loi:
         return None, loi, []
     step = max(225, max(len(l) for p in ps for l in p["name"].split("\n")) * 8 + 40)
@@ -1509,15 +1569,46 @@ def run_sequence(spec):
             if len(txt0) > maxc:
                 lines = textwrap.wrap(txt0, maxc) or [txt0]
         wraps[mi] = "\n".join(lines)
+        y += 30 * sum(1 for f in frames if f["from"] == mi + 1)
         ys.append(y + max(0, len(lines) - 1) * 16)
-        y += (90 if kind0 == "self" else 50) + max(0, len(lines) - 1) * 16
+        y += (90 if kind0 == "self" else 50) + max(0, len(lines) - 1) * 16 + 24 * sum(1 for f in frames if f["to"] == mi + 1)
     bottom = y + 30
     doc = Doc(spec, max(xs.values()) + 300, bottom + 60)
     cb = []
     for i, p in enumerate(ps):
         fill, stroke = ("#f2f2f2", INK) if spec.get("plain", True) else PAL.get(p.get("color", "purple"), PAL["purple"])
-        doc.vertex(xs[p["id"]] - 100, 90, 200, 76, p["name"], f"rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontSize=12;fontStyle=1;fillColor={fill};strokeColor={stroke};", f"par_{p['id']}")
+        if p.get("kind"):
+            w = 70 if p["kind"] in ("boundary", "entity") else 40
+            doc.vertex(xs[p["id"]] - w // 2, 90, w, 50, p["name"],
+                       kinds_p[p["kind"]] + f"html=0;fontSize=12;fillColor=#ffffff;strokeColor={INK};verticalLabelPosition=bottom;verticalAlign=top;", f"par_{p['id']}")
+        else:
+            doc.vertex(xs[p["id"]] - 100, 90, 200, 76, p["name"], f"rounded=1;arcSize=12;whiteSpace=wrap;html=0;fontSize=12;fontStyle=1;fillColor={fill};strokeColor={stroke};", f"par_{p['id']}")
         doc.edge([(xs[p["id"]], 166), (xs[p["id"]], bottom)], "", "#94a3b8", "endArrow=none;", True)
+    for i, f in enumerate(frames):
+        dung = [xs[m[k]] for m in ms[f["from"] - 1:f["to"]] for k in ("from", "to")]
+        nhan_rong = int(len(f["label"]) * 7) + 24
+        x1, x2 = min(dung) - max(110, nhan_rong + 14) - 8 * i, max(dung) + 110 + 8 * i  # nhãn khung đứng trọn bên trái đường đời đầu tiên
+        y1, y2 = ys[f["from"] - 1] - 42, ys[f["to"] - 1] + 22 + (40 if ms[f["to"] - 1].get("kind") == "self" else 0)
+        rong = min(int(len(f["label"]) * 7) + 24, x2 - x1)
+        doc.vertex(x1, y1, x2 - x1, y2 - y1, f["label"], f"shape=umlFrame;width={rong};height=22;html=0;fontSize=11;fontStyle=1;fillColor=none;strokeColor={INK};", f"frm_{i + 1}")
+    bars, mo = [], []  # thanh kích hoạt: từ lời gọi đồng bộ tới dòng trả về khớp của nó
+    if spec.get("activation", True):
+        for mi, m in enumerate(ms):
+            kind_a = m.get("kind", "call")
+            if kind_a == "call":
+                mo.append(mi)
+            elif kind_a == "return":
+                for j in reversed(mo):
+                    if (ms[j]["from"], ms[j]["to"]) == (m["to"], m["from"]):
+                        mo.remove(j)
+                        bars.append((m["from"], ys[j], ys[mi]))
+                        break
+    for i, (p, y1, y2) in enumerate(sorted(bars, key=lambda b: b[1]), 1):
+        doc.vertex(xs[p] - 5, y1, 10, max(y2 - y1, 10), "", f"rounded=0;fillColor=#ffffff;strokeColor={INK};html=0;", f"act_{i}")
+
+    def mep(p, yy, phia):
+        return xs[p] + 5 * phia if any(b[0] == p and b[1] <= yy <= b[2] for b in bars) else xs[p]
+
     k = 0
     for mi, (m, yy) in enumerate(zip(ms, ys), 1):
         kind = m.get("kind", "call")
@@ -1525,12 +1616,13 @@ def run_sequence(spec):
             k += 1
         txt = m.get("label", "") if kind == "return" else f"{k}. {m.get('label', '')}"
         if kind == "self":
-            x0 = xs[m["from"]]
+            x0 = mep(m["from"], yy, 1)
             doc.edge([(x0, yy), (x0 + 60, yy), (x0 + 60, yy + 40), (x0, yy + 40)], txt, INK, "", False, "labelBackgroundColor=#ffffff;align=left;", eid=f"msg_{mi}")
         else:
             # nhãn xuống dòng cho vừa khoảng cách hai đường đời; nền trắng để đường đời của đối tượng ở giữa không gạch qua chữ
             # call: đồng bộ, mũi tên đặc; async: bất đồng bộ, đầu hở nét liền; return: trả về, đầu hở nét đứt (UML 2.5, interaction-message.md)
-            doc.edge([(xs[m["from"]], yy), (xs[m["to"]], yy)], wraps[mi - 1], INK, "endArrow=open;endFill=0;" if kind in ("return", "async") else "",
+            phai = 1 if xs[m["to"]] > xs[m["from"]] else -1
+            doc.edge([(mep(m["from"], yy, phai), yy), (mep(m["to"], yy, -phai), yy)], wraps[mi - 1], INK, "endArrow=open;endFill=0;" if kind in ("return", "async") else "",
                      kind == "return", "labelBackgroundColor=#ffffff;verticalAlign=bottom;spacingBottom=4;", eid=f"msg_{mi}")
     loi += [f"LỖI: thông điệp {i} có kind '{m.get('kind')}' không hợp lệ (call, async, return, self)" for i, m in enumerate(ms, 1) if m.get("kind", "call") not in ("call", "async", "return", "self")]
     calls = sum(1 for m in ms if m.get("kind", "call") != "return")
@@ -1540,8 +1632,316 @@ def run_sequence(spec):
     return doc, loi, cb
 
 
+# ----------------------------------------------------------------------------------------------- ARCHITECTURE
+ICON_FILE = Path(__file__).with_name("ve-so-do-icons.json")
+ARCH_SHAPES = {
+    "box": ("rounded=0;", 170, 60), "package": ("shape=folder;tabWidth=60;tabHeight=14;tabPosition=left;spacingTop=12;", 170, 76),
+    "component": ("shape=component;align=left;spacingLeft=36;", 180, 60), "database": ("shape=cylinder3;boundedLbl=1;size=10;", 120, 80),
+    "process": ("shape=process;", 180, 60), "decision": ("rhombus;", 180, 90), "document": ("shape=document;boundedLbl=1;", 180, 90),
+    "ellipse": ("ellipse;", 180, 70), "actor": ("shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;", 40, 70),
+    "rounded": ("rounded=1;arcSize=30;", 170, 70), "datastore": ("shape=partialRectangle;left=0;right=0;", 170, 50),
+    "start": ("ellipse;", 60, 60), "end": ("ellipse;shape=doubleEllipse;", 60, 60),
+}
+ARCH_ICON = 64
+
+
+def icons():
+    """Bảng icon theo hãng (khóa 'hãng:tên'). Thêm icon: sửa file JSON, vẽ thử và mở ảnh xem icon có hiện."""
+    return json.loads(ICON_FILE.read_text(encoding="utf-8"))
+
+
+def cuts(p, q, r):
+    """Đoạn thẳng p-q có đi vào hình chữ nhật r không."""
+    return any(r[0] + 2 < p[0] + (q[0] - p[0]) * i / 100 < r[2] - 2 and r[1] + 2 < p[1] + (q[1] - p[1]) * i / 100 < r[3] - 2 for i in range(1, 100))
+
+
+def run_architecture(spec):
+    """Sơ đồ khối tự do theo mẫu công ty: mạng và triển khai có icon, tích hợp dịch vụ, bản đồ module, cây chức năng, quy trình tổng.
+    Nút: icon 'hãng:tên' hoặc shape; col, row (được lẻ); badge là số trong vòng tròn. groups: khung nét đứt bao thành viên."""
+    ns, es, groups = spec["nodes"], spec.get("edges", []), spec.get("groups", [])
+    bang = icons()
+    ids = [n.get("id") for n in ns]
+    loi = [f"LỖI: id nút trùng: '{i}'" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for n in ns:
+        if "col" not in n or "row" not in n:
+            loi.append(f"LỖI: nút '{n.get('id')}' thiếu col hoặc row")
+        if n.get("icon"):
+            if n["icon"] not in bang:
+                loi.append(f"LỖI: nút '{n['id']}' dùng icon không có: '{n['icon']}' (xem scripts/ve-so-do-icons.json)")
+        elif n.get("shape", "box") not in ARCH_SHAPES:
+            loi.append(f"LỖI: nút '{n['id']}' có shape không hợp lệ '{n.get('shape')}' ({', '.join(ARCH_SHAPES)})")
+    loi += [f"LỖI: đường nối trỏ tới nút không có: '{e[k]}'" for e in es for k in ("from", "to") if e[k] not in ids]
+    loi += [f"LỖI: khung '{g.get('label')}' chứa nút không có: '{m}'" for g in groups for m in g.get("members", []) if m not in ids]
+    if loi:
+        return None, loi, []
+    for n in ns:
+        style, w, h = ("", ARCH_ICON, ARCH_ICON) if n.get("icon") else ARCH_SHAPES[n.get("shape", "box")]
+        n["_w"], n["_h"] = n.get("w", w), n.get("h", h)
+        n["_x"] = int(MARGIN + 110 + n["col"] * 240 - n["_w"] / 2)
+        n["_y"] = int(MARGIN + 80 + n["row"] * 150 - n["_h"] / 2)
+    by = {n["id"]: n for n in ns}
+    loi_hop, cb = check_boxes(ns, [], "nút")
+    loi += loi_hop
+    tam = lambda n: (n["_x"] + n["_w"] / 2, n["_y"] + n["_h"] / 2)
+    for e in es:
+        a, b = tam(by[e["from"]]), tam(by[e["to"]])
+        if not e.get("ortho"):
+            doan = [a, b]
+        elif spec.get("flow", "down") == "right":
+            giua = (rect(by[e["from"]])[2] + rect(by[e["to"]])[0]) / 2
+            doan = [a, (giua, a[1]), (giua, b[1]), b]
+        else:
+            giua = (rect(by[e["from"]])[3] + rect(by[e["to"]])[1]) / 2
+            doan = [a, (a[0], giua), (b[0], giua), b]
+        chan = [n["id"] for n in ns if n["id"] not in (e["from"], e["to"]) and any(cuts(p, q, rect(n)) for p, q in zip(doan, doan[1:]))]
+        cb += [f"CẢNH BÁO: đường '{e['from']}' -> '{e['to']}' cắt qua '{c}' (đổi col hoặc row)" for c in chan]
+    hang = sorted({n["icon"].split(":")[0] for n in ns if n.get("icon")} & {"aws", "azure", "gcp"})
+    if len(hang) > 1:
+        cb.append(f"CẢNH BÁO: một hình dùng icon của nhiều hãng đám mây ({', '.join(hang)}); chỉ giữ nếu hệ thống thật chạy trên cả các hãng đó")
+    doc = Doc(spec, max(rect(n)[2] for n in ns) + 200, max(rect(n)[3] for n in ns) + 160)
+    for i, g in enumerate(groups, 1):
+        x1, y1, x2, y2 = bbox([by[m] for m in g["members"]], 30, 40, 44)
+        doc.vertex(x1, y1, x2 - x1, y2 - y1, g.get("label", ""),
+                   f"rounded=0;fillColor=none;strokeColor={INK};dashed=1;verticalAlign=top;align=left;spacingLeft=8;fontStyle=1;fontSize=13;html=0;", f"grp_{i}")
+    chung = f"html=0;fontSize=12;fontColor={INK};"
+    for n in ns:
+        label = n.get("label", "")
+        if n.get("icon"):
+            st = bang[n["icon"]]["style"] + chung + "verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;"
+        else:
+            shape = n.get("shape", "box")
+            st = ARCH_SHAPES[shape][0] + chung + f"fillColor=#ffffff;strokeColor={INK};" + ("" if shape == "actor" else "whiteSpace=wrap;")
+        doc.vertex(n["_x"], n["_y"], n["_w"], n["_h"], label, st, f"node_{n['id']}")
+    for k, e in enumerate(es, 1):
+        st = (f"html=0;fontSize=11;labelBackgroundColor=#ffffff;strokeColor={INK};endArrow=classic;endFill=1;"
+              + ("startArrow=classic;startFill=1;" if e.get("both") else "")
+              + ("dashed=1;" if e.get("dashed") else "")
+              + ("edgeStyle=orthogonalEdgeStyle;rounded=0;" + ("exitX=1;exitY=0.5;entryX=0;entryY=0.5;" if spec.get("flow") == "right"
+                 else "exitX=0.5;exitY=1;entryX=0.5;entryY=0;") if e.get("ortho") else ""))
+        c = ET.SubElement(doc.root, "mxCell", id=f"edge_{k}", value=e.get("label", ""), style=st, edge="1", parent="1",
+                          source=f"node_{e['from']}", target=f"node_{e['to']}")
+        ET.SubElement(c, "mxGeometry", relative="1", **{"as": "geometry"})
+    for n in ns:
+        if n.get("badge"):
+            rong = max(28, len(str(n["badge"])) * 8 + 14)
+            doc.vertex(n["_x"] - rong // 2, n["_y"] - 14, rong, 28, str(n["badge"]),
+                       f"ellipse;fillColor=#ffffff;strokeColor={INK};fontStyle=1;fontSize=11;html=0;", f"badge_{n['id']}")
+    return doc, loi, cb
+
+
+# ----------------------------------------------------------------------------------------------- WIREFRAME (màn hình và thao tác)
+MD_MARK = "<!-- Sinh bởi ve-so-do.py từ file .spec.json. Sửa JSON rồi sinh lại, không sửa file này. -->"
+WIRE_KINDS = {  # loại: (chiều cao, style, có đánh số)
+    "title": (30, "text;align=left;fontSize=18;fontStyle=1;", False), "text": (24, "text;align=left;", False),
+    "input": (36, "rounded=0;align=left;spacingLeft=8;fontColor=#64748b;", True),
+    "select": (36, "rounded=0;align=left;spacingLeft=8;fontColor=#64748b;", True),
+    "checkbox": (24, "text;align=left;spacingLeft=24;", True), "button": (36, "rounded=1;fillColor=#e5e7eb;", True),
+    "link": (24, "text;align=left;fontStyle=4;", True), "table": (140, "rounded=0;verticalAlign=top;align=left;spacingLeft=8;spacingTop=6;", True),
+}
+
+
+def wire_numbered(spec):
+    """Thành phần người dùng thao tác hoặc đọc dữ liệu, theo thứ tự trên xuống, trái sang phải."""
+    els = sorted(spec.get("elements", []), key=lambda e: (e.get("row", 0), e.get("col", 0)))
+    return [e for e in els if WIRE_KINDS.get(e.get("kind"), (0, "", False))[2]]
+
+
+def run_wireframe(spec):
+    els, man = spec.get("elements", []), spec.get("screen", {})
+    loi, cb = [], []
+    loi += [f"LỖI: màn hình thiếu '{k}'" for k in ("code", "name") if not man.get(k)]
+    for e in els:
+        ten = e.get("label", "?")
+        if e.get("kind") not in WIRE_KINDS:
+            loi.append(f"LỖI: thành phần '{ten}' có kind không hợp lệ '{e.get('kind')}' ({', '.join(WIRE_KINDS)})")
+            continue
+        if "row" not in e or "col" not in e:
+            loi.append(f"LỖI: thành phần '{ten}' thiếu row hoặc col")
+        if e["kind"] in ("button", "link") and not e.get("action"):
+            loi.append(f"LỖI: '{ten}' thiếu action (bấm vào thì hệ thống làm gì)")
+        if e["kind"] in ("input", "select", "checkbox") and not e.get("rule"):
+            cb.append(f"CẢNH BÁO: '{ten}' thiếu rule (kiểu, bắt buộc, giới hạn, mặc định)")
+        if e.get("api") and not e.get("error"):
+            cb.append(f"CẢNH BÁO: '{ten}' gọi API nhưng thiếu error (lỗi thì người dùng thấy gì)")
+    if loi:
+        return None, loi, []
+    cb += [f"CẢNH BÁO: thiếu mô tả trạng thái '{k}' của màn" for k in ("loading", "empty", "error") if not spec.get("states", {}).get(k)]
+    for e in els:
+        e["_x"] = MARGIN + 30 + e["col"] * 80
+        e["_y"] = TOP + e["row"] * 60
+        e["_w"], e["_h"] = e.get("w", 3) * 80 - 16, e.get("h", WIRE_KINDS[e["kind"]][0])
+    loi += check_boxes(els, [], "thành phần")[0]
+    w = max((e["_x"] + e["_w"] for e in els), default=400) + 30
+    h = max((e["_y"] + e["_h"] for e in els), default=300) + 30
+    doc = Doc(spec, w + MARGIN, h + MARGIN)
+    doc.vertex(MARGIN, TOP - 40, w - MARGIN, h - TOP + 40, "", f"rounded=0;fillColor=none;strokeColor={INK};", "khung")
+    so = {id(e): i for i, e in enumerate(wire_numbered(spec), 1)}
+    for k, e in enumerate(els, 1):
+        style = WIRE_KINDS[e["kind"]][1]
+        if not style.startswith("text"):
+            style += f"strokeColor={INK};" + ("" if "fillColor" in style else "fillColor=#ffffff;")
+        label = e.get("label", "") + (" ▾" if e["kind"] == "select" else "")
+        if e["kind"] == "checkbox":
+            label = "☐ " + label
+        doc.vertex(e["_x"], e["_y"], e["_w"], e["_h"], label, style + "whiteSpace=wrap;html=0;fontSize=12;", f"el_{k}")
+        if id(e) in so:
+            doc.vertex(e["_x"] - 12, e["_y"] - 12, 24, 24, str(so[id(e)]),
+                       f"ellipse;fillColor=#ffffff;strokeColor={INK};fontStyle=1;fontSize=11;html=0;", f"badge_{so[id(e)]}")
+    return doc, loi, cb
+
+
+def wireframe_md(spec):
+    """Bảng mô tả màn và thao tác; số trong bảng khớp số trên hình."""
+    man, ds = spec.get("screen", {}), list(enumerate(wire_numbered(spec), 1))
+    o = lambda x: str(x or "").replace("|", "/").replace("\n", " ")
+    out = [MD_MARK, "", f"## {o(man.get('code'))} {o(man.get('name'))}", "",
+           f"- Đường dẫn: {o(man.get('path'))}", f"- Vai được dùng: {o(man.get('role'))}"]
+    if spec.get("png"):
+        out += ["", f"![{o(man.get('name'))}]({spec['png']})"]
+    out += ["", "### Thành phần", "", "| Số | Thành phần | Loại | Bắt buộc | Quy tắc | Nguồn dữ liệu |", "|---|---|---|---|---|---|"]
+    out += [f"| {i} | {o(e['label'])} | {e['kind']} | {'có' if e.get('required') else ''} | {o(e.get('rule'))} | {o(e.get('source'))} |" for i, e in ds]
+    out += ["", "### Thao tác", "", "| Số | Người dùng | Hệ thống làm | API | Khi lỗi |", "|---|---|---|---|---|"]
+    out += [f"| {i} | {'Bấm' if e['kind'] in ('button', 'link') else 'Dùng'} \"{o(e['label'])}\" | {o(e['action'])} | {o(e.get('api'))} | {o(e.get('error'))} |"
+            for i, e in ds if e.get("action")]
+    out += ["", "### Trạng thái màn", "", "| Trạng thái | Người dùng thấy |", "|---|---|"]
+    out += [f"| {o(k)} | {o(x)} |" for k, x in spec.get("states", {}).items()]
+    return "\n".join(out) + "\n"
+
+
+def write_generated(path, text):
+    """Ghi file sinh tự động; file đã có mà không mang dấu sinh tự động thì không đè."""
+    if path.exists() and not path.read_text(encoding="utf-8").startswith(MD_MARK):
+        return False
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+# ----------------------------------------------------------------------------------------------- BPMN
+BPMN_EVENT = "shape=mxgraph.bpmn.shape;perimeter=ellipsePerimeter;outline={};symbol={};"
+BPMN_KINDS = {  # kind: (style, w, h)
+    "start": (BPMN_EVENT.format("standard", "general"), 44, 44), "end": (BPMN_EVENT.format("end", "general"), 44, 44),
+    "task": ("rounded=1;arcSize=12;", 140, 70),
+    "xor": ("shape=mxgraph.bpmn.gateway2;perimeter=rhombusPerimeter;outline=none;symbol=none;gwType=exclusive;", 50, 50),
+    "and": ("shape=mxgraph.bpmn.gateway2;perimeter=rhombusPerimeter;outline=none;symbol=none;gwType=parallel;", 50, 50),
+}
+
+
+def run_bpmn(spec):
+    pools, ns, fs = spec["pools"], spec["nodes"], spec.get("flows", [])
+    lane_pool = {l["id"]: p["id"] for p in pools for l in p["lanes"]}
+    ids = [n["id"] for n in ns]
+    loi = [f"LỖI: id nút trùng: '{i}'" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    loi += [f"LỖI: nút '{n['id']}' có lane không có: '{n.get('lane')}'" for n in ns if n.get("lane") not in lane_pool]
+    loi += [f"LỖI: nút '{n['id']}' có kind không hợp lệ ({', '.join(BPMN_KINDS)})" for n in ns if n.get("kind") not in BPMN_KINDS]
+    loi += [f"LỖI: đường nối trỏ tới nút không có: '{f[k]}'" for f in fs for k in ("from", "to") if f[k] not in ids]
+    if loi:
+        return None, loi, []
+    by = {n["id"]: n for n in ns}
+    pool = lambda i: lane_pool[by[i]["lane"]]
+    cb = []
+    for f in fs:
+        msg = f.get("kind") == "msg"
+        if msg and pool(f["from"]) == pool(f["to"]):
+            loi.append(f"LỖI: message flow '{f['from']}' -> '{f['to']}' ở trong một pool; dùng sequence flow")
+        if not msg and pool(f["from"]) != pool(f["to"]):
+            loi.append(f"LỖI: sequence flow '{f['from']}' -> '{f['to']}' xuyên pool; giữa hai pool dùng kind 'msg'")
+    for n in ns:
+        ra = [f for f in fs if f["from"] == n["id"] and f.get("kind") != "msg"]
+        vao = [f for f in fs if f["to"] == n["id"] and f.get("kind") != "msg"]
+        if n["kind"] == "end" and ra:
+            loi.append(f"LỖI: sự kiện kết thúc '{n['id']}' còn đường ra")
+        if n["kind"] != "end" and not ra:
+            loi.append(f"LỖI: nút '{n['id']}' không có đường ra")
+        if n["kind"] == "start" and vao:
+            loi.append(f"LỖI: sự kiện bắt đầu '{n['id']}' có đường vào")
+        if n["kind"] == "xor" and len(ra) > 1:
+            loi += [f"LỖI: nhánh '{n['id']}' -> '{f['to']}' của gateway XOR thiếu nhãn" for f in ra if not f.get("label")]
+            if not n.get("label", "").strip().endswith("?"):
+                cb.append(f"CẢNH BÁO: gateway XOR '{n['id']}' nên ghi câu hỏi kết thúc bằng '?'")
+        if n["kind"] == "and" and n.get("label"):
+            cb.append(f"CẢNH BÁO: gateway song song '{n['id']}' không đặt tên")
+    if loi:
+        return None, loi, cb
+    y, top = TOP, {}
+    width = 200 + (max(n["col"] for n in ns) + 1) * 190
+    for p in pools:
+        top[p["id"]] = (y, len(p["lanes"]) * 150)
+        for i, l in enumerate(p["lanes"]):
+            top[l["id"]] = y + i * 150
+        y += len(p["lanes"]) * 150 + 50
+    for n in ns:
+        _, n["_w"], n["_h"] = BPMN_KINDS[n["kind"]]
+        n["_x"] = MARGIN + 130 + n["col"] * 190 - n["_w"] // 2
+        n["_y"] = top[n["lane"]] + 75 - n["_h"] // 2
+    loi += check_boxes(ns, [], "nút")[0]
+    doc = Doc(spec, width + 2 * MARGIN, y + MARGIN)
+    band = f"swimlane;horizontal=0;startSize=30;html=0;fontSize=12;fontStyle=1;fillColor=none;strokeColor={INK};"
+    for p in pools:
+        py, ph = top[p["id"]]
+        doc.vertex(MARGIN, py, width, ph, p["name"], band, f"pool_{p['id']}")
+        for l in p["lanes"]:
+            if len(p["lanes"]) > 1:
+                doc.vertex(MARGIN + 30, top[l["id"]], width - 30, 150, l["name"], band, f"lane_{l['id']}")
+    for n in ns:
+        style = BPMN_KINDS[n["kind"]][0] + f"html=0;fontSize=12;fillColor=#ffffff;strokeColor={INK};"
+        if n["kind"] == "task":
+            style += "whiteSpace=wrap;"
+        elif n["kind"] in ("xor", "and"):  # nhãn đặt trên để nhánh đi xuống không gạch qua chữ
+            style += "verticalLabelPosition=top;verticalAlign=bottom;labelBackgroundColor=#ffffff;"
+        else:
+            style += "verticalLabelPosition=bottom;verticalAlign=top;labelBackgroundColor=#ffffff;"
+        doc.vertex(n["_x"], n["_y"], n["_w"], n["_h"], n.get("label", ""), style, f"node_{n['id']}")
+    for k, f in enumerate(fs, 1):
+        a, b = by[f["from"]], by[f["to"]]
+        dx = b["col"] - a["col"]
+        dy = (b["_y"] + b["_h"] / 2) - (a["_y"] + a["_h"] / 2)
+        xuong = 1 if dy > 0 else 0
+        if f.get("kind") == "msg":
+            style, cong = "dashed=1;endArrow=block;endFill=0;startArrow=oval;startFill=0;", f"exitX=0.5;exitY={xuong};entryX=0.5;entryY={1 - xuong};"
+        else:
+            style = "endArrow=block;endFill=1;"
+            if not dy:
+                cong = "exitX=1;exitY=0.5;entryX=0;entryY=0.5;"
+            elif a["kind"] in ("xor", "and") and dx:
+                cong = f"exitX=0.5;exitY={xuong};entryX=0;entryY=0.5;"
+            else:
+                cong = f"exitX=1;exitY=0.5;entryX=0.5;entryY={1 - xuong};"
+        c = ET.SubElement(doc.root, "mxCell", id=f"flow_{k}", value=f.get("label", ""), edge="1", parent="1",
+                          source=f"node_{f['from']}", target=f"node_{f['to']}",
+                          style=style + cong + f"edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;fontSize=11;labelBackgroundColor=#ffffff;strokeColor={INK};")
+        ET.SubElement(c, "mxGeometry", relative="1", **{"as": "geometry"})
+    return doc, loi, cb
+
+
+# ----------------------------------------------------------------------------------------------- DFD
+DFD_SHAPES = {"entity": "box", "process": "rounded", "store": "datastore"}
+
+
+def run_dfd(spec):
+    """Luồng dữ liệu: mỗi dòng có tên dữ liệu và đi qua ít nhất một tiến trình; tiến trình có cả vào lẫn ra."""
+    ns, fs = spec["nodes"], spec.get("flows", [])
+    kind = {n["id"]: n.get("kind") for n in ns}
+    loi = [f"LỖI: nút '{i}' có kind không hợp lệ (entity, process, store)" for i, k in kind.items() if k not in DFD_SHAPES]
+    for f in fs:
+        if not f.get("label"):
+            loi.append(f"LỖI: dòng '{f['from']}' -> '{f['to']}' thiếu tên dữ liệu (label)")
+        if f["from"] in kind and f["to"] in kind and "process" not in (kind[f["from"]], kind[f["to"]]):
+            loi.append(f"LỖI: dòng '{f['from']}' -> '{f['to']}' phải đi qua một tiến trình")
+    for i, k in kind.items():
+        if k == "process":
+            if not any(f["to"] == i for f in fs):
+                loi.append(f"LỖI: tiến trình '{i}' không có dữ liệu vào")
+            if not any(f["from"] == i for f in fs):
+                loi.append(f"LỖI: tiến trình '{i}' không có dữ liệu ra")
+    if loi:
+        return None, loi, []
+    nodes = [dict(n, shape=DFD_SHAPES[n["kind"]]) for n in ns]
+    return run_architecture(dict(spec, nodes=nodes, edges=fs, groups=spec.get("groups", [])))
+
+
 RUNNERS = {"class": run_class, "flow": run_flow, "swimlane": run_flow, "sequence": run_sequence, "erd": run_erd, "activity": run_activity, "usecase": run_usecase,
-           "statemachine": run_statemachine, "component": run_component, "deployment": run_deployment, "package": run_package}
+           "statemachine": run_statemachine, "component": run_component, "deployment": run_deployment, "package": run_package,
+           "architecture": run_architecture, "wireframe": run_wireframe, "bpmn": run_bpmn, "dfd": run_dfd}
 
 
 # ----------------------------------------------------------------------------------------------- bảo vệ bản sửa tay và đồng bộ ngược
@@ -1666,6 +2066,37 @@ def lay_tu_drawio(spec, spec_path, out):
     return 0
 
 
+NOUN_START = ("màn hình ", "danh sách ", "thông tin ", "dữ liệu ", "bảng ", "chức năng ", "tồn kho")
+VERB_START = ("giao ", "hủy ", "huỷ ", "duyệt ", "gửi ", "tạo ", "xử lý ", "kiểm tra ", "lưu ", "đóng gói ", "cập nhật ")
+
+
+def check_names(kind, spec):
+    """Soát đặt tên theo mục 4.14 của quy-trinh-ve-so-do-bang-json.md. Chỉ cảnh báo, đoán theo từ đầu câu."""
+    cb = []
+
+    def soat(items, key, prefixes, loai, can_la):
+        for it in items:
+            label = it.get(key, "").strip()
+            if label.lower().startswith(prefixes):
+                cb.append(f"CẢNH BÁO: {loai} '{label}' nên là {can_la} (mục 4.14)")
+
+    if kind in ("flow", "swimlane", "activity"):
+        nodes = spec.get("nodes", [])
+        soat([n for n in nodes if n.get("kind", "proc") in ("proc", "ok", "err", "ex")], "label", NOUN_START,
+             "hành động", "động từ + đối tượng")
+        cb += [f"CẢNH BÁO: quyết định '{n['label']}' nên là câu hỏi, kết thúc bằng '?' (mục 4.14)"
+               for n in nodes if n.get("kind") == "dec" and n.get("label") and not n["label"].strip().endswith("?")]
+    elif kind == "bpmn":
+        soat([n for n in spec.get("nodes", []) if n.get("kind") == "task"], "label", NOUN_START, "task", "đối tượng + động từ")
+    elif kind == "usecase":
+        soat(spec.get("usecases", []), "label", NOUN_START, "use case", "động từ + danh từ")
+    elif kind == "statemachine":
+        soat(spec.get("states", []), "label", VERB_START, "trạng thái", "tình trạng, không phải việc làm")
+    elif kind == "sequence":
+        soat(spec.get("participants", []), "name", VERB_START, "đối tượng", "danh từ (tên lớp, dịch vụ)")
+    return cb
+
+
 def run_bundle(spec_path, spec, args):
     """Gộp nhiều spec JSON thành MỘT file .drawio nhiều tab. Mỗi spec con vẫn là nguồn sự thật của tab đó;
     file .drawio riêng của spec con KHÔNG được ghi (chỉ ghi file gộp). Ảnh .png của từng tab lấy theo trường `png` của spec con."""
@@ -1682,6 +2113,7 @@ def run_bundle(spec_path, spec, args):
             tong_loi += 1
             continue
         doc, loi, cb = RUNNERS[kind](sub)
+        cb = cb + check_names(kind, sub)
         print(f"--- Tab {i}: {pg.get('name')} ({pg['spec']})")
         for line in loi + cb:
             print("  " + line)
@@ -1750,6 +2182,7 @@ def main():
             return 1
         return lay_tu_drawio(spec, spec_path, out)
     doc, loi, cb = RUNNERS[kind](spec)
+    cb = cb + check_names(kind, spec)
     for line in loi + cb:
         print(line)
     if doc is None or "--check-only" in args:
@@ -1769,6 +2202,9 @@ def main():
     tree.write(out, encoding="utf-8", xml_declaration=False)
     side.write_text(sha_of(out), encoding="utf-8")
     print(f"Đã ghi {out}")
+    if kind == "wireframe" and spec.get("md"):
+        md = base / spec["md"]
+        print(f"Đã ghi {md}" if write_generated(md, wireframe_md(spec)) else f"KHÔNG ghi đè {md.name}: file không do công cụ sinh")
     if spec.get("png"):
         png = base / spec["png"]
         cli = os.environ.get("DRAWIO_CLI", DRAWIO_CLI)

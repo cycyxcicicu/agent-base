@@ -19,6 +19,7 @@ Tài liệu này tổng hợp cách dùng ba công cụ CLI trong `scripts/` đ�
 
 | Nguồn tài liệu | Công cụ dùng | Điều kiện áp dụng |
 | :--- | :--- | :--- |
+| File Word, Excel, PowerPoint, PDF trên máy | `python3 scripts/convert-docs.py --file <file> --out-dir <thư mục>` | Chuyển sang `.md` rồi mới đọc cho đỡ tốn token; ảnh Word/Excel/PowerPoint/PDF tách ra thư mục `<tên>_images/`, mở xem từng ảnh liên quan |
 | Trang web công khai | `tools/media/fetch-web-text.py` | Không cần đăng nhập, HTML tĩnh hoặc có nội dung trong DOM ban đầu |
 | Google Drive (Docs, Sheets, file nhị phân) | Công cụ Drive + `tools/media/save-drive-result.py` | Tài khoản đã có quyền đọc file trên Drive |
 | Video YouTube riêng tư / không công khai | Trình duyệt đã đăng nhập + `tools/media/youtube-transcript.py` | Tài khoản trình duyệt có quyền xem video và video có bản chép lời |

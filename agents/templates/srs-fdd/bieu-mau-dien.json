@@ -1,0 +1,37 @@
+{
+  "_ghi_chu": "Vị trí ô của mẫu cho scripts/dien-ho-so.py. Mẫu đổi thì sửa file này, không sửa nội dung đã viết. Sửa xong chạy: python3 -m unittest tests.test_dien_ho_so",
+  "mau": "agents/templates/srs-fdd/SRS_FDD_Template-v3.0.xlsx",
+  "phien_ban_noi_dung": [1],
+  "sheets": {
+    "wbs": {
+      "ten": "WBS_Planning",
+      "tieu_de": {"A11": "No", "B11": "Task", "C11": "Notes/", "D11": "Est", "F11": "Pre", "G11": "Assignee", "B96": "Tổng Thời gian", "A101": "Weekly Report"},
+      "dong_dau": 13,
+      "dong_cong_thuc_mau": 16,
+      "dong_cuoi": 90,
+      "o_tong": "D96",
+      "cot_cong_thuc": ["E", "H", "I", "J", "M"],
+      "cot_nhap": ["A", "B", "C", "D", "F", "G", "K", "L"]
+    },
+    "uc": {
+      "ten": "Functions_Services_Detail_Desig",
+      "tieu_de": {"C4": "Tên Use-Case", "H5": "Luồng chính", "I5": "Luồng thay thế", "J5": "Luồng ngo", "B12": "Lựa chọn 2"},
+      "dong": 6,
+      "so_dong_luong": 5,
+      "dong_cuoi_bang": 11,
+      "story_dong_dau": 13,
+      "story_dong_cuoi": 23
+    },
+    "test": {
+      "ten": "TDD_TestCases",
+      "tieu_de": {"B1": "ID testcase", "E1": "Step", "F1": "Expected", "G1": "Trạng thái test"},
+      "dong_dau": 2
+    },
+    "rtm": {
+      "ten": "Function_RTM",
+      "tieu_de": {"F6": "No.", "G6": "Yêu cầu", "J6": "Tham chiếu", "N6": "Code Reference", "H61": "NOTES"},
+      "dong_dau": 7,
+      "dong_cuoi": 60
+    }
+  }
+}

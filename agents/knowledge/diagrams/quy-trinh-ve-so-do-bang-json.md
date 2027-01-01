@@ -26,6 +26,10 @@
 | Thành phần | Module, giao diện cung cấp, giao diện cần | `component` | `mau/component.json`, `assets/uml/component-diagram/template.png` | 4.11 |
 | Triển khai | Máy, môi trường chạy, artifact, đường truyền (từ compose, manifest) | `deployment` | `mau/deployment.json`, `assets/uml/deployment-diagram/template.png` | 4.11 |
 | Gói | Gói mã thật, câu import giữa các gói | `package` | `mau/package.json`, `assets/uml/package-diagram/template.png` | 4.11 |
+| Màn hình và thao tác | Nhãn, trường, nút, API, lỗi, trạng thái thật của màn | `wireframe` | `--mau wireframe` | `srs/checklist-phan-tich-va-man-hinh.md` mục 5 |
+| Quy trình BPMN | Pool, lane, sự kiện, task, gateway, message | `bpmn` | `--mau bpmn` | `chuan-ky-hieu-moi-loai.md` 19 |
+| Luồng dữ liệu | Thực thể ngoài, tiến trình, kho, tên dữ liệu | `dfd` | `--mau dfd` | `chuan-ky-hieu-moi-loai.md` 21 |
+| Mạng, triển khai có icon, tích hợp dịch vụ, bản đồ module, cây chức năng, cây yêu cầu | Danh sách máy, dịch vụ thật và hãng của từng cái | `architecture` | `--mau architecture` | 4.13 |
 | Kiến trúc tổng thể, vòng đời nhiều đối tượng | Thành phần và kết nối mức hệ thống | archify (JSON có `diagram_type`) | `quy-uoc-draw-io-va-archify.md` | 6 |
 | Mockup giao diện | Dữ liệu và nhãn chụp từ giao diện thật đang chạy | `scripts/ve_mockup_uc04.py` của workspace (spec JSON) | `doc/features/UC-04-advanced-filter/hinh/UC-04-mockup.spec.json` | 6 |
 | Communication, timing, interaction overview, profile, user story map | Tùy loại | CHƯA có công cụ: vẽ tay draw.io theo `assets/uml/<loại>/spec.md` | không có | 6 |
@@ -40,7 +44,7 @@ Mọi loại có công cụ đều: viết JSON trước, `--check-only`, sinh, 
 
 | # | Bước | Làm gì | Bằng chứng |
 |---|---|---|---|
-| 1 | Đọc mẫu chuẩn | Đọc mục 4 của file này cho đúng loại sơ đồ; mở ảnh mẫu của loại đó | Nêu loại sơ đồ và mẫu đã đọc |
+| 1 | Đọc mẫu chuẩn | Đọc mục của loại đó trong `chuan-ky-hieu-moi-loai.md` (câu hỏi, đầu vào phân tích, đường, tên, lỗi) và mục 4 của file này; mở ảnh mẫu | Nêu loại sơ đồ, câu hỏi nó trả lời, đầu vào đã có và còn thiếu |
 | 2 | Lập bảng sự thật | Mọi tên lớp, hàm, bảng, cột, bước, thông điệp lấy từ code hoặc tài liệu qua công cụ tra cứu (XERJ, project-graph, đọc file). **Cấm bịa tên** | Danh sách nguồn từng tên |
 | 3 | **Viết JSON TRƯỚC** | Tạo `<tên>.spec.json` cạnh nơi đặt sơ đồ (ví dụ `doc/features/<UC>/hinh/`). JSON là nguồn sự thật. Chưa có `.drawio` ở bước này | File `.spec.json` |
 | 4 | Kiểm JSON | `python3 ~/Documents/agent-base/scripts/ve-so-do.py <spec> --check-only`. Sửa hết `LỖI`; mỗi `CẢNH BÁO` sửa hoặc ghi lý do chấp nhận | Dòng `KIỂM: đạt` |
@@ -61,7 +65,8 @@ python3 ~/Documents/agent-base/scripts/ve-so-do.py spec.json --check-only   # ch
 python3 ~/Documents/agent-base/scripts/ve-so-do.py spec.json                # ghi .drawio, xuất .png, kiểm
 ```
 
-- Trường chung: `type` (`class`, `flow`, `swimlane`, `sequence`, `erd`, `activity`, `usecase`), `out` (tên `.drawio`), `png` (tên ảnh), `page` (tên trang). File ra nằm cạnh file spec.
+- **Mặc định theo mẫu công ty:** đen trắng (`"plain": false` mới có màu), không vẽ tiêu đề và ghi chú lên hình (`"show_title": true` mới vẽ). Icon hãng giữ màu gốc của hãng.
+- Trường chung: `type` (`class`, `flow`, `swimlane`, `sequence`, `erd`, `activity`, `usecase`, `architecture`...), `out` (tên `.drawio`), `png` (tên ảnh), `page` (tên trang). File ra nằm cạnh file spec.
 - **QUY TẮC BỎ HEADER (CẤM `title` và `note` TRÊN CANVAS):** Tuyệt đối KHÔNG khai báo `title` và `note` vào trong file `.spec.json`. Tiêu đề và diễn giải sơ đồ đã được trình bày rõ ràng trong văn bản Markdown đặc tả (tiêu đề `###`, bảng mô tả, chú thích); việc vẽ thêm dòng tiêu đề in đậm và ghi chú chữ nhỏ lên canvas sơ đồ gây rối mắt, chiếm diện tích và thừa thãi.
 - Xuất ảnh cần draw.io Desktop (`brew install --cask drawio`, hoặc đặt biến `DRAWIO_CLI`). Không có thì script vẫn ghi `.drawio` và kiểm lỗi; báo rõ "chưa xuất ảnh".
 - **Quy ước tên file:** file spec đặt cạnh ảnh và **cùng tên gốc với ảnh**: ảnh `hinh/UC-04-erd.png` thì spec là `hinh/UC-04-erd.spec.json` (và `out` là `UC-04-erd.drawio`). `srs-check.py` dựa vào quy ước này để báo ảnh sơ đồ thiếu spec.
@@ -86,7 +91,7 @@ Mẫu chuẩn (người dùng xác nhận): ảnh `assets/uml/class-diagram/imag
 
 - Hộp trắng ba ngăn: tên in đậm giữa hộp (dòng 2 nhỏ: nghĩa tiếng Việt), thuộc tính `- tên : kiểu`, hàm `+ tên(kiểu tham số) : kiểu`. Không biểu tượng C, I, E.
 - `stereo`: `interface`, `enumeration`, `Abstract` (in `<<...>>`); `abstract: true` in nghiêng tên.
-- `relations[].kind`: `ext` (Extends, implements: đường liền, tam giác rỗng, `label` ghi `Extends` hoặc `implements`), `agg` (thoi rỗng, `from` là phía chứa), `comp` (thoi đặc), `assoc` (mũi tên đặc), `dep` (đứt, mũi tên mở). **Không ghi số lượng** 1, 0..*.
+- `relations[].kind`: `ext` (Extends: đường liền, tam giác rỗng), `impl` (implements: đường đứt, tam giác rỗng), `agg` (thoi rỗng, `from` là phía chứa), `comp` (thoi đặc), `assoc` (mũi tên đặc), `dep` (đứt, mũi tên mở). **Không ghi số lượng** 1, 0..*.
 - Kiểm tự động: hộp chồng nhau, quan hệ trỏ lớp không có, `kind` sai, đường cắt hộp, dòng quá dài.
 
 ### 4.2. Lưu đồ và sơ đồ hoạt động một làn (`type: flow`)
@@ -95,7 +100,7 @@ Mẫu chuẩn (người dùng xác nhận): ảnh `assets/uml/class-diagram/imag
 
 - `nodes[]`: `id`, `kind`, `col`, `row`, `label`. `kind`: `start` (chấm đen), `end` (chấm kết thúc), `proc` (việc làm), `dec` (quyết định, hình thoi), `ok` (nhánh phụ thành công, xanh nhạt), `err` và `ex` (lỗi, đỏ), `junc` (điểm gộp, **hình tròn nhỏ**, không dùng hình thoi vì `srs-check` coi mọi hình thoi là quyết định).
 - `edges[]`: `from`, `to`, `label`, `color` (`green`, `red`, `blue`, `black`), `via` (đường vòng), `dashed`.
-- Quy tắc nội dung (loại `flow`; loại `activity` ở mục 4.6 được nhiều điểm đầu và cuối): **đúng 1 điểm bắt đầu, đúng 1 điểm kết thúc**; mọi nhánh, kể cả lỗi, đều về điểm kết thúc; nhánh lỗi tô đỏ, đi vòng bên phải rồi về điểm kết thúc; nhãn bằng lời thường, tên hàm hoặc mã lỗi trong ngoặc.
+- Quy tắc nội dung (loại `flow`; loại `activity` ở mục 4.6 được nhiều điểm đầu và cuối): **đúng 1 điểm bắt đầu, đúng 1 điểm kết thúc**; mọi nhánh, kể cả lỗi, đều về điểm kết thúc; nhánh lỗi viền đậm (đỏ chỉ khi `"plain": false`), đi vòng bên phải rồi về điểm kết thúc; nhãn bằng lời thường, tên hàm hoặc mã lỗi trong ngoặc.
 - Kiểm tự động: số điểm đầu, cuối; nút quyết định có ít nhất 2 nhánh ra và **mỗi nhánh có nhãn**; nút nào cũng có đường đi ra (trừ điểm kết thúc); mọi nút với tới được từ điểm bắt đầu; thiếu `label`; đường cắt nút; nút chồng nhau.
 - Nhiều làn bơi: dùng `type: swimlane` (mục 4.5).
 
@@ -106,6 +111,7 @@ Mẫu chuẩn (người dùng xác nhận): ảnh `assets/uml/class-diagram/imag
 - `participants[]`: `id`, `name` (xuống dòng bằng `\n`, ghi nghĩa trước, tên kỹ thuật trong ngoặc), `color` (`blue`, `green`, `purple`, `amber`, `red`, `gray`).
 - `messages[]` theo đúng thứ tự thời gian: `from`, `to`, `label`, `kind` (`call` mặc định, `return` nét đứt, `self` gọi chính mình).
 - Quy tắc: **chỉ đánh số lời gọi**, không đánh số dòng trả về (script tự đánh số); nhãn nằm phía trên đường.
+- Thanh kích hoạt tự vẽ từ lời gọi đồng bộ tới dòng `return` khớp của nó (`"activation": false` để tắt).
 - Kiểm tự động: thông điệp trỏ đối tượng không có; gọi chính mình mà không dùng `self`; nhãn quá dài so với khoảng cách; số dòng trả về nhiều hơn số lời gọi.
 
 
@@ -119,7 +125,13 @@ Mẫu chuẩn (người dùng xác nhận): ảnh `assets/uml/class-diagram/imag
 | Tự gọi chính nó | Mũi tên vòng lại lifeline | `self` |
 | Tạo đối tượng (create), hủy (delete, dấu X cuối lifeline), mất thông điệp (lost), tìm thấy (found) | Có trong nguồn | CHƯA có trong công cụ; ghi vào mô tả |
 
-Khung `alt` (rẽ nhánh), `opt` (tùy chọn), `loop`, `par` (song song)... là "combined fragment" (`assets/uml/sequence-diagram/fragments.md`); công cụ chưa vẽ khung, thể hiện nhánh bằng thông điệp có nhãn "[điều kiện]" và ghi rõ trong mô tả.
+Khung `alt` (rẽ nhánh), `opt` (tùy chọn), `loop`, `par` (song song)... là "combined fragment" (`assets/uml/sequence-diagram/fragments.md`). Công cụ vẽ khung bằng `frames[]` (mục 4.13); chưa vẽ vạch chia các nhánh của `alt`, nên ghi điều kiện từng nhánh vào nhãn thông điệp.
+
+**Đúng đường gọi thật (bắt buộc):** sơ đồ phải đi theo đúng code và cấu hình đang chạy, không nhảy cóc.
+- Request đi qua API Gateway thì có Gateway: Giao diện → API Gateway → dịch vụ đích; phản hồi đi ngược lại đúng đường đó. Lấy dịch vụ đích từ cấu hình route, không đoán.
+- Gateway có chặn (xác thực, phân quyền, giới hạn tần suất) thì vẽ bước đó ở Gateway.
+- Chọn một mức cho cả hình: mức hệ thống (Gateway, từng dịch vụ, CSDL, hàng đợi) hoặc mức mã (Controller → Service → Repository). Đã bỏ tầng nào thì bỏ nhất quán.
+- Gửi qua hàng đợi là `async`, có hàng đợi ở giữa; không vẽ như gọi thẳng dịch vụ nhận.
 
 ### 4.4. ERD, sơ đồ bảng dữ liệu (`type: erd`)
 
@@ -227,9 +239,38 @@ Người xem phải đọc được từng nét và từng chữ. Công cụ `ve
 5. **ERD:** đường có nhãn được vẽ sau cùng; nhãn ngắn (`3 khóa FK`) để không bị đường quan hệ khác cắt.
 Quy trình: vẽ, `--check-only`, sửa hết cảnh báo đè, xuất ảnh, MỞ ẢNH nhìn lại; công cụ chỉ kiểm hình chữ nhật và đoạn thẳng nên mắt người vẫn là lớp kiểm cuối. Bài học UC-04 (11/2026): nhiều đường lỗi dồn một trục dọc và nhãn dài là lỗi hay gặp nhất; ghi chú đặt dưới nút kết thúc bị đường đi qua.
 
+### 4.13. Sơ đồ khối có icon (`type: architecture`)
+
+- `nodes[]`: `id`, `label`, `col`, `row` (được số lẻ), `icon` hoặc `shape` (`box`, `package`, `component`, `database`, `process`, `decision`, `document`, `ellipse`, `actor`, `start`, `end`), `badge` (số hoặc mã việc trong vòng tròn).
+- `edges[]`: `from`, `to`, `label`, `dashed`, `both`, `ortho` (đường vuông góc, dùng cho cây). Cây ngang thêm `"flow": "right"`.
+- `groups[]`: `label`, `members` (khung nét đứt: vùng mạng, đội, khối module).
+- **Icon:** tên `hãng:dịch_vụ` trong `scripts/ve-so-do-icons.json` (`aws`, `azure`, `gcp`, `k8s`, `net`). Dùng icon của đúng sản phẩm hệ thống đang chạy, không mượn icon hãng khác. Thiếu icon thì thêm vào file JSON, vẽ thử và mở ảnh xem (tên sai ra hình vỡ hoặc ô trống mà máy không báo).
+- Sequence: `participants[].kind` là `actor`, `boundary`, `control`, `entity`; `frames[]`: `label`, `from`, `to` (số thứ tự thông điệp) cho khung `LOOP`, `ALT`.
+
+### 4.14. Đặt tên và đường nối theo từng sơ đồ (soát trước khi xuất ảnh)
+
+Công cụ cảnh báo một phần, đoán theo từ đầu câu: quyết định thiếu `?`; hành động, use case mở đầu bằng danh từ (`Màn hình`, `Danh sách`...); trạng thái, đối tượng mở đầu bằng động từ. Phần còn lại, gồm đường nối và nghĩa nghiệp vụ, vẫn phải tự soát.
+
+Một quy tắc chung: **việc làm ghi động từ + đối tượng; vật, người, nơi chứa ghi danh từ; trạng thái ghi tình trạng.**
+
+| Sơ đồ | Tên phần tử | Đúng / Sai | Đường nối và nhãn |
+|---|---|---|---|
+| Use case | Use case: động từ + danh từ. Tác nhân: vai (danh từ) | `Lọc đơn hàng` / `Màn hình lọc` | Tác nhân nối use case: liền, không mũi tên. `include`: đứt, mũi tên mở, gốc → phần được gọi. `extend`: đứt, mũi tên mở, phần mở rộng → gốc. Kế thừa: liền, tam giác rỗng về phía cha |
+| Activity, swimlane, flow | Hành động: động từ + đối tượng. Quyết định: câu hỏi. Làn: danh từ. Đầu, cuối: không ghi tên | `Kiểm tra tồn kho` / `Tồn kho` | Luồng điều khiển: mũi tên một chiều. Nhánh ra khỏi quyết định ghi điều kiện `[Có]`, `[Không]` |
+| Sequence | Đối tượng: danh từ, tên lớp hoặc dịch vụ thật | `OrderService` / `Xử lý đơn` | Gọi: động từ, tên hàm hoặc `GET /orders`; liền, đầu đặc. Bất đồng bộ: liền, đầu mở. Trả về: đứt, đầu mở, ghi dữ liệu trả (danh từ) |
+| Trạng thái | Trạng thái: tình trạng | `Đang giao` / `Giao hàng` | `sự kiện [điều kiện] / hành động` |
+| Class | Lớp: danh từ số ít. Thuộc tính: danh từ. Hàm: động từ | `Order`, `cancel()` / `Orders`, `status()` để hủy | `ext`: liền, tam giác rỗng. `impl`: đứt, tam giác rỗng. `agg`: thoi rỗng ở phía chứa. `comp`: thoi đặc ở phía chứa. `assoc`: liền, có mũi tên. `dep`: đứt, mũi tên mở |
+| ERD | Bảng, cột: đúng tên trong CSDL | `order_item` / `Chi tiết đơn` | Nối cột khóa chính với cột khóa ngoại, đầu chân chim theo số lượng |
+| Thành phần, triển khai, gói | Danh từ: module, máy, artifact, gói | `order-service.jar` / `Chạy đơn hàng` | Phụ thuộc: đứt, mũi tên mở, bên dùng → bên được dùng. Đường truyền triển khai: liền, không mũi tên, ghi giao thức |
+| Kiến trúc, mạng | Danh từ: máy, dịch vụ | `API Gateway` | Mũi tên theo chiều gửi yêu cầu, ghi giao thức hoặc dữ liệu |
+| Cây chức năng | Nhóm và chức năng: động từ + đối tượng | `Quản lý người dùng` | Cha → con |
+| WBS | Sản phẩm bàn giao: danh từ | `Màn hình lọc đơn` / `Làm màn hình` | Cha → con |
+
+Khác UML gốc, giữ theo mẫu công ty: `activity` vẽ **nét đứt khi sang làn khác** (UML vẽ liền); luồng activity và `assoc` dùng đầu mũi tên đặc (UML dùng đầu mở). Người nhận yêu cầu UML chặt thì nói rõ điểm khác này.
+
 ## 5. Phần chung cho mọi loại
 
-- Màu và nhãn: đỏ là lỗi, xanh lá là thành công hoặc bảng chính, xanh dương là tham chiếu; mọi tên kỹ thuật kèm nghĩa (xem bài học mục 7).
+- Màu chỉ khi người dùng yêu cầu (`"plain": false`); khi đó đỏ là lỗi, xanh lá là thành công hoặc bảng chính, xanh dương là tham chiếu; mọi tên kỹ thuật kèm nghĩa (xem bài học mục 7).
 - Chữ Việt có dấu, tên mã (lớp, hàm, bảng) giữ nguyên.
 - Một file `.drawio` có thể gom nhiều trang cho một chức năng; mỗi sơ đồ một spec riêng, tên trang ổn định.
 
