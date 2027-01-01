@@ -1,0 +1,8 @@
+{"process_name":"Duyệt đơn","pools":[
+{"id":"cus","name":"Khách hàng","nodes":[{"id":"c1","type":"startEvent","name":"Cần mua"},{"id":"c2","type":"sendTask","name":"Gửi đơn"},{"id":"c3","type":"endEvent","name":"Đã gửi"}]},
+{"id":"shop","name":"Cửa hàng","lanes":[{"id":"sale","name":"Kinh doanh"},{"id":"kho","name":"Kho"}],"nodes":[
+{"id":"s","type":"startEvent","name":"Đơn đã nhận","lane":"sale","event":"message"},{"id":"t1","type":"userTask","name":"Kiểm tra đơn hàng của khách","lane":"sale"},
+{"id":"g","type":"exclusiveGateway","name":"Còn hàng?","lane":"sale"},{"id":"t2","type":"task","name":"Đóng gói","lane":"kho"},
+{"id":"e1","type":"endEvent","name":"Đơn bị từ chối","lane":"sale"},{"id":"e2","type":"endEvent","name":"Đã giao","lane":"kho"}]}],
+"flows":[{"source":"c1","target":"c2"},{"source":"c2","target":"c3"},{"source":"s","target":"t1"},{"source":"t1","target":"g"},{"source":"g","target":"t2","name":"có"},{"source":"g","target":"e1","name":"không"},{"source":"t2","target":"e2"}],
+"message_flows":[{"source":"c2","target":"s","name":"đơn hàng"}]}

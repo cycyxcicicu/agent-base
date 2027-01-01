@@ -1,0 +1,13 @@
+{"process_name":"Xin nghỉ phép","pools":[{"id":"cty","name":"Công ty",
+"lanes":[{"id":"nv","name":"Nhân viên"},{"id":"ql","name":"Quản lý"},{"id":"hr","name":"Nhân sự"}],
+"nodes":[
+{"id":"s","type":"startEvent","name":"Cần nghỉ phép","lane":"nv"},
+{"id":"t1","type":"userTask","name":"Gửi đơn xin nghỉ","lane":"nv"},
+{"id":"t2","type":"userTask","name":"Xét duyệt đơn","lane":"ql"},
+{"id":"g","type":"exclusiveGateway","name":"Đồng ý?","lane":"ql"},
+{"id":"t3","type":"userTask","name":"Cập nhật số ngày phép","lane":"hr"},
+{"id":"e1","type":"endEvent","name":"Đơn đã duyệt","lane":"hr"},
+{"id":"t4","type":"serviceTask","name":"Báo từ chối cho nhân viên","lane":"nv"},
+{"id":"e2","type":"endEvent","name":"Đơn bị từ chối","lane":"nv"}]}],
+"flows":[{"source":"s","target":"t1"},{"source":"t1","target":"t2"},{"source":"t2","target":"g"},
+{"source":"g","target":"t3","name":"Có"},{"source":"t3","target":"e1"},{"source":"g","target":"t4","name":"Không"},{"source":"t4","target":"e2"}]}
